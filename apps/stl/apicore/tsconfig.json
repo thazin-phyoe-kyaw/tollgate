@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "sourceMap": true,
+    "outDir": "dist",
+    "strict": true,
+    "target": "es2018",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["es2018", "esnext.asynciterable"],
+    "esModuleInterop": true,
+    "rootDir": "src",
+    "strictPropertyInitialization": false,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "typeRoots": ["../node_modules/@types"],
+    "paths": {
+      "*": ["node_modules/*", "prisma/generated/*"]
+    }
+  },
+  "include": ["src/*"],
+  "exclude": ["node_modules", "src/**/*.spec.ts", "src/**/__tests__/*.ts"]
+}
