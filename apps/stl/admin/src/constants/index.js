@@ -1,0 +1,55 @@
+import allConsts from "./constants.js";
+
+// eslint-disable-next-line no-undef
+//const env = process.env.NODE_ENV || "development";
+//const constants = allConsts[env];
+export const loadEnvVariables = () => {
+  // console.log("loadEnvVariables");
+  console.log(window.location.hostname);
+  console.log(window._env_);
+  if (!window._env_) {
+    const env = window.location.hostname === "localhost" ? "development" : "production";
+    const constants = allConsts[env];
+    window._env_ = constants;
+    console.log(window._env_);
+  }
+};
+
+loadEnvVariables();
+
+//import all_constants from "./constants.json";
+//const env = process.env.NODE_ENV || "development";
+//const constants = require(__dirname + "/constants.json")[env];
+
+export const persistant_store_name = "0xcommunitycard.admin";
+
+export const axiosConfig = {
+  headers: {
+    "Content-Type": "application/json",
+    charset: "utf8",
+    Key: "2488fb9228ce529eb933674d135b561f13cff704",
+  },
+};
+
+export const captionTypes = {
+  D_INACTIVE_MSG: "Inactive Device Message",
+  D_EXPIRED_MSG: "Expired Device Message",
+  D_UNREG_MSG: "Unregistered Device Message",
+
+  FBTP_CAPTION: "Feedback Type Page Caption",
+  FBTP_FOOTER: "Feedback Type Page Footer",
+  FBT_LABEL: "Feedback Type Label",
+
+  FBBP_CAPTION: "Feedback Button Page Caption",
+  FBBP_FOOTER: "Feedback Button Page Footer",
+  FBB_LABEL: "Feedback Button Label",
+
+  RP_MSG: "Response Page Message",
+};
+
+export const userRoles = [
+  { label: "Admin", value: "ADMIN", level: 1 },
+  { label: "Manager", value: "MANAGER", level: 2 },
+  { label: "Supervisor", value: "SUPERVISOR", level: 3 },
+  { label: "Cashier", value: "CASHIER", level: 3 },
+];
