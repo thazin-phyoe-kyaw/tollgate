@@ -1,9 +1,11 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
   provider      = "prisma-client-js"
   binaryTargets = ["native", "linux-musl"]
+}
+
+generator typegraphql {
+  provider           = "typegraphql-prisma"
+  emitTranspiledCode = "false"
 }
 
 datasource db {
@@ -11,8 +13,337 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-generator typegraphql {
-  provider           = "typegraphql-prisma"
-  //output = "../src/generated/type-graphql"
-  emitTranspiledCode = false
+model MigrationHistory {
+  MigrationId    String @db.NVarChar(150)
+  ContextKey     String @db.NVarChar(300)
+  Model          Bytes
+  ProductVersion String @db.NVarChar(32)
+
+  @@id([MigrationId, ContextKey], map: "PK_dbo.__MigrationHistory")
+  @@map("__MigrationHistory")
+}
+
+model AppConfigs {
+  Id         Int     @id(map: "PK_AppConfigs") @default(autoincrement())
+  Name       String  @db.NVarChar(Max)
+  TollgateId Int
+  TollLaneId Int?
+  Value      String? @db.NVarChar(Max)
+  Value2     String? @db.NVarChar(Max)
+  Value3     String? @db.NVarChar(Max)
+}
+
+model AspNetRoles {
+  Id              String            @id(map: "PK_dbo.AspNetRoles") @db.NVarChar(128)
+  Name            String            @db.NVarChar(256)
+  AspNetUserRoles AspNetUserRoles[]
+}
+
+model AspNetUserClaims {
+  Id          Int         @id(map: "PK_dbo.AspNetUserClaims") @default(autoincrement())
+  UserId      String      @db.NVarChar(128)
+  ClaimType   String?     @db.NVarChar(Max)
+  ClaimValue  String?     @db.NVarChar(Max)
+  AspNetUsers AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserClaims_dbo.AspNetUsers_UserId")
+}
+
+model AspNetUserLogins {
+  LoginProvider String      @db.NVarChar(128)
+  ProviderKey   String      @db.NVarChar(128)
+  UserId        String      @db.NVarChar(128)
+  AspNetUsers   AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserLogins_dbo.AspNetUsers_UserId")
+
+  @@id([LoginProvider, ProviderKey, UserId], map: "PK_dbo.AspNetUserLogins")
+}
+
+model AspNetUserRoles {
+  UserId      String      @db.NVarChar(128)
+  RoleId      String      @db.NVarChar(128)
+  AspNetRoles AspNetRoles @relation(fields: [RoleId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserRoles_dbo.AspNetRoles_RoleId")
+  AspNetUsers AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserRoles_dbo.AspNetUsers_UserId")
+
+  @@id([UserId, RoleId], map: "PK_dbo.AspNetUserRoles")
+}
+
+model AspNetUsers {
+  Id                   String             @id(map: "PK_dbo.AspNetUsers") @db.NVarChar(128)
+  Email                String?            @db.NVarChar(256)
+  EmailConfirmed       Boolean
+  PasswordHash         String?            @db.NVarChar(Max)
+  SecurityStamp        String?            @db.NVarChar(Max)
+  PhoneNumber          String?            @db.NVarChar(Max)
+  PhoneNumberConfirmed Boolean
+  TwoFactorEnabled     Boolean
+  LockoutEndDateUtc    DateTime?          @db.DateTime
+  LockoutEnabled       Boolean
+  AccessFailedCount    Int
+  UserName             String             @db.NVarChar(256)
+  AspNetUserClaims     AspNetUserClaims[]
+  AspNetUserLogins     AspNetUserLogins[]
+  AspNetUserRoles      AspNetUserRoles[]
+}
+
+model ExtraChargeDetails {
+  Id                    Int                @id(map: "PK_dbo.ExtraChargeDetails") @default(autoincrement())
+  Charge                Decimal            @db.Decimal(18, 2)
+  OverweightChargeTimes Decimal            @db.Decimal(18, 2)
+  ExtraChargeId         Int
+  VehicleClassId        Int
+  ExtraCharges          ExtraCharges       @relation(fields: [ExtraChargeId], references: [Id], onUpdate: NoAction, map: "FK_dbo.ExtraChargeDetails_dbo.ExtraCharges_ExtraChargeId")
+  VehicleClasses        VehicleClasses     @relation(fields: [VehicleClassId], references: [Id], onUpdate: NoAction, map: "FK_dbo.ExtraChargeDetails_dbo.VehicleClasses_VehicleClassId")
+  TollExtraCharges      TollExtraCharges[]
+}
+
+model ExtraCharges {
+  Id                 Int                  @id(map: "PK_dbo.ExtraCharges") @default(autoincrement())
+  Name               String?              @db.NVarChar(Max)
+  TollgateId         Int
+  ExtraChargeDetails ExtraChargeDetails[]
+  Tollgates          Tollgates            @relation(fields: [TollgateId], references: [Id], onUpdate: NoAction, map: "FK_dbo.ExtraCharges_dbo.Tollgates_TollgateId")
+}
+
+model FreePassGroups {
+  Id            Int             @id(map: "PK_dbo.FreePassGroups") @default(autoincrement())
+  Name          String?         @db.NVarChar(Max)
+  FreePassTypes FreePassTypes[]
+}
+
+model FreePassTypes {
+  Id              Int            @id(map: "PK_dbo.FreePassTypes") @default(autoincrement())
+  Name            String?        @db.NVarChar(Max)
+  Description     String?        @db.NVarChar(Max)
+  FreePassGroupId Int
+  FreePassGroups  FreePassGroups @relation(fields: [FreePassGroupId], references: [Id], onUpdate: NoAction, map: "FK_dbo.FreePassTypes_dbo.FreePassGroups_FreePassGroupId")
+}
+
+model LaneOperators {
+  Id                    String          @id(map: "PK_dbo.LaneOperators") @default(dbgenerated("newsequentialid()"), map: "DF__LaneOperator__Id__7A672E12") @db.UniqueIdentifier
+  Name                  String?         @db.NVarChar(Max)
+  OperatorType          Int
+  DOB                   DateTime?       @db.DateTime
+  JoinDate              DateTime?       @db.DateTime
+  Education             String?         @db.NVarChar(Max)
+  Address               String?         @db.NVarChar(Max)
+  OperatorCode          String?         @db.NVarChar(Max)
+  ShiftId               Int?
+  Password              String?         @db.NVarChar(Max)
+  Fingerprint           String?         @db.NVarChar(Max)
+  FingerprintRecordDate DateTime?       @db.DateTime
+  TollgateId            Int
+  OperatorHelperId      String?         @db.UniqueIdentifier
+  OldId                 Int?
+  LaneOperators         LaneOperators?  @relation("LaneOperatorsToLaneOperators", fields: [OperatorHelperId], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.LaneOperators_dbo.LaneOperators_OperatorHelperId")
+  other_LaneOperators   LaneOperators[] @relation("LaneOperatorsToLaneOperators")
+  ShiftPlans            ShiftPlans?     @relation(fields: [ShiftId], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.LaneOperators_dbo.ShiftPlans_ShiftId")
+  Tollgates             Tollgates       @relation(fields: [TollgateId], references: [Id], onUpdate: NoAction, map: "FK_dbo.LaneOperators_dbo.Tollgates_TollgateId")
+  Tolls                 Tolls[]
+  UserLogs              UserLogs[]
+}
+
+model NRICs {
+  Id           Int     @id(map: "PK_dbo.NRICs") @default(autoincrement())
+  RegionCode   Int
+  TownshipCode String? @db.NVarChar(Max)
+  Number       String? @db.NVarChar(Max)
+  NRICType     Int
+  Users        Users[]
+}
+
+model RoadDirections {
+  Id          Int         @id(map: "PK_dbo.RoadDirections") @default(autoincrement())
+  Name        String?     @db.NVarChar(Max)
+  Description String?     @db.NVarChar(Max)
+  TollFares   TollFares[]
+  TollLanes   TollLanes[]
+}
+
+model ShiftPlans {
+  Id            Int             @id(map: "PK_dbo.ShiftPlans") @default(autoincrement())
+  ShiftName     String?         @db.NVarChar(Max)
+  LaneOperators LaneOperators[]
+}
+
+model SubLaneCoverageDistances {
+  Id                     Int         @id(map: "PK_dbo.SubLaneCoverageDistances") @default(autoincrement())
+  Name                   String?     @db.NVarChar(Max)
+  Description            String?     @db.NVarChar(Max)
+  SortOrder              Int
+  Factor                 Decimal     @db.Decimal(18, 2)
+  CoverageDistanceInInch Int
+  CoverageFrom           Int
+  CoverageTo             Int
+  TollGateId             Int         @default(0, map: "DF__SubLaneCo__TollG__7B5B524B")
+  TollLanes              TollLanes[]
+}
+
+model SubLaneMaps {
+  Id          Int        @id(map: "PK_dbo.SubLaneMaps") @default(autoincrement())
+  IsPrimary   Boolean
+  SubLane_Id  Int?
+  TollLane_Id Int?
+  SubLanes    SubLanes?  @relation(fields: [SubLane_Id], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.SubLaneMaps_dbo.SubLanes_SubLane_Id")
+  TollLanes   TollLanes? @relation(fields: [TollLane_Id], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.SubLaneMaps_dbo.TollLanes_TollLane_Id")
+}
+
+model SubLanes {
+  Id                     Int           @id(map: "PK_dbo.SubLanes") @default(autoincrement())
+  Name                   String?       @db.NVarChar(Max)
+  Description            String?       @db.NVarChar(Max)
+  SortOrder              Int
+  Factor                 Decimal?      @db.Decimal(18, 2)
+  CoverageDistanceInInch Int
+  CoverageFrom           Int
+  CoverageTo             Int
+  TollGateId             Int
+  IsFullDistance         Int
+  CollectToll            Int
+  SubLaneMaps            SubLaneMaps[]
+}
+
+model TollExtraCharges {
+  Id                    String             @id(map: "PK_dbo.TollExtraCharges") @default(dbgenerated("newsequentialid()"), map: "DF__TollExtraCha__Id__7C4F7684") @db.UniqueIdentifier
+  ExtraChargeName       String?            @db.NVarChar(Max)
+  ExtraCharge           Decimal            @db.Decimal(18, 2)
+  OverweightExtraCharge Decimal            @db.Decimal(18, 2)
+  OverweightChargeTimes Decimal            @db.Decimal(18, 2)
+  OverweightTon         Decimal            @db.Decimal(18, 2)
+  TollId                String             @db.UniqueIdentifier
+  ExtraChargeDetailId   Int
+  ExtraChargeDetails    ExtraChargeDetails @relation(fields: [ExtraChargeDetailId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollExtraCharges_dbo.ExtraChargeDetails_ExtraChargeDetailId")
+}
+
+model TollFares {
+  Id              Int            @id(map: "PK_dbo.TollFares") @default(autoincrement())
+  Fare            Decimal        @db.Decimal(18, 2)
+  VehicleClassId  Int
+  TollgateId      Int
+  RoadDirectionId Int
+  RoadDirections  RoadDirections @relation(fields: [RoadDirectionId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollFares_dbo.RoadDirections_RoadDirectionId")
+  Tollgates       Tollgates      @relation(fields: [TollgateId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollFares_dbo.Tollgates_TollgateId")
+  VehicleClasses  VehicleClasses @relation(fields: [VehicleClassId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollFares_dbo.VehicleClasses_VehicleClassId")
+}
+
+model Tollgates {
+  Id                     Int             @id(map: "PK_dbo.Tollgates") @default(autoincrement())
+  Name                   String?         @db.NVarChar(Max)
+  Description            String?         @db.NVarChar(Max)
+  Code                   String?         @db.NVarChar(Max)
+  CoverageDistanceInInch Int
+  CoverageFrom           Int
+  CoverageTo             Int
+  Location               String?         @db.NVarChar(Max)
+  Latitude               Float
+  Longitude              Float
+  ExtraCharges           ExtraCharges[]
+  LaneOperators          LaneOperators[]
+  TollFares              TollFares[]
+  TollLanes              TollLanes[]
+}
+
+model TollLanes {
+  Id                       Int                       @id(map: "PK_dbo.TollLanes") @default(autoincrement())
+  Name                     String?                   @db.NVarChar(Max)
+  Description              String?                   @db.NVarChar(Max)
+  Code                     String?                   @db.NVarChar(Max)
+  RoadDirectionId          Int
+  TollgateId               Int
+  IsWeightingScaleLane     Boolean
+  SubLane_Id               Int?
+  SubLaneMaps              SubLaneMaps[]
+  RoadDirections           RoadDirections            @relation(fields: [RoadDirectionId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollLanes_dbo.RoadDirections_RoadDirectionId")
+  SubLaneCoverageDistances SubLaneCoverageDistances? @relation(fields: [SubLane_Id], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.TollLanes_dbo.SubLaneCoverageDistances_SubLaneCoverageDistance_Id")
+  Tollgates                Tollgates                 @relation(fields: [TollgateId], references: [Id], onUpdate: NoAction, map: "FK_dbo.TollLanes_dbo.Tollgates_TollgateId")
+  Tolls                    Tolls[]
+  UserLogs                 UserLogs[]
+}
+
+model Tolls {
+  Id                    String        @id(map: "PK_dbo.Tolls") @default(dbgenerated("newsequentialid()"), map: "DF__Tolls__Id__7D439ABD") @db.UniqueIdentifier
+  VehicleId             String        @db.UniqueIdentifier
+  NumberPlate           String?       @db.NVarChar(Max)
+  VehicleClassId        Int
+  VehicleClassCode      String?       @db.NVarChar(Max)
+  ANPR                  String?       @db.NVarChar(Max)
+  TollLaneId            Int
+  IsWeightingScaleLane  Boolean
+  TollgateId            Int
+  RoadDirectionId       Int
+  TollFare              Decimal       @db.Decimal(18, 2)
+  ExtraCharge           Decimal       @db.Decimal(18, 2)
+  OverWeightCharge      Decimal       @db.Decimal(18, 2)
+  OverWeightExtraCharge Decimal       @db.Decimal(18, 2)
+  Weight                Decimal       @db.Decimal(18, 2)
+  AllowedWeight         Decimal       @db.Decimal(18, 2)
+  ExtraWeight           Decimal       @db.Decimal(18, 2)
+  IsSpecialVehicle      Boolean
+  IsFreePass            Boolean
+  FreePassId            Int
+  IsUnloadedVehicle     Boolean
+  TollDate              DateTime      @db.DateTime
+  Time                  DateTime      @db.DateTime
+  LaneOperatorId        String        @db.UniqueIdentifier
+  LaneOperatorName      String?       @db.NVarChar(Max)
+  SlipNumber            String?       @db.NVarChar(Max)
+  IsReveseDirection     Boolean
+  Note1                 String?       @db.NVarChar(Max)
+  Note2                 String?       @db.NVarChar(Max)
+  SublaneId             Int?
+  LaneOperators         LaneOperators @relation(fields: [LaneOperatorId], references: [Id], onUpdate: NoAction, map: "FK_dbo.Tolls_dbo.LaneOperators_LaneOperatorId")
+  TollLanes             TollLanes     @relation(fields: [TollLaneId], references: [Id], onUpdate: NoAction, map: "FK_dbo.Tolls_dbo.TollLanes_TollLaneId")
+  Vehicles              Vehicles      @relation(fields: [VehicleId], references: [Id], onUpdate: NoAction, map: "FK_dbo.Tolls_dbo.Vehicles_VehicleId")
+}
+
+model UserLogs {
+  Id             String        @id(map: "PK_dbo.UserLogs") @default(dbgenerated("newsequentialid()"), map: "DF__UserLogs__Id__7E37BEF6") @db.UniqueIdentifier
+  LaneOperatorId String        @db.UniqueIdentifier
+  LaneId         Int
+  TollgateId     Int
+  Time           DateTime      @db.DateTime
+  Activity       Int
+  Note           String?       @db.NVarChar(Max)
+  Note2          String?       @db.NVarChar(Max)
+  LaneOperators  LaneOperators @relation(fields: [LaneOperatorId], references: [Id], onUpdate: NoAction, map: "FK_dbo.UserLogs_dbo.LaneOperators_LaneOperatorId")
+  TollLanes      TollLanes     @relation(fields: [LaneId], references: [Id], onUpdate: NoAction, map: "FK_dbo.UserLogs_dbo.TollLanes_LaneId")
+}
+
+model Users {
+  Id            Int     @id(map: "PK_dbo.Users") @default(autoincrement())
+  Name          String? @db.NVarChar(Max)
+  UserId        String? @db.NVarChar(Max)
+  AspNetLoginId String? @db.NVarChar(Max)
+  Sex           Int
+  UserType      Int
+  Picture       String? @db.NVarChar(Max)
+  NRIC_Id       Int?
+  NRICs         NRICs?  @relation(fields: [NRIC_Id], references: [Id], onDelete: NoAction, onUpdate: NoAction, map: "FK_dbo.Users_dbo.NRICs_NRIC_Id")
+}
+
+model VehicleClasses {
+  Id                       Int                  @id(map: "PK_dbo.VehicleClasses") @default(autoincrement())
+  Name                     String?              @db.NVarChar(Max)
+  ClassId                  String?              @db.NVarChar(Max)
+  ClassCode                String?              @db.NVarChar(Max)
+  Description              String?              @db.NVarChar(Max)
+  EngDescription           String?              @db.NVarChar(Max)
+  Image                    String?              @db.NVarChar(Max)
+  Weight                   Decimal              @db.Decimal(18, 2)
+  WeightingScaleDifference Decimal              @db.Decimal(18, 2)
+  RainySeasonAllowedWeight Decimal              @db.Decimal(18, 2)
+  SummerAllowedWeight      Decimal              @db.Decimal(18, 2)
+  IsActive                 Boolean
+  HasLoadedUnloadedStatus  Boolean
+  ExtraChargeDetails       ExtraChargeDetails[]
+  TollFares                TollFares[]
+  Vehicles                 Vehicles[]
+}
+
+model Vehicles {
+  Id             String         @id(map: "PK_dbo.Vehicles") @default(dbgenerated("newsequentialid()"), map: "DF__Vehicles__Id__7F2BE32F") @db.UniqueIdentifier
+  NumberPlate    String?        @db.NVarChar(Max)
+  Description    String?        @db.NVarChar(Max)
+  VehicleClassId Int
+  Note           String?        @db.NVarChar(Max)
+  OldId          Int?
+  Tolls          Tolls[]
+  VehicleClasses VehicleClasses @relation(fields: [VehicleClassId], references: [Id], onUpdate: NoAction, map: "FK_dbo.Vehicles_dbo.VehicleClasses_VehicleClassId")
 }
