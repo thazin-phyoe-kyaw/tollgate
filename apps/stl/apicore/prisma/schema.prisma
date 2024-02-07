@@ -3,25 +3,19 @@ generator client {
   binaryTargets = ["native", "linux-musl"]
 }
 
-generator typegraphql {
-  provider           = "typegraphql-prisma"
-  emitTranspiledCode = "false"
-}
-
 datasource db {
   provider = "sqlserver"
   url      = env("DATABASE_URL")
 }
 
-model MigrationHistory {
-  MigrationId    String @db.NVarChar(150)
-  ContextKey     String @db.NVarChar(300)
-  Model          Bytes
-  ProductVersion String @db.NVarChar(32)
-
-  @@id([MigrationId, ContextKey], map: "PK_dbo.__MigrationHistory")
-  @@map("__MigrationHistory")
+generator typegraphql {
+  provider           = "typegraphql-prisma"
+  emitTranspiledCode = true
 }
+
+
+
+
 
 model AppConfigs {
   Id         Int     @id(map: "PK_AppConfigs") @default(autoincrement())
@@ -33,55 +27,7 @@ model AppConfigs {
   Value3     String? @db.NVarChar(Max)
 }
 
-model AspNetRoles {
-  Id              String            @id(map: "PK_dbo.AspNetRoles") @db.NVarChar(128)
-  Name            String            @db.NVarChar(256)
-  AspNetUserRoles AspNetUserRoles[]
-}
 
-model AspNetUserClaims {
-  Id          Int         @id(map: "PK_dbo.AspNetUserClaims") @default(autoincrement())
-  UserId      String      @db.NVarChar(128)
-  ClaimType   String?     @db.NVarChar(Max)
-  ClaimValue  String?     @db.NVarChar(Max)
-  AspNetUsers AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserClaims_dbo.AspNetUsers_UserId")
-}
-
-model AspNetUserLogins {
-  LoginProvider String      @db.NVarChar(128)
-  ProviderKey   String      @db.NVarChar(128)
-  UserId        String      @db.NVarChar(128)
-  AspNetUsers   AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserLogins_dbo.AspNetUsers_UserId")
-
-  @@id([LoginProvider, ProviderKey, UserId], map: "PK_dbo.AspNetUserLogins")
-}
-
-model AspNetUserRoles {
-  UserId      String      @db.NVarChar(128)
-  RoleId      String      @db.NVarChar(128)
-  AspNetRoles AspNetRoles @relation(fields: [RoleId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserRoles_dbo.AspNetRoles_RoleId")
-  AspNetUsers AspNetUsers @relation(fields: [UserId], references: [Id], onUpdate: NoAction, map: "FK_dbo.AspNetUserRoles_dbo.AspNetUsers_UserId")
-
-  @@id([UserId, RoleId], map: "PK_dbo.AspNetUserRoles")
-}
-
-model AspNetUsers {
-  Id                   String             @id(map: "PK_dbo.AspNetUsers") @db.NVarChar(128)
-  Email                String?            @db.NVarChar(256)
-  EmailConfirmed       Boolean
-  PasswordHash         String?            @db.NVarChar(Max)
-  SecurityStamp        String?            @db.NVarChar(Max)
-  PhoneNumber          String?            @db.NVarChar(Max)
-  PhoneNumberConfirmed Boolean
-  TwoFactorEnabled     Boolean
-  LockoutEndDateUtc    DateTime?          @db.DateTime
-  LockoutEnabled       Boolean
-  AccessFailedCount    Int
-  UserName             String             @db.NVarChar(256)
-  AspNetUserClaims     AspNetUserClaims[]
-  AspNetUserLogins     AspNetUserLogins[]
-  AspNetUserRoles      AspNetUserRoles[]
-}
 
 model ExtraChargeDetails {
   Id                    Int                @id(map: "PK_dbo.ExtraChargeDetails") @default(autoincrement())
