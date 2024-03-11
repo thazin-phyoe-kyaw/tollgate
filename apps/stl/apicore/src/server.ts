@@ -55,14 +55,17 @@ const main = async () => {
 
   const serverCleanup = useServer({ schema }, wsServer);
 
-  const prisma = new PrismaClient();
+  const prismaClients: { [key: string]: PrismaClient } = {
+    YT: new PrismaClient(),
+    //PYG: new PrismaClient(),
+  };
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
-    //const user = await getUserFromRequest(req);
+    const databaseName = "YT"; //req.headers["x-database-name"] as string;
+    const prisma = prismaClients[databaseName];
     return {
       req,
       res,
       prisma,
-      //user,
     };
   };
 
