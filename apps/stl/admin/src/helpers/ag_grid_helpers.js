@@ -11,6 +11,15 @@ export const dateFormatter = (params) => {
   return "-";
 };
 
+export const timeOnlyFormatter = (params) => {
+  if (params && params.value) {
+    const d = new Date(params.value);
+    if (isNaN(d)) return "-";
+    return format(d, "hh:mm a");
+  }
+  return "-";
+};
+
 export const dateOnlyFormatter = (params) => {
   if (params && params.value) {
     const d = new Date(params.value);

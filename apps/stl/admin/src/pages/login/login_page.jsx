@@ -30,6 +30,7 @@ const LoginPage = () => {
     console.log(data.name);
     const user = await auth.signIn({ name: data.name, pwd: data.password });
     if (user) {
+      console.log("Location Path", user);
       let to = paths.home;
       if (location.state && location.state.from) {
         to = location.state.from;

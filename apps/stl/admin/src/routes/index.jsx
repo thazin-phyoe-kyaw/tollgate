@@ -5,6 +5,9 @@ import paths from "./paths";
 import { useAuth } from "../auth/auth_provider";
 import HomeRoutes from "./sub_routes/home/routes";
 import UserRoutes from "./sub_routes/user/routes";
+import ReportRoute from "./sub_routes/report/routes";
+import TollFareRoutes from "./sub_routes/tollfare/routes";
+import ExtraChargeRoutes from "./sub_routes/extracharge/routes";
 
 export const AppRoutes = (props) => {
   const auth = useAuth();
@@ -22,6 +25,9 @@ export const AppRoutes = (props) => {
     <Routes>
       {HomeRoutes}
       {UserRoutes}
+      {ReportRoute}
+      {TollFareRoutes}
+      {ExtraChargeRoutes}
     </Routes>
   );
 };

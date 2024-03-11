@@ -1,0 +1,1 @@
+https://github.com/MichalLytek/type-graphql/tree/master/examples/middlewares-custom-decorators

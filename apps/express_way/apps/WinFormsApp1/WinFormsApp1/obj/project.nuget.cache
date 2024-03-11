@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "dgSpecHash": "+Hnb785QwUeWdnVLjHXfPTSilb7v+yHdB/eFLELEqYxmgZGKW8PJ6ryp+QDtoaJaqNf69VMzEk/+1giBW7VAUw==",
+  "success": true,
+  "projectFilePath": "D:\\projs5\\tollgate\\apps\\WinFormsApp1\\WinFormsApp1\\WinFormsApp1.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ant\\.nuget\\packages\\dynamicdata\\8.0.2\\dynamicdata.8.0.2.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\pharmacist.common\\2.0.8\\pharmacist.common.2.0.8.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\reactiveui\\19.5.1\\reactiveui.19.5.1.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\reactiveui.events.winforms\\15.1.1\\reactiveui.events.winforms.15.1.1.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\reactiveui.winforms\\19.5.1\\reactiveui.winforms.19.5.1.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\splat\\14.7.1\\splat.14.7.1.nupkg.sha512",
+    "C:\\Users\\ant\\.nuget\\packages\\system.reactive\\6.0.0\\system.reactive.6.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'ReactiveUI.WinForms 19.5.1' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net7.0-windows7.0'. This package may not be fully compatible with your project.",
+      "libraryId": "ReactiveUI.WinForms",
+      "targetGraphs": [
+        "net7.0-windows7.0"
+      ]
+    }
+  ]
+}

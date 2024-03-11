@@ -1,0 +1,6 @@
+﻿LLONG - long
+LONG - int
+DWORD - uint
+BOOL - book
+LDWORD - ulong (64 bit) // long
+LDWORD - uint (32 bit)

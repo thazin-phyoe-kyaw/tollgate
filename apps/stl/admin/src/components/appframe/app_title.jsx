@@ -5,8 +5,8 @@ const AppTitle = (props) => {
   const { className } = props;
   return (
     <div className={twMerge("text-md", className)}>
-      <span className="text-[#285680]">0x</span>
-      <span className="text-[#4482C3]">CommunityCard</span>
+      <span className="text-[#285680]"></span>
+      <span className="text-[#4482C3]">TMS Server</span>
     </div>
   );
 };

@@ -7,35 +7,52 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
-import { dateFormatter } from "../../helpers/ag_grid_helpers";
+import { dateFormatter, dateOnlyFormatter } from "../../helpers/ag_grid_helpers";
 import { DeleteUser, GetUsers } from "../../data/user";
 import { AddUserIcon, DeleteUserIcon, EditUserIcon } from "../../assets/icons/svg_icons";
 import DeleteConfirmationBox from "../../components/delete_confirmation_box";
 import LoadingIndicator from "../../components/loading_indicator";
+import { get_toll_fare } from "../../data/graphql/tollfare";
+import { useLazyQuery } from "@apollo/client";
+import { get_opertaors_by_gate } from "../../data/graphql/lane_operator";
+import withUser from "../../hocs/with_user";
 
-const UserPage = (props) => {
-  const [users, setUsers] = useState([]);
+const OperatorPage = (props) => {
+  let auth = useAuth();
+  console.log(auth);
+  console.log(auth.gate.Id);
+  const [loadOperator, { loading: operatorLoading, data: allOperatorFare, refetch }] = useLazyQuery(get_opertaors_by_gate, {
+    variables: {
+      where: {
+        TollgateId: {
+          equals: auth?.gate?.Id,
+        },
+      },
+    },
+  });
+  const [operators, setOperators] = useState([]);
   const [deleteId, setDeleteId] = useState();
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
   let [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-  let auth = useAuth();
+
   //console.log(auth.user);
 
-  const loadUsers = async () => {
-    const allUsers = await GetUsers();
-    console.log(allUsers);
-    setUsers(allUsers);
-    setRowCount(allUsers.length);
-  };
+  useEffect(() => {
+    loadOperator();
+  }, []);
 
   useEffect(() => {
-    const loadUsersTemp = async () => loadUsers();
-    loadUsersTemp();
-    setLoading(false);
-  }, []);
+    if (!operatorLoading && allOperatorFare) {
+      let record = allOperatorFare.findManyLaneOperators;
+      console.log(record);
+      setOperators(record);
+      setRowCount(record.length);
+      setLoading(false);
+    }
+  }, [operatorLoading]);
 
   const handleCreate = () => {
     console.log("create");
@@ -101,14 +118,16 @@ const UserPage = (props) => {
     }
     return "-";
   };
-
   const columnDefs = useMemo(
     () => [
-      { field: "name" },
-      { field: "role", width: 150 },
-      { field: "active", width: 150 },
-      { headerName: "Create Time", field: "created_at", width: 180, valueFormatter: dateFormatter },
-      { headerName: "Update Time", field: "updated_at", width: 180, valueFormatter: dateFormatter },
+      { headerName: "No", cellRenderer: (params) => params.node.rowIndex + 1, width: 70 },
+      { headerName: "Name", field: "Name" },
+      { headerName: "Tollgate", field: "Tollgates.Name", width: 180 },
+      { headerName: "OperatorCode", field: "OperatorCode", width: 180 },
+      { headerName: "OperatorType", field: "OperatorType", width: 180 },
+      { headerName: "DOB", field: "DOB", valueFormatter: dateOnlyFormatter, width: 150 },
+      { headerName: "JoinDate", field: "JoinDate", valueFormatter: dateOnlyFormatter },
+
       // { headerName: "Actions", width: 150, autoHeight: true, field: "_id", cellRenderer: rowActionsRenderer },
     ],
     []
@@ -130,7 +149,7 @@ const UserPage = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0 lg:hidden place-content-center">
-        <span className="text-3xl font-semibold capitalize ">User</span>
+        <span className="text-3xl font-semibold capitalize ">Toll Fare</span>
       </div>
       <div className="w-full grid lg:grid-cols-3 grid-cols-1 px-4 py-2 justify-between">
         <div className="flex flex-row">
@@ -143,7 +162,7 @@ const UserPage = (props) => {
           </div>
         </div>
         <div className="px-6 py-2 hidden lg:flex place-content-center">
-          <span className="px-2 text-3xl font-semibold capitalize ">User</span>
+          <span className="px-2 text-3xl font-semibold capitalize ">Toll Fare</span>
         </div>
         <div className="w-full flex flex-row py-1 lg:place-content-center place-content-end">
           <span className="pt-2 pr-2 text-lg">Count :</span>
@@ -159,7 +178,7 @@ const UserPage = (props) => {
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={users}
+          rowData={operators}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
@@ -170,4 +189,4 @@ const UserPage = (props) => {
   );
 };
 
-export default UserPage;
+export default withUser(OperatorPage);

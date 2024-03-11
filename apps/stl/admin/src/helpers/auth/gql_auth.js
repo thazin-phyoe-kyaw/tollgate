@@ -8,13 +8,13 @@ export const logIn = async (user) => {
     variables: {
       name: user.name,
       pwd: user.pwd,
-      type: "user",
     },
     fetchPolicy: "network-only", // Doesn't check cache before making a network request
   });
-  console.log(result);
+  console.log("--Sign In return", result);
   if (result?.data?.signIn) {
-    const siginUser = { ...result.data.signIn.user, t: result.data.signIn.accessToken };
+    const siginUser = { ...result.data.signIn, t: result.data.signIn.accessToken };
+    console.log("--Sign In User", siginUser);
     return siginUser;
   }
   return null;

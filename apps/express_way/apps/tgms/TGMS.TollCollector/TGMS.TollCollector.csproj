@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>TGMS.ico</ApplicationIcon>
+    <Title>TGMS TollCollector</Title>
+    <Copyright>©2024 Intellivale</Copyright>
+    <PackageIcon>TGMS.png</PackageIcon>
+    <PlatformTarget>x86</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="TGMS.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CouchDB.NET" Version="3.4.0" />
+    <PackageReference Include="FontAwesome.Sharp" Version="6.3.0" />
+    <PackageReference Include="libvlcsharp" Version="3.8.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="7.0.0" />
+    <PackageReference Include="ReactiveUI" Version="19.5.1" />
+    <PackageReference Include="ReactiveUI.Events.WinForms" Version="15.1.1" />
+    <PackageReference Include="ReactiveUI.WinForms" Version="19.5.1" />
+    <PackageReference Include="serilog" Version="3.0.1" />
+    <PackageReference Include="serilog.extensions.logging" Version="7.0.0" />
+    <PackageReference Include="serilog.settings.configuration" Version="7.0.1" />
+    <PackageReference Include="serilog.sinks.console" Version="4.1.0" />
+    <PackageReference Include="serilog.sinks.file" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\microservices\IV.HuiduGen6\IV.HuiduGen6.csproj" />
+    <ProjectReference Include="..\..\microservices\IV.FileMover\IV.FileMover.csproj" />
+    <ProjectReference Include="..\..\microservices\IV.HuiduGen6\IV.HuiduGen6.csproj" />
+    <ProjectReference Include="..\..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
+    <ProjectReference Include="..\..\microservices\IV.Utils\IV.Utils.csproj" />
+    <ProjectReference Include="..\..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="appsettings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>appsettings.json</DependentUpon>
+    </Compile>
+    <Compile Update="MainForm1024.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>appsettings.Designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="TGMS.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

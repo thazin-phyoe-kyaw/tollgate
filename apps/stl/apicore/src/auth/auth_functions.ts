@@ -1,5 +1,5 @@
 import { JwtPayload, Secret, sign, verify, VerifyErrors } from "jsonwebtoken";
-import { User, Player } from "@generated/type-graphql";
+// import { User, Player } from "@generated/type-graphql";
 
 export const createAccessToken = (id: String, type: String) => {
   return sign({ id, type }, process.env.ACCESS_TOKEN_SECRET!, { expiresIn: "15m" });

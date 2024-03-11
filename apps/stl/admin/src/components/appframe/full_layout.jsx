@@ -11,7 +11,31 @@ import MonochromeModeToggle from "./monochrome_mode_toggle";
 import AppTitle from "./app_title";
 
 const FullLayout = (props) => {
+  console.log("full layout props", props);
   const auth = useAuth();
+  const [selectedgate, setSelectedGate] = useState();
+
+  useEffect(() => {
+    console.log("FullLayout");
+
+    if (auth?.gate) {
+      setSelectedGate(auth.gate);
+    }
+  }, []);
+
+  const handleGateChange = (e) => {
+    console.log(e);
+    console.log(e.target.value);
+    console.log(auth.user.gates);
+    const gate = auth.user.gates.find((p) => p.Id === parseInt(e.target.value));
+    console.log(gate);
+    auth.setCurrentGate(gate);
+  };
+
+  const getSelectedGateCaption = () => {
+    return auth.gate ? `(${auth.gate.Name})` : "";
+  };
+
   return (
     <>
       <div className="bg-base-100 drawer lg:drawer-open h-[calc(100vh-22px)]">
@@ -24,14 +48,22 @@ const FullLayout = (props) => {
                 <AppIdSmall />
               </div>
               <div className="grow text-2xl font-semibold">
-                <AppTitle className="pr-1" />- Admin
+                <AppTitle className="pr-1" />- Admin {getSelectedGateCaption()}
               </div>
+              <div></div>
+              <div></div>
               <div className="flex-0">
                 <DarkModeToggle />
                 <MonochromeModeToggle />
               </div>
               <div className="flex-0">
                 <div className="items-center lg:block">Welcome {auth.user?.name}!</div>
+              </div>
+
+              <div className="flex-0 mx-2">
+                <label htmlFor="gate-selection" className="btn btn-sm btn-outline btn-accent">
+                  Select Gate
+                </label>
               </div>
             </nav>
           </div>
@@ -56,6 +88,25 @@ const FullLayout = (props) => {
         </div>
       </div>
       <Footer />
+      <input type="checkbox" id="gate-selection" className="modal-toggle" />
+      <div className="modal">
+        <div className="modal-box">
+          <h3 className="font-bold text-lg">Please select a Gate!</h3>
+          <div className="w-full flex flex-wrap">
+            {auth?.user?.gates?.map((p) => (
+              <label className="label cursor-pointer pr-1" key={p.Id}>
+                <span className="label-text pr-1">{p.Name}</span>
+                <input type="radio" name="selectedPlace" value={p.Id} onChange={handleGateChange} className="radio radio-primary" />
+              </label>
+            ))}
+          </div>
+          <div className="modal-action">
+            <label htmlFor="gate-selection" className="btn">
+              Close
+            </label>
+          </div>
+        </div>
+      </div>
     </>
   );
 };

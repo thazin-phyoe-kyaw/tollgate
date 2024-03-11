@@ -1,12 +1,12 @@
-import { Player, PrismaClient, User } from "@prisma/client";
+import { PrismaClient } from "@prisma/client";
 import { FastifyReply, FastifyRequest } from "fastify";
 import { Context as koaContext, Request, Response } from "koa";
 
 export interface MyContext {
   ctx: koaContext;
   prisma: PrismaClient;
-  user: User | null;
-  player: Player | null;
+  // user: User | null;
+  // player: Player | null;
   authError: string | null;
 }
 

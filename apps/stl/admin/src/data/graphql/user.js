@@ -1,13 +1,16 @@
 import { gql } from "@apollo/client";
 
 export const sing_in = gql`
-  mutation SignIn($name: String!, $pwd: String!, $type: String!) {
-    signIn(name: $name, pwd: $pwd, type: $type) {
-      user {
-        id
-        name
-      }
+  mutation Mutation($name: String!, $pwd: String!) {
+    signIn(name: $name, pwd: $pwd) {
       accessToken
+      id
+      name
+      password
+      gates {
+        Id
+        Name
+      }
     }
   }
 `;

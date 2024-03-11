@@ -293,3 +293,57 @@ model Vehicles {
   Tolls          Tolls[]
   VehicleClasses VehicleClasses @relation(fields: [VehicleClassId], references: [Id], onUpdate: NoAction, map: "FK_dbo.Vehicles_dbo.VehicleClasses_VehicleClassId")
 }
+
+
+model ReportShiftSummary {
+  Id Int @id(map: "PK_dbo.ReportShiftSummary") @default(autoincrement())
+  Shift String?  @db.NVarChar(Max)
+  ShiftId Int
+  LaneId Int
+  LaneName String?  @db.NVarChar(Max)
+  Class String?  @db.NVarChar(Max)
+  SubLaneId Int
+  LoadedCount Int
+  UnloadedCount Int
+  LoadedFare Int
+  UnLoadedFare Int
+  TotalCount Int  
+  TotalFare Int
+  Date DateTime @db.DateTime
+}
+
+model ReportDailyCash {
+  Id Int @id(map: "PK_dbo.ReportDailyCash") @default(autoincrement())
+  Shift String?  @db.NVarChar(Max)
+  ShiftId Int
+  LaneDirectionId Int
+  LaneDirectionName String?  @db.NVarChar(Max)
+  SubLaneId Int
+  Class1Count Int
+  Class1Ton Int
+  Class1Amount Int
+  Class2Count Int
+  Class2Ton Int
+  Class2Amount Int
+  Class3Count Int
+  Class3Ton Int
+  Class3Amount Int
+  Class4Count Int
+  Class4Ton Int
+  Class4Amount Int
+  Class5Count Int
+  Class5Ton Int
+  Class5Amount Int
+  Class6Count Int
+  Class6Ton Int
+  Class6Amount Int
+  Class7Count Int
+  Class7Ton Int
+  Class7Amount Int
+  Class8Count Int
+  Class8Ton Int
+  Class8Amount Int
+  AllClassCarCount Int
+  AllClassAmount Int
+  Date DateTime @db.DateTime
+}

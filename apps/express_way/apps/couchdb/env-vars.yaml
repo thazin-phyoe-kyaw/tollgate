@@ -1,0 +1,3 @@
+COUCHDB_DB_DIR: "/mnt/couchdb"
+COUCHDB_USER: "admin"
+COUCHDB_PASSWORD: "123456"

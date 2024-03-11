@@ -1,0 +1,425 @@
+{
+  "version": 3,
+  "targets": {
+    "net7.0-windows7.0": {
+      "DynamicData/8.0.2": {
+        "type": "package",
+        "dependencies": {
+          "System.Reactive": "6.0.0"
+        },
+        "compile": {
+          "lib/net7.0/DynamicData.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/DynamicData.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Pharmacist.Common/2.0.8": {
+        "type": "package",
+        "dependencies": {
+          "System.Reactive": "5.0.0"
+        },
+        "compile": {
+          "lib/net5.0/Pharmacist.Common.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net5.0/Pharmacist.Common.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "ReactiveUI/19.5.1": {
+        "type": "package",
+        "dependencies": {
+          "DynamicData": "8.0.2",
+          "Splat": "14.7.1"
+        },
+        "compile": {
+          "lib/net7.0/ReactiveUI.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/ReactiveUI.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "ReactiveUI.Events.Winforms/15.1.1": {
+        "type": "package",
+        "dependencies": {
+          "Pharmacist.Common": "2.0.8",
+          "System.Reactive": "5.0.0"
+        },
+        "compile": {
+          "lib/net5.0-windows7.0/ReactiveUI.Events.Winforms.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net5.0-windows7.0/ReactiveUI.Events.Winforms.dll": {
+            "related": ".xml"
+          }
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WindowsForms"
+        ]
+      },
+      "ReactiveUI.WinForms/19.5.1": {
+        "type": "package",
+        "dependencies": {
+          "ReactiveUI": "19.5.1"
+        },
+        "compile": {
+          "lib/net462/ReactiveUI.Winforms.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net462/ReactiveUI.Winforms.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Splat/14.7.1": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/Splat.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Splat.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "System.Reactive/6.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/System.Reactive.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/System.Reactive.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DynamicData/8.0.2": {
+      "sha512": "zGKeUZcaW4Nxx8T2OyrkFnb+sIc6cnfCxQr/a/5Sm+Idg9rRJruHS8KFKVUIXNxDC0yQZYwO+22XBumMznA8sg==",
+      "type": "package",
+      "path": "dynamicdata/8.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "README.md",
+        "dynamicdata.8.0.2.nupkg.sha512",
+        "dynamicdata.nuspec",
+        "lib/net462/DynamicData.dll",
+        "lib/net462/DynamicData.xml",
+        "lib/net6.0/DynamicData.dll",
+        "lib/net6.0/DynamicData.xml",
+        "lib/net7.0/DynamicData.dll",
+        "lib/net7.0/DynamicData.xml",
+        "lib/netstandard2.0/DynamicData.dll",
+        "lib/netstandard2.0/DynamicData.xml",
+        "logo.png"
+      ]
+    },
+    "Pharmacist.Common/2.0.8": {
+      "sha512": "NNiYvv2oTd18ckJMBt8zatCBPj0KwbzbxMuxgu45m20VtqvkvR6AborbOhkhmJC70iaSv3uLvhTnFExIJGDnQA==",
+      "type": "package",
+      "path": "pharmacist.common/2.0.8",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "lib/net472/Pharmacist.Common.dll",
+        "lib/net472/Pharmacist.Common.xml",
+        "lib/net5.0/Pharmacist.Common.dll",
+        "lib/net5.0/Pharmacist.Common.xml",
+        "lib/netstandard2.0/Pharmacist.Common.dll",
+        "lib/netstandard2.0/Pharmacist.Common.xml",
+        "pharmacist.common.2.0.8.nupkg.sha512",
+        "pharmacist.common.nuspec"
+      ]
+    },
+    "ReactiveUI/19.5.1": {
+      "sha512": "Ye0k68DnpS/h9BagGba2KEGsps//gcY4z7ZGr/OiWmXMJZn0z0/io4NB9tbnGFrT5sD+npo0fELJ6sambGVEFQ==",
+      "type": "package",
+      "path": "reactiveui/19.5.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "README.md",
+        "lib/monoandroid12.0/ReactiveUI.dll",
+        "lib/monoandroid12.0/ReactiveUI.pdb",
+        "lib/monoandroid12.0/ReactiveUI.xml",
+        "lib/monoandroid12.1/ReactiveUI.dll",
+        "lib/monoandroid12.1/ReactiveUI.pdb",
+        "lib/monoandroid12.1/ReactiveUI.xml",
+        "lib/monoandroid13.0/ReactiveUI.dll",
+        "lib/monoandroid13.0/ReactiveUI.pdb",
+        "lib/monoandroid13.0/ReactiveUI.xml",
+        "lib/net462/ReactiveUI.dll",
+        "lib/net462/ReactiveUI.xml",
+        "lib/net472/ReactiveUI.dll",
+        "lib/net472/ReactiveUI.xml",
+        "lib/net6.0-windows10.0.17763/ReactiveUI.dll",
+        "lib/net6.0-windows10.0.17763/ReactiveUI.xml",
+        "lib/net6.0-windows10.0.19041/ReactiveUI.dll",
+        "lib/net6.0-windows10.0.19041/ReactiveUI.xml",
+        "lib/net6.0/ReactiveUI.dll",
+        "lib/net6.0/ReactiveUI.xml",
+        "lib/net7.0-android33.0/ReactiveUI.dll",
+        "lib/net7.0-android33.0/ReactiveUI.xml",
+        "lib/net7.0-ios16.1/ReactiveUI.dll",
+        "lib/net7.0-ios16.1/ReactiveUI.xml",
+        "lib/net7.0-maccatalyst16.1/ReactiveUI.dll",
+        "lib/net7.0-maccatalyst16.1/ReactiveUI.xml",
+        "lib/net7.0-macos13.0/ReactiveUI.dll",
+        "lib/net7.0-macos13.0/ReactiveUI.xml",
+        "lib/net7.0-tvos16.1/ReactiveUI.dll",
+        "lib/net7.0-tvos16.1/ReactiveUI.xml",
+        "lib/net7.0-windows10.0.17763/ReactiveUI.dll",
+        "lib/net7.0-windows10.0.17763/ReactiveUI.xml",
+        "lib/net7.0-windows10.0.19041/ReactiveUI.dll",
+        "lib/net7.0-windows10.0.19041/ReactiveUI.xml",
+        "lib/net7.0/ReactiveUI.dll",
+        "lib/net7.0/ReactiveUI.xml",
+        "lib/netstandard2.0/ReactiveUI.dll",
+        "lib/netstandard2.0/ReactiveUI.xml",
+        "lib/tizen40/ReactiveUI.dll",
+        "lib/tizen40/ReactiveUI.xml",
+        "lib/xamarinios10/ReactiveUI.dll",
+        "lib/xamarinios10/ReactiveUI.xml",
+        "lib/xamarinmac20/ReactiveUI.dll",
+        "lib/xamarinmac20/ReactiveUI.xml",
+        "lib/xamarintvos10/ReactiveUI.dll",
+        "lib/xamarintvos10/ReactiveUI.xml",
+        "logo.png",
+        "reactiveui.19.5.1.nupkg.sha512",
+        "reactiveui.nuspec"
+      ]
+    },
+    "ReactiveUI.Events.Winforms/15.1.1": {
+      "sha512": "y85B9if6tqMvjQth6GkWzeZJjX2cft8wZdkdPIrLRrkZ2Bjm72Yzng+NAgQykCkWAJQQ9BVnoalKjDjO6cYamg==",
+      "type": "package",
+      "path": "reactiveui.events.winforms/15.1.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "lib/net461/ReactiveUI.Events.Winforms.dll",
+        "lib/net461/ReactiveUI.Events.Winforms.xml",
+        "lib/net462/ReactiveUI.Events.Winforms.dll",
+        "lib/net462/ReactiveUI.Events.Winforms.xml",
+        "lib/net47/ReactiveUI.Events.Winforms.dll",
+        "lib/net47/ReactiveUI.Events.Winforms.xml",
+        "lib/net471/ReactiveUI.Events.Winforms.dll",
+        "lib/net471/ReactiveUI.Events.Winforms.xml",
+        "lib/net472/ReactiveUI.Events.Winforms.dll",
+        "lib/net472/ReactiveUI.Events.Winforms.xml",
+        "lib/net48/ReactiveUI.Events.Winforms.dll",
+        "lib/net48/ReactiveUI.Events.Winforms.xml",
+        "lib/net5.0-windows10.0.19041/ReactiveUI.Events.Winforms.dll",
+        "lib/net5.0-windows10.0.19041/ReactiveUI.Events.Winforms.xml",
+        "lib/net5.0-windows7.0/ReactiveUI.Events.Winforms.dll",
+        "lib/net5.0-windows7.0/ReactiveUI.Events.Winforms.xml",
+        "lib/netcoreapp3.1/ReactiveUI.Events.Winforms.dll",
+        "lib/netcoreapp3.1/ReactiveUI.Events.Winforms.xml",
+        "reactiveui.events.winforms.15.1.1.nupkg.sha512",
+        "reactiveui.events.winforms.nuspec"
+      ]
+    },
+    "ReactiveUI.WinForms/19.5.1": {
+      "sha512": "0p2Mev/8s3au77ECHqr7Scpr2QTxkK2igHYmM/qzt/4qrO/f+zTyD/q0SAUdEucoq5Y0uvSkbdJQVk9xqZ1JRg==",
+      "type": "package",
+      "path": "reactiveui.winforms/19.5.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "README.md",
+        "lib/net462/ReactiveUI.Winforms.dll",
+        "lib/net462/ReactiveUI.Winforms.xml",
+        "lib/net472/ReactiveUI.Winforms.dll",
+        "lib/net472/ReactiveUI.Winforms.xml",
+        "lib/net48/ReactiveUI.Winforms.dll",
+        "lib/net48/ReactiveUI.Winforms.xml",
+        "lib/net6.0-windows10.0.17763/ReactiveUI.Winforms.dll",
+        "lib/net6.0-windows10.0.17763/ReactiveUI.Winforms.xml",
+        "lib/net6.0-windows10.0.19041/ReactiveUI.Winforms.dll",
+        "lib/net6.0-windows10.0.19041/ReactiveUI.Winforms.xml",
+        "lib/net7.0-windows10.0.17763/ReactiveUI.Winforms.dll",
+        "lib/net7.0-windows10.0.17763/ReactiveUI.Winforms.xml",
+        "lib/net7.0-windows10.0.19041/ReactiveUI.Winforms.dll",
+        "lib/net7.0-windows10.0.19041/ReactiveUI.Winforms.xml",
+        "logo.png",
+        "reactiveui.winforms.19.5.1.nupkg.sha512",
+        "reactiveui.winforms.nuspec"
+      ]
+    },
+    "Splat/14.7.1": {
+      "sha512": "nWalgf4RuopEICZhMpwlFPz0MJaBYrusIbP/GxpE6x19PZnlLW4RZs84FYxlCfXLKTMsImHKHv2YoOQmM8/bPA==",
+      "type": "package",
+      "path": "splat/14.7.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE/LICENSE",
+        "lib/net6.0/Splat.dll",
+        "lib/net6.0/Splat.xml",
+        "lib/net7.0/Splat.dll",
+        "lib/net7.0/Splat.xml",
+        "lib/netstandard2.0/Splat.dll",
+        "lib/netstandard2.0/Splat.xml",
+        "splat.14.7.1.nupkg.sha512",
+        "splat.nuspec"
+      ]
+    },
+    "System.Reactive/6.0.0": {
+      "sha512": "31kfaW4ZupZzPsI5PVe77VhnvFF55qgma7KZr/E0iFTs6fmdhhG8j0mgEx620iLTey1EynOkEfnyTjtNEpJzGw==",
+      "type": "package",
+      "path": "system.reactive/6.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "build/net6.0-windows10.0.19041/_._",
+        "build/net6.0/_._",
+        "buildTransitive/net6.0-windows10.0.19041/_._",
+        "buildTransitive/net6.0/_._",
+        "icon.png",
+        "lib/net472/System.Reactive.dll",
+        "lib/net472/System.Reactive.xml",
+        "lib/net6.0-windows10.0.19041/System.Reactive.dll",
+        "lib/net6.0-windows10.0.19041/System.Reactive.xml",
+        "lib/net6.0/System.Reactive.dll",
+        "lib/net6.0/System.Reactive.xml",
+        "lib/netstandard2.0/System.Reactive.dll",
+        "lib/netstandard2.0/System.Reactive.xml",
+        "lib/uap10.0.18362/System.Reactive.dll",
+        "lib/uap10.0.18362/System.Reactive.pri",
+        "lib/uap10.0.18362/System.Reactive.xml",
+        "readme.md",
+        "system.reactive.6.0.0.nupkg.sha512",
+        "system.reactive.nuspec"
+      ]
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net7.0-windows7.0": [
+      "ReactiveUI >= 19.5.1",
+      "ReactiveUI.Events.WinForms >= 15.1.1",
+      "ReactiveUI.WinForms >= 19.5.1"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\ant\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "D:\\projs5\\tollgate\\apps\\WinFormsApp1\\WinFormsApp1\\WinFormsApp1.csproj",
+      "projectName": "WinFormsApp1",
+      "projectPath": "D:\\projs5\\tollgate\\apps\\WinFormsApp1\\WinFormsApp1\\WinFormsApp1.csproj",
+      "packagesPath": "C:\\Users\\ant\\.nuget\\packages\\",
+      "outputPath": "D:\\projs5\\tollgate\\apps\\WinFormsApp1\\WinFormsApp1\\obj\\",
+      "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
+      "configFilePaths": [
+        "C:\\Users\\ant\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net7.0-windows"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net7.0-windows7.0": {
+          "targetAlias": "net7.0-windows",
+          "projectReferences": {}
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      }
+    },
+    "frameworks": {
+      "net7.0-windows7.0": {
+        "targetAlias": "net7.0-windows",
+        "dependencies": {
+          "ReactiveUI": {
+            "target": "Package",
+            "version": "[19.5.1, )"
+          },
+          "ReactiveUI.Events.WinForms": {
+            "target": "Package",
+            "version": "[15.1.1, )"
+          },
+          "ReactiveUI.WinForms": {
+            "target": "Package",
+            "version": "[19.5.1, )"
+          }
+        },
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.WindowsDesktop.App.WindowsForms": {
+            "privateAssets": "none"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.402\\RuntimeIdentifierGraph.json"
+      }
+    }
+  },
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Package 'ReactiveUI.WinForms 19.5.1' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net7.0-windows7.0'. This package may not be fully compatible with your project.",
+      "libraryId": "ReactiveUI.WinForms",
+      "targetGraphs": [
+        "net7.0-windows7.0"
+      ]
+    }
+  ]
+}

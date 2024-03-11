@@ -19,10 +19,11 @@ import { Context } from "./interfaces";
 import { fastifyAppClosePlugin } from "./apollo/fastify_app_close_plugin";
 import { PubSub } from "graphql-subscriptions";
 import AuthResolver from "./resolvers/auth_resolver";
+import ReportResolver from "./resolvers/report_resolver";
 //import MySubscriptionResolver from "./resolvers/my_subscription_resolver";
 import { disposableAppClosePlugin } from "./apollo/disposable_app_close_plugin";
-import { authChecker } from "./auth/auth_checker";
-import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
+//import { authChecker } from "./auth/auth_checker";
+// import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
 
 const gqlPort = 4000;
 const gqlPath = "/apicore";
@@ -44,12 +45,12 @@ const main = async () => {
   });
 
   const schema = await buildSchema({
-    resolvers: [...resolvers, AuthResolver],
-    globalMiddlewares: [ErrorLoggerMiddleware, ResolveTimeMiddleware],
+    resolvers: [...resolvers, AuthResolver, ReportResolver],
+    // globalMiddlewares: [ErrorLoggerMiddleware, ResolveTimeMiddleware],
     //emitSchemaFile: path.resolve(__dirname, "./generated-schema.graphql"),
     validate: false,
     pubSub,
-    authChecker,
+    // authChecker,
   });
 
   const serverCleanup = useServer({ schema }, wsServer);

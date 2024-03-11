@@ -1,8 +1,10 @@
 import React, { useState, useContext, createContext } from "react";
 import { useLocation, Navigate } from "react-router-dom";
 import paths from "../routes/paths";
+import _ from "lodash";
 import useUserStore from "../store/user_store";
 import auth from "../helpers/auth";
+import useGateStore from "../store/gate_store";
 
 const AuthContext = createContext(null);
 let accessToken = "";
@@ -12,10 +14,12 @@ export const setAccessToken = (token) => {
   accessToken = token;
 };
 
-const AuthProvider = ({ user: usr, children }) => {
+const AuthProvider = ({ user: usr, gate: gt, children }) => {
   const [user, setUser] = useState(usr);
+  const [gate, setGate] = useState(gt);
   // get setUser from zustand store
   const setStoreUser = useUserStore((state) => state.setUser);
+  const setStoreGate = useGateStore((state) => state.setGate);
 
   const signIn = async (signInUser) => {
     console.log("In SignIn");
@@ -23,6 +27,10 @@ const AuthProvider = ({ user: usr, children }) => {
     if (loginUser) {
       setUser(loginUser);
       setStoreUser(loginUser);
+      if (loginUser.gates.length > 0) {
+        setGate(loginUser.gates[0]);
+        setStoreGate(loginUser.gates[0]);
+      }
       return loginUser;
     }
     return null;
@@ -33,6 +41,7 @@ const AuthProvider = ({ user: usr, children }) => {
       console.log("In Logout");
       // await authService.logout();
       setUser(null);
+      setGate(null);
       setStoreUser(null);
     }
   };
@@ -43,7 +52,15 @@ const AuthProvider = ({ user: usr, children }) => {
     }
   };
 
-  const value = { user, accessToken, updateUser, signIn, signOut };
+  const setCurrentGate = (gate) => {
+    console.log("In auth provider", gate);
+    if (gate) {
+      setGate(gate);
+      setStoreGate(gate);
+    }
+  };
+
+  const value = { user, gate, accessToken, updateUser, signIn, signOut, setCurrentGate };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

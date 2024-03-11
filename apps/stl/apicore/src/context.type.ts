@@ -1,5 +1,5 @@
-import { User } from "@prisma/client";
+import { Users } from "@prisma/client";
 
 export interface Context {
-  currentUser: User;
+  currentUser: Users;
 }

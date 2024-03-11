@@ -1,0 +1,10 @@
+	// access css variable in daisyui
+
+  // variable list : 
+  // https://github.com/saadeghi/daisyui/blob/master/src/colors/themes.js
+
+  import daisyuiColors from 'daisyui/src/colors/themes'
+	console.log(
+		daisyuiColors['[data-theme=aqua]']["--rounded-btn"]
+	)
+	

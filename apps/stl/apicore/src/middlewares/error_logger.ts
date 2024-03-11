@@ -15,7 +15,7 @@ export class ErrorLoggerMiddleware implements MiddlewareInterface<Context> {
         message: (err as Error).message,
         operation: info.operation.operation,
         fieldName: info.fieldName,
-        userName: context.currentUser.name,
+        userName: context.currentUser.Name,
       });
       if (!(err instanceof ArgumentValidationError)) {
         // Hide errors from db like printing sql query

@@ -1,8 +1,8 @@
-import { Resolver, ArgsType, Field, Args, Query, Mutation, ID, Float, Int, Ctx, Arg, ObjectType, Authorized } from "type-graphql";
-// import { User, Player } from "@generated/type-graphql";
+import { Resolver, ArgsType, Field, Args, Query, Mutation, ID, Float, Int, Ctx, Arg, ObjectType, Authorized, InputType } from "type-graphql";
 import bcrypt from "bcryptjs";
 import { createAccessToken, createRefreshToken, verifyRefreshToken } from "../auth/auth_functions";
 import { MyContext } from "../interfaces";
+import { Users } from "@generated/type-graphql";
 
 const refreshCookieName = "cby";
 
@@ -13,21 +13,45 @@ export class SignInArgs {
 
   @Field((type) => String, { nullable: false })
   pwd!: string;
-
-  @Field((type) => String, { nullable: false })
-  type!: string;
 }
 
+// @ObjectType()
+// export class SignInResponse {
+//   @Field({ nullable: true })
+//   accessToken?: string;
+
+//   @Field({ nullable: true })
+//   user?: UserRecord;
+// }
+
 @ObjectType()
-export class SignInResponse {
+export class UserRecord {
+  @Field({ nullable: true })
+  id: string;
+
+  @Field({ nullable: true })
+  password: string;
+
+  @Field({ nullable: true })
+  name: string;
+
+  @Field({ nullable: true })
+  role: string;
+
   @Field({ nullable: true })
   accessToken?: string;
 
-  // @Field({ nullable: true })
-  // user?: User;
+  @Field((type) => [Gates], { nullable: false })
+  gates?: Gates[];
+}
 
-  // @Field({ nullable: true })
-  // player?: Player;
+@ObjectType()
+export class Gates {
+  @Field((type) => Number, { nullable: false })
+  Id?: number | 0;
+
+  @Field((type) => String, { nullable: true })
+  Name: string | null;
 }
 
 @Resolver()
@@ -36,61 +60,43 @@ class AuthResolver {
   greet(): String {
     return "Hello!";
   }
-  @Mutation((returns) => SignInResponse, { nullable: true })
-  async signIn(@Ctx() { ctx, prisma }: MyContext, @Args() { name, pwd, type }: SignInArgs): Promise<SignInResponse | null> {
-    console.log({ name, pwd, type });
-    // if (type === "user") {
-    //   const user = (await prisma.user.findFirst({
-    //     where: {
-    //       name: {
-    //         equals: name,
-    //       },
-    //     },
-    //   })) as User;
-    //   if (user) {
-    //     console.log("User...", user);
-    //     //const valid = await bcrypt.compare(pwd, user.password);
-    //     const valid = pwd === user.password;
-    //     if (valid) {
-    //       try {
-    //         ctx.cookies.set(refreshCookieName, createRefreshToken(user.id, "user", user.tokenVersion), { httpOnly: true });
-    //         const token = createAccessToken(user.id, "user");
-    //         console.log("token", token);
-    //         return { accessToken: token, user };
-    //       } catch (err) {
-    //         console.log(err);
-    //       }
-    //     }
-    //   }
-    // } else if (type === "player") {
-    //   console.log("In Type Player");
-    //   let players = await prisma.player.findMany();
-    //   console.log(players);
-    //   const player = (await prisma.player.findFirst({
-    //     where: {
-    //       name: {
-    //         equals: name,
-    //       },
-    //     },
-    //   })) as Player;
-    //   console.log("result", player);
-    //   if (player) {
-    //     console.log("Player...", player);
-    //     //const valid = await bcrypt.compare(pwd, user.password);
-    //     const valid = pwd === player.password;
-    //     if (valid) {
-    //       try {
-    //         //ctx.cookies.set(refreshCookieName, createRefreshToken(player.id, "player", player.tokenVersion), { httpOnly: true });
-    //         const token = createAccessToken(player.id, "player");
-    //         console.log("token", token);
-    //         return { accessToken: token, player };
-    //       } catch (err) {
-    //         console.log(err);
-    //       }
-    //     }
-    //   }
-    // }
 
+  @Mutation((returns) => UserRecord, { nullable: true })
+  async signIn(@Ctx() { ctx, prisma }: MyContext, @Args() { name, pwd }: SignInArgs): Promise<UserRecord | null> {
+    console.log({ name, pwd });
+    let userRecord = new UserRecord();
+    let gates = await prisma.tollgates.findMany({
+      orderBy: {
+        Id: "desc",
+      },
+      select: {
+        Id: true,
+        Name: true,
+      },
+    });
+    // const user = (await prisma.users.findFirst({
+    //   where: {
+    //     AND: [
+    //       {
+    //         Name: {
+    //           equals: name,
+    //         },
+    //       },
+    //     ],
+    //   },
+    // })) as Users;
+
+    if (pwd === "123456" && name === "admin" && gates) {
+      const token = createAccessToken("11c46a09-d0b7-49c9-911f-1f594f419185", "user");
+
+      userRecord.id = "11c46a09-d0b7-49c9-911f-1f594f419185";
+      userRecord.name = "admin";
+      userRecord.password = "123456";
+      userRecord.accessToken = token;
+      userRecord.gates = gates;
+      userRecord.role = "Admin";
+      return userRecord;
+    }
     return null;
   }
 
@@ -103,15 +109,6 @@ class AuthResolver {
     // payload = verifyRefreshToken(token);
 
     // if (!payload) return false;
-
-    // if (payload.type === "player") {
-    //   // Valid refresh token, so find player and create new tokens
-    //   const player = (await prisma.player.findUnique({
-    //     where: {
-    //       id: payload.id,
-    //     },
-    //   })) as Player;
-    //   if (!player) return false;
 
     //   // Send new refresh token in cookie
     //   ctx.cookies.set(refreshCookieName, createRefreshToken(player.id, "player", player.tokenVersion), { httpOnly: true });

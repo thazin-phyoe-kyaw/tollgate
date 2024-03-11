@@ -1,0 +1,150 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v7.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v7.0": {
+      "WinFormsApp1/1.0.0": {
+        "dependencies": {
+          "ReactiveUI": "19.5.1",
+          "ReactiveUI.Events.Winforms": "15.1.1",
+          "ReactiveUI.WinForms": "19.5.1"
+        },
+        "runtime": {
+          "WinFormsApp1.dll": {}
+        }
+      },
+      "DynamicData/8.0.2": {
+        "dependencies": {
+          "System.Reactive": "6.0.0"
+        },
+        "runtime": {
+          "lib/net7.0/DynamicData.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.2.45848"
+          }
+        }
+      },
+      "Pharmacist.Common/2.0.8": {
+        "dependencies": {
+          "System.Reactive": "6.0.0"
+        },
+        "runtime": {
+          "lib/net5.0/Pharmacist.Common.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.8.15338"
+          }
+        }
+      },
+      "ReactiveUI/19.5.1": {
+        "dependencies": {
+          "DynamicData": "8.0.2",
+          "Splat": "14.7.1"
+        },
+        "runtime": {
+          "lib/net7.0/ReactiveUI.dll": {
+            "assemblyVersion": "19.5.0.0",
+            "fileVersion": "19.5.1.4944"
+          }
+        }
+      },
+      "ReactiveUI.Events.Winforms/15.1.1": {
+        "dependencies": {
+          "Pharmacist.Common": "2.0.8",
+          "System.Reactive": "6.0.0"
+        },
+        "runtime": {
+          "lib/net5.0-windows7.0/ReactiveUI.Events.Winforms.dll": {
+            "assemblyVersion": "15.1.0.0",
+            "fileVersion": "15.1.1.16107"
+          }
+        }
+      },
+      "ReactiveUI.WinForms/19.5.1": {
+        "dependencies": {
+          "ReactiveUI": "19.5.1"
+        },
+        "runtime": {
+          "lib/net462/ReactiveUI.Winforms.dll": {
+            "assemblyVersion": "19.5.0.0",
+            "fileVersion": "19.5.1.4944"
+          }
+        }
+      },
+      "Splat/14.7.1": {
+        "runtime": {
+          "lib/net7.0/Splat.dll": {
+            "assemblyVersion": "14.7.0.0",
+            "fileVersion": "14.7.1.58184"
+          }
+        }
+      },
+      "System.Reactive/6.0.0": {
+        "runtime": {
+          "lib/net6.0/System.Reactive.dll": {
+            "assemblyVersion": "6.0.0.0",
+            "fileVersion": "6.0.0.1"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "WinFormsApp1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DynamicData/8.0.2": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zGKeUZcaW4Nxx8T2OyrkFnb+sIc6cnfCxQr/a/5Sm+Idg9rRJruHS8KFKVUIXNxDC0yQZYwO+22XBumMznA8sg==",
+      "path": "dynamicdata/8.0.2",
+      "hashPath": "dynamicdata.8.0.2.nupkg.sha512"
+    },
+    "Pharmacist.Common/2.0.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-NNiYvv2oTd18ckJMBt8zatCBPj0KwbzbxMuxgu45m20VtqvkvR6AborbOhkhmJC70iaSv3uLvhTnFExIJGDnQA==",
+      "path": "pharmacist.common/2.0.8",
+      "hashPath": "pharmacist.common.2.0.8.nupkg.sha512"
+    },
+    "ReactiveUI/19.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Ye0k68DnpS/h9BagGba2KEGsps//gcY4z7ZGr/OiWmXMJZn0z0/io4NB9tbnGFrT5sD+npo0fELJ6sambGVEFQ==",
+      "path": "reactiveui/19.5.1",
+      "hashPath": "reactiveui.19.5.1.nupkg.sha512"
+    },
+    "ReactiveUI.Events.Winforms/15.1.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-y85B9if6tqMvjQth6GkWzeZJjX2cft8wZdkdPIrLRrkZ2Bjm72Yzng+NAgQykCkWAJQQ9BVnoalKjDjO6cYamg==",
+      "path": "reactiveui.events.winforms/15.1.1",
+      "hashPath": "reactiveui.events.winforms.15.1.1.nupkg.sha512"
+    },
+    "ReactiveUI.WinForms/19.5.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-0p2Mev/8s3au77ECHqr7Scpr2QTxkK2igHYmM/qzt/4qrO/f+zTyD/q0SAUdEucoq5Y0uvSkbdJQVk9xqZ1JRg==",
+      "path": "reactiveui.winforms/19.5.1",
+      "hashPath": "reactiveui.winforms.19.5.1.nupkg.sha512"
+    },
+    "Splat/14.7.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-nWalgf4RuopEICZhMpwlFPz0MJaBYrusIbP/GxpE6x19PZnlLW4RZs84FYxlCfXLKTMsImHKHv2YoOQmM8/bPA==",
+      "path": "splat/14.7.1",
+      "hashPath": "splat.14.7.1.nupkg.sha512"
+    },
+    "System.Reactive/6.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-31kfaW4ZupZzPsI5PVe77VhnvFF55qgma7KZr/E0iFTs6fmdhhG8j0mgEx620iLTey1EynOkEfnyTjtNEpJzGw==",
+      "path": "system.reactive/6.0.0",
+      "hashPath": "system.reactive.6.0.0.nupkg.sha512"
+    }
+  }
+}
