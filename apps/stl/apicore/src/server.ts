@@ -60,7 +60,8 @@ const main = async () => {
     //PYG: new PrismaClient(),
   };
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
-    const databaseName = "YT"; //req.headers["x-database-name"] as string;
+    let databaseName = "TGMS." + (req.headers["x-database-name"] as string) || "PYG";
+    console.log("databaseName", databaseName);
     const prisma = prismaClients[databaseName];
     return {
       req,
