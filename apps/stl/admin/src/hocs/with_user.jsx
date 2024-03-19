@@ -8,8 +8,7 @@ const withUser = (WrappedComponent) => {
   return (props) => {
     const user = useUserStore((state) => state.user, shallow);
     const gate = useGateStore((state) => state.gate, shallow);
-    const gates = useGateStore((state) => state.gates, shallow);
-    return <WrappedComponent {...props} user={user} gate={gate} gates={gates} />;
+    return <WrappedComponent {...props} user={user} gate={gate} />;
   };
 };
 

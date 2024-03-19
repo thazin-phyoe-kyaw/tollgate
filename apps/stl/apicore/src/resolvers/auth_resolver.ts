@@ -1,8 +1,8 @@
 import { Resolver, ArgsType, Field, Args, Query, Mutation, ID, Float, Int, Ctx, Arg, ObjectType, Authorized, InputType } from "type-graphql";
 import bcrypt from "bcryptjs";
-import { createAccessToken, createRefreshToken, verifyRefreshToken } from "../auth/auth_functions";
 import { MyContext } from "../interfaces";
 import { Users } from "@generated/type-graphql";
+import { createAccessToken, createRefreshToken, sendRefreshToken } from "../auth/tokens";
 
 const refreshCookieName = "cby";
 
@@ -62,7 +62,7 @@ class AuthResolver {
   }
 
   @Mutation((returns) => UserRecord, { nullable: true })
-  async signIn(@Ctx() { ctx, prisma }: MyContext, @Args() { name, pwd }: SignInArgs): Promise<UserRecord | null> {
+  async signIn(@Ctx() { req, res, prisma }: MyContext, @Args() { name, pwd }: SignInArgs): Promise<UserRecord | null> {
     console.log({ name, pwd });
     let userRecord = new UserRecord();
     let gates = await prisma.tollgates.findMany({
@@ -87,14 +87,16 @@ class AuthResolver {
     // })) as Users;
 
     if (pwd === "123456" && name === "admin" && gates) {
-      const token = createAccessToken("11c46a09-d0b7-49c9-911f-1f594f419185", "user");
+      const accessToken = createAccessToken("11c46a09-d0b7-49c9-911f-1f594f419185");
+      const refreshToken = createRefreshToken("11c46a09-d0b7-49c9-911f-1f594f419185");
 
+      sendRefreshToken(res, refreshToken);
       userRecord.id = "11c46a09-d0b7-49c9-911f-1f594f419185";
       userRecord.name = "admin";
       userRecord.password = "123456";
-      userRecord.accessToken = token;
+      userRecord.accessToken = accessToken;
       userRecord.gates = gates;
-      userRecord.role = "Admin";
+      userRecord.role = "ADMIN";
       return userRecord;
     }
     return null;
@@ -102,34 +104,6 @@ class AuthResolver {
 
   @Mutation(() => Boolean)
   async refreshToken(@Ctx() { ctx, prisma }: MyContext) {
-    // const token = ctx.cookies.get(refreshCookieName);
-    // if (!token) return false;
-
-    // let payload: any = null;
-    // payload = verifyRefreshToken(token);
-
-    // if (!payload) return false;
-
-    //   // Send new refresh token in cookie
-    //   ctx.cookies.set(refreshCookieName, createRefreshToken(player.id, "player", player.tokenVersion), { httpOnly: true });
-
-    //   // Send new access token as a response
-    //   ctx.locals.accessToken = createAccessToken(player.id, "player");
-    // } else if (payload.type === "user") {
-    //   // Valid refresh token, so find user and create new tokens
-    //   const user = (await prisma.user.findUnique({
-    //     where: {
-    //       id: payload.userId,
-    //     },
-    //   })) as User;
-    //   if (!user) return false;
-
-    //   // Send new refresh token in cookie
-    //   ctx.cookies.set(refreshCookieName, createRefreshToken(user.id, "user", user.tokenVersion), { httpOnly: true });
-
-    //   // Send new access token as a response
-    //   ctx.locals.accessToken = createAccessToken(user.id, "user");
-    // }
     return true;
   }
 }

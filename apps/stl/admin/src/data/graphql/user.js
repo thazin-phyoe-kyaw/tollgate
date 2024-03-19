@@ -7,6 +7,7 @@ export const sing_in = gql`
       id
       name
       password
+      role
       gates {
         Id
         Name

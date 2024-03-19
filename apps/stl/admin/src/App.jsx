@@ -13,7 +13,7 @@ export const App = (props) => {
   }, []);
 
   return (
-    <AuthProvider user={props.user} place={props.place}>
+    <AuthProvider user={props.user} place={props.gate}>
       <AppRoutes />
     </AuthProvider>
   );

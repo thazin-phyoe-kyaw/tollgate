@@ -2,6 +2,7 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { persist, createJSONStorage } from "zustand/middleware";
 import _ from "lodash";
 import { persistant_store_name } from "../constants";
+import { produce } from "immer";
 
 const useGateStore = createWithEqualityFn(
   persist(
@@ -13,7 +14,11 @@ const useGateStore = createWithEqualityFn(
         if (gate) {
           tempGate = _.cloneDeep(gate);
         }
-        set({ gate: tempGate });
+        set(
+          produce((state) => {
+            state.gate = tempGate;
+          })
+        );
       },
     }),
     {
@@ -21,7 +26,7 @@ const useGateStore = createWithEqualityFn(
       //storage: createJSONStorage(() => localStorage),
       //whitelist: ["user"],
       onRehydrateStorage: () => (state, error) => {
-        console.log("onRehydrateStorage-UserStore", state);
+        console.log("onRehydrateStorage-GateStore", state);
       },
     }
   )

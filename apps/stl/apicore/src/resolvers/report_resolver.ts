@@ -28,6 +28,24 @@ export class LaneDetailReportArgs {
 }
 
 @ArgsType()
+export class dalilyShiftSummaryReportArgs {
+  @Field((type) => Date, { nullable: false })
+  date!: Date;
+
+  @Field((type) => Number, { nullable: false })
+  lane_Id?: number;
+
+  @Field((type) => Number, { nullable: false })
+  shift_Id?: number;
+
+  @Field((type) => Number, { nullable: false })
+  sublane_Id?: number;
+
+  @Field((type) => Number, { nullable: false })
+  gate_Id?: number;
+}
+
+@ArgsType()
 export class generatReportArgs {
   @Field((type) => Date, { nullable: false })
   date!: Date;
@@ -157,6 +175,12 @@ export class ShiftSummaryArgs {
 }
 
 @ObjectType()
+export class ShiftSummaryResponse {
+  @Field((type) => [ShiftSummaryRecord])
+  record!: ShiftSummaryRecord[];
+}
+
+@ObjectType()
 export class ShiftSummaryRecord {
   @Field((type) => String, { nullable: false })
   Shift!: string;
@@ -170,17 +194,32 @@ export class ShiftSummaryRecord {
   @Field((type) => Number, { nullable: false })
   UnloadedCount!: number;
 
-  @Field((type) => String, { nullable: false })
-  LoadedFare!: string;
+  @Field((type) => Number, { nullable: false })
+  LoadedFare!: number;
 
   @Field((type) => Number, { nullable: false })
-  UnloadedFare!: number;
+  UnLoadedFare!: number;
 
   @Field((type) => Number, { nullable: false })
   TotalCount!: number;
 
   @Field((type) => Number, { nullable: false })
   TotalFare!: number;
+
+  @Field((type) => Date, { nullable: false })
+  Date!: Date;
+
+  @Field((type) => Number, { nullable: false })
+  SubLaneId!: number;
+
+  @Field((type) => Number, { nullable: false })
+  ShiftId!: number;
+
+  @Field((type) => Number, { nullable: false })
+  LaneId!: number;
+
+  @Field((type) => String, { nullable: false })
+  LaneName!: string;
 }
 
 @ObjectType()
@@ -237,6 +276,62 @@ class ReportResolver {
         let tollrecord = new TollRecords();
         return tollLaneRecord;
       }
+    } catch {
+      return [];
+    }
+  }
+
+  @Query((returns) => ShiftSummaryResponse)
+  async getDailyShiftSummary(
+    @Ctx() { req, res, prisma }: Context,
+    @Args() { date, shift_Id, lane_Id, sublane_Id, gate_Id }: dalilyShiftSummaryReportArgs
+  ): Promise<ShiftSummaryResponse | any> {
+    try {
+      console.log(date);
+      console.log(shift_Id);
+      console.log(lane_Id);
+      console.log(sublane_Id);
+      console.log(gate_Id);
+      let shift1 = getShiftTime(date, 1);
+      let shift2 = getShiftTime(date, 2);
+      let shift3 = getShiftTime(date, 3);
+      let shiftSummary = new ShiftSummaryResponse();
+      let data: any = [];
+      console.log(shift_Id);
+      if (shift_Id == 1 || shift_Id == 4) {
+        let shift1_record = await this.LaneTollListForReport(prisma, shift1[0], shift1[1], "Shift 1", 1, lane_Id ?? 0, sublane_Id ?? 0, gate_Id ?? 0);
+        if (shift1_record.length > 0) {
+          shift1_record.forEach((s) => {
+            data.push(s);
+          });
+          console.log("data");
+          console.log(data);
+        }
+      }
+      if (shift_Id == 2 || shift_Id == 4) {
+        let shift2_record = await this.LaneTollListForReport(prisma, shift2[0], shift2[1], "Shift 2", 2, lane_Id ?? 0, sublane_Id ?? 0, gate_Id ?? 0);
+        if (shift2_record.length > 0) {
+          shift2_record.forEach((s) => {
+            data.push(s);
+          });
+          console.log("data");
+          console.log(data);
+        }
+      }
+      if (shift_Id == 3 || shift_Id == 4) {
+        let shift3_record = await this.LaneTollListForReport(prisma, shift3[0], shift3[1], "Shift 3", 3, lane_Id ?? 0, sublane_Id ?? 0, gate_Id ?? 0);
+        if (shift3_record.length > 0) {
+          shift3_record.forEach((s) => {
+            data.push(s);
+          });
+          console.log("data");
+          console.log(data);
+        }
+      }
+      console.log("shift summary");
+      shiftSummary.record = data;
+      console.log(shiftSummary.record);
+      return shiftSummary;
     } catch {
       return [];
     }
@@ -318,7 +413,7 @@ class ReportResolver {
       for (const l of tollLanes) {
         let laneId = l.Id;
         let laneName = l.Name ? l.Name : "";
-        let tollbyLane = tolls.filter((t) => t.TollLaneId === laneId);
+        let tollbyLane = tolls.filter((t: any) => t.TollLaneId === laneId);
         console.log(l);
         console.log(tollbyLane.length);
         if (tollbyLane.length > 0) {
@@ -334,6 +429,50 @@ class ReportResolver {
       }
 
       return "success";
+    }
+    return [];
+  };
+
+  LaneTollListForReport = async (
+    prisma: PrismaClient,
+    sdate: Date,
+    edate: Date,
+    shiftName: string,
+    shiftId: number,
+    laneId: number,
+    sublaneId: number,
+    gateId: number
+  ) => {
+    const tolls = await prisma.tolls.findMany({
+      where: {
+        AND: [
+          // { VehicleId: { equals: vehicle_id } },
+          { Time: { gte: sdate, lte: edate } },
+          // { SublaneId: { equals: subLaneId } },
+          { TollgateId: { equals: gateId } },
+          { TollLaneId: { equals: laneId } },
+        ],
+      },
+    });
+    if (sublaneId > 0) {
+      tolls.filter((t) => t.SublaneId === sublaneId);
+    }
+
+    const tollLanes = await prisma.tollLanes.findFirst({
+      where: {
+        Id: { equals: laneId },
+        TollgateId: { equals: 2 },
+      },
+    });
+
+    console.log(tolls.length);
+    console.log(tollLanes);
+    if (tolls.length > 0 && tollLanes) {
+      console.log("If data has");
+      let list = await this.LaneShiftSummaryReport(tolls, shiftName, shiftId, laneId, tollLanes?.Name ?? "");
+      if (list) {
+        return list;
+      }
     }
     return [];
   };
@@ -356,7 +495,7 @@ class ReportResolver {
       //   LaneId: number;
       //   LaneName: string;
       // }
-      const reducer = (map: DailyShiftSummary[], d: any) => {
+      const reducer = (map: ShiftSummaryRecord[], d: any) => {
         let itemName = d.VehicleClassCode;
         if (map[itemName]) {
           let a = map[itemName];
@@ -397,6 +536,55 @@ class ReportResolver {
       let list = tolls.reduce(reducer, []);
       let filteredArr = list.filter((obj) => Object.keys(obj).length > 0);
 
+      return filteredArr;
+    } catch {
+      return null;
+    }
+  };
+
+  LaneShiftSummaryReport = async (tolls: Tolls[], ShiftName: String, ShiftId: Number, LaneId: Number, LaneName: String) => {
+    console.log("--In function");
+    try {
+      const reducer = (map: DailyShiftSummary[], d: any) => {
+        let itemName = d.VehicleClassCode;
+        if (map[itemName]) {
+          let a = map[itemName];
+          a.Shift = ShiftName.toString();
+          a.Class = d.VehicleClassCode;
+          a.LoadedCount += d.IsUnloadedVehicle ? 1 : 0;
+          a.UnloadedCount += !d.IsUnloadedVehicle ? 1 : 0;
+          a.LoadedFare += d.IsUnloadedVehicle ? Number(d.TollFare) : 0;
+          a.UnLoadedFare += !d.IsUnloadedVehicle ? Number(d.TollFare) : 0;
+          a.TotalFare += Number(d.TollFare);
+          a.TotalCount += 1;
+          a.Date = d.TollDate;
+          a.SubLaneId = d.SublaneId;
+          a.ShiftId = Number(ShiftId);
+          a.LaneId = d.TollLaneId;
+          a.LaneName = LaneName.toString();
+        } else {
+          let itemName = d.VehicleClassCode;
+          map[itemName] = {
+            Shift: ShiftName.toString(),
+            Class: d.VehicleClassCode,
+            LoadedCount: !d.IsUnloadedVehicle ? 1 : 0,
+            UnloadedCount: d.IsUnloadedVehicle ? 1 : 0,
+            LoadedFare: d.IsUnloadedVehicle ? Number(d.TollFare) : 0,
+            UnLoadedFare: !d.IsUnloadedVehicle ? Number(d.TollFare) : 0,
+            TotalFare: Number(d.TollFare),
+            TotalCount: 1,
+            Date: d.TollDate,
+            SubLaneId: d.SublaneId,
+            ShiftId: Number(ShiftId),
+            LaneId: d.TollLaneId,
+            LaneName: LaneName.toString(),
+          };
+        }
+        return map;
+      };
+
+      let list = tolls.reduce(reducer, []);
+      let filteredArr = list.filter((obj) => Object.keys(obj).length > 0);
       return filteredArr;
     } catch {
       return null;

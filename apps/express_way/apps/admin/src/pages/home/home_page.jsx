@@ -88,14 +88,9 @@ const HomePage = () => {
 
   const getTollRecords = async () => {
     let starttime = new Date();
-
     starttime.setHours(0, 0, 0, 0); // Set hours, minutes, seconds, and milliseconds to 0
-    let sdate = starttime.toUTCString();
     let endtime = new Date();
     endtime.setDate(endtime.getDate() + 1);
-    console.log(starttime);
-    console.log(sdate);
-    console.log(endtime);
     const tollrecords = await GetTollRecordByDate(starttime, endtime, laneId);
     if (tollrecords.length > 0) {
       for (let i = 23; i >= 1; i--) {
