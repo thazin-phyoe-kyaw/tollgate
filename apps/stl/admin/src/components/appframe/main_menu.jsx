@@ -135,13 +135,13 @@ const menuData = [
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
-          {
-            id: "tolllane.timerange",
-            name: "Daily Toll Lane(Time Range)",
-            link: paths.daily_tolllane_timerange,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
+          // {
+          //   id: "tolllane.timerange",
+          //   name: "Daily Toll Lane(Time Range)",
+          //   link: paths.daily_tolllane_timerange,
+          //   roles: ["ADMIN", "MANAGER"],
+          //   active: true,
+          // },
           {
             id: "tolllane.tolllane",
             name: "Daily Toll Lane Summary",
