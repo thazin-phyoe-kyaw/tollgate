@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
@@ -219,7 +218,7 @@ const DailyShiftSummaryReport = (props) => {
               {tolllanes && tolllanes.map((r) => <option value={r.Id}>{r.Name}</option>)}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
             <select
               id="sublane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
