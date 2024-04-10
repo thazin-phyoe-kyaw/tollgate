@@ -61,7 +61,7 @@ const main = async () => {
   }
 
   if (gateCode.length === 0) {
-    gateCode = ["YT", "PYG"]; //, "TBK", "TTT", "KK", "KP"];
+    gateCode = ["YT", "PYG", "TBK"]; //, "TTT", "KK", "KP"];
   }
 
   console.log("Ceate Prisma Clients - start");
