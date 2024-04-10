@@ -2,6 +2,7 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { persist, createJSONStorage } from "zustand/middleware";
 import _ from "lodash";
 import { persistant_store_name } from "../constants";
+import { produce } from "immer";
 
 const useUserStore = createWithEqualityFn(
   persist(
@@ -13,7 +14,11 @@ const useUserStore = createWithEqualityFn(
         if (user) {
           tempUser = _.cloneDeep(user);
         }
-        set({ user: tempUser });
+        set(
+          produce((state) => {
+            state.user = tempUser;
+          })
+        );
       },
     }),
     {

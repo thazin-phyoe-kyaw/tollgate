@@ -5,6 +5,8 @@ import { Context as koaContext, Request, Response } from "koa";
 export interface MyContext {
   ctx: koaContext;
   prisma: PrismaClient;
+  req: Request;
+  res: Response;
   // user: User | null;
   // player: Player | null;
   authError: string | null;

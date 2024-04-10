@@ -21,7 +21,7 @@ loadEnvVariables();
 //const env = process.env.NODE_ENV || "development";
 //const constants = require(__dirname + "/constants.json")[env];
 
-export const persistant_store_name = "0xcommunitycard.admin";
+export const persistant_store_name = "tgms.admin";
 
 export const axiosConfig = {
   headers: {

@@ -1,0 +1,4 @@
+  ├  ─ Error on table [customers]: Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='. Row:[Sync state]:ApplyModifiedFailed, [id]:123456, [name]:Mya Mya, [contact_number]:09123456789, [address]:<NULL />, [company_id]:123456, [is_referal]:False, [active]:True, [customer_discount_group_id]:<NULL />, [point_id]:<NULL />, [created_at]:12/01/2023 16:24:45, [updated_at]:<NULL />. ApplyType:Modified
+  └  ─  ─ Illegal mix of collations (utf8mb4_unicode_ci,IMPLICIT) and (utf8mb4_0900_ai_ci,IMPLICIT) for operation '='
+         at Dotmim.Sync.SyncAgent.SynchronizeAsync(String scopeName, SyncSetup setup, SyncType syncType, SyncParameters parameters, CancellationToken cancellationToken, IProgress`1 progress)
+         at IV.DataSyncAgent.Worker.<>c__DisplayClass7_0.<<StartAsync>b__0>d.MoveNext() in D:\Working\saysaing\apps\DataSync\IV.DataSyncAgent\Workers.cs:line 55

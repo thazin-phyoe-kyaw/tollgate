@@ -144,17 +144,17 @@ const ExtraChargePage = (props) => {
       <div className="w-full flex flex-row px-6 py-0 lg:hidden place-content-center">
         <span className="text-3xl font-semibold capitalize ">Extra Charge</span>
       </div>
-      <div className="w-full grid lg:grid-cols-3 grid-cols-1 px-4 py-2 justify-between">
+      <div className="w-full grid lg:grid-cols-3 md:grid-cols-2  grid-cols-1 justify-between">
         <div className="flex flex-row">
           <div className="btn btn-circle my-2" onClick={handleCreate}>
             <AddUserIcon className="w-8 h-8" />
           </div>
-          <div className="w-full flex flex-row px-6 py-2">
-            <span className="pt-2 px-2 text-lg label">Filter</span>
-            <input className="input input-primary" type="text" onChange={handleTextChange} />
+          <div className="w-full flex flex-row py-2">
+            <span className="pt-2 px-2 md:text-lg label">Filter</span>
+            <input className="input input-primary lg:w-40  xl:w-60" type="text" onChange={handleTextChange} />
           </div>
         </div>
-        <div className="px-6 py-2 hidden lg:flex place-content-center">
+        <div className=" py-2 hidden lg:flex place-content-center">
           <span className="px-2 text-3xl font-semibold capitalize ">Toll Fare</span>
         </div>
         <div className="w-full flex flex-row py-1 lg:place-content-center place-content-end">

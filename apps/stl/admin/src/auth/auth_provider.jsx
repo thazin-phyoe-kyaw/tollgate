@@ -43,6 +43,7 @@ const AuthProvider = ({ user: usr, gate: gt, children }) => {
       setUser(null);
       setGate(null);
       setStoreUser(null);
+      setStoreGate(null);
     }
   };
   const updateUser = (user) => {

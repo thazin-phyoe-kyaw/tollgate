@@ -1,0 +1,7 @@
+Logging__LogLevel__Default: Information
+Logging__LogLevel__Microsoft.AspNetCore: Warning
+ConnectionStrings__MySqlConnection: Server=192.168.1.12;Database=saysaing;Uid=root;Pwd=root;
+AllowedHosts: '*'
+Settings__Tables: 'customers, companies'
+Settings__SnapshotsDir: Snapshots
+Settings__BatchSize: "2000"

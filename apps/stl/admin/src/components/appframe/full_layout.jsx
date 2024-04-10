@@ -9,6 +9,7 @@ import { Outlet } from "react-router-dom";
 import DarkModeToggle from "./dark_mode_toggle";
 import MonochromeModeToggle from "./monochrome_mode_toggle";
 import AppTitle from "./app_title";
+import withUser from "../../hocs/with_user";
 
 const FullLayout = (props) => {
   console.log("full layout props", props);
@@ -17,23 +18,24 @@ const FullLayout = (props) => {
 
   useEffect(() => {
     console.log("FullLayout");
-
-    if (auth?.gate) {
-      setSelectedGate(auth.gate);
+    console.log(props);
+    if (props?.gate) {
+      setSelectedGate(props?.gate);
     }
   }, []);
 
   const handleGateChange = (e) => {
     console.log(e);
     console.log(e.target.value);
-    console.log(auth.user.gates);
-    const gate = auth.user.gates.find((p) => p.Id === parseInt(e.target.value));
+    console.log(props.user.gates);
+    const gate = props.user.gates.find((p) => p.Id === parseInt(e.target.value));
     console.log(gate);
     auth.setCurrentGate(gate);
   };
 
   const getSelectedGateCaption = () => {
-    return auth.gate ? `(${auth.gate.Name})` : "";
+    console.log(auth);
+    return props.gate ? `(${props.gate.Name})` : "";
   };
 
   return (
@@ -45,10 +47,9 @@ const FullLayout = (props) => {
             <nav className="navbar w-full">
               <div className="flex flex-1 md:gap-1 lg:gap-2">
                 <MainMenuButton />
-                <AppIdSmall />
               </div>
-              <div className="grow text-2xl font-semibold">
-                <AppTitle className="pr-1" />- Admin {getSelectedGateCaption()}
+              <div className="grow text-xs md:text-2xl font-semibold">
+                <AppTitle  />Admin {getSelectedGateCaption()}
               </div>
               <div></div>
               <div></div>
@@ -57,11 +58,11 @@ const FullLayout = (props) => {
                 <MonochromeModeToggle />
               </div>
               <div className="flex-0">
-                <div className="items-center lg:block">Welcome {auth.user?.name}!</div>
+                <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
               </div>
 
               <div className="flex-0 mx-2">
-                <label htmlFor="gate-selection" className="btn btn-sm btn-outline btn-accent">
+                <label htmlFor="gate-selection" className="btn btn-xs md:btn-sm btn-outline btn-accent">
                   Select Gate
                 </label>
               </div>
@@ -87,7 +88,7 @@ const FullLayout = (props) => {
           </aside>
         </div>
       </div>
-      <Footer />
+   
       <input type="checkbox" id="gate-selection" className="modal-toggle" />
       <div className="modal">
         <div className="modal-box">
@@ -107,8 +108,9 @@ const FullLayout = (props) => {
           </div>
         </div>
       </div>
+      <Footer/>
     </>
   );
 };
 
-export default FullLayout;
+export default withUser(FullLayout);

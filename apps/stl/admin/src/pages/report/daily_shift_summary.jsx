@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
@@ -16,7 +15,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { get_tolls_by_time } from "../../data/graphql/tolls";
 import { formatMoney } from "../../helpers/number_helper";
 import { get_tolllanes } from "../../data/graphql/tolllane";
-import { get_daily_shift_summary } from "../../data/graphql/dailyshiftsummary";
+import { get_daily_shift_summary, get_daily_shift_summary_report } from "../../data/graphql/dailyshiftsummary";
 import { get_sublanes } from "../../data/graphql/sublane";
 const options = [
   { value: 1, label: "5AM - 1PM" },
@@ -55,8 +54,8 @@ const DailyShiftSummaryReport = (props) => {
     fetchPolicy: "network-only",
     variables: {
       where: {
-        TollgateId: {
-          equals: auth?.gate?.Id,
+        TollGateId: {
+          equals: 2,
         },
       },
     },
@@ -64,9 +63,10 @@ const DailyShiftSummaryReport = (props) => {
   const [tollrecords, SetTollRecords] = useState([]);
   const [numberplate, setNumberPlate] = useState();
   const [subLaneId, setSubLaneId] = useState();
-  const [sublane, setSubLane] = useState();
-  const [shiftId, setShiftId] = useState();
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_shift_summary);
+  const [sublane, setSubLane] = useState([]);
+  const [shiftId, setShiftId] = useState(4);
+  //const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_shift_summary);
+  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_shift_summary_report);
   const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
   const [deleteId, setDeleteId] = useState();
@@ -94,7 +94,7 @@ const DailyShiftSummaryReport = (props) => {
     console.log("subLane", sublanes);
     if (!gqlsubLaneLoading && sublanes) {
       console.log("subLane In", sublanes);
-      setSubLane(lanes.findManySubLanes);
+      setSubLane(sublanes.findManySubLanes);
     }
   }, [gqlsubLaneLoading]);
 
@@ -130,31 +130,27 @@ const DailyShiftSummaryReport = (props) => {
         let date = new Date(sdate);
         date.setHours(date.getHours() + 6);
         date.setMinutes(date.getMinutes() + 30);
+        let datetime = new Date(date);
+        console.log(shiftId);
         getTollRecord({
           variables: {
-            where: {
-              ShiftId: {
-                equals: shiftId,
-              },
-              LaneId: {
-                equals: laneId,
-              },
-              // SubLaneId: {
-              //   equals: subLaneId,
-              // },
-              Date: {
-                equals: date,
-              },
-            },
+            shiftId: parseInt(shiftId),
+            laneId: parseInt(laneId),
+            sublaneId: parseInt(subLaneId),
+            date: datetime,
+            gateId: auth?.gate?.Id,
           },
         }).then((resp) => {
           console.log(resp);
-          let tmp = resp.data.reportShiftSummaries;
+          let tmp = resp.data.getDailyShiftSummary.record;
           SetTollRecords(tmp);
-          setCount(tmp.length);
-          let total = tmp.reduce((a, c) => a + parseInt(c.TollFare), 0);
+
+          let total = tmp.reduce((a, c) => a + parseInt(c.TotalFare), 0);
+          let totalCount = tmp.reduce((a, c) => a + parseInt(c.TotalCount), 0);
           console.log(total);
           let gtotal = formatMoney(total);
+          console.log("total count", totalCount);
+          setCount(totalCount);
           setTotalPrice(gtotal);
         });
       } finally {
@@ -195,7 +191,7 @@ const DailyShiftSummaryReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Toll Record Details</span>
+        <span className="text-3xl font-semibold capitalize ">Daily Shift Summary Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -222,7 +218,7 @@ const DailyShiftSummaryReport = (props) => {
               {tolllanes && tolllanes.map((r) => <option value={r.Id}>{r.Name}</option>)}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
             <select
               id="sublane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -238,7 +234,7 @@ const DailyShiftSummaryReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setShiftId(parseInt(e.target.value))}
             >
-              <option value="">Select Shift</option>
+              <option value="4">All Shift</option>
               {options && options.map((r) => <option value={r.value}>{r.label}</option>)}
             </select>
           </div>
@@ -253,7 +249,7 @@ const DailyShiftSummaryReport = (props) => {
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {count}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Car Count: {count}</span>
             <span className="pt-0 px-2 text-lg font-semibold w-58">Total Amount: {totalprice}</span>
           </div>
         </div>
