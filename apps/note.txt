@@ -1,0 +1,7 @@
+--Set up Application Default Credentials
+https://cloud.google.com/docs/authentication/provide-credentials-adc
+
+gcloud auth application-default login
+
+
+https://cloud.google.com/sql/docs/mysql/connect-instance-auth-proxy
