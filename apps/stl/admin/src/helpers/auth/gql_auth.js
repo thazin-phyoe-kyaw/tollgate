@@ -3,6 +3,7 @@ import { sing_in } from "../../data/graphql/user";
 
 export const logIn = async (user) => {
   console.log(user);
+  console.log(apolloClient);
   const result = await apolloClient.mutate({
     mutation: sing_in,
     variables: {
