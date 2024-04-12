@@ -6,8 +6,6 @@ import AppRoutes from "./routes";
 import { loadDisplayMode } from "./helpers/display_mode_helpers";
 
 export const App = (props) => {
-  console.log(props);
-
   useEffect(() => {
     loadDisplayMode();
   }, []);

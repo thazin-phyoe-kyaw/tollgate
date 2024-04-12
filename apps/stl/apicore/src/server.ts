@@ -22,6 +22,7 @@ import AuthResolver from "./resolvers/auth_resolver";
 import ReportResolver from "./resolvers/report_resolver";
 //import MySubscriptionResolver from "./resolvers/my_subscription_resolver";
 import { disposableAppClosePlugin } from "./apollo/disposable_app_close_plugin";
+import { connected } from "process";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
 
@@ -65,21 +66,48 @@ const main = async () => {
   }
 
   console.log("Ceate Prisma Clients - start");
+
+ 
+
   const prismaClients: { [key: string]: PrismaClient } = gateCode.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
     acc[code] = new PrismaClient({
-      datasourceUrl: `sqlserver://localhost;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
+      datasourceUrl: `sqlserver://192.168.100.7\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
     });
     return acc;
   }, {});
   console.log("Ceate Prisma Clients - done");
+ 
 
-  //console.log("prismaClients", prismaClients);
-  //let prisma = new PrismaClient();
 
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
+   
+    console.log(req.headers)
     let gateCode = req.headers["gatecode"] as string;
-    //console.log("gateCode", gateCode);
-    let prisma = prismaClients[gateCode];
+    console.log("gateCode", gateCode);
+   
+    let prisma;
+    try{
+      // prisma = new PrismaClient({
+      //   datasourceUrl: `sqlserver://192.168.100.7\SQLEXPRESS;database=TGMS.${gateCode};username=sa;password=password@123;trustServerCertificate=true;`,
+      // });
+      prisma = new PrismaClient({
+        datasources: {
+          db: {
+            url: `sqlserver://192.168.100.7\\SQLEXPRESS;database=TGMS.${gateCode};username=sa;password=password@123;trustServerCertificate=true;`,
+          },
+        },
+      });
+      
+      console.log(prisma,"prisma")
+      console.log('tx')
+    }
+  
+catch(error){
+  console.log(error,"ERRR")
+}finally{
+  console.log('object')
+}
+   
     if (!prisma) {
       prisma = new PrismaClient();
     }

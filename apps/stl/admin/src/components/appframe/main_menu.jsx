@@ -158,14 +158,14 @@ const menuData = [
           },
           {
             id: "tolllane.freepass",
-            name: "Daily Free Pass Summary",
+            name: "Daily Free Pass Report (By Type)",
             link: paths.daily_free_pass,
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
           {
             id: "tolllane.freepassdirections",
-            name: "Daily Free Pass Directions Summary",
+            name: "Daily Toll Report (Free)",
             link: paths.daily_free_pass_directions,
             roles: ["ADMIN", "MANAGER"],
             active: true,

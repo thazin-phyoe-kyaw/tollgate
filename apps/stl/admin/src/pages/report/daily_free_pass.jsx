@@ -122,7 +122,7 @@ const DailyFreePassReport = (props) => {
   const columnDefs = useMemo(
     () => [
       { headerName: "Id", field:"Id"},
-      { headerName: "Name", field: "Name" },
+      { headerName: "Free Pass Type", field: "Name" },
       { headerName: "Count", field: "Count"},
   
     ],
