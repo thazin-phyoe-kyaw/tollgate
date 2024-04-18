@@ -23,6 +23,7 @@ import ReportResolver from "./resolvers/report_resolver";
 //import MySubscriptionResolver from "./resolvers/my_subscription_resolver";
 import { disposableAppClosePlugin } from "./apollo/disposable_app_close_plugin";
 import { connected } from "process";
+import prismaClients from "./utils/prisma_clients";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
 
@@ -56,58 +57,23 @@ const main = async () => {
 
   const serverCleanup = useServer({ schema }, wsServer);
 
-  let gateCode: string[] = [];
-  if (process.env.GATE_CODES) {
-    gateCode = process.env.GATE_CODES?.split(",");
-  }
-
-  if (gateCode.length === 0) {
-    gateCode = ["YT", "PYG", "TBK"]; //, "TTT", "KK", "KP"];
-  }
-
-  console.log("Ceate Prisma Clients - start");
-
- 
-
-  const prismaClients: { [key: string]: PrismaClient } = gateCode.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
-    acc[code] = new PrismaClient({
-      datasourceUrl: `sqlserver://192.168.100.7\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
-    });
-    return acc;
-  }, {});
-  console.log("Ceate Prisma Clients - done");
- 
-
-
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
-   
-    console.log(req.headers)
     let gateCode = req.headers["gatecode"] as string;
     console.log("gateCode", gateCode);
-   
+
     let prisma;
-    try{
-      // prisma = new PrismaClient({
-      //   datasourceUrl: `sqlserver://192.168.100.7\SQLEXPRESS;database=TGMS.${gateCode};username=sa;password=password@123;trustServerCertificate=true;`,
-      // });
-      prisma = new PrismaClient({
-        datasources: {
-          db: {
-            url: `sqlserver://192.168.100.7\\SQLEXPRESS;database=TGMS.${gateCode};username=sa;password=password@123;trustServerCertificate=true;`,
-          },
-        },
-      });
-      
-      console.log(prisma,"prisma")
-      console.log('tx')
+    try {
+      prisma = prismaClients[gateCode];
+
+      if (!prisma) {
+        console.log("Prisma not found for gatecode :", gateCode);
+      }
+    } catch (error) {
+      console.log(error, "ERRR");
+    } finally {
+      //console.log("prisma by gatecode createion done");
     }
-  
-catch(error){
-  console.log(error,"ERRR")
-}finally{
-  console.log('object')
-}
-   
+
     if (!prisma) {
       prisma = new PrismaClient();
     }
