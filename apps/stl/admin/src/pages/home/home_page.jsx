@@ -141,12 +141,12 @@ const HomePage = () => {
   }, []);
 
   return (
-    <div className="p-2 flax flex-col h-full grid grid-cols-3 gap-4">
+    <div className="p-2 flax flex-col h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
       {auth?.user?.gates?.map((p) => (
         <div className="flex flex-col justify-center items-center" key={p.Name}>
           {/* <img className="w-[384px] mb-20" src={logo1}></img> */}
           <div className="flex flex-wrap items-center justify-between">
-            <div className="card w-64 h-40 bg-[#6d9fa8] shadow-xl">
+            <div className="card w-80 sm:w-56 xl:w-72 h-48 bg-[#6d9fa8] shadow-xl">
               <div className="card-body">
                 <h2 className="card-title text-white"> {p.Name}</h2>
                 <div className="flex flex-row">

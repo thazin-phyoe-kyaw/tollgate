@@ -78,8 +78,8 @@ const UserEditor = (props) => {
           </div>
         </div>
         <div className="flex flex-nowrap">
-          <div className="w-48 p-2 m-2 label">Role</div>
-          <div className="p-2 m-2 flex flex-col">
+          <div className="w-24 md:w-48 p-2 m-2 label">Role</div>
+          <div className="p-2 mx-4 m-2 md:mx-2 flex flex-col">
             <select className="select select-primary w-64 " name="role" {...register("role")}>
               <option value="">Select Role</option>
               {userRoles &&
@@ -93,7 +93,7 @@ const UserEditor = (props) => {
           </div>
         </div>
         <div className="flex flex-nowrap">
-          <div className="w-48 p-2 m-2 label">Password</div>
+          <div className="w-16 md:w-48 p-2 m-2 label">Password</div>
           <div className="p-2 m-2 flex flex-col">
             <input
               type="text"

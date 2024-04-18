@@ -47,10 +47,9 @@ const FullLayout = (props) => {
             <nav className="navbar w-full">
               <div className="flex flex-1 md:gap-1 lg:gap-2">
                 <MainMenuButton />
-                <AppIdSmall />
               </div>
-              <div className="grow text-2xl font-semibold">
-                <AppTitle className="pr-1" />- Admin {getSelectedGateCaption()}
+              <div className="grow text-xs md:text-2xl font-semibold">
+                <AppTitle  />Admin {getSelectedGateCaption()}
               </div>
               <div></div>
               <div></div>
@@ -59,11 +58,11 @@ const FullLayout = (props) => {
                 <MonochromeModeToggle />
               </div>
               <div className="flex-0">
-                <div className="items-center lg:block">Welcome {auth.user?.name}!</div>
+                <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
               </div>
 
               <div className="flex-0 mx-2">
-                <label htmlFor="gate-selection" className="btn btn-sm btn-outline btn-accent">
+                <label htmlFor="gate-selection" className="btn btn-xs md:btn-sm btn-outline btn-accent">
                   Select Gate
                 </label>
               </div>
@@ -89,7 +88,7 @@ const FullLayout = (props) => {
           </aside>
         </div>
       </div>
-      <Footer />
+   
       <input type="checkbox" id="gate-selection" className="modal-toggle" />
       <div className="modal">
         <div className="modal-box">
@@ -109,6 +108,7 @@ const FullLayout = (props) => {
           </div>
         </div>
       </div>
+      <Footer/>
     </>
   );
 };

@@ -17,8 +17,13 @@ const paths = {
   tollfare_edit: "edit/:id",
 
   daily_tolllane_detail: "/daily_tolllane_detail",
-  daily_tolllane_timerange: "/daily_tolllane_timerange",
+  // daily_tolllane_timerange: "/daily_tolllane_timerange",
+  daily_toll_lane_summary :"/daily-toll-lane_summary",
   daily_shift_summary: "/daily_shift_summary",
+  daily_free_pass:"/daily-free-pass",
+  daily_free_pass_directions:"/daily-free-pass_directions",
+  daily_toll_gate_income_summary :"/daily-toll-gate-income_summary",
+  daily_toll_lane_income_summary:"/daily_toll_lane_income_summary",
 
   vehicle_db: "/vehicle_db",
 
