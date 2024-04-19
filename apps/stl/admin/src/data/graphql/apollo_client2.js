@@ -2,7 +2,7 @@ import { ApolloClient, InMemoryCache, HttpLink, ApolloLink } from "@apollo/clien
 import createAuthLink from "./links/auth_link2";
 
 const createApolloClient = (gatecode) => {
-  const httpLink = new HttpLink({ uri: "YOUR_GRAPHQL_ENDPOINT" });
+  const httpLink = new HttpLink({ uri: "http://localhost:4000/apicore" });
 
   const authLink = createAuthLink(gatecode);
 

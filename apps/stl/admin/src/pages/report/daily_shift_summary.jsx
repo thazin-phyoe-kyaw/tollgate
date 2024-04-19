@@ -215,7 +215,12 @@ const DailyShiftSummaryReport = (props) => {
               onChange={(e) => setLaneId(parseInt(e.target.value))}
             >
               <option value="">Select Lane</option>
-              {tolllanes && tolllanes.map((r) => <option value={r.Id}>{r.Name}</option>)}
+              {tolllanes &&
+                tolllanes.map((r) => (
+                  <option key={r.Id} value={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
@@ -225,7 +230,12 @@ const DailyShiftSummaryReport = (props) => {
               onChange={(e) => setSubLaneId(parseInt(e.target.value))}
             >
               <option value="">Select SubLane</option>
-              {sublane && sublane.map((r) => <option value={r.Id}>{r.Name}</option>)}
+              {sublane &&
+                sublane.map((r) => (
+                  <option key={r.Id} value={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -235,7 +245,12 @@ const DailyShiftSummaryReport = (props) => {
               onChange={(e) => setShiftId(parseInt(e.target.value))}
             >
               <option value="4">All Shift</option>
-              {options && options.map((r) => <option value={r.value}>{r.label}</option>)}
+              {options &&
+                options.map((r) => (
+                  <option key={r.Id} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">

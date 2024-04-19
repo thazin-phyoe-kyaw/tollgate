@@ -138,7 +138,7 @@ const DailyLaneIncome = (props) => {
         }).then((resp) => {
           console.log(resp);
           let tmp = resp.data.getDailyLaneIncomeSummary.toll_record;
-          console.log(tmp)
+          console.log(tmp);
           SetTollRecords(tmp);
 
           let total = tmp.reduce((a, c) => a + parseInt(c.TotalFare), 0);
@@ -163,10 +163,11 @@ const DailyLaneIncome = (props) => {
   const handleExport = () => {
     console.log("export");
   };
-const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
+  const data = tollrecords.sort((a, b) => {
+    return a.Name.localeCompare(b.Name);
+  });
   const columnDefs = useMemo(
     () => [
-      
       { headerName: "လမ်း", field: "Name" },
       { headerName: "ကောက်ခံငွေ ", field: "Fare", width: 100 },
       { headerName: "အပ်နှံငွေ", field: "" },
@@ -174,7 +175,6 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
       { headerName: "ပို/လို", field: "", width: 150 },
       { headerName: "တာဝန်ကျ ဝန်ထမ်း", field: "OperatorName", width: 200 },
       { headerName: "လက်မှတ်", field: "", width: 150 },
-     
     ],
     []
   );
@@ -212,7 +212,12 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
               onChange={(e) => setShiftId(parseInt(e.target.value))}
             >
               <option value="4">All Shift</option>
-              {options && options.map((r) => <option value={r.value}>{r.label}</option>)}
+              {options &&
+                options.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -225,7 +230,6 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
               Export
             </button>
           </div>
-       
         </div>
       </div>
       <div className="p-2 w-full h-[calc(100vh-170px)]">

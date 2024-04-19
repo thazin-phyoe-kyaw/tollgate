@@ -65,15 +65,15 @@ class AuthResolver {
   async signIn(@Ctx() { req, res, prisma }: MyContext, @Args() { name, pwd }: SignInArgs): Promise<UserRecord | null> {
     console.log({ name, pwd });
     let userRecord = new UserRecord();
-    let gates = await prisma.tollgates.findMany({
-      orderBy: {
-        Id: "desc",
-      },
-      select: {
-        Id: true,
-        Name: true,
-      },
-    });
+    // let gates = await prisma.tollgates.findMany({
+    //   orderBy: {
+    //     Id: "desc",
+    //   },
+    //   select: {
+    //     Id: true,
+    //     Name: true,
+    //   },
+    // });
     // const user = (await prisma.users.findFirst({
     //   where: {
     //     AND: [
@@ -86,16 +86,16 @@ class AuthResolver {
     //   },
     // })) as Users;
 
-    if (pwd === "123456" && name === "admin" && gates) {
+    if (pwd === "123456" && name === "admin") {
       const accessToken = createAccessToken("11c46a09-d0b7-49c9-911f-1f594f419185");
       const refreshToken = createRefreshToken("11c46a09-d0b7-49c9-911f-1f594f419185");
 
-      sendRefreshToken(res, refreshToken);
+      //sendRefreshToken(res, refreshToken);
       userRecord.id = "11c46a09-d0b7-49c9-911f-1f594f419185";
       userRecord.name = "admin";
       userRecord.password = "123456";
       userRecord.accessToken = accessToken;
-      userRecord.gates = gates;
+      userRecord.gates = [];
       userRecord.role = "ADMIN";
       return userRecord;
     }

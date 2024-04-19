@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
-import { AgGridReact } from "ag-grid-react";
-import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-alpine.css";
+import { AgGridReact } from "@ag-grid-community/react";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import LoadingIndicator from "../../components/loading_indicator";
 import { useLazyQuery, useQuery } from "@apollo/client";

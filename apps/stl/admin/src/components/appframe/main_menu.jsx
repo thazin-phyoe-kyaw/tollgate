@@ -42,47 +42,47 @@ const menuData = [
     roles: ["ADMIN", "MANAGER"],
     active: true,
   },
-  {
-    id: "tollfare",
-    name: "Toll Fare",
-    link: paths.tollfare,
-    icon: MoneyIconBlack,
-    roles: ["ADMIN", "MANAGER"],
-    active: true,
-  },
-  {
-    id: "users",
-    name: "Operators",
-    icon: UsersIcon,
-    roles: ["ADMIN", "MANAGER"],
-    link: paths.user,
-    active: false,
-    open: false,
-    children: [
-      {
-        id: "users.list",
-        name: "List",
-        link: paths.user_list,
-        roles: ["ADMIN", "MANAGER"],
-        active: true,
-      },
-      {
-        id: "users.create",
-        name: "Create",
-        link: paths.user_create,
-        roles: ["ADMIN", "MANAGER"],
-        active: true,
-      },
-    ],
-  },
-  {
-    id: "extracharge",
-    name: "ExtraCharge",
-    link: paths.extracharge,
-    icon: MoneyIconBlack,
-    roles: ["ADMIN", "MANAGER"],
-    active: true,
-  },
+  // {
+  //   id: "tollfare",
+  //   name: "Toll Fare",
+  //   link: paths.tollfare,
+  //   icon: MoneyIconBlack,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   active: true,
+  // },
+  // {
+  //   id: "users",
+  //   name: "Operators",
+  //   icon: UsersIcon,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   link: paths.user,
+  //   active: false,
+  //   open: false,
+  //   children: [
+  //     {
+  //       id: "users.list",
+  //       name: "List",
+  //       link: paths.user_list,
+  //       roles: ["ADMIN", "MANAGER"],
+  //       active: true,
+  //     },
+  //     {
+  //       id: "users.create",
+  //       name: "Create",
+  //       link: paths.user_create,
+  //       roles: ["ADMIN", "MANAGER"],
+  //       active: true,
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: "extracharge",
+  //   name: "ExtraCharge",
+  //   link: paths.extracharge,
+  //   icon: MoneyIconBlack,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   active: true,
+  // },
   // {
   //   id: "extracharge",
   //   name: "ExtraCharge",
@@ -375,7 +375,6 @@ const MainMenu = () => {
       }
     }
   };
- 
 
   const expandCollapseMenu = (menu, id) => {
     for (let index = 0; index < menu.length; index++) {

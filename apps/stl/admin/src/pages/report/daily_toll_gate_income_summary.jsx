@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
-import { AgGridReact } from "ag-grid-react";
-import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-alpine.css";
+import { AgGridReact } from "@ag-grid-community/react";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import LoadingIndicator from "../../components/loading_indicator";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -29,30 +29,29 @@ const DailyTollgateIncome = (props) => {
       },
     },
   });
-  
+
   const {
     loading: vehicleLoading,
     data: vehicleClasses,
-   vehicleClassesrefetch,
+    vehicleClassesrefetch,
   } = useQuery(get_vehicle_classes, {
     pollInterval: 0,
     fetchPolicy: "network-only",
-   
   });
-  
+
   const [subLaneId, setSubLaneId] = useState();
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_toll_gate_income)
+  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_toll_gate_income);
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   let [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
   let [classe, setClass] = useState([]);
-  const classes = classe.map(item=>item.Name)
-  const shiftNames  = tollrecords?Object.keys(tollrecords):[]
-  const names = shiftNames.pop()
+  const classes = classe.map((item) => item.Name);
+  const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
+  const names = shiftNames.pop();
 
   const shiftData = shiftNames.reduce((acc, shiftName) => {
     const tollRecords = tollrecords[shiftName].toll_record;
@@ -60,36 +59,60 @@ const DailyTollgateIncome = (props) => {
     const classData = {};
     for (let i = 1; i <= 23; i++) {
       const className = `Class ${i}`;
-      classData[className] = { UpCount: 0, DownCount: 0, UpWeight: 0,TotalWeight:0, DownWeight: 0, AllCount: 0, UpTotal: count.UpTotal, DownTotal: count.DownTotal,UpTotalTollFare:count.UpTotalTollFare ,DownTotalTollFare:count.DownTotalTollFare};
+      classData[className] = {
+        UpCount: 0,
+        DownCount: 0,
+        UpWeight: 0,
+        TotalWeight: 0,
+        DownWeight: 0,
+        AllCount: 0,
+        UpTotal: count.UpTotal,
+        DownTotal: count.DownTotal,
+        UpTotalTollFare: count.UpTotalTollFare,
+        DownTotalTollFare: count.DownTotalTollFare,
+      };
     }
-    tollRecords.forEach(record => {
-      const { Name, UpCount, DownCount, UpWeight, DownWeight, AllCount,TotalWeight } = record;
-      classData[Name] = { UpCount, DownCount,TotalWeight, UpWeight, DownWeight, AllCount, UpTotal: count.UpTotal, DownTotal: count.DownTotal, TotalCount: count.TotalCount, UpTotalTollFare:count.UpTotalTollFare ,DownTotalTollFare:count.DownTotalTollFare,TotalTollFare:count.TotalTollFare};
+    tollRecords.forEach((record) => {
+      const { Name, UpCount, DownCount, UpWeight, DownWeight, AllCount, TotalWeight } = record;
+      classData[Name] = {
+        UpCount,
+        DownCount,
+        TotalWeight,
+        UpWeight,
+        DownWeight,
+        AllCount,
+        UpTotal: count.UpTotal,
+        DownTotal: count.DownTotal,
+        TotalCount: count.TotalCount,
+        UpTotalTollFare: count.UpTotalTollFare,
+        DownTotalTollFare: count.DownTotalTollFare,
+        TotalTollFare: count.TotalTollFare,
+      };
     });
     acc[shiftName] = classData;
     return acc;
   }, {});
   const shifts = Object.keys(shiftData);
   const columnDefs = [
-    { headerName: '', field: 'shift', rowGroup: true },
-    { headerName: '', field: 'rowName', rowGroup: true },
-    ...classes.flatMap(className => ([
+    { headerName: "", field: "shift", rowGroup: true },
+    { headerName: "", field: "rowName", rowGroup: true },
+    ...classes.flatMap((className) => [
       {
         headerName: className,
         cellClass: "grid-cell-centered",
         children: [
-          { headerName: 'စီးရေ', field: `${className}_count` ,headerClass:"text-center"},
-          { headerName: 'တန်', field: `${className}_weight` },
-        ]
-      }
-    ])),
+          { headerName: "စီးရေ", field: `${className}_count`, headerClass: "text-center" },
+          { headerName: "တန်", field: `${className}_weight` },
+        ],
+      },
+    ]),
     {
-      headerName: 'Total',
-      field: 'Total',
-      valueGetter: params => {
-        if (params.data.rowName === 'Up') {
+      headerName: "Total",
+      field: "Total",
+      valueGetter: (params) => {
+        if (params.data.rowName === "Up") {
           return params.data.UpTotal;
-        } else if (params.data.rowName === 'Down') {
+        } else if (params.data.rowName === "Down") {
           return params.data.DownTotal;
         } else {
           return params.data.TotalCount;
@@ -97,57 +120,66 @@ const DailyTollgateIncome = (props) => {
       },
     },
     {
-      headerName: 'Total Amount',
-      field: 'TotalAmount',
-      valueGetter: params => {
-        if (params.data.rowName === 'Up') {
+      headerName: "Total Amount",
+      field: "TotalAmount",
+      valueGetter: (params) => {
+        if (params.data.rowName === "Up") {
           return params.data.UpTotalTollFare;
-        } else if (params.data.rowName === 'Down') {
+        } else if (params.data.rowName === "Down") {
           return params.data.DownTotalTollFare;
         } else {
           return params.data.TotalTollFare;
         }
       },
-    }
+    },
   ];
-  const rowData = shifts.flatMap(shift => {
+  const rowData = shifts.flatMap((shift) => {
     const shiftDataClasses = shiftData[shift] || {};
-    
+
     return [
       {
         shift,
-        rowName: 'အတက်',
-        ...classes.reduce((acc, className) => ({
-          ...acc,
-          [`${className}_count`]: shiftDataClasses[className]?.UpCount || 0,
-          [`${className}_weight`]: shiftDataClasses[className]?.UpWeight || 0
-        }), {}),
-        UpTotal: shiftDataClasses['Class 1'].UpTotal,
-        UpTotalTollFare: shiftDataClasses['Class 1'].UpTotalTollFare
+        rowName: "အတက်",
+        ...classes.reduce(
+          (acc, className) => ({
+            ...acc,
+            [`${className}_count`]: shiftDataClasses[className]?.UpCount || 0,
+            [`${className}_weight`]: shiftDataClasses[className]?.UpWeight || 0,
+          }),
+          {}
+        ),
+        UpTotal: shiftDataClasses["Class 1"].UpTotal,
+        UpTotalTollFare: shiftDataClasses["Class 1"].UpTotalTollFare,
       },
       {
         shift,
-        rowName: 'အဆင်း',
-        ...classes.reduce((acc, className) => ({
-          ...acc,
-          [`${className}_count`]: shiftDataClasses[className]?.DownCount || 0,
-          [`${className}_weight`]: shiftDataClasses[className]?.DownWeight || 0
-        }), {}),
-        DownTotal: shiftDataClasses['Class 1'].DownTotal,
-        DownTotalTollFare: shiftDataClasses['Class 1'].DownTotalTollFare
+        rowName: "အဆင်း",
+        ...classes.reduce(
+          (acc, className) => ({
+            ...acc,
+            [`${className}_count`]: shiftDataClasses[className]?.DownCount || 0,
+            [`${className}_weight`]: shiftDataClasses[className]?.DownWeight || 0,
+          }),
+          {}
+        ),
+        DownTotal: shiftDataClasses["Class 1"].DownTotal,
+        DownTotalTollFare: shiftDataClasses["Class 1"].DownTotalTollFare,
       },
       {
         shift,
-        rowName: 'ပေါင်း',
-        ...classes.reduce((acc, className) => ({
-          ...acc,
-          [`${className}_count`]: shiftDataClasses[className]?.AllCount || 0,
-          [`${className}_weight`]: shiftDataClasses[className]?.TotalWeight || 0
-        }), {}),
-        TotalCount: shiftDataClasses['Class 1'].TotalCount,
-        TotalTollFare: shiftDataClasses['Class 1'].TotalTollFare
+        rowName: "ပေါင်း",
+        ...classes.reduce(
+          (acc, className) => ({
+            ...acc,
+            [`${className}_count`]: shiftDataClasses[className]?.AllCount || 0,
+            [`${className}_weight`]: shiftDataClasses[className]?.TotalWeight || 0,
+          }),
+          {}
+        ),
+        TotalCount: shiftDataClasses["Class 1"].TotalCount,
+        TotalTollFare: shiftDataClasses["Class 1"].TotalTollFare,
       },
-      {}
+      {},
     ];
   });
 
@@ -172,7 +204,7 @@ const DailyTollgateIncome = (props) => {
         date.setHours(date.getHours() + 6);
         date.setMinutes(date.getMinutes() + 30);
         let datetime = new Date(date);
-    
+
         getTollRecord({
           variables: {
             date: datetime,
@@ -180,9 +212,8 @@ const DailyTollgateIncome = (props) => {
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {
-          let tmp = res?.data?.getDailyTollgateIncomeSummary
+          let tmp = res?.data?.getDailyTollgateIncomeSummary;
           SetTollRecords(tmp);
-
         });
       } finally {
         setLoading(false);
@@ -193,7 +224,7 @@ const DailyTollgateIncome = (props) => {
   const handleExport = () => {
     console.log("export");
   };
- 
+
   const modules = useMemo(() => [ClientSideRowModelModule], []);
   const defaultColDef = useMemo(
     () => ({
@@ -234,10 +265,15 @@ const DailyTollgateIncome = (props) => {
               onChange={(e) => setSubLaneId(parseInt(e.target.value))}
             >
               <option value="">Select SubLane</option>
-              {sublane && sublane.map((r) => <option value={r.Id} key={r.Id}>{r.Name}</option>)}
+              {sublane &&
+                sublane.map((r) => (
+                  <option value={r.Id} key={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
-         
+
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
               Get
@@ -248,10 +284,9 @@ const DailyTollgateIncome = (props) => {
               Export
             </button>
           </div>
-    
         </div>
       </div>
-        <div className="p-2 w-full h-[calc(100vh-170px)]">
+      <div className="p-2 w-full h-[calc(100vh-170px)]">
         <AgGridReact
           className="ag-theme-alpine"
           animateRows="true"
@@ -265,8 +300,8 @@ const DailyTollgateIncome = (props) => {
           onGridReady={onGridReady}
         ></AgGridReact>
       </div>
-    
-      <LoadingIndicator loading={loading} color="black" /> 
+
+      <LoadingIndicator loading={loading} color="black" />
     </div>
   );
 };
