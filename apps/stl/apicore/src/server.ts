@@ -92,6 +92,23 @@ const main = async () => {
 
   await apollo.start();
 
+  // fastify.get("/gatesymmaries", async function handler(request, reply) {
+  //   var gateCodes = ["PYG", "TPK"];
+  //   let tollSummaries: any = {};
+  //   for (let gateCode in gateCodes) {
+  //     let prisma = prismaClients[gateCode];
+  //     if (prisma) {
+  //       console.log("prisma", prisma);
+  //       let tollSummary = (await getTollSummaryByDate(prisma, "2020-10-03 00:00:00.000")) as any;
+  //       if (tollSummary) {
+  //         console.log("toll summary :", tollSummary);
+  //         tollSummaries[gateCode] = tollSummary;
+  //       }
+  //     }
+  //   }
+  //   return tollSummaries;
+  // });
+
   // pub sample
   // fastify.get("/number", async function handler(request, reply) {
   //   const number = Math.floor(Math.random() * 100);
@@ -140,3 +157,9 @@ const main = async () => {
 };
 
 main().catch(console.error);
+function getTollSummaryByDate(
+  prisma: PrismaClient<import(".prisma/client").Prisma.PrismaClientOptions, never, import("@prisma/client/runtime/library").DefaultArgs>,
+  arg1: string
+) {
+  throw new Error("Function not implemented.");
+}
