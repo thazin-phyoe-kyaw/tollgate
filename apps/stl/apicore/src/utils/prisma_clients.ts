@@ -11,7 +11,7 @@ if (gateCodes.length === 0) {
 
 const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
   acc[code] = new PrismaClient({
-    datasourceUrl: `sqlserver://localhost\\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
+    datasourceUrl: `sqlserver://192.168.1.100\\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
   });
   return acc;
 }, {});
