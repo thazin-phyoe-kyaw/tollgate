@@ -51,7 +51,7 @@ const DailyFreePassDirectionsReport = (props) => {
   let [classe, setClass] = useState([]);
   const classes = classe.map(item=>item.Name)
   const shiftNames  = tollrecords?Object.keys(tollrecords):[]
-  const names = shiftNames.pop()
+  const names = shiftNames.shift()
   const shiftData = shiftNames.reduce((acc, shiftName) => {
     const tollRecords = tollrecords[shiftName].toll_record;
     const count = tollrecords[shiftName].count;

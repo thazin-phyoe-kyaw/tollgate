@@ -154,6 +154,10 @@ const HomePage = () => {
                   <label className="pl-5 text-white">Count: 2000</label>
                 </div>
                 <div className="flex flex-row">
+                  <CarIcon></CarIcon>
+                  <label className="pl-5 text-white">Free Pass Count: 500</label>
+                </div>
+                <div className="flex flex-row">
                   <MoneyIcon></MoneyIcon>
                   <label className="pl-5 text-white">Amount: 345,600</label>
                 </div>

@@ -14,6 +14,7 @@ import { get_daily_toll_lane_summary_report } from "../../data/graphql/tolllanes
 
 const DailyTollLaneSummary = (props) => {
   let auth = useAuth();
+  console.log(auth?.gate?.Id)
   const {
     loading: gqlsubLaneLoading,
     data: sublanes,
@@ -29,6 +30,7 @@ const DailyTollLaneSummary = (props) => {
       },
     },
   });
+  console.log(sublanes)
   const [subLaneId, setSubLaneId] = useState();
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
@@ -39,19 +41,23 @@ const DailyTollLaneSummary = (props) => {
   let [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
 const columnDefs = [
-    { headerName: 'Shift', field: 'Shift' },
-    { headerName: 'Lane', field: 'Lane' },
+    { headerName: 'Shift', field: 'Name' },
+    // { headerName: 'Lane', field: 'Lane' },
     { headerName: 'Count', field: 'Count' },
-    { headerName: 'Amount', field: 'Amount' },
+    { headerName: 'Amount', field: 'Fare' },
     { headerName: 'FreePass Count', field: 'FreePassCount' },
-    { headerName: 'Operator Name', field: 'OperatorName' },
+    { headerName: 'Operator Name', field: 'operatorName' },
     
   ];
+  console.log(tollrecords)
+  const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
+  const names = shiftNames.shift()
+  console.log(shiftNames)
   const generateRowData = (tollrecords) => {
     let rowData = [];
     let shiftCounts = {};
-    
-    Object.keys(tollrecords)?.forEach((shiftName) => {
+    shiftNames?.forEach((shiftName) => {
+      console.log(shiftName)
       tollrecords[shiftName].toll_record?.sort((a, b) => {
         return a.Name.localeCompare(b.Name, undefined, { numeric: true });
       }).forEach((record) => {
@@ -75,7 +81,22 @@ const columnDefs = [
   
     return rowData;
   };
-  
+
+  const shiftData = shiftNames.reduce((acc, shiftName) => {
+    console.log(shiftName)
+    const tollRecords = tollrecords[shiftName].toll_record;
+    console.log(tollRecords)
+    tollRecords?.forEach((record) => {
+      const { Name,Count,Fare,FreePassCount,operatorName } = record;
+      acc[shiftName] = {
+      Name,
+      Count,Fare,FreePassCount,operatorName
+      };
+    });
+    
+    return acc;
+  }, []);
+  console.log(shiftData)
   const rowData = generateRowData(tollrecords);
 
   useEffect(() => {
@@ -181,7 +202,7 @@ const columnDefs = [
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={rowData}
+          rowData={shiftData}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>

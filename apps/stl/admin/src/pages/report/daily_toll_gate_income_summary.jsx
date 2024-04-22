@@ -51,10 +51,13 @@ const DailyTollgateIncome = (props) => {
   let [classe, setClass] = useState([]);
   const classes = classe.map((item) => item.Name);
   const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
-  const names = shiftNames.pop();
+
+  const names = shiftNames.shift()
 
   const shiftData = shiftNames.reduce((acc, shiftName) => {
+    console.log(shiftName)
     const tollRecords = tollrecords[shiftName].toll_record;
+    console.log(tollRecords)
     const count = tollrecords[shiftName].total;
     const classData = {};
     for (let i = 1; i <= 23; i++) {
@@ -66,13 +69,13 @@ const DailyTollgateIncome = (props) => {
         TotalWeight: 0,
         DownWeight: 0,
         AllCount: 0,
-        UpTotal: count.UpTotal,
-        DownTotal: count.DownTotal,
-        UpTotalTollFare: count.UpTotalTollFare,
-        DownTotalTollFare: count.DownTotalTollFare,
+        UpTotal: count?.UpTotal,
+        DownTotal: count?.DownTotal,
+        UpTotalTollFare: count?.UpTotalTollFare,
+        DownTotalTollFare: count?.DownTotalTollFare,
       };
     }
-    tollRecords.forEach((record) => {
+    tollRecords?.forEach((record) => {
       const { Name, UpCount, DownCount, UpWeight, DownWeight, AllCount, TotalWeight } = record;
       classData[Name] = {
         UpCount,

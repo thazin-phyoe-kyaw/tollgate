@@ -54,7 +54,6 @@ const main = async () => {
     pubSub,
     // authChecker,
   });
-
   const serverCleanup = useServer({ schema }, wsServer);
 
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
@@ -77,6 +76,7 @@ const main = async () => {
     if (!prisma) {
       prisma = new PrismaClient();
     }
+  
     return {
       req,
       res,

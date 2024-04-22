@@ -32,6 +32,7 @@ import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import _ from "lodash";
 import MainMenuItem from "./menu/main_menu_item";
+import useGateStore from "../../store/gate_store";
 
 const menuData = [
   {
@@ -338,7 +339,7 @@ const MainMenu = () => {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-
+const gates = useGateStore()
   const labelRef = useRef();
 
   const getActiveMenu = (menu) => {

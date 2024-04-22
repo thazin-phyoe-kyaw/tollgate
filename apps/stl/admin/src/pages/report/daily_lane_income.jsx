@@ -102,13 +102,15 @@ const DailyLaneIncome = (props) => {
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
+  
   const placeNamesFormatter = (params) => {
     if (params && params.value && params.value.length > 0) {
-      return params.value.map((p) => p.name).join(", ");
+      return [...params.value].map((p) => p.name).join(", ");
     }
-    return "-";
+    return [];
   };
-
+  
+  
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -154,7 +156,7 @@ const DailyLaneIncome = (props) => {
       }
     }
   };
-
+console.log(tollrecords)
   const handleNumberPlate = (e) => {
     console.log(e.target.value);
     setNumberPlate(e.target.value);
@@ -163,9 +165,12 @@ const DailyLaneIncome = (props) => {
   const handleExport = () => {
     console.log("export");
   };
-  const data = tollrecords.sort((a, b) => {
-    return a.Name.localeCompare(b.Name);
+ 
+  const sortedTollRecords = tollrecords?.slice().sort((a, b) => {
+    return a?.Name?.localeCompare(b?.Name);
   });
+  
+
   const columnDefs = useMemo(
     () => [
       { headerName: "လမ်း", field: "Name" },
@@ -187,7 +192,7 @@ const DailyLaneIncome = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Daily Shift Summary Report</span>
+        <span className="text-3xl font-semibold capitalize ">Daily Tollane Income Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -241,7 +246,7 @@ const DailyLaneIncome = (props) => {
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={data}
+          rowData={sortedTollRecords}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>

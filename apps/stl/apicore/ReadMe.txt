@@ -24,4 +24,3 @@ gcloud config set project iv-cloud
 db root
 clmep1jl3000008mt8h66b6vx
 
-
