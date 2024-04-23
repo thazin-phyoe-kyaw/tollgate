@@ -32,6 +32,7 @@ import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import _ from "lodash";
 import MainMenuItem from "./menu/main_menu_item";
+import useGateStore from "../../store/gate_store";
 
 const menuData = [
   {
@@ -42,47 +43,47 @@ const menuData = [
     roles: ["ADMIN", "MANAGER"],
     active: true,
   },
-  {
-    id: "tollfare",
-    name: "Toll Fare",
-    link: paths.tollfare,
-    icon: MoneyIconBlack,
-    roles: ["ADMIN", "MANAGER"],
-    active: true,
-  },
-  {
-    id: "users",
-    name: "Operators",
-    icon: UsersIcon,
-    roles: ["ADMIN", "MANAGER"],
-    link: paths.user,
-    active: false,
-    open: false,
-    children: [
-      {
-        id: "users.list",
-        name: "List",
-        link: paths.user_list,
-        roles: ["ADMIN", "MANAGER"],
-        active: true,
-      },
-      {
-        id: "users.create",
-        name: "Create",
-        link: paths.user_create,
-        roles: ["ADMIN", "MANAGER"],
-        active: true,
-      },
-    ],
-  },
-  {
-    id: "extracharge",
-    name: "ExtraCharge",
-    link: paths.extracharge,
-    icon: MoneyIconBlack,
-    roles: ["ADMIN", "MANAGER"],
-    active: true,
-  },
+  // {
+  //   id: "tollfare",
+  //   name: "Toll Fare",
+  //   link: paths.tollfare,
+  //   icon: MoneyIconBlack,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   active: true,
+  // },
+  // {
+  //   id: "users",
+  //   name: "Operators",
+  //   icon: UsersIcon,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   link: paths.user,
+  //   active: false,
+  //   open: false,
+  //   children: [
+  //     {
+  //       id: "users.list",
+  //       name: "List",
+  //       link: paths.user_list,
+  //       roles: ["ADMIN", "MANAGER"],
+  //       active: true,
+  //     },
+  //     {
+  //       id: "users.create",
+  //       name: "Create",
+  //       link: paths.user_create,
+  //       roles: ["ADMIN", "MANAGER"],
+  //       active: true,
+  //     },
+  //   ],
+  // },
+  // {
+  //   id: "extracharge",
+  //   name: "ExtraCharge",
+  //   link: paths.extracharge,
+  //   icon: MoneyIconBlack,
+  //   roles: ["ADMIN", "MANAGER"],
+  //   active: true,
+  // },
   // {
   //   id: "extracharge",
   //   name: "ExtraCharge",
@@ -158,14 +159,14 @@ const menuData = [
           },
           {
             id: "tolllane.freepass",
-            name: "Daily Free Pass Summary",
+            name: "Daily Free Pass Report (By Type)",
             link: paths.daily_free_pass,
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
           {
             id: "tolllane.freepassdirections",
-            name: "Daily Free Pass Directions Summary",
+            name: "Daily Toll Report (Free)",
             link: paths.daily_free_pass_directions,
             roles: ["ADMIN", "MANAGER"],
             active: true,
@@ -338,7 +339,7 @@ const MainMenu = () => {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-
+const gates = useGateStore()
   const labelRef = useRef();
 
   const getActiveMenu = (menu) => {
@@ -375,7 +376,6 @@ const MainMenu = () => {
       }
     }
   };
- 
 
   const expandCollapseMenu = (menu, id) => {
     for (let index = 0; index < menu.length; index++) {

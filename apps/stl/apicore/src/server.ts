@@ -22,6 +22,8 @@ import AuthResolver from "./resolvers/auth_resolver";
 import ReportResolver from "./resolvers/report_resolver";
 //import MySubscriptionResolver from "./resolvers/my_subscription_resolver";
 import { disposableAppClosePlugin } from "./apollo/disposable_app_close_plugin";
+import { connected } from "process";
+import prismaClients from "./utils/prisma_clients";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
 
@@ -52,37 +54,29 @@ const main = async () => {
     pubSub,
     // authChecker,
   });
-
   const serverCleanup = useServer({ schema }, wsServer);
-
-  let gateCode: string[] = [];
-  if (process.env.GATE_CODES) {
-    gateCode = process.env.GATE_CODES?.split(",");
-  }
-
-  if (gateCode.length === 0) {
-    gateCode = ["YT", "PYG", "TBK"]; //, "TTT", "KK", "KP"];
-  }
-
-  console.log("Ceate Prisma Clients - start");
-  const prismaClients: { [key: string]: PrismaClient } = gateCode.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
-    acc[code] = new PrismaClient({
-      datasourceUrl: `sqlserver://localhost;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
-    });
-    return acc;
-  }, {});
-  console.log("Ceate Prisma Clients - done");
-
-  //console.log("prismaClients", prismaClients);
-  //let prisma = new PrismaClient();
 
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
     let gateCode = req.headers["gatecode"] as string;
-    //console.log("gateCode", gateCode);
-    let prisma = prismaClients[gateCode];
+    console.log("gateCode", gateCode);
+
+    let prisma;
+    try {
+      prisma = prismaClients[gateCode];
+
+      if (!prisma) {
+        console.log("Prisma not found for gatecode :", gateCode);
+      }
+    } catch (error) {
+      console.log(error, "ERRR");
+    } finally {
+      //console.log("prisma by gatecode createion done");
+    }
+
     if (!prisma) {
       prisma = new PrismaClient();
     }
+  
     return {
       req,
       res,
@@ -97,6 +91,23 @@ const main = async () => {
   });
 
   await apollo.start();
+
+  // fastify.get("/gatesymmaries", async function handler(request, reply) {
+  //   var gateCodes = ["PYG", "TPK"];
+  //   let tollSummaries: any = {};
+  //   for (let gateCode in gateCodes) {
+  //     let prisma = prismaClients[gateCode];
+  //     if (prisma) {
+  //       console.log("prisma", prisma);
+  //       let tollSummary = (await getTollSummaryByDate(prisma, "2020-10-03 00:00:00.000")) as any;
+  //       if (tollSummary) {
+  //         console.log("toll summary :", tollSummary);
+  //         tollSummaries[gateCode] = tollSummary;
+  //       }
+  //     }
+  //   }
+  //   return tollSummaries;
+  // });
 
   // pub sample
   // fastify.get("/number", async function handler(request, reply) {
@@ -146,3 +157,9 @@ const main = async () => {
 };
 
 main().catch(console.error);
+function getTollSummaryByDate(
+  prisma: PrismaClient<import(".prisma/client").Prisma.PrismaClientOptions, never, import("@prisma/client/runtime/library").DefaultArgs>,
+  arg1: string
+) {
+  throw new Error("Function not implemented.");
+}

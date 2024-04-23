@@ -619,6 +619,7 @@ class ReportResolver {
     @Args() { date, lane_Id, shift_Id, sublane_Id, gate_Id }: dalilyFreePassSummaryReportArgs
   ): Promise<ShiftSummaryResponse | any> {
     try {
+      console.log(shift_Id)
       let shift = getShiftTime(date, shift_Id ?? 1);
       let freePass = await prisma.freePassTypes.findMany();
       const tolls = await prisma.tolls.findMany({
@@ -730,15 +731,14 @@ class ReportResolver {
     @Args() { date, gate_Id, shift_Id }: dalilyLaneIncomeReportArgs
   ): Promise<LaneIncomeResponse | any> {
     try {
-      let shift1 = getShiftTime(date, 1);
-      let shift2 = getShiftTime(date, 2);
-      let shift3 = getShiftTime(date, 3);
-   if(shift_Id===1||shift_Id===4){
+      console.log(shift_Id)
+      let shift = getShiftTime(date, shift_Id ?? 1);
+
     const tolls = await prisma.tolls.findMany({
       where: {
         AND: [
-          { Time: { gte: shift1[0], lte: shift1[1] } },
-          { TollgateId: { equals: 2 } },
+          { Time: { gte: shift[0], lte: shift[1] } },
+          { TollgateId: { equals: gate_Id} },
         ],
       },
     });
@@ -764,80 +764,10 @@ class ReportResolver {
       return acc;
     }, []);
 
-  
 
     return { toll_record: mappedTolls||[] };
-   }
-    if(shift_Id===2 || shift_Id===4){
-      const tolls = await prisma.tolls.findMany({
-        where: {
-          AND: [
-            { Time: { gte: shift2[0], lte: shift2[1] } },
-            { TollgateId: { equals: 2 } },
-          ],
-        },
-      });
-  
-      const lanes = await prisma.tollLanes.findMany();
-  
-      const mappedTolls = tolls.reduce((acc: { TollLaneId: number, Name: string | null, OperatorName: string | null, Fare: any }[], toll) => {
-        const lane = lanes.find(l => l.Id === toll.TollLaneId);
-        if (!lane) return acc;
-        const existingToll = acc.find(
-          t => t.TollLaneId === toll.TollLaneId && t.Name === lane.Name
-        );
-        if (existingToll) {
-          existingToll.Fare += +toll.TollFare;
-        } else {
-          acc.push({
-            TollLaneId: toll.TollLaneId,
-            Name: lane.Name,
-            OperatorName: toll.LaneOperatorName,
-            Fare: +toll.TollFare
-          });
-        }
-        return acc;
-      }, []);
-  
-    
-  
-      return { toll_record: mappedTolls||[] };
-    }
-    if(shift_Id===3 || shift_Id===4){
-      const tolls = await prisma.tolls.findMany({
-        where: {
-          AND: [
-            { Time: { gte: shift3[0], lte: shift3[1] } },
-            { TollgateId: { equals: 2 } },
-          ],
-        },
-      });
-  
-      const lanes = await prisma.tollLanes.findMany();
-  
-      const mappedTolls = tolls.reduce((acc: { TollLaneId: number, Name: string | null, OperatorName: string | null, Fare: any }[], toll) => {
-        const lane = lanes.find(l => l.Id === toll.TollLaneId);
-        if (!lane) return acc;
-        const existingToll = acc.find(
-          t => t.TollLaneId === toll.TollLaneId && t.Name === lane.Name
-        );
-        if (existingToll) {
-          existingToll.Fare += +toll.TollFare;
-        } else {
-          acc.push({
-            TollLaneId: toll.TollLaneId,
-            Name: lane.Name,
-            OperatorName: toll.LaneOperatorName,
-            Fare: +toll.TollFare
-          });
-        }
-        return acc;
-      }, []);
-  
-    
-  
-      return { toll_record: mappedTolls||[] };
-    }
+   
+   
     } catch {
       return [];
     }

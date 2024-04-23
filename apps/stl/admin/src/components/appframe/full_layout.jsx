@@ -10,11 +10,14 @@ import DarkModeToggle from "./dark_mode_toggle";
 import MonochromeModeToggle from "./monochrome_mode_toggle";
 import AppTitle from "./app_title";
 import withUser from "../../hocs/with_user";
+import useGateStore from "../../store/gate_store";
+import useUserStore from "../../store/user_store";
 
 const FullLayout = (props) => {
   console.log("full layout props", props);
   const auth = useAuth();
   const [selectedgate, setSelectedGate] = useState();
+const gates = useUserStore().user.gates;
 
   useEffect(() => {
     console.log("FullLayout");
@@ -49,7 +52,7 @@ const FullLayout = (props) => {
                 <MainMenuButton />
               </div>
               <div className="grow text-xs md:text-2xl font-semibold">
-                <AppTitle  />Admin {getSelectedGateCaption()}
+                <AppTitle  /> {getSelectedGateCaption()}
               </div>
               <div></div>
               <div></div>
@@ -94,7 +97,7 @@ const FullLayout = (props) => {
         <div className="modal-box">
           <h3 className="font-bold text-lg">Please select a Gate!</h3>
           <div className="w-full flex flex-wrap">
-            {auth?.user?.gates?.map((p) => (
+            {gates?.map((p) => (
               <label className="label cursor-pointer pr-1" key={p.Id}>
                 <span className="label-text pr-1">{p.Name}</span>
                 <input type="radio" name="selectedPlace" value={p.Id} onChange={handleGateChange} className="radio radio-primary" />

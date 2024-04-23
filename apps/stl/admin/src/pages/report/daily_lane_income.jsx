@@ -102,13 +102,15 @@ const DailyLaneIncome = (props) => {
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
+  
   const placeNamesFormatter = (params) => {
     if (params && params.value && params.value.length > 0) {
-      return params.value.map((p) => p.name).join(", ");
+      return [...params.value].map((p) => p.name).join(", ");
     }
-    return "-";
+    return [];
   };
-
+  
+  
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -138,7 +140,7 @@ const DailyLaneIncome = (props) => {
         }).then((resp) => {
           console.log(resp);
           let tmp = resp.data.getDailyLaneIncomeSummary.toll_record;
-          console.log(tmp)
+          console.log(tmp);
           SetTollRecords(tmp);
 
           let total = tmp.reduce((a, c) => a + parseInt(c.TotalFare), 0);
@@ -154,7 +156,7 @@ const DailyLaneIncome = (props) => {
       }
     }
   };
-
+console.log(tollrecords)
   const handleNumberPlate = (e) => {
     console.log(e.target.value);
     setNumberPlate(e.target.value);
@@ -163,10 +165,14 @@ const DailyLaneIncome = (props) => {
   const handleExport = () => {
     console.log("export");
   };
-const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
+ 
+  const sortedTollRecords = tollrecords?.slice().sort((a, b) => {
+    return a?.Name?.localeCompare(b?.Name);
+  });
+  
+
   const columnDefs = useMemo(
     () => [
-      
       { headerName: "လမ်း", field: "Name" },
       { headerName: "ကောက်ခံငွေ ", field: "Fare", width: 100 },
       { headerName: "အပ်နှံငွေ", field: "" },
@@ -174,7 +180,6 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
       { headerName: "ပို/လို", field: "", width: 150 },
       { headerName: "တာဝန်ကျ ဝန်ထမ်း", field: "OperatorName", width: 200 },
       { headerName: "လက်မှတ်", field: "", width: 150 },
-     
     ],
     []
   );
@@ -187,7 +192,7 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Daily Shift Summary Report</span>
+        <span className="text-3xl font-semibold capitalize ">Daily Tollane Income Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -212,7 +217,12 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
               onChange={(e) => setShiftId(parseInt(e.target.value))}
             >
               <option value="4">All Shift</option>
-              {options && options.map((r) => <option value={r.value}>{r.label}</option>)}
+              {options &&
+                options.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -225,7 +235,6 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
               Export
             </button>
           </div>
-       
         </div>
       </div>
       <div className="p-2 w-full h-[calc(100vh-170px)]">
@@ -237,7 +246,7 @@ const data = tollrecords.sort((a,b)=>{return a.Name.localeCompare(b.Name)})
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={data}
+          rowData={sortedTollRecords}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>

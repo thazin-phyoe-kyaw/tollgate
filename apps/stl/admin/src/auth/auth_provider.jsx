@@ -24,6 +24,7 @@ const AuthProvider = ({ user: usr, gate: gt, children }) => {
   const signIn = async (signInUser) => {
     console.log("In SignIn");
     const loginUser = await auth.logIn(signInUser);
+  
     if (loginUser) {
       setUser(loginUser);
       setStoreUser(loginUser);

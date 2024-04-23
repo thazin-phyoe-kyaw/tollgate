@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
-import { AgGridReact } from "ag-grid-react";
-import "ag-grid-community/styles/ag-grid.css";
-import "ag-grid-community/styles/ag-theme-alpine.css";
+import { AgGridReact } from "@ag-grid-community/react";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import LoadingIndicator from "../../components/loading_indicator";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -51,7 +51,7 @@ const DailyFreePassDirectionsReport = (props) => {
   let [classe, setClass] = useState([]);
   const classes = classe.map(item=>item.Name)
   const shiftNames  = tollrecords?Object.keys(tollrecords):[]
-  const names = shiftNames.pop()
+  const names = shiftNames.shift()
   const shiftData = shiftNames.reduce((acc, shiftName) => {
     const tollRecords = tollrecords[shiftName].toll_record;
     const count = tollrecords[shiftName].count;
@@ -60,7 +60,7 @@ const DailyFreePassDirectionsReport = (props) => {
       const className = `Class ${i}`;
       classData[className] = { UpCount: 0, DownCount: 0, UpWeight: 0,TotalWeight:0, DownWeight: 0, AllCount: 0, UpTotal: count.UpTotal, DownTotal: count.DownTotal };
     }
-    console.log(classData)
+
     tollRecords.forEach(record => {
       const { Name, UpCount, DownCount, UpWeight, DownWeight, AllCount,TotalWeight } = record;
       classData[Name] = { UpCount, DownCount,TotalWeight, UpWeight, DownWeight, AllCount, UpTotal: count.UpTotal, DownTotal: count.DownTotal, TotalCount: count.TotalCount };
@@ -68,122 +68,44 @@ const DailyFreePassDirectionsReport = (props) => {
     acc[shiftName] = classData;
     return acc;
   }, {});
-console.log(shiftData,"SHIFT DATA")
-  const shifts = Object.keys(shiftData);
-  const columnDefs = [
-    { headerName: '', field: 'shift', rowGroup: true },
-    { headerName: '', field: 'rowName', rowGroup: true },
-    ...classes.flatMap(className => ([
-      {
-        headerName: className,
-        cellClass: "grid-cell-centered",
-        children: [
-          { headerName: 'စီးရေ', field: `${className}_count` ,headerClass:"text-center"},
-          { headerName: 'တန်', field: `${className}_weight` },
-        ]
-      }
-    ])),
-    {
-      headerName: 'Total',
-      field: 'Total',
-      valueGetter: params => {
-        if (params.data.rowName === 'Up') {
-          return params.data.UpTotal;
-        } else if (params.data.rowName === 'Down') {
-          return params.data.DownTotal;
-        } else {
-          return params.data.TotalCount;
-        }
-      },
-      width: 100
-    }
-  ];
-  
-  // const columnDefs = [
-  //   { headerName: '', field: 'shift', rowGroup: true },
-  //   { headerName: '', field: 'rowName', rowGroup: true },
-  //   ...classes.map(className => ({ headerName: className, field: className })),
-  //   {
-  //     headerName: 'Total',
-  //     field: 'Total',
-  //     valueGetter: params => {
-  //       console.log(params)
-  //       if (params.data.rowName === 'Up') {
-  //         return params.data.UpTotal;
-  //       } else if (params.data.rowName === 'Down') {
-  //         return params.data.DownTotal;
-  //       } else {
-  //         return params.data.TotalCount
-  //       }
-  //     },
-  //     width: 100
-  //   }
-  // ];
-  // const columnDefs = [
-  //   { headerName: '', field: 'shift', rowGroup: true },
-  //   { headerName: '', field: 'rowName', rowGroup: true },
-  //   ...classes.flatMap(className => ([
-  //     { headerName: `${className} Count`, field: `${className}_count` },
-  //     { headerName: `${className} Weight`, field: `${className}_weight` },
-  //   ])),
-  //   {
-  //     headerName: 'Total',
-  //     field: 'Total',
-  //     valueGetter: params => {
-  //       console.log(params)
-  //       if (params.data.rowName === 'Up') {
-  //         return params.data.UpTotal;
-  //       } else if (params.data.rowName === 'Down') {
-  //         return params.data.DownTotal;
-  //       } else {
-  //         return params.data.TotalCount
-  //       }
-  //     },
-  //     width: 100
-  //   }
-  // ];
-  
+
+  const dd = new Date(sdate)
+  const formattedDate = dd.toLocaleDateString('en-GB')
  
-console.log(shiftData,'jkdfh')
-  // const rowData = shifts.flatMap(shift => {
-  //   const shiftDataClasses = shiftData[shift] || {};
-  //   return [
-  //     {
-  //       shift,
-  //       rowName: 'Up',
-  //       ...classes.reduce((acc, className) => ({
-  //         ...acc,
-  //         [`${className}_count`]: shiftDataClasses[className]?.UpCount || 0,
-  //         [`${className}_weight`]: shiftDataClasses[className]?.UpWeight || 0
-  //       }), {}),
-  //       UpTotal: shiftDataClasses['Class 1'].UpTotal
-  //     },
-  //     {
-  //       shift,
-  //       rowName: 'Down',
-  //       ...classes.reduce((acc, className) => ({
-  //         ...acc,
-  //         [`${className}_count`]: shiftDataClasses[className]?.DownCount || 0,
-  //         [`${className}_weight`]: shiftDataClasses[className]?.DownWeight || 0
-  //       }), {}),
-  //       DownTotal: shiftDataClasses['Class 1'].DownTotal
-  //     },
-  //     {
-  //       shift,
-  //       rowName: 'Total',
-  //       ...classes.reduce((acc, className) => ({
-  //         ...acc,
-  //         [`${className}_count`]: shiftDataClasses[className]?.AllCount || 0,
-  //         [`${className}_weight`]: shiftDataClasses[className]?.AllWeight || 0
-  //       }), {}),
-  //       TotalCount: shiftDataClasses['Class 1'].TotalCount
-  //     },
-  //     {}
-  //   ];
-  // });
+  const shifts = Object.keys(shiftData);
+
+const columnDefs = [
+  { headerName: '', field: 'shift', rowGroup: true },
+  { headerName: '', field: 'rowName', rowGroup: true },
+  ...classes.flatMap(className => ([
+    {
+      headerName: className,
+      cellClass: "grid-cell-centered",
+      children: [
+        { headerName: 'စီးရေ', field: `${className}_count` ,headerClass:"text-center"},
+        { headerName: 'တန်', field: `${className}_weight` },
+      ]
+    },
+  
+  ])),
+  {
+    headerName: 'ယာဉ်စီးရေ စုစုပေါင်း',
+  
+    field: 'Total',
+    valueGetter: params => {
+      if (params.data.rowName === 'အတက်') {
+        return params.data.UpTotal;
+      } else if (params.data.rowName === 'အဆင်း') {
+        return params.data.DownTotal;
+      } else {
+        return params.data.TotalCount;
+      }
+    },
+    width: 150
+  }
+]; 
   const rowData = shifts.flatMap(shift => {
     const shiftDataClasses = shiftData[shift] || {};
-    console.log(shiftDataClasses)
     return [
       {
         shift,
@@ -219,10 +141,6 @@ console.log(shiftData,'jkdfh')
       {}
     ];
   });
-  
-  
-  console.log(rowData)
-  
   useEffect(() => {
     setLoading(gqlsubLaneLoading);
     if (!gqlsubLaneLoading && sublanes) {
@@ -252,8 +170,6 @@ console.log(shiftData,'jkdfh')
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {
-          console.log(res)
-         
           let tmp = res?.data?.getFreePassDirectionSummary
           SetTollRecords(tmp);
 
@@ -284,7 +200,7 @@ console.log(shiftData,'jkdfh')
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">အခမဲ့ ယာဉ်စာရင်း</span>
+        <span className="text-3xl font-semibold capitalize pb-3">{auth?.gate && sdate?  `${auth?.gate?.Name} ၏ ${formattedDate} ရက်နေ့အတွက် အခမဲ့ ယာဉ်စာရင်း`:""}</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
