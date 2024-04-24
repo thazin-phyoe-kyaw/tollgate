@@ -42,14 +42,14 @@ const DailyTollLaneSummary = (props) => {
   const [sdate, setsDate] = useState();
 const columnDefs = [
     { headerName: 'Shift', field: 'Name' },
-    // { headerName: 'Lane', field: 'Lane' },
+    { headerName: 'Lane', field: 'Lane' },
     { headerName: 'Count', field: 'Count' },
     { headerName: 'Amount', field: 'Fare' },
     { headerName: 'FreePass Count', field: 'FreePassCount' },
     { headerName: 'Operator Name', field: 'operatorName' },
     
   ];
-  console.log(tollrecords)
+  console.log(tollrecords,"TOLLERE")
   const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
   const names = shiftNames.shift()
   console.log(shiftNames)
@@ -58,9 +58,10 @@ const columnDefs = [
     let shiftCounts = {};
     shiftNames?.forEach((shiftName) => {
       console.log(shiftName)
-      tollrecords[shiftName].toll_record?.sort((a, b) => {
+      const sortedTollRecord = [...tollrecords[shiftName].toll_record].sort((a, b) => {
         return a.Name.localeCompare(b.Name, undefined, { numeric: true });
-      }).forEach((record) => {
+      });
+      sortedTollRecord.forEach((record) => {
         if (!shiftCounts[shiftName]) {
           shiftCounts[shiftName] = 1;
         }
@@ -81,23 +82,12 @@ const columnDefs = [
   
     return rowData;
   };
+  
+  
+  
 
-  const shiftData = shiftNames.reduce((acc, shiftName) => {
-    console.log(shiftName)
-    const tollRecords = tollrecords[shiftName].toll_record;
-    console.log(tollRecords)
-    tollRecords?.forEach((record) => {
-      const { Name,Count,Fare,FreePassCount,operatorName } = record;
-      acc[shiftName] = {
-      Name,
-      Count,Fare,FreePassCount,operatorName
-      };
-    });
-    
-    return acc;
-  }, []);
-  console.log(shiftData)
   const rowData = generateRowData(tollrecords);
+  console.log(rowData,"ROWDATA")
 
   useEffect(() => {
     setLoading(gqlsubLaneLoading);
@@ -123,6 +113,7 @@ const columnDefs = [
           },
         }).then((res) => {
           let tmp = res?.data?.getDailyTollgateWithLaneSummary
+          console.log(tmp)
           SetTollRecords(tmp);
 
         });
@@ -202,7 +193,7 @@ const columnDefs = [
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={shiftData}
+          rowData={rowData}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
