@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj": {}
+    "C:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj": {}
   },
   "projects": {
-    "D:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj": {
+    "C:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj",
+        "projectUniqueName": "C:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj",
         "projectName": "SQLConnectionTest",
-        "projectPath": "D:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj",
-        "packagesPath": "C:\\Users\\Asus\\.nuget\\packages\\",
-        "outputPath": "D:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\obj\\",
+        "projectPath": "C:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\SQLConnectionTest.csproj",
+        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
+        "outputPath": "C:\\working\\tgms\\apps\\stl\\microservices\\SQLConnectionTest\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Asus\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
