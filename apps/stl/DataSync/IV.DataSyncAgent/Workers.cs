@@ -1,4 +1,5 @@
 ﻿using Dotmim.Sync;
+using Dotmim.Sync.Enumerations;
 using Dotmim.Sync.MariaDB;
 using Dotmim.Sync.MySql;
 using Dotmim.Sync.Sqlite;
@@ -7,6 +8,7 @@ using Dotmim.Sync.Web.Client;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using System.Net.NetworkInformation;
 
 namespace IV.DataSyncAgent {
     internal class Worker: BackgroundService {
@@ -57,42 +59,40 @@ namespace IV.DataSyncAgent {
 
             var tables = _settings.Tables.Split(",");
             if (tables.Length > 0 && tables.All(t => t.Length > 0)) {
-                
+
                 _syncAgent = new SyncAgent(localOrchestrator, remoteOrchestrator);
                 _syncTimer = new System.Timers.Timer(_settings.SyncInterval * 1000);
                 _syncTimer.Elapsed += async (s, e) => {
                     if (0 == Interlocked.Exchange(ref _syncing, 1)) {
                         try {
-                            _logger.Log(LogLevel.Information, "Sync starts");
-                            var setup = new SyncSetup(tables);
-                            //setup.Filters.Add("Tolls", "TollDate");
+                            if (PingHost(_settings.ServerAddress)){
 
-                            //var filter = new SetupFilter("Tolls");
-                            //filter.AddParameter("TollDate", "Tolls");
-                            ////filter.AddParameter("TollDate", System.Data.DbType.DateTime);
-                            ////filter.AddWhere("TollDate", "Tolls", "TollDate");
-                            //filter.AddCustomWhere("{{{TollDate}}} >= @TollDate");
-                            //setup.Filters.Add(filter);
+                                //ping 
+                                DateTime currentDateTime = DateTime.Now;
 
-                            var filter = new SetupFilter("Tolls");
-                            filter.AddParameter("TollDate", System.Data.DbType.DateTime);
-                            filter.AddCustomWhere("[TollDate] = @TollDate");
-                            //setup.Filters.Add(filter);
+                                DateTime now = currentDateTime.Date;
+                                DateTime todayAtMidnightExplicit = new DateTime(now.Year, now.Month, now.Day, 0, 0, 0);
 
-                            //var parameters = new SyncParameters(("TollDate", _currentDate));
+                                _logger.Log(LogLevel.Information, "Sync starts");
 
-                            var result = await _syncAgent.SynchronizeAsync(setup);
+                                // Create a SyncSetup object with the tables you want to synchronize
+                                var setup = new SyncSetup(tables);
+                                //  setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
+                                setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
+                                //setup.Filters.Add("Tolls", "TollDate");
 
-                            //var agent = new SyncAgent(clientProvider, serverProvider, setup, options);
-                            //agent.Parameters["StartDate"] = DateTime.Now;
+                                //var parameters = new SyncParameters();
+                                //parameters.Add("TollDate", todayAtMidnightExplicit);
 
-                            if (result != null) {
-                                _logger.Log(LogLevel.Information, result.ToString());
+                                var result = await _syncAgent.SynchronizeAsync(setup);
+                                if (result != null) {
+                                    _logger.Log(LogLevel.Information, result.ToString());
+                                }
+                                _logger.Log(LogLevel.Information, "Sync ends");
                             }
-                            _logger.Log(LogLevel.Information, "Sync ends");
 
                         }
-                        catch(Exception ex) {
+                        catch (Exception ex) {
                             _logger.Log(LogLevel.Error, ex.ToString());
                         }
                         finally {
@@ -159,6 +159,7 @@ namespace IV.DataSyncAgent {
         }
 
         private CoreProvider CreateProvider(string db, string connectionString) {
+
             CoreProvider provider = db switch {
                 "MySql" => new MySqlSyncProvider(connectionString),
                 "MariaDB" => new MariaDBSyncProvider(connectionString),
@@ -168,6 +169,28 @@ namespace IV.DataSyncAgent {
                 _ => throw new Exception("Invalid DB"),
             };
             return provider;
+        }
+
+        private bool PingHost(string nameOrAddress) {
+            bool pingable = false;
+            Ping pinger = null;
+
+            try {
+                pinger = new Ping();
+                PingReply reply = pinger.Send(nameOrAddress);
+                _logger.Log(LogLevel.Information, reply.Status.ToString());
+                pingable = reply.Status == IPStatus.Success;
+            }
+            catch (PingException) {
+                // Discard PingExceptions and return false;
+            }
+            finally {
+                if (pinger != null) {
+                    pinger.Dispose();
+                }
+            }
+            _logger.Log(LogLevel.Information, pingable.ToString());
+            return pingable;
         }
     }
 }

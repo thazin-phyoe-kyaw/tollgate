@@ -15,6 +15,7 @@ namespace IV.DataSyncAgent {
         
         public string Tables { get; set; }
         public int SyncInterval { get; set; }
+        public string ServerAddress { get; set; }
     }
 
 

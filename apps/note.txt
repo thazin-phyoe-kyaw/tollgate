@@ -5,3 +5,8 @@ gcloud auth application-default login
 
 
 https://cloud.google.com/sql/docs/mysql/connect-instance-auth-proxy
+
+to change the project in GCP using CLI commands
+gcloud config set project iv-cloud
+
+cloud-sql-proxy.x64.exe iv-cloud:us-central1:iv-mssql
