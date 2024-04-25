@@ -170,7 +170,7 @@ console.log(tollrecords)
     return a?.Name?.localeCompare(b?.Name);
   });
   
-
+console.log(sortedTollRecords)
   const columnDefs = useMemo(
     () => [
       { headerName: "လမ်း", field: "Name" },

@@ -13,6 +13,7 @@ import rateLimit from "@fastify/rate-limit";
 import fCookie from "@fastify/cookie";
 import FastifyJWT from "@fastify/jwt";
 import { resolvers } from "@generated/type-graphql";
+
 import { buildSchema } from "type-graphql";
 import { PrismaClient } from "@prisma/client";
 import { Context } from "./interfaces";
@@ -26,7 +27,7 @@ import { connected } from "process";
 import prismaClients from "./utils/prisma_clients";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
-
+import {format} from 'date-fns'
 const gqlPort = 4000;
 const gqlPath = "/apicore";
 const pubSub = new PubSub();
@@ -55,7 +56,16 @@ const main = async () => {
     // authChecker,
   });
   const serverCleanup = useServer({ schema }, wsServer);
-
+  async function getTollSummaryByDate(prisma: PrismaClient, date: string) {
+    try {
+      const result = await prisma.$queryRaw`EXEC GetTollSummary ${date}`;
+      return result;
+    } catch (error) {
+      console.log("error", error);
+      return null;
+    }
+  }
+  
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
     let gateCode = req.headers["gatecode"] as string;
     console.log("gateCode", gateCode);
@@ -92,22 +102,28 @@ const main = async () => {
 
   await apollo.start();
 
-  // fastify.get("/gatesymmaries", async function handler(request, reply) {
-  //   var gateCodes = ["PYG", "TPK"];
-  //   let tollSummaries: any = {};
-  //   for (let gateCode in gateCodes) {
-  //     let prisma = prismaClients[gateCode];
-  //     if (prisma) {
-  //       console.log("prisma", prisma);
-  //       let tollSummary = (await getTollSummaryByDate(prisma, "2020-10-03 00:00:00.000")) as any;
-  //       if (tollSummary) {
-  //         console.log("toll summary :", tollSummary);
-  //         tollSummaries[gateCode] = tollSummary;
-  //       }
-  //     }
-  //   }
-  //   return tollSummaries;
-  // });
+  fastify.get("/gatesymmaries", async function handler(request, reply) {
+    const currentDate = new Date()
+    const formattedDate = format(currentDate, 'yyyy-MM-dd');
+    const sd ='2020-10-03'
+   
+    var gateCodes = ["TPK","PYG", "YT", "TTT", "KP", "KK"];
+    let tollSummaries: any = {};
+    for (let i = 0; i < gateCodes.length; i++) {
+      let prisma = prismaClients[gateCodes[i]];
+      if (prisma) {
+        let tollSummary = await getTollSummaryByDate(prisma, `${sd} 00:00:00.000`);
+        if (tollSummary) {
+          console.log("toll summary :", tollSummary);
+          tollSummaries[gateCodes[i]] = tollSummary;
+        }
+      }
+    }
+    console.log(tollSummaries);
+    return tollSummaries;
+  });
+  
+
 
   // pub sample
   // fastify.get("/number", async function handler(request, reply) {
@@ -157,9 +173,3 @@ const main = async () => {
 };
 
 main().catch(console.error);
-function getTollSummaryByDate(
-  prisma: PrismaClient<import(".prisma/client").Prisma.PrismaClientOptions, never, import("@prisma/client/runtime/library").DefaultArgs>,
-  arg1: string
-) {
-  throw new Error("Function not implemented.");
-}

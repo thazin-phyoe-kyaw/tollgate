@@ -1,173 +1,128 @@
 import React, { useEffect, useState } from "react";
-import logo1 from "../../assets/images/logo_home.png";
-import constants from "../../constants/constants";
-import { Line, Bar } from "react-chartjs-2";
 import "chart.js/auto";
+import { produce } from "immer";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
-import { CarIcon, DollarWhiteIcon, GameWhiteIcon, GamesIcon, MoneyIcon, PlayerWhiteIcon, PlayersIcon } from "../../assets/icons/svg_icons";
-import { useAuth } from "../../auth/auth_provider";
+import { CarIcon, MoneyIcon } from "../../assets/icons/svg_icons";
+import { ClipLoader } from "react-spinners";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
-
 const HomePage = () => {
-  console.log("HomePage");
-  const auth = useAuth();
-  const [last7Days, setLast7Days] = useState([]);
+  const gateCodes = ["YT","PYG","TPK","TTT","KP","KK"];
+  const tollSummariesBase = gateCodes.reduce((acc, gc) => {
+    acc[gc] = [
+      { VehicleCount: 0, Fare: "0", IsFreePass: false },
+      { VehicleCount: 0, Fare: "0", IsFreePass: true }
+    ];
+    return acc;
+  }, {});
+  
+  const [gateSummaries, setGateSummaries] = useState(tollSummariesBase);
+console.log(gateSummaries)
 
-  const getLast7Days = () => {
-    const dates = [];
-    for (let i = 7; i >= 1; i--) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      dates.push(date.toLocaleDateString());
-    }
-
-    return dates;
-  };
-
-  const options = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Weekly Report",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-
-        // grid line settings
-        grid: {
-          drawOnChartArea: false, // only want the grid lines for one axis to show up
-        },
-      },
-    },
-  };
-  const data = {
-    // labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
-    labels: getLast7Days(),
-    datasets: [
-      {
-        label: "Number of Players",
-        data: [250, 190, 50, 100, 300, 400, 200],
-        fill: false,
-        borderColor: "rgb(255, 99, 132)",
-        backgroundColor: "rgba(255, 99, 132, 0.5)",
-        yAxisID: "y",
-      },
-      {
-        label: "Number of Games",
-        data: [20, 11, 5, 8, 30, 35, 40],
-        fill: false,
-        borderColor: "rgb(53, 162, 235)",
-        backgroundColor: "rgba(53, 162, 235, 0.5)",
-        yAxisID: "y1",
-      },
-    ],
-  };
-
-  const options2 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Weekly Report",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-
-        // grid line settings
-        grid: {
-          drawOnChartArea: false, // only want the grid lines for one axis to show up
-        },
-      },
-    },
-  };
-  const data2 = {
-    // labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
-    labels: getLast7Days(),
-    datasets: [
-      {
-        label: "Myanmar Kyats",
-        data: [3000000, 19000000, 50000000, 1000000, 60000000, 80000000, 20000000],
-        fill: false,
-        borderColor: "rgb(34,139,34)",
-        backgroundColor: "rgb(34,139,34)",
-        yAxisID: "y",
-      },
-      {
-        label: "USD",
-        data: [1153.84, 7307.69, 19230.7, 384.62, 23076.92, 30769.23, 7692.31],
-        fill: false,
-        borderColor: "rgb(228, 208, 10)",
-        backgroundColor: "rgb(228, 208, 10)",
-        yAxisID: "y1",
-      },
-    ],
-  };
-
-  const today_kyats = 16000000;
-  const today_usd = 6153.84;
+  const [loading,setLoading] = useState(false)
 
   useEffect(() => {
-    setLast7Days(getLast7Days());
-  }, []);
+    console.log('object')
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const currentDate = new Date()
+        // const formattedDate = format(currentDate, 'yyyy-MM-dd');
+        const response = await fetch('http://localhost:4000/gatesymmaries');
+        const result = await response.json();
+console.log(result)
+        setGateSummaries(produce((draft) => {
+          gateCodes.forEach(gc => {
+            const tollSummaryData = result[gc];
+            if (tollSummaryData) {
+              draft[gc] = tollSummaryData;
+            }
+          });
+        }));
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
+    fetchData();
+    const interval = setInterval(fetchData, 60000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
+  
+  let transformedData = {};
+  if (gateSummaries) {
+
+    for (const [key, value] of Object.entries(gateSummaries)) {
+      const count = value.reduce((acc, item) => acc + (item.IsFreePass ? 0 : item.VehicleCount), 0);
+      const amount = value.reduce((acc, item) => acc + (item.IsFreePass ? 0 : parseInt(item.Fare)), 0);
+      const freePassCount = value.filter(item => item.IsFreePass).reduce((acc, item) => acc + item.VehicleCount, 0);
+      const freePassFare = value.filter(item => item.IsFreePass).reduce((acc, item) => acc + parseInt(item.Fare), 0);
+  ;
+  
+      transformedData[key] = {count,amount,freePassCount, freePassFare};
+    }
+  } else {
+    console.log('gateSummaries is null or undefined');
+  }
+  const gateNames = {
+    PYG: 'ဘုရားကြီး တိုးဂိတ်',
+    YT: 'ရွာသစ် တိုးဂိတ်',
+    TPK: 'သပြေကန် တိုးဂိတ်',
+    TTT: 'သံတံတား တိုးဂိတ်',
+    KP: 'ကြာပန်း တိုးဂိတ်',
+    KK: 'ကွင်းကူး တိုးဂိတ်',
+  };
+  
+  function codetoName(gateCode) {
+    return gateNames[gateCode]
+  }
+  
   return (
-    <div className="p-2 flax flex-col h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
-      {auth?.user?.gates?.map((p) => (
-        <div className="flex flex-col justify-center items-center" key={p.Name}>
-          {/* <img className="w-[384px] mb-20" src={logo1}></img> */}
-          <div className="flex flex-wrap items-center justify-between">
-            <div className="card w-80 sm:w-56 xl:w-72 h-48 bg-[#6d9fa8] shadow-xl">
-              <div className="card-body">
-                <h2 className="card-title text-white"> {p.Name}</h2>
-                <div className="flex flex-row">
-                  <CarIcon></CarIcon>
-                  <label className="pl-5 text-white">Count: 2000</label>
-                </div>
-                <div className="flex flex-row">
-                  <CarIcon></CarIcon>
-                  <label className="pl-5 text-white">Free Pass Count: 500</label>
-                </div>
-                <div className="flex flex-row">
-                  <MoneyIcon></MoneyIcon>
-                  <label className="pl-5 text-white">Amount: 345,600</label>
+      <div className="p-2 flax flex-col h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ">
+        {gateSummaries ? (
+          Object.entries(transformedData).map(([stationCode, data]) => (
+            <div className="flex flex-col justify-center items-center" key={stationCode}>
+              <div className="card w-80 sm:w-56 xl:w-80 h-54 bg-[#6d9fa8]  shadow-xl">
+                <div className="card-body">
+                  <h2 className="card-title text-white mb-4">{codetoName(stationCode)}</h2>
+                  <div className="flex flex-row">
+                    <CarIcon></CarIcon>
+                    <label className="pl-5 text-white">Total Count: {data.count}</label>
+                  </div>
+                  <div className="flex flex-row">
+                    <MoneyIcon></MoneyIcon>
+                    <label className="pl-5 text-white">Total Amount: {data.amount}</label>
+                  </div>
+                  <div className="flex flex-row">
+                    <CarIcon></CarIcon>
+                    <label className="pl-5 text-white">Free Pass Count: {data.freePassCount}</label>
+                  </div>
+                  <div className="flex flex-row">
+                    <MoneyIcon></MoneyIcon>
+                    <label className="pl-5 text-white">FreePass Amount: {data.freePassFare}</label>
+                  </div>
+                 
                 </div>
               </div>
             </div>
-          </div>
+          ))
+        ) : (
+        <div className="flex justify-center ">
+
+<ClipLoader/>
         </div>
-      ))}
-    </div>
-  );
+        )}
+      </div>
+    );
+    
+
+
+
 };
 
 export default HomePage;

@@ -113,9 +113,9 @@ const DailyTollgateIncome = (props) => {
       headerName: "Total",
       field: "Total",
       valueGetter: (params) => {
-        if (params.data.rowName === "Up") {
+        if (params.data.rowName === "အတက်") {
           return params.data.UpTotal;
-        } else if (params.data.rowName === "Down") {
+        } else if (params.data.rowName === "အဆင်း") {
           return params.data.DownTotal;
         } else {
           return params.data.TotalCount;
@@ -126,9 +126,9 @@ const DailyTollgateIncome = (props) => {
       headerName: "Total Amount",
       field: "TotalAmount",
       valueGetter: (params) => {
-        if (params.data.rowName === "Up") {
+        if (params.data.rowName === "အတက်") {
           return params.data.UpTotalTollFare;
-        } else if (params.data.rowName === "Down") {
+        } else if (params.data.rowName === "အဆင်း") {
           return params.data.DownTotalTollFare;
         } else {
           return params.data.TotalTollFare;
