@@ -211,7 +211,7 @@ const DailyTollgateIncome = (props) => {
         getTollRecord({
           variables: {
             date: datetime,
-            sublaneId: parseInt(subLaneId),
+            sublaneId:subLaneId? parseInt(subLaneId):1,
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {

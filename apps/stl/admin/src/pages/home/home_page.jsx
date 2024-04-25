@@ -87,7 +87,7 @@ console.log(result)
         {gateSummaries ? (
           Object.entries(transformedData).map(([stationCode, data]) => (
             <div className="flex flex-col justify-center items-center" key={stationCode}>
-              <div className="card w-80 sm:w-56 xl:w-80 h-54 bg-[#6d9fa8]  shadow-xl">
+              <div className="card w-80 sm:w-56 xl:w-72 h-54 bg-[#6d9fa8]  shadow-xl">
                 <div className="card-body">
                   <h2 className="card-title text-white mb-4">{codetoName(stationCode)}</h2>
                   <div className="flex flex-row">
@@ -96,16 +96,13 @@ console.log(result)
                   </div>
                   <div className="flex flex-row">
                     <MoneyIcon></MoneyIcon>
-                    <label className="pl-5 text-white">Total Amount: {data.amount}</label>
+                    <label className="pl-5 text-white"> Amount: {data.amount} (K)</label>
                   </div>
                   <div className="flex flex-row">
                     <CarIcon></CarIcon>
                     <label className="pl-5 text-white">Free Pass Count: {data.freePassCount}</label>
                   </div>
-                  <div className="flex flex-row">
-                    <MoneyIcon></MoneyIcon>
-                    <label className="pl-5 text-white">FreePass Amount: {data.freePassFare}</label>
-                  </div>
+              
                  
                 </div>
               </div>
@@ -113,8 +110,7 @@ console.log(result)
           ))
         ) : (
         <div className="flex justify-center ">
-
-<ClipLoader/>
+            <ClipLoader/>
         </div>
         )}
       </div>
