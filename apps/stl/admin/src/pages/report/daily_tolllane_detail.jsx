@@ -17,7 +17,7 @@ import { get_tolls_by_time } from "../../data/graphql/tolls";
 import { aggridformatMoney, formatMoney } from "../../helpers/number_helper";
 import { get_tolllanes } from "../../data/graphql/tolllane";
 import { addMinutes, format, formatISO, parseISO } from "date-fns";
-import { toZonedTime } from "date-fns-tz";
+// import { toZonedTime } from "date-fns-tz";
 
 const TollRecordDetailReport = (props) => {
   let auth = useAuth();

@@ -1,11 +1,11 @@
 import { gql } from "@apollo/client";
 export const get_daily_freepass_report = gql`
 query GetFreePassSummary($date: DateTimeISO!, $gateId: Float!) {
-  getFreePassSummary(date: $date,gate_Id: $gateId) {
+  getFreePassSummary(date: $date, gate_Id: $gateId) {
     toll_record {
+      Name
       Count
       Id
-      Name
     }
   }
 }

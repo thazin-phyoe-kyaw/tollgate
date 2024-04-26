@@ -259,6 +259,7 @@ const DailyTollgateIncome = (props) => {
               onChange={(date) => setsDate(date)}
               selected={sdate}
               maxDate={new Date()}
+              autoComplete='off'
             />
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">

@@ -7,7 +7,7 @@ import { ClipLoader } from "react-spinners";
 import { format } from "date-fns";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 const HomePage = () => {
-  const gateCodes = ["YT","PYG","TPK","TTT","KP","KK"];
+  const gateCodes = ["YT","PYGBGO","TPK","TTT","KP","KK"];
   const tollSummariesBase = gateCodes.reduce((acc, gc) => {
     acc[gc] = [
       { VehicleCount: 0, Fare: "0", IsFreePass: false },
@@ -30,7 +30,7 @@ console.log(gateSummaries)
         const currentDate = new Date()
         const formattedDate = format(currentDate, 'yyyy-MM-dd');
         const response = await fetch(`http://localhost:4000/gatesymmaries?date=${formattedDate}`);
-
+console.log(response)
         const result = await response.json();
 console.log(result)
         setGateSummaries(produce((draft) => {
@@ -72,7 +72,7 @@ console.log(result)
     console.log('gateSummaries is null or undefined');
   }
   const gateNames = {
-    PYG: 'ဘုရားကြီး တိုးဂိတ်',
+    PYGBGO: 'ဘုရားကြီး တိုးဂိတ်',
     YT: 'ရွာသစ် တိုးဂိတ်',
     TPK: 'သပြေကန် တိုးဂိတ်',
     TTT: 'သံတံတား တိုးဂိတ်',

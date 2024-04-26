@@ -205,6 +205,7 @@ const DailyShiftSummaryReport = (props) => {
               enableCellTextSelection={true}
               onChange={(date) => setsDate(date)}
               selected={sdate}
+              autoComplete='off'
               maxDate={new Date()}
             />
           </div>
