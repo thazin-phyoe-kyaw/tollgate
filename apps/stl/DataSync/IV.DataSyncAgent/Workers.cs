@@ -58,8 +58,7 @@ namespace IV.DataSyncAgent {
             }
 
             var tables = _settings.Tables.Split(",");
-            if (tables.Length > 0 && tables.All(t => t.Length > 0)) {
-
+            if (tables.Length > 0 && tables.All(t => t.Length > 0)) {              
                 _syncAgent = new SyncAgent(localOrchestrator, remoteOrchestrator);
                 _syncTimer = new System.Timers.Timer(_settings.SyncInterval * 1000);
                 _syncTimer.Elapsed += async (s, e) => {
@@ -74,11 +73,15 @@ namespace IV.DataSyncAgent {
                                 DateTime todayAtMidnightExplicit = new DateTime(now.Year, now.Month, now.Day, 0, 0, 0);
 
                                 _logger.Log(LogLevel.Information, "Sync starts");
-
+                              
                                 // Create a SyncSetup object with the tables you want to synchronize
                                 var setup = new SyncSetup(tables);
+                                
                                 //  setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
                                 setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
+                                setup.Tables["Vehicles"].SyncDirection = SyncDirection.UploadOnly;
+                                setup.Tables["TollExtraCharges"].SyncDirection = SyncDirection.UploadOnly;
+
                                 //setup.Filters.Add("Tolls", "TollDate");
 
                                 //var parameters = new SyncParameters();

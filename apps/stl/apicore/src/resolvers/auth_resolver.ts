@@ -52,6 +52,9 @@ export class Gates {
 
   @Field((type) => String, { nullable: true })
   Name: string | null;
+
+  @Field((type) => String, { nullable: true })
+  GateCode: string | null;
 }
 
 @Resolver()
@@ -95,33 +98,45 @@ class AuthResolver {
       userRecord.name = "admin";
       userRecord.password = "123456";
       userRecord.accessToken = accessToken;
-      userRecord.gates = [      
+      // userRecord.gates = [
+      //   {
+      //   "Id": 1,
+      //   "Name": "ရွာသစ် တိုးဂိတ်"
+      // },
+      // {
+      //   "Id": 2,
+      //   "Name": "ဘုရားကြီး တိုးဂိတ်"
+      // },
+      // {
+      //   "Id": 3,
+      //   "Name": "သပြေကန် တိုးဂိတ်"
+      // },
+      // {
+      //   "Id": 4,
+      //   "Name": "သံတံတား တိုးဂိတ်"
+      // },
+      // {
+      //   "Id": 5,
+      //   "Name": "ကြာပန်း တိုးဂိတ်"
+      // },
+      // {
+      //   "Id": 6,
+      //   "Name": "ကွင်းကူး တိုးဂိတ်"
+      // }];
+      userRecord.gates = [
         {
-        "Id": 1,
-        "Name": "ရွာသစ် တိုးဂိတ်"
-      },
-      {
-        "Id": 2,
-        "Name": "ဘုရားကြီး တိုးဂိတ်"
-      },
-      {
-        "Id": 3,
-        "Name": "သပြေကန် တိုးဂိတ်"
-      },
-      {
-        "Id": 4,
-        "Name": "သံတံတား တိုးဂိတ်"
-      },
-      {
-        "Id": 5,
-        "Name": "ကြာပန်း တိုးဂိတ်"
-      },
-      {
-        "Id": 6,
-        "Name": "ကွင်းကူး တိုးဂိတ်"
-      }];
+          Id: 2,
+          Name: "ဘုရားကြီး တိုးဂိတ်",
+          GateCode: "PYGBGO",
+        },
+        {
+          Id: 3,
+          Name: "သပြေကန် တိုးဂိတ်",
+          GateCode: "TPK",
+        },
+      ];
       userRecord.role = "ADMIN";
-   
+
       return userRecord;
     }
     return null;

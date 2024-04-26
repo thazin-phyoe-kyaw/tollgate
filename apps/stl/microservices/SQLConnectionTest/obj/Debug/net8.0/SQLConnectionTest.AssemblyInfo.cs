@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SQLConnectionTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+faa929e07a4be43dca1a47c87d01c40524eb6a41")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28934d1c73d84b8d871aa8acd2e472911474ac5d")]
 [assembly: System.Reflection.AssemblyProductAttribute("SQLConnectionTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SQLConnectionTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

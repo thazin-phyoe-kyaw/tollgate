@@ -6,16 +6,19 @@ if (process.env.GATE_CODES) {
 }
 
 if (gateCodes.length === 0) {
-  gateCodes = ["PYG", "TPK","YT"]; //, "TTT", "KK", "KP"];
+  gateCodes = ["PYGBGO", "TPK", "YT"]; //, "TTT", "KK", "KP"];
 }
 
 const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
-  
+  if (!code) {
+    code = "PYGBGO";
+  }
+
   acc[code] = new PrismaClient({
-    datasourceUrl: `sqlserver://192.168.1.100\\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
+    datasourceUrl: `sqlserver://localhost\\SQLEXPRESS;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
   });
   return acc;
 }, {});
 export default prismaClients;
-  // console.log( `${process.env.DB_URL};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`)
-  // datasourceUrl: `sqlserver://192.168.1.100\\SQLEXPRESS;database=TGMS.TTT;username=sa;password=password@123;trustServerCertificate=true;`
+// console.log( `${process.env.DB_URL};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`)
+// datasourceUrl: `sqlserver://192.168.1.100\\SQLEXPRESS;database=TGMS.TTT;username=sa;password=password@123;trustServerCertificate=true;`

@@ -8,6 +8,7 @@ export const get_tolllanes = gql`
       RoadDirectionId
       TollgateId
       IsWeightingScaleLane
+      Code
     }
   }
 `;
