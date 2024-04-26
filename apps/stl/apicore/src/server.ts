@@ -103,6 +103,7 @@ const main = async () => {
   await apollo.start();
 
   fastify.get("/gatesymmaries", async function handler(request, reply) {
+    const { date }: { date?: string } = request.query as { date?: string };
     const currentDate = new Date()
     const formattedDate = format(currentDate, 'yyyy-MM-dd');
     const sd ='2020-10-03'
@@ -112,7 +113,9 @@ const main = async () => {
     for (let i = 0; i < gateCodes.length; i++) {
       let prisma = prismaClients[gateCodes[i]];
       if (prisma) {
-        let tollSummary = await getTollSummaryByDate(prisma, `${sd} 00:00:00.000`);
+      
+        let tollSummary = await getTollSummaryByDate(prisma, date ? `${sd} 00:00:00.000` : `${sd} 00:00:00.000`);
+
         if (tollSummary) {
           console.log("toll summary :", tollSummary);
           tollSummaries[gateCodes[i]] = tollSummary;

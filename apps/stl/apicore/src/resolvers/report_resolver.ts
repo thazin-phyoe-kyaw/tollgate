@@ -621,8 +621,10 @@ class ReportResolver {
     try {
     
       // let shift = getShiftTime(date, shift_Id ?? 1);
+      console.log('object')
       let freePass = await prisma.freePassTypes.findMany();
- 
+ console.log(freePass)
+ console.log('hi')
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -635,7 +637,7 @@ class ReportResolver {
           ],
         },
       });
-   console.log('hi')
+      console.log(tolls)
       const tollRecords: { Id: number; Name: string; Count: number }[] = [];
       tolls.forEach(toll => {
         const matchedFreePass = freePass.find(fp => fp.Id === toll.FreePassId);
@@ -648,7 +650,7 @@ class ReportResolver {
           }
         }
       });
-      console.log(tollRecords)
+      console.log(tollRecords,'RECORDS')
       return { toll_record: tollRecords };
     } catch {
       return [];

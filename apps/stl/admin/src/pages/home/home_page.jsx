@@ -4,7 +4,7 @@ import { produce } from "immer";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
 import { CarIcon, MoneyIcon } from "../../assets/icons/svg_icons";
 import { ClipLoader } from "react-spinners";
-
+import { format } from "date-fns";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 const HomePage = () => {
   const gateCodes = ["YT","PYG","TPK","TTT","KP","KK"];
@@ -23,12 +23,14 @@ console.log(gateSummaries)
 
   useEffect(() => {
     console.log('object')
+    
     const fetchData = async () => {
       setLoading(true);
       try {
         const currentDate = new Date()
-        // const formattedDate = format(currentDate, 'yyyy-MM-dd');
-        const response = await fetch('http://localhost:4000/gatesymmaries');
+        const formattedDate = format(currentDate, 'yyyy-MM-dd');
+        const response = await fetch(`http://localhost:4000/gatesymmaries?date=${formattedDate}`);
+
         const result = await response.json();
 console.log(result)
         setGateSummaries(produce((draft) => {
