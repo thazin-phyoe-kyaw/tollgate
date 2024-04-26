@@ -14,8 +14,10 @@ import { get_toll_records_detail } from "../../data/graphql/report";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { get_tolls_by_time } from "../../data/graphql/tolls";
-import { formatMoney } from "../../helpers/number_helper";
+import { aggridformatMoney, formatMoney } from "../../helpers/number_helper";
 import { get_tolllanes } from "../../data/graphql/tolllane";
+import { addMinutes, format, formatISO, parseISO } from "date-fns";
+import { toZonedTime } from "date-fns-tz";
 
 const TollRecordDetailReport = (props) => {
   let auth = useAuth();
@@ -91,18 +93,19 @@ const TollRecordDetailReport = (props) => {
   const handleGet = () => {
     try {
       setLoading(true);
-      console.log("get");
-      console.log(laneId);
-      console.log(numberplate);
+      let startdate = addMinutes(sdate, 390);
+      let enddate = addMinutes(edate, 1830);
+      let tolllaneId = laneId;
+      if (!laneId) {
+        let tolllanerecord = tolllanes.find((t) => t.Code == "L1");
+        tolllaneId = tolllanerecord.Id;
+      }
       getTollRecord({
         variables: {
           where: {
-            Time: {
-              gte: sdate,
-              lte: edate,
-            },
-            TollLaneId: {
-              equals: laneId,
+            TollDate: {
+              gte: startdate,
+              lte: enddate,
             },
             TollgateId: {
               equals: parseInt(auth?.gate?.Id),
@@ -110,19 +113,24 @@ const TollRecordDetailReport = (props) => {
             NumberPlate: {
               equals: numberplate,
             },
+            TollLaneId: {
+              equals: tolllaneId,
+            },
           },
         },
       }).then((resp) => {
         console.log(resp);
         let tmp = resp.data.findManyTolls;
+        //console.log(tmp);
         SetTollRecords(tmp);
         setCount(tmp.length);
         let total = tmp.reduce((a, c) => a + parseInt(c.TollFare), 0);
         console.log(total);
         let gtotal = formatMoney(total);
         setTotalPrice(gtotal);
+        setLoading(false);
       });
-    } finally {
+    } catch {
       setLoading(false);
     }
   };
@@ -132,6 +140,10 @@ const TollRecordDetailReport = (props) => {
     setNumberPlate(e.target.value);
   };
 
+  const handleTollLane = (e) => {
+    setTollLanes(e.target.value);
+  };
+
   const handleExport = () => {
     console.log("export");
   };
@@ -139,15 +151,16 @@ const TollRecordDetailReport = (props) => {
   const columnDefs = useMemo(
     () => [
       { headerName: "No", cellRenderer: (params) => params.node.rowIndex + 1, width: 70 },
-      { headerName: "Vehicle Id", field: "VehicleId" },
+      // { headerName: "Vehicle Id", field: "VehicleId" },
       { headerName: "Plate", field: "NumberPlate", width: 100 },
       { headerName: "Date", field: "Time", valueFormatter: dateOnlyFormatter, width: 150 },
       { headerName: "Time", field: "Time", valueFormatter: timeOnlyFormatter, width: 150 },
       { headerName: "Operator", field: "LaneOperatorName", width: 150 },
       { headerName: "Class", field: "VehicleClassId", width: 100 },
       { headerName: "Lane", field: "TollLanes.Name", width: 150 },
+      { headerName: "Gate Id", field: "TollgateId", width: 150 },
       { headerName: "Weight", field: "Weight", width: 150 },
-      { headerName: "Fare", field: "TollFare", width: 100 },
+      { headerName: "Fare", field: "TollFare", valueFormatter: aggridformatMoney, width: 100 },
       { headerName: "Slip No", field: "SlipNumber" },
     ],
     []
@@ -171,11 +184,10 @@ const TollRecordDetailReport = (props) => {
               name="Time"
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               placeholderText="From Time"
-              dateFormat="dd/MM/yyyy HH:mm"
-              showTimeSelect
-              enableCellTextSelection={true}
+              dateFormat="dd/MM/yyyy"
               onChange={(date) => setsDate(date)}
               selected={sdate}
+              autoComplete="off"
               maxDate={new Date()}
             />
           </div>
@@ -186,11 +198,9 @@ const TollRecordDetailReport = (props) => {
               placeholderText="To Time"
               selected={edate}
               maxDate={new Date()}
-              showTimeSelect
-              timeFormat="HH:mm"
               onChange={(date) => seteDate(date)}
               autoComplete="off"
-              dateFormat="dd/MM/yyyy HH:mm"
+              dateFormat="dd/MM/yyyy"
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
             />
           </div>
@@ -200,7 +210,7 @@ const TollRecordDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setLaneId(parseInt(e.target.value))}
             >
-              <option value="">Select Lane</option>
+              {/* <option value="">Select Lane</option> */}
               {tolllanes && tolllanes.map((r) => <option value={r.Id}>{r.Name}</option>)}
             </select>
           </div>

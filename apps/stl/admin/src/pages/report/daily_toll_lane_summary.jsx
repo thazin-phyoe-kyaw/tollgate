@@ -14,7 +14,7 @@ import { get_daily_toll_lane_summary_report } from "../../data/graphql/tolllanes
 
 const DailyTollLaneSummary = (props) => {
   let auth = useAuth();
-  console.log(auth?.gate?.Id)
+  console.log(auth?.gate?.Id);
   const {
     loading: gqlsubLaneLoading,
     data: sublanes,
@@ -30,34 +30,33 @@ const DailyTollLaneSummary = (props) => {
       },
     },
   });
-  console.log(sublanes)
+  console.log(sublanes);
   const [subLaneId, setSubLaneId] = useState();
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_toll_lane_summary_report)
+  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_toll_lane_summary_report);
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   let [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
-const columnDefs = [
-    { headerName: 'Shift', field: 'Name' },
-    { headerName: 'Lane', field: 'Lane' },
-    { headerName: 'Count', field: 'Count' },
-    { headerName: 'Amount', field: 'Fare' },
-    { headerName: 'FreePass Count', field: 'FreePassCount' },
-    { headerName: 'Operator Name', field: 'operatorName' },
-    
+  const columnDefs = [
+    { headerName: "Shift", field: "Name" },
+    { headerName: "Lane", field: "Lane" },
+    { headerName: "Count", field: "Count" },
+    { headerName: "Amount", field: "Fare" },
+    { headerName: "FreePass Count", field: "FreePassCount" },
+    { headerName: "Operator Name", field: "operatorName" },
   ];
-  console.log(tollrecords,"TOLLERE")
+  console.log(tollrecords, "TOLLERE");
   const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
-  const names = shiftNames.shift()
-  console.log(shiftNames)
+  const names = shiftNames.shift();
+  console.log(shiftNames);
   const generateRowData = (tollrecords) => {
     let rowData = [];
     let shiftCounts = {};
     shiftNames?.forEach((shiftName) => {
-      console.log(shiftName)
+      console.log(shiftName);
       const sortedTollRecord = [...tollrecords[shiftName].toll_record].sort((a, b) => {
         return a.Name.localeCompare(b.Name, undefined, { numeric: true });
       });
@@ -65,7 +64,7 @@ const columnDefs = [
         if (!shiftCounts[shiftName]) {
           shiftCounts[shiftName] = 1;
         }
-        
+
         rowData.push({
           Shift: shiftCounts[shiftName] === 1 ? shiftName : "",
           Lane: record.Name,
@@ -74,20 +73,17 @@ const columnDefs = [
           FreePassCount: record.FreePassCount,
           OperatorName: record.operatorName,
         });
-  
+
         shiftCounts[shiftName]++;
       });
       rowData.push({});
     });
-  
+
     return rowData;
   };
-  
-  
-  
 
   const rowData = generateRowData(tollrecords);
-  console.log(rowData,"ROWDATA")
+  console.log(rowData, "ROWDATA");
 
   useEffect(() => {
     setLoading(gqlsubLaneLoading);
@@ -104,7 +100,7 @@ const columnDefs = [
         date.setHours(date.getHours() + 6);
         date.setMinutes(date.getMinutes() + 30);
         let datetime = new Date(date);
-    
+
         getTollRecord({
           variables: {
             date: datetime,
@@ -112,10 +108,9 @@ const columnDefs = [
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {
-          let tmp = res?.data?.getDailyTollgateWithLaneSummary
-          console.log(tmp)
+          let tmp = res?.data?.getDailyTollgateWithLaneSummary;
+          console.log(tmp);
           SetTollRecords(tmp);
-
         });
       } finally {
         setLoading(false);
@@ -126,7 +121,7 @@ const columnDefs = [
   const handleExport = () => {
     console.log("export");
   };
- 
+
   const modules = useMemo(() => [ClientSideRowModelModule], []);
   const defaultColDef = useMemo(
     () => ({
@@ -143,7 +138,7 @@ const columnDefs = [
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Daily Lane Report </span>
+        <span className="text-3xl font-semibold capitalize ">Toll Lane Summary </span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -157,20 +152,26 @@ const columnDefs = [
               enableCellTextSelection={true}
               onChange={(date) => setsDate(date)}
               selected={sdate}
+              autoComplete="off"
               maxDate={new Date()}
             />
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="sublane"
-              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left align-middle"
               onChange={(e) => setSubLaneId(parseInt(e.target.value))}
             >
               <option value="">Select SubLane</option>
-              {sublane && sublane.map((r) => <option value={r.Id} key={r.Id}>{r.Name}</option>)}
+              {sublane &&
+                sublane.map((r) => (
+                  <option value={r.Id} key={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
-         
+
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
               Get
@@ -181,10 +182,9 @@ const columnDefs = [
               Export
             </button>
           </div>
-    
         </div>
       </div>
-        <div className="p-2 w-full h-[calc(100vh-170px)]">
+      <div className="p-2 w-full h-[calc(100vh-170px)]">
         <AgGridReact
           className="ag-theme-alpine"
           animateRows="true"
@@ -198,8 +198,8 @@ const columnDefs = [
           onGridReady={onGridReady}
         ></AgGridReact>
       </div>
-    
-      <LoadingIndicator loading={loading} color="black" /> 
+
+      <LoadingIndicator loading={loading} color="black" />
     </div>
   );
 };

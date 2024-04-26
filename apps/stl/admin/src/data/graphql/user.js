@@ -11,6 +11,7 @@ export const sing_in = gql`
       gates {
         Id
         Name
+        GateCode
       }
     }
   }

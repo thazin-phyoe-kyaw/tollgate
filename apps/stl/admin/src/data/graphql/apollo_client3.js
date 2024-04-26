@@ -4,6 +4,7 @@ import getGateCodeHeaders from "./gatecodeheaders";
 
 const authLink = new ApolloLink((operation, forward) => {
   const headers = getGateCodeHeaders();
+  console.log(headers);
   operation.setContext(({ headers: existingHeaders = {} }) => ({
     headers: {
       ...existingHeaders,

@@ -91,10 +91,7 @@ const TollRecordDetailReport = (props) => {
   const handleGet = () => {
     try {
       setLoading(true);
-      console.log("get");
-      console.log(laneId);
-      console.log(numberplate);
-      getTollRecord({
+      let startdate = getTollRecord({
         variables: {
           where: {
             Time: {

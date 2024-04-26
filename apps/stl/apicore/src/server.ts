@@ -27,7 +27,7 @@ import { connected } from "process";
 import prismaClients from "./utils/prisma_clients";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
-import {format} from 'date-fns'
+import { format } from "date-fns";
 const gqlPort = 4000;
 const gqlPath = "/apicore";
 const pubSub = new PubSub();
@@ -65,9 +65,10 @@ const main = async () => {
       return null;
     }
   }
-  
+
   const contextFunction: ApolloFastifyContextFunction<Context> = async (req: FastifyRequest, res: FastifyReply): Promise<Context> => {
     let gateCode = req.headers["gatecode"] as string;
+    // let gateCode = "PYGBGO";
     console.log("gateCode", gateCode);
 
     let prisma;
@@ -86,7 +87,7 @@ const main = async () => {
     if (!prisma) {
       prisma = new PrismaClient();
     }
-  
+
     return {
       req,
       res,
@@ -103,11 +104,11 @@ const main = async () => {
   await apollo.start();
 
   fastify.get("/gatesymmaries", async function handler(request, reply) {
-    const currentDate = new Date()
-    const formattedDate = format(currentDate, 'yyyy-MM-dd');
-    const sd ='2020-10-03'
-   
-    var gateCodes = ["TPK","PYG", "YT", "TTT", "KP", "KK"];
+    const currentDate = new Date();
+    const formattedDate = format(currentDate, "yyyy-MM-dd");
+    const sd = "2020-10-03";
+
+    var gateCodes = ["TPK", "PYGBGO", "YT", "TTT", "KP", "KK"];
     let tollSummaries: any = {};
     for (let i = 0; i < gateCodes.length; i++) {
       let prisma = prismaClients[gateCodes[i]];
@@ -122,8 +123,6 @@ const main = async () => {
     console.log(tollSummaries);
     return tollSummaries;
   });
-  
-
 
   // pub sample
   // fastify.get("/number", async function handler(request, reply) {

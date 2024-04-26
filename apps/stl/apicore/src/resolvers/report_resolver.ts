@@ -86,7 +86,6 @@ export class dalilyFreePassSummaryReportArgs {
 
   @Field((type) => Number, { nullable: false })
   gate_Id?: number;
-
 }
 @ArgsType()
 export class dalilyTollgateIncomeReportArgs {
@@ -132,11 +131,9 @@ export class dalilyLaneIncomeReportArgs {
   @Field((type) => Number, { nullable: false })
   gate_Id?: number;
 
-  
   @Field((type) => Number, { nullable: false })
   shift_Id?: number;
 }
-
 
 @ObjectType()
 export class SignInResponse {
@@ -165,47 +162,45 @@ export class FreePassRecord {
 
   @Field((type) => Number, { nullable: false })
   Count!: number;
-
 }
 @ObjectType()
-  export class FreePassDirectionCount{
-    @Field(() => Int)
-    UpTotal!: number;
+export class FreePassDirectionCount {
+  @Field(() => Int)
+  UpTotal!: number;
 
-    @Field(() => Int)
-    DownTotal!: number;
+  @Field(() => Int)
+  DownTotal!: number;
 
-    @Field(() => Int)
-    TotalCount!: number;
+  @Field(() => Int)
+  TotalCount!: number;
 
-    @Field(() => Int)
-    TotalWeight!: number;
-  }
+  @Field(() => Int)
+  TotalWeight!: number;
+}
 
-  @ObjectType()
-  export class TollgateIncome{
-    @Field(() => Int)
-    UpTotal!: number;
+@ObjectType()
+export class TollgateIncome {
+  @Field(() => Int)
+  UpTotal!: number;
 
-    @Field(() => Int)
-    DownTotal!: number;
+  @Field(() => Int)
+  DownTotal!: number;
 
-    @Field(() => Int)
-    TotalCount!: number;
+  @Field(() => Int)
+  TotalCount!: number;
 
-    @Field(() => Int)
-    TotalWeight!: number;
+  @Field(() => Int)
+  TotalWeight!: number;
 
-    @Field(() => Int)
-    UpTotalTollFare!: number;
+  @Field(() => Int)
+  UpTotalTollFare!: number;
 
-    @Field(() => Int)
-    DownTotalTollFare!: number;
+  @Field(() => Int)
+  DownTotalTollFare!: number;
 
-    @Field(()=>Int)
-    TotalTollFare!:number;
-  }
-
+  @Field(() => Int)
+  TotalTollFare!: number;
+}
 
 @ObjectType()
 export class FreePassDirectionResponse {
@@ -231,19 +226,18 @@ export class TollLaneResponse {
 }
 
 @ObjectType()
-export class LaneIncome{
+export class LaneIncome {
   @Field(() => String)
   Name!: string;
 
   @Field(() => String)
   OperatorName!: string;
 
-  @Field(()=>Number)
-  Fare! : number
+  @Field(() => Number)
+  Fare!: number;
 
-  
-  @Field(()=>Number)
-TollLaneId! : number
+  @Field(() => Number)
+  TollLaneId!: number;
 }
 
 @ObjectType()
@@ -273,7 +267,6 @@ export class TollLaneRecord {
   IsFreePass!: boolean;
 }
 
-
 @ObjectType()
 export class TollgateIncomeRecord {
   @Field(() => String)
@@ -294,7 +287,6 @@ export class TollgateIncomeRecord {
   @Field(() => Int)
   DownWeight!: number;
 
-  
   @Field(() => Int)
   UpTollFare!: number;
 
@@ -307,7 +299,6 @@ export class TollgateIncomeRecord {
   @Field(() => Int)
   TotalWeight!: number;
 }
-
 
 @ObjectType()
 export class FreePassDirectionRecord {
@@ -543,7 +534,7 @@ class ReportResolver {
     try {
       var today = new Date();
       today.setHours(0, 0, 0, 0);
-    
+
       const tollLaneRecord = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -619,7 +610,7 @@ class ReportResolver {
     @Args() { date, lane_Id, shift_Id, sublane_Id, gate_Id }: dalilyFreePassSummaryReportArgs
   ): Promise<ShiftSummaryResponse | any> {
     try {
-      console.log(shift_Id)
+      console.log(shift_Id);
       let shift = getShiftTime(date, shift_Id ?? 1);
       let freePass = await prisma.freePassTypes.findMany();
       const tolls = await prisma.tolls.findMany({
@@ -634,26 +625,25 @@ class ReportResolver {
           ],
         },
       });
-   
+
       const tollRecords: { Id: number; Name: string; Count: number }[] = [];
-      tolls.forEach(toll => {
-        const matchedFreePass = freePass.find(fp => fp.Id === toll.FreePassId);
+      tolls.forEach((toll) => {
+        const matchedFreePass = freePass.find((fp) => fp.Id === toll.FreePassId);
         if (matchedFreePass) {
-          const existingPassIndex = tollRecords.findIndex(item => item.Id === matchedFreePass.Id);
+          const existingPassIndex = tollRecords.findIndex((item) => item.Id === matchedFreePass.Id);
           if (existingPassIndex !== -1) {
             tollRecords[existingPassIndex].Count++;
           } else {
-            tollRecords.push({ Id: matchedFreePass.Id, Name: matchedFreePass.Name ?? '', Count: 1 });
+            tollRecords.push({ Id: matchedFreePass.Id, Name: matchedFreePass.Name ?? "", Count: 1 });
           }
         }
       });
-      
+
       return { toll_record: tollRecords };
     } catch {
       return [];
     }
   }
-  
 
   @Query((returns) => DailyFreePassDirectionSummaryReportResponse)
   async getFreePassDirectionSummary(
@@ -664,20 +654,20 @@ class ReportResolver {
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-  
-      const shift_1 = await freePassDirectionReportaHelper(shift1[0], shift1[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1);
-      const shift_2 = await freePassDirectionReportaHelper(shift2[0], shift2[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1);
-      const shift_3 = await freePassDirectionReportaHelper(shift3[0], shift3[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1);      
-  return {
-   shift1: shift_1,
-   shift2:shift_2,
-   shift3:shift_3
-  }
+
+      const shift_1 = await freePassDirectionReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_2 = await freePassDirectionReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_3 = await freePassDirectionReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      return {
+        shift1: shift_1,
+        shift2: shift_2,
+        shift3: shift_3,
+      };
     } catch {
       return [];
     }
   }
-  
+
   @Query((returns) => TollgateIncomeSummaryReportResponse)
   async getDailyTollgateIncomeSummary(
     @Ctx() { prisma }: Context,
@@ -687,15 +677,15 @@ class ReportResolver {
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-      const shift_1 = await TollgateIncomeReportaHelper(shift1[0], shift1[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1)
-      const shift_2 = await TollgateIncomeReportaHelper(shift2[0], shift2[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1);
-      const shift_3 = await TollgateIncomeReportaHelper(shift3[0], shift3[1], date, gate_Id?gate_Id:2,sublane_Id?sublane_Id:1);           
-   
-  return {
-   shift1: shift_1,
-   shift2:shift_2,
-   shift3:shift_3
-  }
+      const shift_1 = await TollgateIncomeReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_2 = await TollgateIncomeReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_3 = await TollgateIncomeReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+
+      return {
+        shift1: shift_1,
+        shift2: shift_2,
+        shift3: shift_3,
+      };
     } catch {
       return [];
     }
@@ -707,73 +697,65 @@ class ReportResolver {
     @Args() { date, sublane_Id, gate_Id }: dalilyTollgateIncomeReportArgs
   ): Promise<TollgateWithLaneSummaryReportResponse | any> {
     try {
+      console.log("IN Summary");
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-  
+
       const shift_1 = await TollgateWithLaneReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
       const shift_2 = await TollgateWithLaneReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
       const shift_3 = await TollgateWithLaneReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-  
+      console.log(shift_1);
       return {
         shift1: { toll_record: shift_1 || [] },
         shift2: { toll_record: shift_2 || [] },
-        shift3: { toll_record: shift_3 || [] }
+        shift3: { toll_record: shift_3 || [] },
       };
     } catch {
       return [];
     }
   }
-  
+
   @Query((returns) => LaneIncomeResponse)
   async getDailyLaneIncomeSummary(
     @Ctx() { prisma }: Context,
     @Args() { date, gate_Id, shift_Id }: dalilyLaneIncomeReportArgs
   ): Promise<LaneIncomeResponse | any> {
     try {
-      console.log(shift_Id)
+      console.log(shift_Id);
       let shift = getShiftTime(date, shift_Id ?? 1);
 
-    const tolls = await prisma.tolls.findMany({
-      where: {
-        AND: [
-          { Time: { gte: shift[0], lte: shift[1] } },
-          { TollgateId: { equals: gate_Id} },
-        ],
-      },
-    });
+      const tolls = await prisma.tolls.findMany({
+        where: {
+          AND: [{ Time: { gte: shift[0], lte: shift[1] } }, { TollgateId: { equals: gate_Id } }],
+        },
+      });
 
-    const lanes = await prisma.tollLanes.findMany();
+      const lanes = await prisma.tollLanes.findMany();
 
-    const mappedTolls = tolls.reduce((acc: { TollLaneId: number, Name: string | null, OperatorName: string | null, Fare: any }[], toll) => {
-      const lane = lanes.find(l => l.Id === toll.TollLaneId);
-      if (!lane) return acc;
-      const existingToll = acc.find(
-        t => t.TollLaneId === toll.TollLaneId && t.Name === lane.Name
-      );
-      if (existingToll) {
-        existingToll.Fare += +toll.TollFare;
-      } else {
-        acc.push({
-          TollLaneId: toll.TollLaneId,
-          Name: lane.Name,
-          OperatorName: toll.LaneOperatorName,
-          Fare: +toll.TollFare
-        });
-      }
-      return acc;
-    }, []);
+      const mappedTolls = tolls.reduce((acc: { TollLaneId: number; Name: string | null; OperatorName: string | null; Fare: any }[], toll) => {
+        const lane = lanes.find((l) => l.Id === toll.TollLaneId);
+        if (!lane) return acc;
+        const existingToll = acc.find((t) => t.TollLaneId === toll.TollLaneId && t.Name === lane.Name);
+        if (existingToll) {
+          existingToll.Fare += +toll.TollFare;
+        } else {
+          acc.push({
+            TollLaneId: toll.TollLaneId,
+            Name: lane.Name,
+            OperatorName: toll.LaneOperatorName,
+            Fare: +toll.TollFare,
+          });
+        }
+        return acc;
+      }, []);
 
-
-    return { toll_record: mappedTolls||[] };
-   
-   
+      return { toll_record: mappedTolls || [] };
     } catch {
       return [];
     }
   }
-  
-  
+
   @Mutation((returns) => String)
   async generateDailyShiftSummaryReport(
     @Ctx() { req, res, prisma }: Context,
@@ -1026,9 +1008,7 @@ class ReportResolver {
     } catch {
       return null;
     }
-    
   };
-
 }
 
 export default ReportResolver;

@@ -34,7 +34,7 @@ const DailyFreePassReport = (props) => {
       },
     },
   });
-  
+
   const {
     loading: gqlsubLaneLoading,
     data: sublanes,
@@ -50,13 +50,13 @@ const DailyFreePassReport = (props) => {
       },
     },
   });
-  
+
   const [subLaneId, setSubLaneId] = useState();
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
- 
+
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_freepass_report)
+  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_freepass_report);
   const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
   const [gridApi, setGridApi] = useState(null);
@@ -80,25 +80,23 @@ const DailyFreePassReport = (props) => {
     if (sdate) {
       try {
         setLoading(true);
-        
+
         let date = new Date(sdate);
         date.setHours(date.getHours() + 6);
         date.setMinutes(date.getMinutes() + 30);
         let datetime = new Date(date);
-    
+
         getTollRecord({
           variables: {
             shiftId: shiftId,
-            laneId:parseInt(laneId),
+            laneId: parseInt(laneId),
             sublaneId: parseInt(subLaneId),
             date: datetime,
             gateId: auth?.gate?.Id,
           },
         }).then((resp) => {
-         
           let tmp = resp?.data?.getFreePassSummary.toll_record;
           SetTollRecords(tmp);
-
         });
       } finally {
         setLoading(false);
@@ -109,7 +107,6 @@ const DailyFreePassReport = (props) => {
   const handleExport = () => {
     console.log("export");
   };
- 
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
   const defaultColDef = useMemo(
@@ -121,10 +118,9 @@ const DailyFreePassReport = (props) => {
   );
   const columnDefs = useMemo(
     () => [
-      { headerName: "Id", field:"Id"},
+      { headerName: "Id", field: "Id" },
       { headerName: "Free Pass Type", field: "Name" },
-      { headerName: "Count", field: "Count"},
-  
+      { headerName: "Count", field: "Count" },
     ],
     []
   );
@@ -161,7 +157,12 @@ const DailyFreePassReport = (props) => {
               onChange={(e) => setLaneId(parseInt(e.target.value))}
             >
               <option value="">Select Lane</option>
-              {tolllanes && tolllanes.map((r) => <option value={r.Id} key={r.Id}>{r.Name}</option>)}
+              {tolllanes &&
+                tolllanes.map((r) => (
+                  <option value={r.Id} key={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mt-2">
@@ -171,7 +172,12 @@ const DailyFreePassReport = (props) => {
               onChange={(e) => setSubLaneId(parseInt(e.target.value))}
             >
               <option value="">Select SubLane</option>
-              {sublane && sublane.map((r) => <option value={r.Id} key={r.Id}>{r.Name}</option>)}
+              {sublane &&
+                sublane.map((r) => (
+                  <option value={r.Id} key={r.Id}>
+                    {r.Name}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -181,7 +187,12 @@ const DailyFreePassReport = (props) => {
               onChange={(e) => setShiftId(parseInt(e.target.value))}
             >
               <option value="4">All Shift</option>
-              {options && options.map((r) => <option value={r.value} key={r.value}>{r.label}</option>)}
+              {options &&
+                options.map((r) => (
+                  <option value={r.value} key={r.value}>
+                    {r.label}
+                  </option>
+                ))}
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -193,10 +204,10 @@ const DailyFreePassReport = (props) => {
             <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
               Export
             </button>
-          </div>    
+          </div>
         </div>
       </div>
-       <div className="p-2 w-full h-[calc(100vh-170px)]">
+      <div className="p-2 w-full h-[calc(100vh-170px)]">
         <AgGridReact
           className="ag-theme-alpine"
           animateRows="true"
@@ -206,11 +217,11 @@ const DailyFreePassReport = (props) => {
           rowSelection="single"
           suppressRowClickSelection="true"
           rowData={tollrecords}
-          enableCellTextSelection={true}
+          //enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
       </div>
-      <LoadingIndicator loading={loading} color="black" /> 
+      <LoadingIndicator loading={loading} color="black" />
     </div>
   );
 };
