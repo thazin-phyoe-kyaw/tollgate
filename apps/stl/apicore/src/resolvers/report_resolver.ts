@@ -75,14 +75,14 @@ export class dalilyFreePassSummaryReportArgs {
   @Field((type) => Date, { nullable: false })
   date!: Date;
 
-  @Field((type) => Number, { nullable: false })
-  lane_Id?: number;
+  // @Field((type) => Number, { nullable: false })
+  // lane_Id?: number;
 
-  @Field((type) => Number, { nullable: false })
-  shift_Id?: number;
+  // @Field((type) => Number, { nullable: false })
+  // shift_Id?: number;
 
-  @Field((type) => Number, { nullable: false })
-  sublane_Id?: number;
+  // @Field((type) => Number, { nullable: false })
+  // sublane_Id?: number;
 
   @Field((type) => Number, { nullable: false })
   gate_Id?: number;
@@ -92,7 +92,7 @@ export class dalilyTollgateIncomeReportArgs {
   @Field((type) => Date, { nullable: false })
   date!: Date;
 
-  @Field((type) => Number, { nullable: false })
+  @Field((type) => Number, { nullable: true })
   sublane_Id?: number;
 
   @Field((type) => Number, { nullable: false })
@@ -116,8 +116,8 @@ export class dalilyFreePassDirectionSummaryReportArgs {
   @Field((type) => Date, { nullable: false })
   date!: Date;
 
-  @Field((type) => Number, { nullable: false })
-  sublane_Id?: number;
+  // @Field((type) => Number, { nullable: false })
+  // sublane_Id?: number;
 
   @Field((type) => Number, { nullable: false })
   gate_Id?: number;
@@ -607,25 +607,26 @@ class ReportResolver {
   @Query((returns) => FreePassResponse)
   async getFreePassSummary(
     @Ctx() { req, res, prisma }: Context,
-    @Args() { date, lane_Id, shift_Id, sublane_Id, gate_Id }: dalilyFreePassSummaryReportArgs
+    @Args() { date, gate_Id }: dalilyFreePassSummaryReportArgs
   ): Promise<ShiftSummaryResponse | any> {
     try {
-      console.log(shift_Id);
-      let shift = getShiftTime(date, shift_Id ?? 1);
+    
+      // let shift = getShiftTime(date, shift_Id ?? 1);
       let freePass = await prisma.freePassTypes.findMany();
+ 
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
-            { Time: { gte: shift[0], lte: shift[1] } },
+            // { Time: { gte: shift[0], lte: shift[1] } },
             { TollDate: { equals: date } },
             { TollgateId: { equals: gate_Id } },
-            { TollLaneId: { equals: lane_Id } },
-            { SublaneId: { equals: sublane_Id } },
+            // { TollLaneId: { equals: lane_Id } },
+            // { SublaneId: { equals: sublane_Id } },
             { IsFreePass: { equals: true } },
           ],
         },
       });
-
+   console.log('hi')
       const tollRecords: { Id: number; Name: string; Count: number }[] = [];
       tolls.forEach((toll) => {
         const matchedFreePass = freePass.find((fp) => fp.Id === toll.FreePassId);
@@ -638,7 +639,7 @@ class ReportResolver {
           }
         }
       });
-
+      console.log(tollRecords)
       return { toll_record: tollRecords };
     } catch {
       return [];
@@ -648,21 +649,21 @@ class ReportResolver {
   @Query((returns) => DailyFreePassDirectionSummaryReportResponse)
   async getFreePassDirectionSummary(
     @Ctx() { prisma }: Context,
-    @Args() { date, sublane_Id, gate_Id }: dalilyFreePassDirectionSummaryReportArgs
+    @Args() { date, gate_Id }: dalilyFreePassDirectionSummaryReportArgs
   ): Promise<DailyFreePassDirectionSummaryReportResponse | any> {
     try {
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-
-      const shift_1 = await freePassDirectionReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_2 = await freePassDirectionReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_3 = await freePassDirectionReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      return {
-        shift1: shift_1,
-        shift2: shift_2,
-        shift3: shift_3,
-      };
+  
+      const shift_1 = await freePassDirectionReportaHelper(shift1[0], shift1[1], date, gate_Id?gate_Id:2);
+      const shift_2 = await freePassDirectionReportaHelper(shift2[0], shift2[1], date, gate_Id?gate_Id:2);
+      const shift_3 = await freePassDirectionReportaHelper(shift3[0], shift3[1], date, gate_Id?gate_Id:2);      
+  return {
+   shift1: shift_1,
+   shift2:shift_2,
+   shift3:shift_3
+  }
     } catch {
       return [];
     }

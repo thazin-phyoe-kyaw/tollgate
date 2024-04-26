@@ -135,8 +135,8 @@ const DailyShiftSummaryReport = (props) => {
         getTollRecord({
           variables: {
             shiftId: parseInt(shiftId),
-            laneId: parseInt(laneId),
-            sublaneId: parseInt(subLaneId),
+            laneId: laneId?parseInt(laneId):1,
+            sublaneId:subLaneId? parseInt(subLaneId):1,
             date: datetime,
             gateId: auth?.gate?.Id,
           },

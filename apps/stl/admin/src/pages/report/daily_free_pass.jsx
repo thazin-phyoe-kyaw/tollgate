@@ -35,6 +35,7 @@ const DailyFreePassReport = (props) => {
     },
   });
 
+  console.log(auth?.gate?.Id);
   const {
     loading: gqlsubLaneLoading,
     data: sublanes,
@@ -97,6 +98,11 @@ const DailyFreePassReport = (props) => {
         }).then((resp) => {
           let tmp = resp?.data?.getFreePassSummary.toll_record;
           SetTollRecords(tmp);
+          console.log(resp);
+
+          // let tmp = resp?.data?.getFreePassSummary.toll_record;
+          // SetTollRecords(tmp);
+          console.log(tmp);
         });
       } finally {
         setLoading(false);
@@ -150,7 +156,7 @@ const DailyFreePassReport = (props) => {
               maxDate={new Date()}
             />
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          {/* <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="lane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -194,7 +200,7 @@ const DailyFreePassReport = (props) => {
                   </option>
                 ))}
             </select>
-          </div>
+          </div> */}
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
               Get

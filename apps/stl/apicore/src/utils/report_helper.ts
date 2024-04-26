@@ -60,7 +60,7 @@ export function getSTLShiftMonth(date: Date): [Date, Date] {
   return [start, end];
 }
 
-export async function freePassDirectionReportaHelper(start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
+export async function freePassDirectionReportaHelper(start: Date, end: Date, date: Date, gate_Id: number) {
   const vehicleClasses = await prisma.vehicleClasses.findMany();
   const tolls = await prisma.tolls.findMany({
     where: {
@@ -69,7 +69,7 @@ export async function freePassDirectionReportaHelper(start: Date, end: Date, dat
         { TollDate: { equals: date } },
         // { TollgateId: { equals: gate_Id } },
         { IsFreePass: { equals: true } },
-        // { SublaneId: { equals: sublane_id } },
+        // {SublaneId:{equals:sublane_id}}
       ],
     },
   });
@@ -119,6 +119,9 @@ export async function freePassDirectionReportaHelper(start: Date, end: Date, dat
 
 export async function TollgateIncomeReportaHelper(start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
   const vehicleClasses = await prisma.vehicleClasses.findMany();
+  console.log(sublane_id);
+  const ss = sublane_id ? sublane_id : 1;
+  console.log(ss, "sukd");
   const tolls = await prisma.tolls.findMany({
     where: {
       AND: [
@@ -126,7 +129,7 @@ export async function TollgateIncomeReportaHelper(start: Date, end: Date, date: 
         { TollDate: { equals: date } },
         { TollgateId: { equals: gate_Id } },
         { IsFreePass: { equals: false } },
-        { SublaneId: { equals: sublane_id } },
+        { SublaneId: { equals: ss } },
       ],
     },
   });

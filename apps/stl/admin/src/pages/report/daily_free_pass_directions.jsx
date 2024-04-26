@@ -166,7 +166,7 @@ const columnDefs = [
         getTollRecord({
           variables: {
             date: datetime,
-            sublaneId: parseInt(subLaneId),
+            // sublaneId: parseInt(subLaneId),
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {
@@ -217,7 +217,7 @@ const columnDefs = [
               maxDate={new Date()}
             />
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          {/* <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="sublane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -226,7 +226,7 @@ const columnDefs = [
               <option value="">Select SubLane</option>
               {sublane && sublane.map((r) => <option value={r.Id} key={r.Id}>{r.Name}</option>)}
             </select>
-          </div>
+          </div> */}
          
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
