@@ -610,12 +610,11 @@ class ReportResolver {
     @Args() { date, gate_Id }: dalilyFreePassSummaryReportArgs
   ): Promise<ShiftSummaryResponse | any> {
     try {
-    
       // let shift = getShiftTime(date, shift_Id ?? 1);
-      console.log('object')
+      console.log("object");
       let freePass = await prisma.freePassTypes.findMany();
- console.log(freePass)
- console.log('hi')
+      console.log(freePass);
+      console.log("hi");
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -628,7 +627,7 @@ class ReportResolver {
           ],
         },
       });
-      console.log(tolls)
+      console.log(tolls);
       const tollRecords: { Id: number; Name: string; Count: number }[] = [];
       tolls.forEach((toll) => {
         const matchedFreePass = freePass.find((fp) => fp.Id === toll.FreePassId);
@@ -641,7 +640,7 @@ class ReportResolver {
           }
         }
       });
-      console.log(tollRecords,'RECORDS')
+      console.log(tollRecords, "RECORDS");
       return { toll_record: tollRecords };
     } catch {
       return [];
@@ -657,15 +656,15 @@ class ReportResolver {
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-  
-      const shift_1 = await freePassDirectionReportaHelper(shift1[0], shift1[1], date, gate_Id?gate_Id:2);
-      const shift_2 = await freePassDirectionReportaHelper(shift2[0], shift2[1], date, gate_Id?gate_Id:2);
-      const shift_3 = await freePassDirectionReportaHelper(shift3[0], shift3[1], date, gate_Id?gate_Id:2);      
-  return {
-   shift1: shift_1,
-   shift2:shift_2,
-   shift3:shift_3
-  }
+
+      const shift_1 = await freePassDirectionReportaHelper(prisma, shift1[0], shift1[1], date, gate_Id ? gate_Id : 2);
+      const shift_2 = await freePassDirectionReportaHelper(prisma, shift2[0], shift2[1], date, gate_Id ? gate_Id : 2);
+      const shift_3 = await freePassDirectionReportaHelper(prisma, shift3[0], shift3[1], date, gate_Id ? gate_Id : 2);
+      return {
+        shift1: shift_1,
+        shift2: shift_2,
+        shift3: shift_3,
+      };
     } catch {
       return [];
     }
@@ -680,9 +679,9 @@ class ReportResolver {
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
-      const shift_1 = await TollgateIncomeReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_2 = await TollgateIncomeReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_3 = await TollgateIncomeReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_1 = await TollgateIncomeReportaHelper(prisma, shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_2 = await TollgateIncomeReportaHelper(prisma, shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_3 = await TollgateIncomeReportaHelper(prisma, shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
 
       return {
         shift1: shift_1,
@@ -705,9 +704,9 @@ class ReportResolver {
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
 
-      const shift_1 = await TollgateWithLaneReportaHelper(shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_2 = await TollgateWithLaneReportaHelper(shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
-      const shift_3 = await TollgateWithLaneReportaHelper(shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_1 = await TollgateWithLaneReportaHelper(prisma, shift1[0], shift1[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_2 = await TollgateWithLaneReportaHelper(prisma, shift2[0], shift2[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
+      const shift_3 = await TollgateWithLaneReportaHelper(prisma, shift3[0], shift3[1], date, gate_Id ? gate_Id : 2, sublane_Id ? sublane_Id : 1);
       console.log(shift_1);
       return {
         shift1: { toll_record: shift_1 || [] },

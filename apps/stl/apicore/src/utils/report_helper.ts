@@ -2,8 +2,6 @@ import { Tolls } from "@generated/type-graphql";
 import { TollRecord } from "./response_helper";
 import { PrismaClient } from "@prisma/client";
 
-const prisma = new PrismaClient();
-
 export function getShiftTime(date: Date, shift: number): [Date, Date] {
   const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let shiftStart: Date;
@@ -60,7 +58,7 @@ export function getSTLShiftMonth(date: Date): [Date, Date] {
   return [start, end];
 }
 
-export async function freePassDirectionReportaHelper(start: Date, end: Date, date: Date, gate_Id: number) {
+export async function freePassDirectionReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number) {
   const vehicleClasses = await prisma.vehicleClasses.findMany();
   const tolls = await prisma.tolls.findMany({
     where: {
@@ -117,7 +115,7 @@ export async function freePassDirectionReportaHelper(start: Date, end: Date, dat
   return { toll_record: resultArray, count: allClassesTotal };
 }
 
-export async function TollgateIncomeReportaHelper(start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
+export async function TollgateIncomeReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
   const vehicleClasses = await prisma.vehicleClasses.findMany();
   console.log(sublane_id);
   const ss = sublane_id ? sublane_id : 1;
@@ -192,7 +190,7 @@ export async function TollgateIncomeReportaHelper(start: Date, end: Date, date: 
   return { toll_record: resultArray, total: allClassesTotal };
 }
 
-export async function TollgateWithLaneReportaHelper(start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
+export async function TollgateWithLaneReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
   const lanes = await prisma.tollLanes.findMany();
   const tolls = await prisma.tolls.findMany({
     where: {
