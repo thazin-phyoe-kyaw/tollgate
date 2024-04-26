@@ -35,7 +35,6 @@ const DailyFreePassReport = (props) => {
     },
   });
 
-  console.log(auth?.gate?.Id);
   const {
     loading: gqlsubLaneLoading,
     data: sublanes,
@@ -55,7 +54,6 @@ const DailyFreePassReport = (props) => {
   const [subLaneId, setSubLaneId] = useState();
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
-
   const [tollrecords, SetTollRecords] = useState([]);
   const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_freepass_report);
   const [tolllanes, setTollLanes] = useState();
@@ -154,6 +152,7 @@ const DailyFreePassReport = (props) => {
               onChange={(date) => setsDate(date)}
               selected={sdate}
               maxDate={new Date()}
+              autoComplete='off'
             />
           </div>
           {/* <div className="flex flex-nowrap mx-2 mt-2">

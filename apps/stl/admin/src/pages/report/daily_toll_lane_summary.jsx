@@ -152,7 +152,8 @@ const DailyTollLaneSummary = (props) => {
               enableCellTextSelection={true}
               onChange={(date) => setsDate(date)}
               selected={sdate}
-              autoComplete="off"
+           
+              autoComplete='off'
               maxDate={new Date()}
             />
           </div>

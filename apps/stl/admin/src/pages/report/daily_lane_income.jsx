@@ -207,6 +207,7 @@ console.log(sortedTollRecords)
               onChange={(date) => setsDate(date)}
               selected={sdate}
               maxDate={new Date()}
+              autoComplete='off'
             />
           </div>
 

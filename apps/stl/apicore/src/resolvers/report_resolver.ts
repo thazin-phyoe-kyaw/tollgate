@@ -627,7 +627,6 @@ class ReportResolver {
           ],
         },
       });
-      console.log(tolls);
       const tollRecords: { Id: number; Name: string; Count: number }[] = [];
       tolls.forEach((toll) => {
         const matchedFreePass = freePass.find((fp) => fp.Id === toll.FreePassId);
