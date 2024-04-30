@@ -28,7 +28,7 @@ import prismaClients from "./utils/prisma_clients";
 //import { authChecker } from "./auth/auth_checker";
 // import { ErrorLoggerMiddleware, ResolveTimeMiddleware } from "./middlewares";
 import { format } from "date-fns";
-const gqlPort = 4000;
+const gqlPort = process.env.PORT ? parseInt(process.env.PORT) : 4000;
 const gqlPath = "/apicore";
 const pubSub = new PubSub();
 const secretKey = "clqgz83n5000008l24jj3al3b";
@@ -104,9 +104,8 @@ const main = async () => {
   await apollo.start();
 
   fastify.get("/gatesymmaries", async function handler(request, reply) {
-
     const { date }: { date?: string } = request.query as { date?: string };
- 
+
     const currentDate = new Date();
     const formattedDate = format(currentDate, "yyyy-MM-dd");
     const sd = "2020-10-03";
@@ -117,7 +116,6 @@ const main = async () => {
     for (let i = 0; i < gateCodes.length; i++) {
       let prisma = prismaClients[gateCodes[i]];
       if (prisma) {
-      
         let tollSummary = await getTollSummaryByDate(prisma, date ? `${sd} 00:00:00.000` : `${sd} 00:00:00.000`);
 
         if (tollSummary) {
@@ -166,7 +164,7 @@ const main = async () => {
 
   const start = async () => {
     try {
-      await fastify.listen({ port: gqlPort });
+      await fastify.listen({ port: gqlPort, host: "0.0.0.0" });
       console.log(`🚀 GraphQL Server ready at http://localhost:${gqlPort}${gqlPath}`);
     } catch (err) {
       fastify.log.error(err);
