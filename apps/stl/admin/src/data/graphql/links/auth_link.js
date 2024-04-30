@@ -6,7 +6,7 @@ import useGateStore from "../../../store/gate_store";
 const getGateCode = () => {
   const currentGate = useGateStore((state) => state.gate);
   console.log("Current Gate : " + currentGate);
-  return currentGate.Code;
+  return currentGate.GateCode;
 };
 
 const authLink = setContext((req, previousContext) => {

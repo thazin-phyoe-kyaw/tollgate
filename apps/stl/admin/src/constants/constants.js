@@ -5,9 +5,9 @@ const constants = {
     WS_API: "ws://localhost:4000/apicore",
   },
   production: {
-    IMAGE_BASE: "http://localhost:1904",
-    DATA_API: "https://cardbayin-api-core-staging-bqxd6inlja-uc.a.run.app/apicore",
-    WS_API: "ws://localhost:4000/apicore",
+    IMAGE_BASE: "http://192.168.1.110:1904",
+    DATA_API: "http://192.168.1.110:4000/apicore",
+    WS_API: "ws://192.168.1.110:4000/apicore",
   },
 };
 

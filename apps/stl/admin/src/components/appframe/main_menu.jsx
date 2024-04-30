@@ -144,13 +144,6 @@ const menuData = [
           //   active: true,
           // },
           {
-            id: "tolllane.tolllane",
-            name: "Daily Toll Lane Summary",
-            link: paths.daily_toll_lane_summary,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
             id: "tolllane.shiftsummary",
             name: "Daily Shift Summary",
             link: paths.daily_shift_summary,
@@ -182,6 +175,13 @@ const menuData = [
             id: "tolllane.dailytolllaneincome",
             name: "Daily Toll Lane Income Summary",
             link: paths.daily_toll_lane_income_summary,
+            roles: ["ADMIN", "MANAGER"],
+            active: true,
+          },
+          {
+            id: "tolllane.tolllane",
+            name: "Daily Toll Lane Summary",
+            link: paths.daily_toll_lane_summary,
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
@@ -339,7 +339,7 @@ const MainMenu = () => {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-const gates = useGateStore()
+  const gates = useGateStore();
   const labelRef = useRef();
 
   const getActiveMenu = (menu) => {
