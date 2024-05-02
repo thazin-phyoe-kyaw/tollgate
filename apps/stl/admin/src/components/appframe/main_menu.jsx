@@ -185,6 +185,13 @@ const menuData = [
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
+          {
+            id: "tolllane.dailyvehiclereport",
+            name: "Daily Vehicle Report",
+            link: paths.daily_vehicle_report,
+            roles: ["ADMIN", "MANAGER"],
+            active: true,
+          },
         ],
       },
       // {

@@ -3,7 +3,7 @@ import useGateStore from "../../store/gate_store";
 const getGateCode = () => {
   const currentGate = useGateStore.getState().gate;
   console.log("Current Gate : ", currentGate);
-  return currentGate.GateCode;
+  return currentGate?.GateCode;
 };
 
 const getGateCodeHeaders = () => {
