@@ -2,6 +2,8 @@ import { Tolls } from "@generated/type-graphql";
 import { TollRecord } from "./response_helper";
 import { PrismaClient } from "@prisma/client";
 
+// const prisma = new PrismaClient();
+
 export function getShiftTime(date: Date, shift: number): [Date, Date] {
   const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   let shiftStart: Date;
@@ -58,68 +60,10 @@ export function getSTLShiftMonth(date: Date): [Date, Date] {
   return [start, end];
 }
 
-export async function freePassDirectionReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number) {
+
+export async function TollgateIncomeReportaHelper(prisma:PrismaClient,start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
   const vehicleClasses = await prisma.vehicleClasses.findMany();
-  const tolls = await prisma.tolls.findMany({
-    where: {
-      AND: [
-        { Time: { gte: start, lte: end } },
-        { TollDate: { equals: date } },
-        // { TollgateId: { equals: gate_Id } },
-        { IsFreePass: { equals: true } },
-        // {SublaneId:{equals:sublane_id}}
-      ],
-    },
-  });
-  const groupedTolls: any = [];
-  tolls.forEach((toll) => {
-    const vehicleClass = vehicleClasses.find((vc) => vc.Id === toll.VehicleClassId);
-    const vehicleClassName = vehicleClass ? vehicleClass.Name : "Unknown";
-    groupedTolls.push({
-      Direction: toll.RoadDirectionId === 1 ? "Up" : "Down",
-      Name: vehicleClassName,
-      Weight: toll.Weight,
-    });
-  });
-  const groupedToll = groupedTolls.reduce((acc: any, curr: any) => {
-    const key = curr.Name;
-    if (!acc[key]) {
-      acc[key] = { Name: curr.Name, Weight: 0, UpCount: 0, DownCount: 0, UpWeight: 0, DownWeight: 0 };
-    }
-    if (curr.Direction === "Up") {
-      acc[key].UpWeight += +curr.Weight;
-      acc[key].UpCount++;
-    } else if (curr.Direction === "Down") {
-      acc[key].DownWeight += +curr.Weight;
-      acc[key].DownCount++;
-    }
-    acc[key].UpWeight = +acc[key].UpWeight.toFixed(2);
-    acc[key].DownWeight = +acc[key].DownWeight.toFixed(2);
-    acc[key].AllCount = acc[key].UpCount + acc[key].DownCount;
-    acc[key].TotalWeight = acc[key].UpWeight + acc[key].DownWeight;
-
-    return acc;
-  }, {});
-  const resultArray = Object.values(groupedToll);
-  const allClassesTotal = Object.values(groupedToll).reduce(
-    (acc: any, curr: any) => {
-      acc.UpTotal += curr.UpCount;
-      acc.DownTotal += curr.DownCount;
-      acc.TotalCount += curr.AllCount;
-      acc.TotalWeight += curr.TotalWeight;
-      return acc;
-    },
-    { UpTotal: 0, DownTotal: 0, TotalCount: 0, TotalWeight: 0 }
-  );
-
-  return { toll_record: resultArray, count: allClassesTotal };
-}
-
-export async function TollgateIncomeReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
-  const vehicleClasses = await prisma.vehicleClasses.findMany();
-  console.log(sublane_id);
   const ss = sublane_id ? sublane_id : 1;
-  console.log(ss, "sukd");
   const tolls = await prisma.tolls.findMany({
     where: {
       AND: [
@@ -190,8 +134,9 @@ export async function TollgateIncomeReportaHelper(prisma: PrismaClient, start: D
   return { toll_record: resultArray, total: allClassesTotal };
 }
 
-export async function TollgateWithLaneReportaHelper(prisma: PrismaClient, start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
-  const lanes = await prisma.tollLanes.findMany();
+export async function TollgateWithLaneReportaHelper(prisma:PrismaClient,start: Date, end: Date, date: Date, gate_Id: number, sublane_id: number) {
+ 
+  const lanes = await prisma.tollLanes?.findMany();
   const tolls = await prisma.tolls.findMany({
     where: {
       Time: { gte: start, lte: end },

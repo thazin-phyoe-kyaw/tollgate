@@ -3,8 +3,9 @@ import { ApolloClient, InMemoryCache, HttpLink, ApolloLink } from "@apollo/clien
 import getGateCodeHeaders from "./gatecodeheaders";
 
 const authLink = new ApolloLink((operation, forward) => {
+  
   const headers = getGateCodeHeaders();
-  console.log(headers);
+  console.log(headers,"HEADER");
   operation.setContext(({ headers: existingHeaders = {} }) => ({
     headers: {
       ...existingHeaders,
