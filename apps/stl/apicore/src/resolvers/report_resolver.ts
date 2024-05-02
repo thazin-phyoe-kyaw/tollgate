@@ -690,7 +690,10 @@ class ReportResolver {
     @Args() { date, gate_Id }: dalilyFreePassSummaryReportArgs
   ): Promise<ShiftSummaryResponse | any> {
     try {
+      // let shift = getShiftTime(date, shift_Id ?? 1);
+      console.log("object");
       let freePass = await prisma.freePassTypes.findMany();
+   
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -723,7 +726,7 @@ class ReportResolver {
           }
         }
       });
-  
+      console.log(tollRecords, "RECORDS");
       return { toll_record: tollRecords };
     } catch {
       return [];
