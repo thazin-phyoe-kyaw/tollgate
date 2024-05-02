@@ -5,6 +5,7 @@ import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import logo from "../../assets/images/logo_login.png";
 import AppTitle from "../../components/appframe/app_title";
+import { logIn } from "../../data";
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState();
@@ -28,7 +29,7 @@ const LoginPage = () => {
   const onSubmit = async (data) => {
     clearErrors("sigin");
     console.log(data.name);
-    const user = await auth.signIn({ name: data.name, pwd: data.password });
+    const user = await logIn({ name: data.name, pwd: data.password });
     if (user) {
       console.log("Location Path", user);
       let to = paths.home;

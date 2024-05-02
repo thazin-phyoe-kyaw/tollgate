@@ -1,5 +1,29 @@
 import apolloClient from "./graphql/apollo_client";
-import { create_user, delete_user, get_user_by_Id, get_users, update_user } from "./graphql/user";
+import { create_user, delete_user, get_user_by_Id, get_users, sing_in, update_user } from "./graphql/user";
+
+export const logIn = async (user) => {
+  console.log(user);
+  console.log(apolloClient);
+  const result = await apolloClient.mutate({
+    mutation: sing_in,
+    variables: {
+      name: user.name,
+      pwd: user.pwd,
+    },
+    fetchPolicy: "network-only", // Doesn't check cache before making a network request
+  });
+  console.log("--Sign In return", result);
+  if (result?.data?.signIn) {
+    const siginUser = { ...result.data.signIn, t: result.data.signIn.accessToken };
+    console.log("--Sign In User", siginUser);
+    return siginUser;
+  }
+  return null;
+};
+
+export const logOut = () => {
+  //
+};
 
 export const GetUsers = async () => {
   try {

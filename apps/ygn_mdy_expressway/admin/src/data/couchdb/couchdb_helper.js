@@ -1,3 +1,5 @@
+import { getjSON, postJSON, putJSON } from "../../helpers/http_uril";
+
 const couchdb_server = window._env_.DATA_API | "http://localhost:5984";
 const couchdb_session = "tgms.session";
 
@@ -6,6 +8,7 @@ export const login = async (username, password) => {
     const response = await fetch(`${couchdb_server}/_session`, {
       method: "POST",
       headers: {
+        Accept: "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
@@ -61,20 +64,88 @@ export const getSessionFromStorage = () => {
   return sessionData ? JSON.parse(sessionData) : null;
 };
 
+export const getDocsBySingleSelector = async (database, selectorName, selectorValue) => {
+  const data = await getDocsBySelector(database, { selector: { [selectorName]: selectorValue } });
+  console.log(data);
+  return data;
+};
+
+export const getDocsBySelector = async (database, selector) => {
+  console.log(selector);
+  console.log(window._env_.DB_URL);
+  const url = `${couchdb_server}/${database}/_find`;
+  const response = await postJSON(url, selector);
+  console.log(response);
+  return response.docs;
+};
+
+export const getDocuments = async (database) => {
+  const url = `${window._env_.DB_URL}/${database}/_all_docs?include_docs=true`;
+  const response = await getjSON(url);
+  console.log("Success:", response);
+  if (response.error) {
+    return [];
+  }
+  console.log(response);
+  if (response.rows.length === 0) {
+    return [];
+  }
+
+  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  return documents;
+};
+
+export const getDocumentById = async (database, id) => {
+  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const response = await getjSON(url);
+  console.log(response);
+  return response;
+};
+
+export const getDocumentRevById = async (database, id) => {
+  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const response = await getjSON(url);
+  console.log(response);
+  return response._rev;
+};
+
+export const getViewDocuments = async (designDoc, viewName, order, limit) => {
+  const orderStr = order === "desc" ? `&descending=${order}` : "";
+  const url = `${window._env_.DB_URL}/database/toll_records/_design/${designDoc}/_view/${viewName}?${orderStr}&limit=${limit}`;
+  const response = await getjSON(url);
+  console.log(response);
+  if (response.error) {
+    return [];
+  }
+  console.log(response);
+  if (response.rows.length === 0) {
+    return [];
+  }
+
+  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  return documents;
+};
+
 export const addDocument = async (doc, database) => {
   try {
-    const response = await fetch(`${couchdb_server}/${database}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(doc),
-      credentials: "include",
-    });
-    if (!response.ok) throw new Error("Failed to add document");
-    const data = await response.json();
-    return data;
+    const url = `${couchdb_server}/${database}`;
+    const response = await postJSON(url, doc);
+    return response;
+  } catch (error) {
+    console.error("Error adding document:", error);
+    throw error;
+  }
+};
+
+export const updateDocument = async (database, doc, id) => {
+  try {
+    if (!id) {
+      return null;
+    }
+    const url = `${window._env_.DB_URL}/${database}/${id}`;
+    const response = await putJSON(url, doc);
+    console.log(response);
+    return response;
   } catch (error) {
     console.error("Error adding document:", error);
     throw error;
@@ -83,7 +154,11 @@ export const addDocument = async (doc, database) => {
 
 export const removeDocument = async (id, rev, database) => {
   try {
-    const response = await fetch(`${couchdb_server}/${database}/${id}?rev=${rev}`, {
+    if (!rev) {
+      rev = await getDocumentRevById(database, id);
+    }
+    const url = `${couchdb_server}/${database}/${id}?rev=${rev}`;
+    const response = await fetch(url, {
       method: "DELETE",
       headers: {
         Accept: "application/json",
