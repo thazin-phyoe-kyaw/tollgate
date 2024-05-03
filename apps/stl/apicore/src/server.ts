@@ -13,7 +13,6 @@ import rateLimit from "@fastify/rate-limit";
 import fCookie from "@fastify/cookie";
 import FastifyJWT from "@fastify/jwt";
 import { resolvers } from "@generated/type-graphql";
-
 import { buildSchema } from "type-graphql";
 import { PrismaClient } from "@prisma/client";
 import { Context } from "./interfaces";
@@ -55,6 +54,7 @@ const main = async () => {
     pubSub,
     // authChecker,
   });
+
   const serverCleanup = useServer({ schema }, wsServer);
   async function getTollSummaryByDate(prisma: PrismaClient, date: string) {
     try {
@@ -72,6 +72,7 @@ const main = async () => {
     console.log("gateCode", gateCode);
 
     let prisma;
+  
     try {
       prisma = prismaClients[gateCode];
 
