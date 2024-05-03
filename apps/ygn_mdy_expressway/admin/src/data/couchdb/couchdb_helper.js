@@ -1,11 +1,15 @@
 import { getjSON, postJSON, putJSON } from "../../helpers/http_uril";
 
-const couchdb_server = window._env_.DATA_API | "http://localhost:5984";
+const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
 const couchdb_session = "tgms.session";
 
 export const login = async (username, password) => {
   try {
-    const response = await fetch(`${couchdb_server}/_session`, {
+    const url = `${couchdb_server}/_session`;
+    console.log(window._env_.DATA_API);
+    console.log(couchdb_server);
+    console.log(url);
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         Accept: "application/json",

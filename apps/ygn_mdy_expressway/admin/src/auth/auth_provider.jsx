@@ -3,8 +3,8 @@ import { useLocation, Navigate } from "react-router-dom";
 import paths from "../routes/paths";
 import _ from "lodash";
 import useUserStore from "../store/user_store";
-import auth from "../helpers/auth";
 import useGateStore from "../store/gate_store";
+import { logIn, logOut } from "../data/user_couchdb";
 
 const AuthContext = createContext(null);
 let accessToken = "";
@@ -23,8 +23,8 @@ const AuthProvider = ({ user: usr, gate: gt, children }) => {
 
   const signIn = async (signInUser) => {
     console.log("In SignIn");
-    const loginUser = await auth.logIn(signInUser);
-  
+    const loginUser = await logIn(signInUser);
+
     if (loginUser) {
       setUser(loginUser);
       setStoreUser(loginUser);
@@ -40,7 +40,7 @@ const AuthProvider = ({ user: usr, gate: gt, children }) => {
   const signOut = async () => {
     if (user) {
       console.log("In Logout");
-      // await authService.logout();
+      await logOut();
       setUser(null);
       setGate(null);
       setStoreUser(null);

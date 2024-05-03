@@ -8,28 +8,16 @@ import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import { dateFormatter, dateOnlyFormatter } from "../../helpers/ag_grid_helpers";
-import { DeleteUser, GetUsers } from "../../data/user";
+import { DeleteUser, GetUsers } from "../../data";
 import { AddUserIcon, DeleteUserIcon, EditUserIcon } from "../../assets/icons/svg_icons";
 import DeleteConfirmationBox from "../../components/delete_confirmation_box";
 import LoadingIndicator from "../../components/loading_indicator";
-import { get_toll_fare } from "../../data/graphql/tollfare";
-import { useLazyQuery } from "@apollo/client";
-import { get_opertaors_by_gate } from "../../data/graphql/lane_operator";
 import withUser from "../../hocs/with_user";
 
 const OperatorPage = (props) => {
   let auth = useAuth();
   console.log(auth);
   console.log(auth.gate.Id);
-  const [loadOperator, { loading: operatorLoading, data: allOperatorFare, refetch }] = useLazyQuery(get_opertaors_by_gate, {
-    variables: {
-      where: {
-        TollgateId: {
-          equals: auth?.gate?.Id,
-        },
-      },
-    },
-  });
   const [operators, setOperators] = useState([]);
   const [deleteId, setDeleteId] = useState();
   const [gridApi, setGridApi] = useState(null);
@@ -38,22 +26,7 @@ const OperatorPage = (props) => {
   let [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  //console.log(auth.user);
-
-  useEffect(() => {
-    loadOperator();
-  }, []);
-
-  useEffect(() => {
-    if (!operatorLoading && allOperatorFare) {
-      let record = allOperatorFare.findManyLaneOperators;
-      console.log(record);
-      setOperators(record);
-      setRowCount(record.length);
-      setLoading(false);
-    }
-  }, [operatorLoading]);
-
+  const loadOperators = async () => {};
   const handleCreate = () => {
     console.log("create");
     //navigate(paths.user_create);
@@ -76,10 +49,10 @@ const OperatorPage = (props) => {
     console.log(confirm);
     try {
       if (confirm) {
-        const user = users.find((u) => u.id === deleteId);
+        const user = operators.find((u) => u.id === deleteId);
         if (user) {
           await DeleteUser(user);
-          await loadUsers();
+          await loadOperators();
         }
       }
     } catch (err) {
@@ -173,7 +146,6 @@ const OperatorPage = (props) => {
         <AgGridReact
           className="ag-theme-alpine"
           animateRows="true"
-
           modules={modules}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
