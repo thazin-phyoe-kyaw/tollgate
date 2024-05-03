@@ -413,6 +413,7 @@ const MainMenu = () => {
   };
 
   const handleLogout = (e) => {
+    console.log("handle logout");
     auth.signOut();
     navigate(paths.home, { replace: true });
   };

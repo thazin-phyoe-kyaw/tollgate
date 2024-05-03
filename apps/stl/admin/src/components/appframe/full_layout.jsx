@@ -16,8 +16,8 @@ import useUserStore from "../../store/user_store";
 const FullLayout = (props) => {
   console.log("full layout props", props);
   const auth = useAuth();
-  const [selectedgate, setSelectedGate] = useState();
-const gates = useUserStore().user.gates;
+  const [selectedGate, setSelectedGate] = useState();
+  const gates = useUserStore().user.gates;
 
   useEffect(() => {
     console.log("FullLayout");
@@ -28,9 +28,6 @@ const gates = useUserStore().user.gates;
   }, []);
 
   const handleGateChange = (e) => {
-    console.log(e);
-    console.log(e.target.value);
-    console.log(props.user.gates);
     const gate = props.user.gates.find((p) => p.Id === parseInt(e.target.value));
     console.log(gate);
     auth.setCurrentGate(gate);
@@ -52,7 +49,7 @@ const gates = useUserStore().user.gates;
                 <MainMenuButton />
               </div>
               <div className="grow text-xs md:text-2xl font-semibold">
-                <AppTitle  /> {getSelectedGateCaption()}
+                <AppTitle /> {getSelectedGateCaption()}
               </div>
               <div></div>
               <div></div>
@@ -91,7 +88,7 @@ const gates = useUserStore().user.gates;
           </aside>
         </div>
       </div>
-   
+
       <input type="checkbox" id="gate-selection" className="modal-toggle" />
       <div className="modal">
         <div className="modal-box">
@@ -100,7 +97,14 @@ const gates = useUserStore().user.gates;
             {gates?.map((p) => (
               <label className="label cursor-pointer pr-1" key={p.Id}>
                 <span className="label-text pr-1">{p.Name}</span>
-                <input type="radio" name="selectedPlace" value={p.Id} onChange={handleGateChange} className="radio radio-primary" />
+                <input
+                  type="radio"
+                  name="selectedPlace"
+                  value={p.Id}
+                  onChange={handleGateChange}
+                  className="radio radio-primary"
+                  checked={p.Id === selectedGate?.Id ? "checked" : null}
+                />
               </label>
             ))}
           </div>
@@ -111,7 +115,7 @@ const gates = useUserStore().user.gates;
           </div>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 };

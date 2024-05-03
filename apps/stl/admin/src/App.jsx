@@ -5,13 +5,13 @@ import withUser from "./hocs/with_user";
 import AppRoutes from "./routes";
 import { loadDisplayMode } from "./helpers/display_mode_helpers";
 
-export const App = (props) => {
+export const App = () => {
   useEffect(() => {
     loadDisplayMode();
   }, []);
 
   return (
-    <AuthProvider user={props.user} place={props.gate}>
+    <AuthProvider>
       <AppRoutes />
     </AuthProvider>
   );
