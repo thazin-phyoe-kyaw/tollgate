@@ -29,6 +29,7 @@ const LoginPage = () => {
     clearErrors("sigin");
     console.log(data.name);
     const user = await auth.signIn({ name: data.name, pwd: data.password });
+    console.log(user);
     if (user) {
       console.log("Location Path", user);
       let to = paths.home;
@@ -94,7 +95,11 @@ const LoginPage = () => {
                 )}
               />
             </div>
-            {errors.name && <span className="font-thin text-xs text-red-500">{errors.name.message}</span>}
+            {errors.name && (
+              <span className="font-thin text-xs text-red-500">
+                {errors.name.message}
+              </span>
+            )}
             <div className="w-full p-2 grid grid-cols-2">
               <label htmlFor="password" className="w-24 inline-block pr-2">
                 Password
@@ -130,13 +135,21 @@ const LoginPage = () => {
                 )}
               />
             </div>
-            {errors.password && <span className="font-thin text-xs text-red-500">{errors.password.message}</span>}
+            {errors.password && (
+              <span className="font-thin text-xs text-red-500">
+                {errors.password.message}
+              </span>
+            )}
             <div className="card-actions justify-center p-2">
               <button className="btn btn-primary btn-md w-24" type="submit">
                 Login
               </button>
             </div>
-            {errors.sigin && <span className="font-thin text-xs text-red-500">{errors.sigin.message}</span>}
+            {errors.sigin && (
+              <span className="font-thin text-xs text-red-500">
+                {errors.sigin.message}
+              </span>
+            )}
           </div>
         </form>
       </div>

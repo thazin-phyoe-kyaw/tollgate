@@ -10,16 +10,42 @@ import DailyFreePassDirectionsReport from "../../../pages/report/daily_free_pass
 import DailyTollgateIncome from "../../../pages/report/daily_toll_gate_income_summary";
 import DailyTollLaneSummary from "../../../pages/report/daily_toll_lane_summary";
 import DailyLaneIncome from "../../../pages/report/daily_lane_income";
+import DailyVehicleReport from "../../../pages/report/daily_vehicle_report";
 
 const ReportRoute = (
   <Route element={<Layout />}>
-    <Route path={paths.daily_tolllane_detail} element={<ProtectedPage page={TollLaneDetailReport} />}></Route>
-    <Route path={paths.daily_shift_summary} element={<ProtectedPage page={DailySummaryReport} />}></Route>
-    <Route path={paths.daily_free_pass} element={<ProtectedPage page={DailyFreePass}/>}></Route>
-    <Route path={paths.daily_free_pass_directions} element={<ProtectedPage page={DailyFreePassDirectionsReport}/>}></Route>
-    <Route path={paths.daily_toll_gate_income_summary} element={<ProtectedPage page={DailyTollgateIncome}/>}></Route>
-    <Route path={paths.daily_toll_lane_summary} element={<ProtectedPage page={DailyTollLaneSummary}/>}></Route>
-    <Route path={paths.daily_toll_lane_income_summary} element={<ProtectedPage page={DailyLaneIncome}/>}></Route>
+    <Route
+      path={paths.daily_tolllane_detail}
+      element={<ProtectedPage page={TollLaneDetailReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_shift_summary}
+      element={<ProtectedPage page={DailySummaryReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_free_pass}
+      element={<ProtectedPage page={DailyFreePass} />}
+    ></Route>
+    <Route
+      path={paths.daily_free_pass_directions}
+      element={<ProtectedPage page={DailyFreePassDirectionsReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_toll_gate_income_summary}
+      element={<ProtectedPage page={DailyTollgateIncome} />}
+    ></Route>
+    <Route
+      path={paths.daily_toll_lane_summary}
+      element={<ProtectedPage page={DailyTollLaneSummary} />}
+    ></Route>
+    <Route
+      path={paths.daily_toll_lane_income_summary}
+      element={<ProtectedPage page={DailyLaneIncome} />}
+    ></Route>
+    <Route
+      path={paths.daily_vehicle_report}
+      element={<ProtectedPage page={DailyVehicleReport} />}
+    ></Route>
   </Route>
 );
 

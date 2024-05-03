@@ -182,6 +182,13 @@ const menuData = [
             id: "tolllane.tolllane",
             name: "Daily Toll Lane Summary",
             link: paths.daily_toll_lane_summary,
+            id: "tolllane.dailyvehiclereport",
+            roles: ["ADMIN", "MANAGER"],
+            active: true,
+          },
+          {
+            name: "Daily Vehicle Report",
+            link: paths.daily_vehicle_report,
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },

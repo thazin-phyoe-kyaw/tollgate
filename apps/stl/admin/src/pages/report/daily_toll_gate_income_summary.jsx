@@ -43,7 +43,8 @@ const DailyTollgateIncome = (props) => {
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_toll_gate_income);
+  const [getTollRecord, { called, recordLoading, data: entityData }] =
+    useLazyQuery(get_toll_gate_income);
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   let [loading, setLoading] = useState(false);
@@ -52,12 +53,12 @@ const DailyTollgateIncome = (props) => {
   const classes = classe.map((item) => item.Name);
   const shiftNames = tollrecords ? Object.keys(tollrecords) : [];
 
-  const names = shiftNames.shift()
+  const names = shiftNames.shift();
 
   const shiftData = shiftNames.reduce((acc, shiftName) => {
-    console.log(shiftName)
+    console.log(shiftName);
     const tollRecords = tollrecords[shiftName].toll_record;
-    console.log(tollRecords)
+    console.log(tollRecords);
     const count = tollrecords[shiftName].total;
     const classData = {};
     for (let i = 1; i <= 23; i++) {
@@ -76,7 +77,15 @@ const DailyTollgateIncome = (props) => {
       };
     }
     tollRecords?.forEach((record) => {
-      const { Name, UpCount, DownCount, UpWeight, DownWeight, AllCount, TotalWeight } = record;
+      const {
+        Name,
+        UpCount,
+        DownCount,
+        UpWeight,
+        DownWeight,
+        AllCount,
+        TotalWeight,
+      } = record;
       classData[Name] = {
         UpCount,
         DownCount,
@@ -104,7 +113,11 @@ const DailyTollgateIncome = (props) => {
         headerName: className,
         cellClass: "grid-cell-centered",
         children: [
-          { headerName: "စီးရေ", field: `${className}_count`, headerClass: "text-center" },
+          {
+            headerName: "စီးရေ",
+            field: `${className}_count`,
+            headerClass: "text-center",
+          },
           { headerName: "တန်", field: `${className}_weight` },
         ],
       },
@@ -140,6 +153,7 @@ const DailyTollgateIncome = (props) => {
     const shiftDataClasses = shiftData[shift] || {};
 
     return [
+      
       {
         shift,
         rowName: "အတက်",
@@ -161,7 +175,8 @@ const DailyTollgateIncome = (props) => {
           (acc, className) => ({
             ...acc,
             [`${className}_count`]: shiftDataClasses[className]?.DownCount || 0,
-            [`${className}_weight`]: shiftDataClasses[className]?.DownWeight || 0,
+            [`${className}_weight`]:
+              shiftDataClasses[className]?.DownWeight || 0,
           }),
           {}
         ),
@@ -175,7 +190,8 @@ const DailyTollgateIncome = (props) => {
           (acc, className) => ({
             ...acc,
             [`${className}_count`]: shiftDataClasses[className]?.AllCount || 0,
-            [`${className}_weight`]: shiftDataClasses[className]?.TotalWeight || 0,
+            [`${className}_weight`]:
+              shiftDataClasses[className]?.TotalWeight || 0,
           }),
           {}
         ),
@@ -211,7 +227,7 @@ const DailyTollgateIncome = (props) => {
         getTollRecord({
           variables: {
             date: datetime,
-            sublaneId:subLaneId? parseInt(subLaneId):1,
+            sublaneId: subLaneId ? parseInt(subLaneId) : 1,
             gateId: auth?.gate?.Id,
           },
         }).then((res) => {
@@ -244,7 +260,9 @@ const DailyTollgateIncome = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Daily Tollgate Income Report </span>
+        <span className="text-3xl font-semibold capitalize ">
+          Daily Tollgate Income Report{" "}
+        </span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -259,7 +277,7 @@ const DailyTollgateIncome = (props) => {
               onChange={(date) => setsDate(date)}
               selected={sdate}
               maxDate={new Date()}
-              autoComplete='off'
+              autoComplete="off"
             />
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -279,12 +297,18 @@ const DailyTollgateIncome = (props) => {
           </div>
 
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleGet}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleExport}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Export
             </button>
           </div>

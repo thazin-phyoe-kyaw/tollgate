@@ -18,7 +18,6 @@ const HomePage = () => {
   }, {});
 
   const [gateSummaries, setGateSummaries] = useState(tollSummariesBase);
-  console.log(gateSummaries);
 
   const [loading, setLoading] = useState(false);
 

@@ -24,6 +24,7 @@ const paths = {
   daily_free_pass_directions:"/daily-free-pass_directions",
   daily_toll_gate_income_summary :"/daily-toll-gate-income_summary",
   daily_toll_lane_income_summary:"/daily_toll_lane_income_summary",
+  daily_vehicle_report:"/daily_vehicle_report",
 
   vehicle_db: "/vehicle_db",
 

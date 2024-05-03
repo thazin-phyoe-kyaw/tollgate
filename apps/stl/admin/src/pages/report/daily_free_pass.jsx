@@ -55,7 +55,8 @@ const DailyFreePassReport = (props) => {
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_freepass_report);
+  const [getTollRecord, { called, recordLoading, data: entityData }] =
+    useLazyQuery(get_daily_freepass_report);
   const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
   const [gridApi, setGridApi] = useState(null);
@@ -137,7 +138,9 @@ const DailyFreePassReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row  py-0">
-        <span className="sm:text-base font-semibold md:text-3xl ">Daily Free Pass Report</span>
+        <span className="sm:text-base font-semibold md:text-3xl ">
+          Daily Free Pass Report
+        </span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -152,7 +155,7 @@ const DailyFreePassReport = (props) => {
               onChange={(date) => setsDate(date)}
               selected={sdate}
               maxDate={new Date()}
-              autoComplete='off'
+              autoComplete="off"
             />
           </div>
           {/* <div className="flex flex-nowrap mx-2 mt-2">
@@ -201,12 +204,18 @@ const DailyFreePassReport = (props) => {
             </select>
           </div> */}
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleGet}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleExport}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Export
             </button>
           </div>

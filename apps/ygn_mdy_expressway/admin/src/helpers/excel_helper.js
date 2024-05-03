@@ -1,0 +1,335 @@
+import ExcelJS from "exceljs";
+import { saveAs } from "file-saver";
+import { durationCalculator, dateFormatterExcel, dateOnlyFormatterExcel } from "../helpers/date_helpers";
+import { format } from "date-fns";
+
+export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_detail_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Vehicle Id";
+    rowValues[2] = "Vehicle Class";
+    rowValues[3] = "Total Amount";
+    rowValues[4] = "Toll Lane";
+    rowValues[5] = "Cashier";
+    rowValues[6] = "Created at";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.vehicleId;
+      rowValues[2] = pr.vehicleClass;
+      rowValues[3] = pr.totalFare;
+      rowValues[4] = pr.tollLaneName;
+      rowValues[5] = pr.cashier;
+      rowValues[6] = dateFormatterExcel(pr.createdAt);
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_class_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Class";
+    rowValues[2] = "Fee Collected Count";
+    rowValues[3] = "Free Count";
+    rowValues[4] = "Amount";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.vclass;
+      rowValues[2] = pr.count;
+      rowValues[3] = pr.freecount;
+      rowValues[4] = pr.amount;
+
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_cashier_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Cashier";
+    rowValues[2] = "Fee Collected Count";
+    rowValues[3] = "Free Count";
+    rowValues[4] = "Amount";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.cashier;
+      rowValues[2] = pr.count;
+      rowValues[3] = pr.freecount;
+      rowValues[4] = pr.amount;
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const TollRecordByFreePassExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_freepass_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Free Pass";
+    rowValues[2] = "Count";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.lane;
+      rowValues[2] = pr.count;
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const TollRecordByLaneExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_lane_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Lane";
+    rowValues[2] = "Fee Collected Count";
+    rowValues[3] = "Free Count";
+    rowValues[4] = "Amount";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.lane;
+      rowValues[2] = pr.count;
+      rowValues[3] = pr.freecount;
+      rowValues[4] = pr.amount;
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const TollRecordBySummaryExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+  console.log("in excel");
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_summary_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Lane";
+    rowValues[2] = "Fee Collected Count";
+    rowValues[3] = "Free Count";
+    rowValues[4] = "Amount";
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.lane;
+      rowValues[2] = pr.count;
+      rowValues[3] = pr.freecount;
+      rowValues[4] = pr.amount;
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
