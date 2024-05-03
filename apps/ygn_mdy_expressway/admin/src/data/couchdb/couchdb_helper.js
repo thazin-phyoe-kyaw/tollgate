@@ -1,0 +1,175 @@
+import { getjSON, postJSON, putJSON } from "../../helpers/http_uril";
+
+const couchdb_server = window._env_.DATA_API | "http://localhost:5984";
+const couchdb_session = "tgms.session";
+
+export const login = async (username, password) => {
+  try {
+    const response = await fetch(`${couchdb_server}/_session`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
+      credentials: "include",
+    });
+    if (!response.ok) throw new Error("Login failed");
+    const data = await response.json();
+
+    // Assuming 'data' contains session details, e.g., a token
+    localStorage.setItem(couchdb_session, JSON.stringify(data));
+
+    return data;
+  } catch (error) {
+    console.error("Error logging in:", error);
+    throw error;
+  }
+};
+
+export const logout = async () => {
+  try {
+    const response = await fetch(`${couchdb_server}/_session`, {
+      method: "DELETE",
+      credentials: "include",
+    });
+    if (!response.ok) throw new Error("Logout failed");
+    const data = await response.json();
+
+    localStorage.removeItem(couchdb_session); // Clear session from localStorage
+    //setAuth(null); // Update state to reflect logged out status
+
+    return data;
+  } catch (error) {
+    console.error("Error logging out:", error);
+    throw error;
+  }
+};
+
+export const checkAuth = async () => {
+  try {
+    const response = await fetch(`${couchdb_server}/_session`, {
+      credentials: "include",
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error checking authentication status:", error);
+    return null;
+  }
+};
+
+export const getSessionFromStorage = () => {
+  const sessionData = localStorage.getItem(couchdb_session);
+  return sessionData ? JSON.parse(sessionData) : null;
+};
+
+export const getDocsBySingleSelector = async (database, selectorName, selectorValue) => {
+  const data = await getDocsBySelector(database, { selector: { [selectorName]: selectorValue } });
+  console.log(data);
+  return data;
+};
+
+export const getDocsBySelector = async (database, selector) => {
+  console.log(selector);
+  console.log(window._env_.DB_URL);
+  const url = `${couchdb_server}/${database}/_find`;
+  const response = await postJSON(url, selector);
+  console.log(response);
+  return response.docs;
+};
+
+export const getDocuments = async (database) => {
+  const url = `${window._env_.DB_URL}/${database}/_all_docs?include_docs=true`;
+  const response = await getjSON(url);
+  console.log("Success:", response);
+  if (response.error) {
+    return [];
+  }
+  console.log(response);
+  if (response.rows.length === 0) {
+    return [];
+  }
+
+  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  return documents;
+};
+
+export const getDocumentById = async (database, id) => {
+  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const response = await getjSON(url);
+  console.log(response);
+  return response;
+};
+
+export const getDocumentRevById = async (database, id) => {
+  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const response = await getjSON(url);
+  console.log(response);
+  return response._rev;
+};
+
+export const getViewDocuments = async (designDoc, viewName, order, limit) => {
+  const orderStr = order === "desc" ? `&descending=${order}` : "";
+  const url = `${window._env_.DB_URL}/database/toll_records/_design/${designDoc}/_view/${viewName}?${orderStr}&limit=${limit}`;
+  const response = await getjSON(url);
+  console.log(response);
+  if (response.error) {
+    return [];
+  }
+  console.log(response);
+  if (response.rows.length === 0) {
+    return [];
+  }
+
+  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  return documents;
+};
+
+export const addDocument = async (doc, database) => {
+  try {
+    const url = `${couchdb_server}/${database}`;
+    const response = await postJSON(url, doc);
+    return response;
+  } catch (error) {
+    console.error("Error adding document:", error);
+    throw error;
+  }
+};
+
+export const updateDocument = async (database, doc, id) => {
+  try {
+    if (!id) {
+      return null;
+    }
+    const url = `${window._env_.DB_URL}/${database}/${id}`;
+    const response = await putJSON(url, doc);
+    console.log(response);
+    return response;
+  } catch (error) {
+    console.error("Error adding document:", error);
+    throw error;
+  }
+};
+
+export const removeDocument = async (id, rev, database) => {
+  try {
+    if (!rev) {
+      rev = await getDocumentRevById(database, id);
+    }
+    const url = `${couchdb_server}/${database}/${id}?rev=${rev}`;
+    const response = await fetch(url, {
+      method: "DELETE",
+      headers: {
+        Accept: "application/json",
+      },
+      credentials: "include",
+    });
+    if (!response.ok) throw new Error("Failed to delete document");
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error deleting document:", error);
+    throw error;
+  }
+};
