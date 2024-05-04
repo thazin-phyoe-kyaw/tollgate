@@ -5,7 +5,7 @@ import _ from "lodash";
 import { persistant_store_name } from "../constants";
 import { produce } from "immer";
 
-const useUserStore = create(
+const useUserStore = createWithEqualityFn(
   persist(
     (set, get) => ({
       user: null,

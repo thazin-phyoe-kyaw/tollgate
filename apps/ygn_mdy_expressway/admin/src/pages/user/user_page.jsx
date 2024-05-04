@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
@@ -14,11 +14,9 @@ import DeleteConfirmationBox from "../../components/delete_confirmation_box";
 import LoadingIndicator from "../../components/loading_indicator";
 import withUser from "../../hocs/with_user";
 
-const OperatorPage = (props) => {
+const UserPage = (props) => {
   let auth = useAuth();
-  console.log(auth);
-  console.log(auth.gate.Id);
-  const [operators, setOperators] = useState([]);
+  const [users, setUsers] = useState([]);
   const [deleteId, setDeleteId] = useState();
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
@@ -26,10 +24,18 @@ const OperatorPage = (props) => {
   let [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const loadOperators = async () => {};
+  const fetchData = useCallback(async () => {
+    const data = await GetUsers();
+    setUsers(data);
+  }, []);
+
+  useEffect(() => {
+    fetchData().catch(console.error);
+  }, []);
+
   const handleCreate = () => {
     console.log("create");
-    //navigate(paths.user_create);
+    navigate(paths.user_create);
   };
 
   const handleEdit = (id) => {
@@ -37,7 +43,7 @@ const OperatorPage = (props) => {
     navigate(paths.getUserEdit(id));
   };
 
-  const handleUserDelete = async (id, name) => {
+  const handleDelete = async (id, name) => {
     console.log("delete", id, name);
     if (name === "admin" || name === auth.user.name) {
       return;
@@ -49,10 +55,10 @@ const OperatorPage = (props) => {
     console.log(confirm);
     try {
       if (confirm) {
-        const user = operators.find((u) => u.id === deleteId);
+        const user = users.find((u) => u._id === deleteId);
         if (user) {
           await DeleteUser(user);
-          await loadOperators();
+          fetchData().catch(console.error);
         }
       }
     } catch (err) {
@@ -76,7 +82,7 @@ const OperatorPage = (props) => {
         <div className="grid-btn-primary my-1 cursor-default" onClick={() => handleEdit(props.value)}>
           <EditUserIcon className="w-8 h-8" />
         </div>
-        <label htmlFor="delete-confirm" className="grid-btn-important mx-2 my-1 modal-button" onClick={() => handleUserDelete(props.value, props.data.name)}>
+        <label htmlFor="delete-confirm" className="grid-btn-important mx-2 my-1 modal-button" onClick={() => handleDelete(props.value, props.data.name)}>
           <DeleteUserIcon className="w-8 h-8" disabled={true} />
         </label>
       </div>
@@ -85,23 +91,12 @@ const OperatorPage = (props) => {
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
-  const placeNamesFormatter = (params) => {
-    if (params && params.value && params.value.length > 0) {
-      return params.value.map((p) => p.name).join(", ");
-    }
-    return "-";
-  };
   const columnDefs = useMemo(
     () => [
       { headerName: "No", cellRenderer: (params) => params.node.rowIndex + 1, width: 70 },
-      { headerName: "Name", field: "Name" },
-      { headerName: "Tollgate", field: "Tollgates.Name", width: 180 },
-      { headerName: "OperatorCode", field: "OperatorCode", width: 180 },
-      { headerName: "OperatorType", field: "OperatorType", width: 180 },
-      { headerName: "DOB", field: "DOB", valueFormatter: dateOnlyFormatter, width: 150 },
-      { headerName: "JoinDate", field: "JoinDate", valueFormatter: dateOnlyFormatter },
-
-      // { headerName: "Actions", width: 150, autoHeight: true, field: "_id", cellRenderer: rowActionsRenderer },
+      { headerName: "Name", field: "name" },
+      { headerName: "Role", field: "roles", valueFormatter: dateOnlyFormatter, width: 150 },
+      { headerName: "Actions", width: 150, autoHeight: true, field: "_id", cellRenderer: rowActionsRenderer },
     ],
     []
   );
@@ -151,7 +146,7 @@ const OperatorPage = (props) => {
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={operators}
+          rowData={users}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
@@ -162,4 +157,4 @@ const OperatorPage = (props) => {
   );
 };
 
-export default withUser(OperatorPage);
+export default withUser(UserPage);

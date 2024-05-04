@@ -10,36 +10,14 @@ import DarkModeToggle from "./dark_mode_toggle";
 import MonochromeModeToggle from "./monochrome_mode_toggle";
 import AppTitle from "./app_title";
 import withUser from "../../hocs/with_user";
-import useGateStore from "../../store/gate_store";
 import useUserStore from "../../store/user_store";
+import AppName from "./app_name";
+import AppVersion from "./app_version";
+import AppLogo from "./app_logo";
 
 const FullLayout = (props) => {
   console.log("full layout props", props);
   const auth = useAuth();
-  const [selectedgate, setSelectedGate] = useState();
-const gates = useUserStore().user.gates;
-
-  useEffect(() => {
-    console.log("FullLayout");
-    console.log(props);
-    if (props?.gate) {
-      setSelectedGate(props?.gate);
-    }
-  }, []);
-
-  const handleGateChange = (e) => {
-    console.log(e);
-    console.log(e.target.value);
-    console.log(props.user.gates);
-    const gate = props.user.gates.find((p) => p.Id === parseInt(e.target.value));
-    console.log(gate);
-    auth.setCurrentGate(gate);
-  };
-
-  const getSelectedGateCaption = () => {
-    console.log(auth);
-    return props.gate ? `(${props.gate.Name})` : "";
-  };
 
   return (
     <>
@@ -51,8 +29,13 @@ const gates = useUserStore().user.gates;
               <div className="flex flex-1 md:gap-1 lg:gap-2">
                 <MainMenuButton />
               </div>
+              {/* <div className="flex items-center gap-2 lg:hidden">
+                <AppName />
+                <AppVersion />
+              </div> */}
               <div className="grow text-xs md:text-2xl font-semibold">
-                <AppTitle  /> {getSelectedGateCaption()}
+                <AppLogo className="mr-1" />
+                <AppTitle fullname={true} />
               </div>
               <div></div>
               <div></div>
@@ -64,11 +47,11 @@ const gates = useUserStore().user.gates;
                 <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
               </div>
 
-              <div className="flex-0 mx-2">
+              {/* <div className="flex-0 mx-2">
                 <label htmlFor="gate-selection" className="btn btn-xs md:btn-sm btn-outline btn-accent">
                   Select Gate
                 </label>
-              </div>
+              </div> */}
             </nav>
           </div>
           <div className="max-w-[100vw] h-[calc(100vh-86px)] px-6 pb-16 xl:pr-2">
@@ -91,27 +74,7 @@ const gates = useUserStore().user.gates;
           </aside>
         </div>
       </div>
-   
-      <input type="checkbox" id="gate-selection" className="modal-toggle" />
-      <div className="modal">
-        <div className="modal-box">
-          <h3 className="font-bold text-lg">Please select a Gate!</h3>
-          <div className="w-full flex flex-wrap">
-            {gates?.map((p) => (
-              <label className="label cursor-pointer pr-1" key={p.Id}>
-                <span className="label-text pr-1">{p.Name}</span>
-                <input type="radio" name="selectedPlace" value={p.Id} onChange={handleGateChange} className="radio radio-primary" />
-              </label>
-            ))}
-          </div>
-          <div className="modal-action">
-            <label htmlFor="gate-selection" className="btn">
-              Close
-            </label>
-          </div>
-        </div>
-      </div>
-      <Footer/>
+      <Footer />
     </>
   );
 };

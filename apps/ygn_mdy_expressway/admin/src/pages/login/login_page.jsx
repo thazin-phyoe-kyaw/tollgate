@@ -5,7 +5,6 @@ import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import logo from "../../assets/images/logo_login.png";
 import AppTitle from "../../components/appframe/app_title";
-import { logIn } from "../../data";
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState();
@@ -29,9 +28,9 @@ const LoginPage = () => {
   const onSubmit = async (data) => {
     clearErrors("sigin");
     console.log(data.name);
-    const user = await logIn({ name: data.name, pwd: data.password });
+    const user = await auth.signIn({ name: data.name, pwd: data.password });
     if (user) {
-      console.log("Location Path", user);
+      console.log("User", user);
       let to = paths.home;
       if (location.state && location.state.from) {
         to = location.state.from;
@@ -58,7 +57,6 @@ const LoginPage = () => {
               {/* Login to <span className="text-primary px-1">0xCommunityCard</span>Admin */}
               {/* Login to <span className="text-[#285680] text-md pl-1">0x</span> <span className="text-[#4482C3] text-md pr-1">CommunityCard</span>Admin */}
               Login to <AppTitle className="px-1" />
-              Admin
             </h2>
             <div className="flex flex-col"></div>
             <div className="w-full p-2 grid grid-cols-2">

@@ -7,7 +7,7 @@ import { persistant_store_name } from "../constants";
 const useUIStateStore = createWithEqualityFn(
   persist(
     (set, get) => ({
-      displayMode: "light",
+      displayMode: "dark",
       setDisplayMode: (mode) => {
         console.log("uiState", mode);
         let tempUser = null;

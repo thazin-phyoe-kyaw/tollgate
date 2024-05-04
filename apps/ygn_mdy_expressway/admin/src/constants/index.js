@@ -47,9 +47,18 @@ export const captionTypes = {
   RP_MSG: "Response Page Message",
 };
 
+export const ROLES = {
+  superadmin: "_admin",
+  admin: "admin",
+  manager: "manager",
+  supervisor: "supervisor",
+  cashier: "cashier",
+  all: "all",
+};
+
 export const userRoles = [
-  { label: "Admin", value: "ADMIN", level: 1 },
-  { label: "Manager", value: "MANAGER", level: 2 },
-  { label: "Supervisor", value: "SUPERVISOR", level: 3 },
-  { label: "Cashier", value: "CASHIER", level: 3 },
+  { label: "Admin", value: ROLES.admin, level: 1 },
+  { label: "Manager", value: ROLES.manager, level: 2 },
+  { label: "Supervisor", value: ROLES.supervisor, level: 3 },
+  { label: "Cashier", value: ROLES.cashier, level: 3 },
 ];

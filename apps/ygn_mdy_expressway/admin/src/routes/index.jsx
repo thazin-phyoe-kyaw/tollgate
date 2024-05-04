@@ -10,10 +10,8 @@ export const AppRoutes = (props) => {
   const auth = useAuth();
   const location = useLocation();
 
-  const role = auth.user?.role;
-
   useEffect(() => {
-    let newLocation = paths.home;
+    //let newLocation = paths.home;
     if (location.pathname === paths.login) return;
   }, [location.pathname]);
 
