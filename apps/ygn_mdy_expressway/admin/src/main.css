@@ -1,3 +1,59 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body.is-monochrome::before {
+  @apply pointer-events-none fixed inset-0 z-[999999] -m-[5rem] h-[calc(100%+10rem)] w-[calc(100%+10rem)] backdrop-grayscale backdrop-opacity-[.92] content-[''];
+}
+
+/* Dark Mode Button */
+.darkmode-toggle svg {
+  @apply origin-top animate-[linear_darkmode-btn_200ms_forwards];
+}
+
+.darkmode-toggle svg.darkmode-moon {
+  @apply hidden dark:block;
+}
+
+.darkmode-toggle svg.darkmode-sun {
+  @apply block dark:hidden;
+}
+
+@keyframes darkmode-btn {
+  from {
+    transform: scale(0.75);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* scrollbar */
+/* width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #ccc;
+  border-radius: 1px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #999;
+  border-radius: 1px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+:focus {
+  outline-width: 1px !important;
+  outline-offset: 0px !important;
+  ring: none !important;
+  /* You can add other styles here if you want to provide a different focus indicator */
+}

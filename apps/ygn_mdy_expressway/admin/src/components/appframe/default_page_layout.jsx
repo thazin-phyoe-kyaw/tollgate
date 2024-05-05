@@ -10,7 +10,6 @@ const barePages = [paths.getHomeFullPath(paths.login)];
 
 const DefaultPageLayout = () => {
   const location = useLocation();
-
   const auth = useAuth();
 
   const isEmptyLayout = () => {

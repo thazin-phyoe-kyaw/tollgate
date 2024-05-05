@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { persistant_store_name } from "../constants";
+import { createWithEqualityFn } from "zustand/traditional";
 
-const useCssVarsStore = create(
+const useCssVarsStore = createWithEqualityFn(
   persist(
     (set, get) => ({
       css_vars: {},
