@@ -61,7 +61,7 @@ const main = async () => {
       const result = await prisma.$queryRaw`EXEC GetTollSummary ${date}`;
       return result;
     } catch (error) {
-      console.log("error", error);
+      console.log("error 123", error);
       return null;
     }
   }

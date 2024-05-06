@@ -22,10 +22,9 @@ import {
 } from "../auth/auth_functions";
 import { MyContext, Context } from "../interfaces";
 import {
-
   getShiftTime,
   TollgateIncomeReportaHelper,
-   TollgateWithLaneReportaHelper,
+  TollgateWithLaneReportaHelper,
 } from "../utils/report_helper";
 import { PrismaClient, Tolls } from "@prisma/client";
 import { Decimal } from "@prisma/client/runtime/library";
@@ -131,7 +130,6 @@ export class dalilyVehicleReportArgs {
   @Field((type) => Number, { nullable: false })
   gate_Id?: number;
 }
-
 
 @ArgsType()
 export class dailyTollgateIncomeReportArgs {
@@ -555,7 +553,7 @@ export class DailyReport {
 
 @ObjectType()
 export class VehicleReport {
-  @Field(() => String,{nullable:false})
+  @Field(() => String, { nullable: false })
   NumberPlate!: string;
 }
 
@@ -564,7 +562,6 @@ export class DailyVehicleReportResponse {
   @Field(() => [VehicleReport])
   tolls!: VehicleReport[];
 }
-
 
 @Resolver()
 class ReportResolver {
@@ -691,9 +688,8 @@ class ReportResolver {
   ): Promise<ShiftSummaryResponse | any> {
     try {
       // let shift = getShiftTime(date, shift_Id ?? 1);
-      console.log("object");
+
       let freePass = await prisma.freePassTypes.findMany();
-   
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -780,7 +776,6 @@ class ReportResolver {
     @Args() { date, sublane_Id, gate_Id }: dalilyTollgateIncomeReportArgs
   ): Promise<TollgateIncomeSummaryReportResponse | any> {
     try {
-
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
@@ -792,7 +787,7 @@ class ReportResolver {
         gate_Id ? gate_Id : 2,
         sublane_Id ? sublane_Id : 1
       );
-   
+
       const shift_2 = await TollgateIncomeReportaHelper(
         prisma,
         shift2[0],
@@ -826,7 +821,6 @@ class ReportResolver {
     @Args() { date, sublane_Id, gate_Id }: dalilyTollgateIncomeReportArgs
   ): Promise<TollgateWithLaneSummaryReportResponse | any> {
     try {
-
       let shift1 = getShiftTime(date, 1);
       let shift2 = getShiftTime(date, 2);
       let shift3 = getShiftTime(date, 3);
@@ -872,7 +866,6 @@ class ReportResolver {
     @Args() { date, gate_Id, shift_Id }: dalilyLaneIncomeReportArgs
   ): Promise<LaneIncomeResponse | any> {
     try {
-
       let shift = getShiftTime(date, shift_Id ?? 1);
 
       const tolls = await prisma.tolls.findMany({
@@ -970,22 +963,22 @@ class ReportResolver {
   @Query((returns) => DailyVehicleReportResponse)
   async getDailyVehicleReport(
     @Ctx() { prisma }: Context,
-    @Args() { date,gate_Id }: dalilyVehicleReportArgs
+    @Args() { date, gate_Id }: dalilyVehicleReportArgs
   ): Promise<DailyVehicleReportResponse | any> {
     try {
       const vehicles = await prisma.tolls.findMany({
         where: {
           AND: [
             { TollDate: { equals: date } },
-            { TollgateId: { equals: gate_Id } }
+            { TollgateId: { equals: gate_Id } },
           ],
         },
         select: {
-          NumberPlate: true
-        }
+          NumberPlate: true,
+        },
       });
-     
-    return {tolls:vehicles}
+
+      return { tolls: vehicles };
     } catch {
       return [];
     }
@@ -1074,11 +1067,9 @@ class ReportResolver {
             laneName
           );
           if (list) {
-
             let reportRecord = await prisma.reportShiftSummary.createMany({
               data: list,
             });
-           
           }
         }
       }
@@ -1260,11 +1251,13 @@ class ReportResolver {
       return null;
     }
   };
-  freePassDirectionReportaHelper = async(prisma: PrismaClient,
+  freePassDirectionReportaHelper = async (
+    prisma: PrismaClient,
     start: Date,
     end: Date,
     date: Date,
-    gate_Id: number) =>{
+    gate_Id: number
+  ) => {
     const vehicleClasses = await prisma.vehicleClasses.findMany();
     const tolls = await prisma.tolls.findMany({
       where: {
@@ -1279,7 +1272,9 @@ class ReportResolver {
     });
     const groupedTolls: any = [];
     tolls.forEach((toll) => {
-      const vehicleClass = vehicleClasses.find((vc) => vc.Id === toll.VehicleClassId);
+      const vehicleClass = vehicleClasses.find(
+        (vc) => vc.Id === toll.VehicleClassId
+      );
       const vehicleClassName = vehicleClass ? vehicleClass.Name : "Unknown";
       groupedTolls.push({
         Direction: toll.RoadDirectionId === 1 ? "Up" : "Down",
@@ -1290,7 +1285,14 @@ class ReportResolver {
     const groupedToll = groupedTolls.reduce((acc: any, curr: any) => {
       const key = curr.Name;
       if (!acc[key]) {
-        acc[key] = { Name: curr.Name, Weight: 0, UpCount: 0, DownCount: 0, UpWeight: 0, DownWeight: 0 };
+        acc[key] = {
+          Name: curr.Name,
+          Weight: 0,
+          UpCount: 0,
+          DownCount: 0,
+          UpWeight: 0,
+          DownWeight: 0,
+        };
       }
       if (curr.Direction === "Up") {
         acc[key].UpWeight += +curr.Weight;
@@ -1303,7 +1305,7 @@ class ReportResolver {
       acc[key].DownWeight = +acc[key].DownWeight.toFixed(2);
       acc[key].AllCount = acc[key].UpCount + acc[key].DownCount;
       acc[key].TotalWeight = acc[key].UpWeight + acc[key].DownWeight;
-  
+
       return acc;
     }, {});
     const resultArray = Object.values(groupedToll);
@@ -1312,15 +1314,14 @@ class ReportResolver {
         acc.UpTotal += curr.UpCount;
         acc.DownTotal += curr.DownCount;
         acc.TotalCount += curr.AllCount;
-        acc.TotalWeight += curr.Weight; 
+        acc.TotalWeight += curr.Weight;
         return acc;
       },
       { UpTotal: 0, DownTotal: 0, TotalCount: 0, TotalWeight: 0 }
     );
-  
+
     return { toll_record: resultArray, count: allClassesTotal };
-  }
-  
+  };
 }
 
 export default ReportResolver;

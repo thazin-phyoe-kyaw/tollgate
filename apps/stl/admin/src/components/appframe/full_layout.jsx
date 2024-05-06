@@ -68,7 +68,7 @@ const FullLayout = (props) => {
               </div>
             </nav>
           </div>
-          <div className="max-w-[100vw] h-[calc(100vh-86px)] px-6 pb-16 xl:pr-2">
+          <div className="max-w-[100vw] h-[calc(100vh-86px)] px-6 pb-12 xl:pr-2">
             <Outlet />
           </div>
         </div>

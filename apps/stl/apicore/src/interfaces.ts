@@ -15,7 +15,7 @@ export interface MyContext {
 export interface AuthUser {
   id: string;
   name: string;
-  roles: string[];
+  roles: string[];  
 }
 
 export interface Context {
