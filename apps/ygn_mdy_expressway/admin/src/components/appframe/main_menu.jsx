@@ -2,344 +2,17 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { produce } from "immer";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import {
-  AvatarIcon,
-  AwardIcon,
-  Cards2Icon,
-  CardsIcon,
-  GameLogicIcon,
-  GameRoomIcon,
-  GameRoomTypeIcon,
-  GamesIcon,
-  HomeIcon,
-  LogoutIcon,
-  PlayersIcon,
-  TournamentIcon,
-  UsersIcon,
-  GameItemIcon,
-  CategoryIcon,
-  GameItemIcon2,
-  GameItemIcon3,
-  FinaceIcon,
-  BankIcon,
-  TopupIcon,
-  TransactionIcon,
-  ItemStoreIcon,
-  MoneyIcon,
-  MoneyIconBlack,
-} from "../../assets/icons/svg_icons";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import _ from "lodash";
 import MainMenuItem from "./menu/main_menu_item";
-import useGateStore from "../../store/gate_store";
-
-const menuData = [
-  {
-    id: "home",
-    name: "Home",
-    link: paths.home,
-    icon: HomeIcon,
-    roles: ["ADMIN", "MANAGER"],
-    active: true,
-  },
-  // {
-  //   id: "tollfare",
-  //   name: "Toll Fare",
-  //   link: paths.tollfare,
-  //   icon: MoneyIconBlack,
-  //   roles: ["ADMIN", "MANAGER"],
-  //   active: true,
-  // },
-  // {
-  //   id: "users",
-  //   name: "Operators",
-  //   icon: UsersIcon,
-  //   roles: ["ADMIN", "MANAGER"],
-  //   link: paths.user,
-  //   active: false,
-  //   open: false,
-  //   children: [
-  //     {
-  //       id: "users.list",
-  //       name: "List",
-  //       link: paths.user_list,
-  //       roles: ["ADMIN", "MANAGER"],
-  //       active: true,
-  //     },
-  //     {
-  //       id: "users.create",
-  //       name: "Create",
-  //       link: paths.user_create,
-  //       roles: ["ADMIN", "MANAGER"],
-  //       active: true,
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "extracharge",
-  //   name: "ExtraCharge",
-  //   link: paths.extracharge,
-  //   icon: MoneyIconBlack,
-  //   roles: ["ADMIN", "MANAGER"],
-  //   active: true,
-  // },
-  // {
-  //   id: "extracharge",
-  //   name: "ExtraCharge",
-  //   icon: TransactionIcon,
-  //   roles: ["ADMIN", "MANAGER"],
-  //   link: paths.extracharge,
-  //   active: false,
-  //   open: false,
-  //   children: [
-  //     {
-  //       id: "extracharge.list",
-  //       name: "List",
-  //       link: paths.extracharge,
-  //       roles: ["ADMIN", "MANAGER"],
-  //       active: true,
-  //     },
-  //     {
-  //       id: "players.create",
-  //       name: "Create",
-  //       link: paths.player_create,
-  //       roles: ["ADMIN", "MANAGER"],
-  //       active: true,
-  //     },
-  //   ],
-  // },
-
-  {
-    id: "separator1",
-  },
-  {
-    id: "reports",
-    name: "Reports",
-    icon: GameItemIcon,
-    roles: ["ADMIN", "MANAGER"],
-    link: "",
-    active: false,
-    open: false,
-    children: [
-      {
-        id: "tolllane",
-        name: "Toll Lane",
-        icon: BankIcon,
-        roles: ["ADMIN", "MANAGER"],
-        active: true,
-        children: [
-          {
-            id: "tolllane.detail",
-            name: "Daily Toll Lane Detail",
-            link: paths.daily_tolllane_detail,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          // {
-          //   id: "tolllane.timerange",
-          //   name: "Daily Toll Lane(Time Range)",
-          //   link: paths.daily_tolllane_timerange,
-          //   roles: ["ADMIN", "MANAGER"],
-          //   active: true,
-          // },
-          {
-            id: "tolllane.tolllane",
-            name: "Daily Toll Lane Summary",
-            link: paths.daily_toll_lane_summary,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
-            id: "tolllane.shiftsummary",
-            name: "Daily Shift Summary",
-            link: paths.daily_shift_summary,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
-            id: "tolllane.freepass",
-            name: "Daily Free Pass Report (By Type)",
-            link: paths.daily_free_pass,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
-            id: "tolllane.freepassdirections",
-            name: "Daily Toll Report (Free)",
-            link: paths.daily_free_pass_directions,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
-            id: "tolllane.dailytollgateincome",
-            name: "Daily Tollgate Income Summary",
-            link: paths.daily_toll_gate_income_summary,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-          {
-            id: "tolllane.dailytolllaneincome",
-            name: "Daily Toll Lane Income Summary",
-            link: paths.daily_toll_lane_income_summary,
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
-        ],
-      },
-      // {
-      //   id: "monthly",
-      //   name: "လချုပ်စာရင်းများ",
-      //   icon: TopupIcon,
-      //   roles: ["ADMIN", "MANAGER"],
-      //   link: paths.topup,
-      //   active: true,
-      //   children: [
-      //     {
-      //       id: "monthly.monthly_toll_summary",
-      //       name: "ပုံစံ(ခ-၁)-Monthly Toll Summary",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_toll_by_class",
-      //       name: "ပုံစံ(ခ-၂)-Monthly Toll (by class)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_free_class_fare",
-      //       name: "ပုံစံ(ခ-၂)၂-Monthly Free Vehicle (by class+fare)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_vehicle_count_income",
-      //       name: "ပုံစံ(ခ-၃)-Monthly Vehicle Count and Income",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_vehicle_count_income_2",
-      //       name: "ပုံစံ(ခ-၃)(၂)-Monthly Vehicle Count and Income",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_free_vehicle_by_type",
-      //       name: "ပုံစံ(ခ-၄)-Monthly Free Vehicle(by type)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "monthly.monthly_free_vehicle_class_daily",
-      //       name: "ပုံစံ(ခ-၅)-Monthly Free Vehicle(by class+daily)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //   ],
-      // },
-      // {
-      //   id: "daily",
-      //   name: "နေ့ချုပ်စာရင်းများ",
-      //   icon: TopupIcon,
-      //   roles: ["ADMIN", "MANAGER"],
-      //   link: paths.topup,
-      //   active: true,
-      //   children: [
-      //     {
-      //       id: "daily.daily_toll_cash",
-      //       name: "Daily Toll Report (Cash)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_toll_extra_charge",
-      //       name: "Daily Toll Report (Extra Charge)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_toll_entry",
-      //       name: "Daily Toll Report (Toll Entry)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_toll_free",
-      //       name: "Daily Toll Report (Free)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_toll_cash_by_lane",
-      //       name: "Daily Toll Report (Cash by Lane)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_toll_finding",
-      //       name: "Daily Toll Report (Finding)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_by_type",
-      //       name: "Daily Toll Report (By Type)",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.daily_class_change",
-      //       name: "Vehicle Class Change Report",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //     {
-      //       id: "daily.new_vehicle",
-      //       name: "New Vehicle Report",
-      //       link: paths.topup_list,
-      //       roles: ["ADMIN", "MANAGER"],
-      //       active: true,
-      //     },
-      //   ],
-      // },
-    ],
-  },
-
-  {
-    id: "separator2",
-  },
-  {
-    id: "logout",
-    name: "Logout",
-    icon: LogoutIcon,
-    active: true,
-    onSelect: () => {},
-  },
-];
+import getMenu from "../../constants/menu_data";
 
 const MainMenu = () => {
   const [activeMenu, setActiveMenu] = useState([]);
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-const gates = useGateStore()
   const labelRef = useRef();
 
   const getActiveMenu = (menu) => {
@@ -390,57 +63,38 @@ const gates = useGateStore()
     }
   };
 
-  const filterByRole = (menu) => {
-    try {
-      if (_.isEmpty(auth?.user)) {
-        return [];
-      } else {
-        const user = auth?.user;
-        const hasPlace = user?.places?.length > 0;
-        if (hasPlace) {
-          //console.log(hasPlace);
-          const role = auth.user.role;
-          const filteredMenu = menu.filter((m) => m.roles.some((r) => r === role));
-          return filteredMenu;
-        } else {
-          return menu;
-        }
-      }
-    } catch (err) {
-      console.log(err);
-    }
-    return [];
-  };
-
   const handleLogout = (e) => {
     auth.signOut();
     navigate(paths.home, { replace: true });
   };
 
   const initializeMenu = () => {
-    const cloneMenu = _.cloneDeep(menuData);
-    const menuToShow = filterByRole(cloneMenu);
+    const menuToShow = getMenu(auth?.user?.roles);
     const currentMenu = getActiveMenu(menuToShow);
-    // console.log(currentMenu);
+    console.log(currentMenu);
     if (currentMenu) {
-      for (let index = 0; index < menuToShow.length; index++) {
-        const menuItem = menuToShow[index];
-        menuItem.active = menuItem.name === currentMenu.name;
-      }
+      // for (let index = 0; index < menuToShow.length; index++) {
+      //   const menuItem = menuToShow[index];
+      //   menuItem.active = menuItem.name === currentMenu.name;
+      // }
+      currentMenu.active = true;
+    } else {
+      menuToShow[0].active = true;
     }
 
     assignOnSelectFunction(menuToShow, "logout", handleLogout);
 
+    console.log("initializeMenu", menuToShow);
     setActiveMenu(menuToShow);
   };
+
+  // useEffect(() => {
+  //   initializeMenu();
+  // }, []);
 
   useEffect(() => {
     initializeMenu();
   }, []);
-
-  useEffect(() => {
-    initializeMenu();
-  }, [auth.user]);
 
   const handleClickMenu = (e, m) => {
     console.log(m);

@@ -6,17 +6,15 @@ if (process.env.GATE_CODES) {
 }
 
 if (gateCodes.length === 0) {
-  gateCodes = ["PYGBGO", "TPK", "YT"]; //, "TTT", "KK", "KP"];
+  gateCodes = ["YT", "PYGBGO", "TPK", "TTT", "KYP", "KK"];
 }
 
 const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
   if (!code) {
     code = "PYGBGO";
   }
-  console.log(code,"CODE")
   acc[code] = new PrismaClient({
     datasourceUrl: `sqlserver://${process.env.DB_SERVER};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
-
   });
 
   return acc;

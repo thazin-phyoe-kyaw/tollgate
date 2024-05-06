@@ -3,8 +3,7 @@ import { useLocation, Navigate } from "react-router-dom";
 import paths from "../routes/paths";
 import _ from "lodash";
 import useUserStore from "../store/user_store";
-import auth from "../helpers/auth";
-import useGateStore from "../store/gate_store";
+import { logIn, logOut } from "../data";
 
 const AuthContext = createContext(null);
 let accessToken = "";
@@ -14,55 +13,40 @@ export const setAccessToken = (token) => {
   accessToken = token;
 };
 
-const AuthProvider = ({ user: usr, gate: gt, children }) => {
-  const [user, setUser] = useState(usr);
-  const [gate, setGate] = useState(gt);
+const AuthProvider = ({ children }) => {
   // get setUser from zustand store
-  const setStoreUser = useUserStore((state) => state.setUser);
-  const setStoreGate = useGateStore((state) => state.setGate);
+  const userStore = useUserStore();
+
+  const setStoreUser = userStore.setUser;
 
   const signIn = async (signInUser) => {
     console.log("In SignIn");
-    const loginUser = await auth.logIn(signInUser);
-  
-    if (loginUser) {
-      setUser(loginUser);
-      setStoreUser(loginUser);
-      if (loginUser.gates.length > 0) {
-        setGate(loginUser.gates[0]);
-        setStoreGate(loginUser.gates[0]);
+    try {
+      const loginUser = await logIn(signInUser);
+      console.log(loginUser);
+      if (loginUser) {
+        setStoreUser(loginUser);
+        return loginUser;
       }
-      return loginUser;
+    } catch (err) {
+      console.log(err);
     }
     return null;
   };
 
   const signOut = async () => {
-    if (user) {
-      console.log("In Logout");
-      // await authService.logout();
-      setUser(null);
-      setGate(null);
-      setStoreUser(null);
-      setStoreGate(null);
-    }
+    console.log("In SignOut");
+
+    await logOut();
+    setStoreUser(null);
   };
   const updateUser = (user) => {
     if (user) {
-      setUser(user);
       setStoreUser(user);
     }
   };
 
-  const setCurrentGate = (gate) => {
-    console.log("In auth provider", gate);
-    if (gate) {
-      setGate(gate);
-      setStoreGate(gate);
-    }
-  };
-
-  const value = { user, gate, accessToken, updateUser, signIn, signOut, setCurrentGate };
+  const value = { user: userStore.user, accessToken, updateUser, signIn, signOut };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
@@ -76,7 +60,7 @@ export const RequireAuth = ({ children }) => {
   let location = useLocation();
   console.log(auth, location);
 
-  //console.log(auth.user);
+  console.log(auth);
 
   //return children;
 

@@ -1,11 +1,12 @@
-import { getjSON, postJSON, putJSON } from "../../helpers/http_uril";
+import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
-const couchdb_server = window._env_.DATA_API | "http://localhost:5984";
+const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
 const couchdb_session = "tgms.session";
 
 export const login = async (username, password) => {
   try {
-    const response = await fetch(`${couchdb_server}/_session`, {
+    const url = `${couchdb_server}/_session`;
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -15,8 +16,10 @@ export const login = async (username, password) => {
       credentials: "include",
     });
     if (!response.ok) throw new Error("Login failed");
-    const data = await response.json();
 
+    const responseData = await response.json();
+    const data = { name: responseData.name, roles: responseData.roles };
+    console.log(data);
     // Assuming 'data' contains session details, e.g., a token
     localStorage.setItem(couchdb_session, JSON.stringify(data));
 
@@ -37,7 +40,6 @@ export const logout = async () => {
     const data = await response.json();
 
     localStorage.removeItem(couchdb_session); // Clear session from localStorage
-    //setAuth(null); // Update state to reflect logged out status
 
     return data;
   } catch (error) {

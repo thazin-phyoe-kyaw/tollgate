@@ -7,7 +7,7 @@ import paths from "../../routes/paths";
 import UserEditor from "./user_editor";
 import { cloneDeep } from "lodash";
 import { useAuth } from "../../auth/auth_provider";
-import { CreateUser, GetUserById, UpdateUser } from "../../data/user";
+import { CreateUser, GetUserById, UpdateUser } from "../../data";
 import LoadingIndicator from "../../components/loading_indicator";
 
 const initialData = {
@@ -21,7 +21,7 @@ const UpsertUserPage = (props) => {
   const { id: userId } = useParams();
   const auth = useAuth();
   const navigate = useNavigate();
-  const [ processing , setProcessing ] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [user, setUser] = useState(initialData);
   const [userBackup, setUserBackup] = useState(initialData);
 
