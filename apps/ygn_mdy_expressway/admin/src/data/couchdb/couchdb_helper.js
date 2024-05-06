@@ -74,7 +74,7 @@ export const getDocsBySingleSelector = async (database, selectorName, selectorVa
 
 export const getDocsBySelector = async (database, selector) => {
   console.log(selector);
-  console.log(window._env_.DB_URL);
+  console.log(couchdb_server);
   const url = `${couchdb_server}/${database}/_find`;
   const response = await postJSON(url, selector);
   console.log(response);
@@ -82,7 +82,10 @@ export const getDocsBySelector = async (database, selector) => {
 };
 
 export const getDocuments = async (database) => {
-  const url = `${window._env_.DB_URL}/${database}/_all_docs?include_docs=true`;
+  console.log(couchdb_server);
+  console.log(database);
+  const url = `${couchdb_server}/${database}/_all_docs?include_docs=true`;
+  console.log(url);
   const response = await getjSON(url);
   console.log("Success:", response);
   if (response.error) {
@@ -98,14 +101,14 @@ export const getDocuments = async (database) => {
 };
 
 export const getDocumentById = async (database, id) => {
-  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const url = `${couchdb_server}/${database}/${id}`;
   const response = await getjSON(url);
   console.log(response);
   return response;
 };
 
 export const getDocumentRevById = async (database, id) => {
-  const url = `${window._env_.DB_URL}/${database}/${id}`;
+  const url = `${couchdb_server}/${database}/${id}`;
   const response = await getjSON(url);
   console.log(response);
   return response._rev;
@@ -113,7 +116,7 @@ export const getDocumentRevById = async (database, id) => {
 
 export const getViewDocuments = async (designDoc, viewName, order, limit) => {
   const orderStr = order === "desc" ? `&descending=${order}` : "";
-  const url = `${window._env_.DB_URL}/database/toll_records/_design/${designDoc}/_view/${viewName}?${orderStr}&limit=${limit}`;
+  const url = `${couchdb_server}/database/toll_records/_design/${designDoc}/_view/${viewName}?${orderStr}&limit=${limit}`;
   const response = await getjSON(url);
   console.log(response);
   if (response.error) {
@@ -144,7 +147,7 @@ export const updateDocument = async (database, doc, id) => {
     if (!id) {
       return null;
     }
-    const url = `${window._env_.DB_URL}/${database}/${id}`;
+    const url = `${couchdb_server}/${database}/${id}`;
     const response = await putJSON(url, doc);
     console.log(response);
     return response;
