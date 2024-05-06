@@ -72,7 +72,7 @@ const main = async () => {
     console.log("gateCode", gateCode);
 
     let prisma;
-  
+
     try {
       prisma = prismaClients[gateCode];
 
@@ -111,13 +111,15 @@ const main = async () => {
     const formattedDate = format(currentDate, "yyyy-MM-dd");
     const sd = "2020-10-03";
 
-    var gateCodes = ["TPK", "PYGBGO", "YT", "TTT", "KP", "KK"];
+    var gateCodes = ["TPK", "PYGBGO", "YT", "TTT", "KYP", "KK"];
 
     let tollSummaries: any = {};
+    console.log(gateCodes.length);
     for (let i = 0; i < gateCodes.length; i++) {
+      console.log(gateCodes[i]);
       let prisma = prismaClients[gateCodes[i]];
       if (prisma) {
-        let tollSummary = await getTollSummaryByDate(prisma, date ? `${sd} 00:00:00.000` : `${sd} 00:00:00.000`);
+        let tollSummary = await getTollSummaryByDate(prisma, date ? `${formattedDate} 00:00:00.000` : `${formattedDate} 00:00:00.000`);
 
         if (tollSummary) {
           console.log("toll summary :", tollSummary);

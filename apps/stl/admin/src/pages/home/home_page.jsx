@@ -8,7 +8,7 @@ import { format } from "date-fns";
 import { formatMoney } from "../../helpers/number_helper";
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 const HomePage = () => {
-  const gateCodes = ["YT", "PYGBGO", "TPK", "TTT", "KP", "KK"];
+  const gateCodes = ["YT", "PYGBGO", "TPK", "TTT", "KYP", "KK"];
   const tollSummariesBase = gateCodes.reduce((acc, gc) => {
     acc[gc] = [
       { VehicleCount: 0, Fare: "0", IsFreePass: false },
@@ -71,11 +71,11 @@ const HomePage = () => {
     console.log("gateSummaries is null or undefined");
   }
   const gateNames = {
-    PYGBGO: "ဘုရားကြီး တိုးဂိတ်",
     YT: "ရွာသစ် တိုးဂိတ်",
+    PYGBGO: "ဘုရားကြီး တိုးဂိတ်",
     TPK: "သပြေကန် တိုးဂိတ်",
     TTT: "သံတံတား တိုးဂိတ်",
-    KP: "ကြာပန်း တိုးဂိတ်",
+    KYP: "ကြာပန်း တိုးဂိတ်",
     KK: "ကွင်းကူး တိုးဂိတ်",
   };
 

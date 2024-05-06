@@ -125,6 +125,11 @@ class AuthResolver {
       // }];
       userRecord.gates = [
         {
+          Id: 1,
+          Name: "ရွာသစ် တိုးဂိတ်",
+          GateCode: "YT",
+        },
+        {
           Id: 2,
           Name: "ဘုရားကြီး တိုးဂိတ်",
           GateCode: "PYGBGO",
@@ -133,6 +138,21 @@ class AuthResolver {
           Id: 3,
           Name: "သပြေကန် တိုးဂိတ်",
           GateCode: "TPK",
+        },
+        {
+          Id: 4,
+          Name: "သံတံတား တိုးဂိတ်",
+          GateCode: "TTT",
+        },
+        {
+          Id: 5,
+          Name: "ကြာပန်း တိုးဂိတ်",
+          GateCode: "KYP",
+        },
+        {
+          Id: 6,
+          Name: "ကွင်းကူး တိုးဂိတ်",
+          GateCode: "KK",
         },
       ];
       userRecord.role = "ADMIN";

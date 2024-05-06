@@ -6,7 +6,7 @@ if (process.env.GATE_CODES) {
 }
 
 if (gateCodes.length === 0) {
-  gateCodes = ["PYGBGO", "TPK", "YT"]; //, "TTT", "KK", "KP"];
+  gateCodes = ["YT", "PYGBGO", "TPK", "TTT", "KYP", "KK"];
 }
 
 const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { [key: string]: PrismaClient }, code: string) => {
@@ -14,8 +14,7 @@ const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { 
     code = "PYGBGO";
   }
   acc[code] = new PrismaClient({
-    datasourceUrl: `sqlserver://192.168.100.15;database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
-
+    datasourceUrl: `sqlserver://${process.env.DB_SERVER};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
   });
 
   return acc;

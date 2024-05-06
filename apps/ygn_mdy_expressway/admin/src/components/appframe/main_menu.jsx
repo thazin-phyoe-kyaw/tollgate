@@ -71,12 +71,15 @@ const MainMenu = () => {
   const initializeMenu = () => {
     const menuToShow = getMenu(auth?.user?.roles);
     const currentMenu = getActiveMenu(menuToShow);
-    // console.log(currentMenu);
+    console.log(currentMenu);
     if (currentMenu) {
-      for (let index = 0; index < menuToShow.length; index++) {
-        const menuItem = menuToShow[index];
-        menuItem.active = menuItem.name === currentMenu.name;
-      }
+      // for (let index = 0; index < menuToShow.length; index++) {
+      //   const menuItem = menuToShow[index];
+      //   menuItem.active = menuItem.name === currentMenu.name;
+      // }
+      currentMenu.active = true;
+    } else {
+      menuToShow[0].active = true;
     }
 
     assignOnSelectFunction(menuToShow, "logout", handleLogout);
@@ -91,7 +94,7 @@ const MainMenu = () => {
 
   useEffect(() => {
     initializeMenu();
-  }, [auth.user]);
+  }, []);
 
   const handleClickMenu = (e, m) => {
     console.log(m);

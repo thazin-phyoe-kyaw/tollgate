@@ -53,6 +53,7 @@ export const ROLES = {
   manager: "manager",
   supervisor: "supervisor",
   cashier: "cashier",
+  operator: "operator",
   all: "all",
 };
 
@@ -61,4 +62,5 @@ export const userRoles = [
   { label: "Manager", value: ROLES.manager, level: 2 },
   { label: "Supervisor", value: ROLES.supervisor, level: 3 },
   { label: "Cashier", value: ROLES.cashier, level: 3 },
+  { label: "Operator", value: ROLES.operator, level: 3 },
 ];

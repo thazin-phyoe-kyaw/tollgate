@@ -22,7 +22,6 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
     sheet.addRow();
     console.log(data);
     let i = 0;
-
     // const obj = data.reduce(reducer, []);
     // console.log(obj);
     // const result = Object.values(obj);
