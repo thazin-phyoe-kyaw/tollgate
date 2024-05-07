@@ -14,7 +14,6 @@
     "@ag-grid-community/core": "^31.3.1",
     "@ag-grid-community/react": "^31.3.1",
     "@ag-grid-community/styles": "^31.3.1",
-    "@apollo/client": "^3.10.1",
     "ajv": "^8.13.0",
     "ajv-errors": "^3.0.0",
     "chart.js": "^4.4.2",
