@@ -25,6 +25,8 @@ const paths = {
   daily_toll_gate_income_summary :"/daily-toll-gate-income_summary",
   daily_toll_lane_income_summary:"/daily_toll_lane_income_summary",
   daily_vehicle_report:"/daily_vehicle_report",
+  daily_vehicle_class_change_report:"/daily_vehicle_class_change_report",
+  daily_toll_extra_charge :"/daily_toll_extra_charge_report",
 
   vehicle_db: "/vehicle_db",
 

@@ -690,6 +690,7 @@ class ReportResolver {
       // let shift = getShiftTime(date, shift_Id ?? 1);
 
       let freePass = await prisma.freePassTypes.findMany();
+      console.log(freePass,"FREEPASS")
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
