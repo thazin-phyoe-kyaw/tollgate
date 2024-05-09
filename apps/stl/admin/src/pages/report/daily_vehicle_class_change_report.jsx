@@ -9,6 +9,8 @@ import { useLazyQuery, useQuery } from "@apollo/client";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { get_daily_vehicle_report } from "../../data/graphql/dailyvehiclereport";
+import { get_daily_vehicle_class_change_report } from "../../data/graphql/daily_vehicle_class_change";
+import { format } from "date-fns";
 
 const DailyVehicleClassChangeReport = (props) => {
   let auth = useAuth();
@@ -18,7 +20,7 @@ const DailyVehicleClassChangeReport = (props) => {
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
   const [getTollRecord, { called, recordLoading, data: entityData }] =
-    useLazyQuery(get_daily_vehicle_report);
+    useLazyQuery(get_daily_vehicle_class_change_report);
   const [laneId, setLaneId] = useState();
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
@@ -42,8 +44,8 @@ const DailyVehicleClassChangeReport = (props) => {
           },
         }).then((resp) => {
           console.log(resp);
-          let tmp = resp?.data?.getDailyVehicleReport?.tolls;
-          console.log(tmp);
+          let tmp = resp?.data?.getDailyVehicleClassChangeReport?.toll_record;
+
           SetTollRecords(tmp);
         });
       } finally {
@@ -51,7 +53,7 @@ const DailyVehicleClassChangeReport = (props) => {
       }
     }
   };
-
+  console.log(tollrecords);
   const handleExport = () => {
     console.log("export");
   };
@@ -64,13 +66,23 @@ const DailyVehicleClassChangeReport = (props) => {
     }),
     []
   );
+
   const columnDefs = useMemo(
     () => [
       {
         headerName: "#",
         cellRenderer: (params) => params.node.rowIndex + 1,
       },
-      { headerName: "Plate No", field: "NumberPlate" },
+      { headerName: "Plate No", field: "PlateNo" },
+      { headerName: "From Class", field: "FromClass" },
+      { headerName: "To Class", field: "ToClass" },
+      {
+        headerName: "Date",
+        field: "Time",
+        valueFormatter: (params) =>
+          format(new Date(params.value), "M/d/yyyy h:mm:ss a"),
+      },
+      { headerName: "Operator Name", field: "Name" },
     ],
     []
   );

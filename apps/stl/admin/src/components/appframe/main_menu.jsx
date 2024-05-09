@@ -200,13 +200,13 @@ const menuData = [
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
-          {
-            name: "Daily Toll Report(Extra Charge)",
-            link: paths.daily_toll_extra_charge,
-            id: "tolllane.dailytollextracharge",
-            roles: ["ADMIN", "MANAGER"],
-            active: true,
-          },
+          // {
+          //   name: "Daily Toll Report(Extra Charge)",
+          //   link: paths.daily_toll_extra_charge,
+          //   id: "tolllane.dailytollextracharge",
+          //   roles: ["ADMIN", "MANAGER"],
+          //   active: true,
+          // },
         ],
       },
       // {

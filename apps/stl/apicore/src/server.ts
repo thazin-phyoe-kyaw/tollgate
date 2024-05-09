@@ -75,6 +75,8 @@ const main = async () => {
   
     try {
       prisma = prismaClients[gateCode];
+      // const tt = await prisma.tollExtraCharges.findMany()
+      // console.log(tt)
 
       if (!prisma) {
         console.log("Prisma not found for gatecode :", gateCode);

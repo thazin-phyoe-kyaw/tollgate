@@ -13,7 +13,7 @@ const prismaClients: { [key: string]: PrismaClient } = gateCodes.reduce((acc: { 
   if (!code) {
     code = "PYGBGO";
   }
-console.log(`sqlserver://${process.env.DB_SERVER};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`)
+
   acc[code] = new PrismaClient({
     datasourceUrl: `sqlserver://${process.env.DB_SERVER};database=TGMS.${code};username=sa;password=password@123;trustServerCertificate=true;`,
   });

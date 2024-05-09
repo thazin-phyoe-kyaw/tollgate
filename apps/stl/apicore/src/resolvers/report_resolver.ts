@@ -167,6 +167,17 @@ export class dalilyLaneIncomeReportArgs {
   shift_Id?: number;
 }
 
+@ArgsType()
+export class vehicleClassChangeReportArgs {
+  @Field((type) => Date, { nullable: false })
+  date!: Date;
+
+  @Field((type) => Number, { nullable: false })
+  gate_Id?: number;
+}
+
+
+
 @ObjectType()
 export class SignInResponse {
   @Field({ nullable: true })
@@ -276,6 +287,32 @@ export class LaneIncome {
 export class LaneIncomeResponse {
   @Field(() => [LaneIncome])
   toll_record!: LaneIncome[];
+}
+
+
+
+@ObjectType()
+class VehcileClassChangeRecord {
+  @Field(() => Date)
+  Time!: Date;
+
+  @Field(() => String)
+  PlateNo!: string;
+
+  @Field(() => String)
+  FromClass!: string;
+
+  @Field(() => String)
+  ToClass!: string;
+
+  @Field(() => String)
+  Name!: string;
+}
+
+@ObjectType()
+export class VehcileClassChangeResponse {
+  @Field((type) => [VehcileClassChangeRecord])
+  toll_record!: VehcileClassChangeRecord[];
 }
 
 @ObjectType()
@@ -690,7 +727,6 @@ class ReportResolver {
       // let shift = getShiftTime(date, shift_Id ?? 1);
 
       let freePass = await prisma.freePassTypes.findMany();
-      console.log(freePass,"FREEPASS")
       const tolls = await prisma.tolls.findMany({
         where: {
           AND: [
@@ -985,6 +1021,69 @@ class ReportResolver {
     }
   }
 
+
+  @Query((returns) => VehcileClassChangeResponse)
+  async getDailyVehicleClassChangeReport(
+    @Ctx() { prisma }: Context,
+    @Args() { date, gate_Id }: vehicleClassChangeReportArgs
+  ): Promise<VehcileClassChangeResponse | any> {
+    const nextDay = new Date(date);
+    nextDay.setDate(date.getDate() + 1);
+    const nextDate = nextDay.toISOString();
+  
+    try {
+      const tolls = await prisma.userLogs.findMany({
+        where: {
+          AND: [
+            { Time: { gte: date, lte: nextDate } },
+            { TollgateId: { equals: gate_Id } },
+            { Note: { not: null } }
+          ],
+        },
+        select: {
+          Note: true,
+          LaneOperatorId: true,
+          Time:true
+        },
+      });
+
+      const op = await prisma.laneOperators.findMany({
+        select: {
+          Name: true,
+          Id: true
+        }
+      });
+  
+      const notes = tolls.map(note => {
+        const nameObj = op.find(name => name.Id === note.LaneOperatorId);
+        const name = nameObj ? nameObj.Name : 'Unknown';
+        return { Note: note.Note, Name: name ,Time:note.Time};
+      });
+
+      
+      const modifiedNotes = notes
+      .map(note => ({
+        Note: note.Note,
+        Name: note.Name,
+        Time:note.Time,
+        Parts: note.Note?.split(',') || []
+      }))
+      .filter(note => note.Parts.length >= 3)
+      .map(note => {
+        const PlateNo = note.Parts[0];
+        const fromTo = note.Parts[2].split('->').map(val => val.trim());
+        const FromClass = fromTo[0];
+        const ToClass = fromTo[1];
+        return {Time:note.Time, Name: note.Name, PlateNo, FromClass, ToClass };
+      });
+  
+      return {toll_record:modifiedNotes}
+    } catch (error) {
+      console.error(error);
+      return []; 
+    }
+  }
+  
   @Mutation((returns) => String)
   async generateDailyReport(
     @Ctx() { req, res, prisma }: Context,
