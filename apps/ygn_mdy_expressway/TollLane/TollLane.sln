@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TollLane", "TollLane.csproj", "{31B768E9-9C70-496B-896F-F44BF9AAC3BF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TollLane", "TollLane.csproj", "{31B768E9-9C70-496B-896F-F44BF9AAC3BF}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.ZKAnpr", "..\..\..\..\tollgate\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj", "{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
