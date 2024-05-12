@@ -182,16 +182,31 @@ const menuData = [
             id: "tolllane.tolllane",
             name: "Daily Toll Lane Summary",
             link: paths.daily_toll_lane_summary,
-            id: "tolllane.dailyvehiclereport",
+
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
           {
             name: "Daily Vehicle Report",
             link: paths.daily_vehicle_report,
+            id: "tolllane.dailyvehiclereport",
+            active: true,
+          },
+
+          {
+            name: "Daily Vehicle Class Change Report",
+            link: paths.daily_vehicle_class_change_report,
+            id: "tolllane.dailyvehicleclasschangereport",
             roles: ["ADMIN", "MANAGER"],
             active: true,
           },
+          // {
+          //   name: "Daily Toll Report(Extra Charge)",
+          //   link: paths.daily_toll_extra_charge,
+          //   id: "tolllane.dailytollextracharge",
+          //   roles: ["ADMIN", "MANAGER"],
+          //   active: true,
+          // },
         ],
       },
       // {
@@ -351,7 +366,9 @@ const MainMenu = () => {
 
   const getActiveMenu = (menu) => {
     //console.log(location);
-    const result = menu.filter((m) => m.link != paths.home).filter((m) => location.pathname.startsWith(m.link));
+    const result = menu
+      .filter((m) => m.link != paths.home)
+      .filter((m) => location.pathname.startsWith(m.link));
     if (result.length > 0) return result[0];
     return null;
   };
@@ -407,7 +424,9 @@ const MainMenu = () => {
         if (hasPlace) {
           //console.log(hasPlace);
           const role = auth.user.role;
-          const filteredMenu = menu.filter((m) => m.roles.some((r) => r === role));
+          const filteredMenu = menu.filter((m) =>
+            m.roles.some((r) => r === role)
+          );
           return filteredMenu;
         } else {
           return menu;
@@ -524,7 +543,9 @@ const MainMenu = () => {
         console.log(menuItem.id, menuId, menuItem.link, parentLink);
 
         // Construct the current link only if menuItem has a non-empty link.
-        const currentLink = menuItem.link ? mergeLink(parentLink, menuItem.link) : parentLink;
+        const currentLink = menuItem.link
+          ? mergeLink(parentLink, menuItem.link)
+          : parentLink;
 
         // Check if this is the matching menu item
         if (menuItem.id === menuId) {
@@ -536,7 +557,10 @@ const MainMenu = () => {
         // Recursively search in children, if any
         if (menuItem.children) {
           // Pass currentLink to children. If menuItem.link is empty, it passes parentLink.
-          const foundLink = findMenuLinkRecursive(menuItem.children, currentLink);
+          const foundLink = findMenuLinkRecursive(
+            menuItem.children,
+            currentLink
+          );
           if (foundLink) {
             // If a link is found in children, return it.
             return foundLink;
