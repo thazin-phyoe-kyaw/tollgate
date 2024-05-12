@@ -8,7 +8,9 @@ namespace LoadCellDemo {
         private IDisposable _loadCellDisposable;
 
         private readonly ILogger<MainForm> _logger;
-        public MainForm() {
+        public MainForm(ILogger<MainForm> logger) {
+            _logger = logger;
+
             InitializeComponent();
             ListComPorts();
         }
