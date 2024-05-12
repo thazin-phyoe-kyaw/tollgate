@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using TollLane.DataContext;
 using TollLane.TollLane;
 using TollLane.TollLane.DataContext;
 using TollLane.TollLane.LprCameras;
@@ -18,7 +19,7 @@ namespace TollLane.TollLane {
 
 
         public LprCameraType lprCameraType;
-        public User User { get; private set; }
+        public Users User { get; private set; }
 
 
         public string CameraIp => TollLane.CameraIp;
@@ -86,7 +87,7 @@ namespace TollLane.TollLane {
 
         }
 
-        public void SetUser(User user) {
+        public void SetUser(Users user) {
             User = user;
         }
     }

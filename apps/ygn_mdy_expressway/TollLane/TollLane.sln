@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TollLane", "TollLane.csproj
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.ZKAnpr", "..\..\..\..\tollgate\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj", "{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SlipPrinter", "..\..\..\..\tollgate\apps\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj", "{2E6AA918-8525-46EE-915C-9019366DFEE7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

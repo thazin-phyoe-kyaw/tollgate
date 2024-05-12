@@ -32,6 +32,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\tollgate\apps\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
     <ProjectReference Include="..\..\..\..\tollgate\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>
 

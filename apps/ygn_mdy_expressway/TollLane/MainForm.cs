@@ -1,13 +1,30 @@
+using IV.ZKAnpr;
 using PMS.Terminal.OnScreenKeyboards;
 using System;
 using System.Reflection;
 using TollLane.TollLane;
 using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
+using IV.SlipPrinter;
+using IV.Utils;
+using TollLane.TollLane.Utils;
+using TGMS.TollCollector.Utils;
 
 namespace TollLane {
     public partial class MainForm : Form {
         private Timer timer;
+        private AnprController2 _anprController;
+        private string _anprImageFileName = string.Empty;
+        private string _anprImageFolderName = string.Empty;
+        private string _imagePath;
+        private string _vehicleId;
+        private string _previousVehicleId;
+        private bool _process = false;
+        //private LedController _ledController;
+        //private FileMoverWithFtp _fileMoverWithFtp;
+        Dictionary<string, string> _classDictionary = new Dictionary<string, string>();
+        private System.Timers.Timer _vehicleIdleTimer;
+        int _idleSec = 0;
         public MainForm() {
             InitializeComponent();
             InitializeTimer();
@@ -23,7 +40,7 @@ namespace TollLane {
         }
 
         private void MainForm_Load(object sender, EventArgs e) {
-
+            AddDictionary();
         }
 
         private void button26_Click(object sender, EventArgs e) {
@@ -86,8 +103,37 @@ namespace TollLane {
 
         private void AddDictionary() {
             var context = new TollLaneContext();
+            var vehicleclasses = context.VehicleClasses.ToList();
+            vehicleclasses.ForEach(v => { _classDictionary.Add(v.name, $"{v.next_gate1_fare},{v.next_gate2_fare}"); });
             //var vehicleclasses = context.VehicleClasses.ToList();
             //vehicleclasses.ForEach(v => { _classDictionary.Add(v.Name, v.fare.ToString()); });
+        }
+        private void PrintSlip(string vehicleId, string vehicleClass, string amount, string slipnumber) {
+            try {
+                var price = Convert.ToInt16(amount);
+                var printlines = PrintHelper.GetSlipHeader();
+                printlines.Add(new PrintLine(AppState.Instance.SlipHeader1));
+                printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
+                printlines.Add(new PrintLine(AppState.Instance.SlipHeader3));
+                printlines.Add(new PrintLine(AppState.Instance.SlipHeader4));
+                printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.Name}"));
+                printlines.Add(new PrintLine(""));
+                printlines.Add(new PrintLine());
+                printlines.Add(new PrintLine($"Slip No: {slipnumber}", $"{DateTime.Now.ToStr()}", ""));
+                printlines.Add(new PrintLine("Cashier", $"{AppState.Instance.User.name}"));
+                printlines.Add(new PrintLine("License Plate", $"{vehicleId}"));
+                printlines.Add(new PrintLine("Vehicle Class", $"{vehicleClass}"));
+                printlines.Add(new PrintLine($"Cash", $"Ks {price.ToString("#,##0")}"));
+                printlines.Add(new PrintLine());
+                printlines.Add(new PrintLine($"Total", $"Ks {price.ToString("#,##0")}"));
+                printlines.Add(new PrintLine(""));
+
+                printlines.Add(new PrintLine("_QR_", $"{AppState.Instance.TollLane?.TollGateName}||{AppState.Instance.TollLane?.Name}||{vehicleId}||{vehicleClass}||{amount}||{AppState.Instance.User.name}"));
+                var slipPrinter = new SlipPrinter(printlines, 0);
+                slipPrinter.PrintAsync();
+            }
+            catch (Exception ex) { }
+
         }
     }
     }
