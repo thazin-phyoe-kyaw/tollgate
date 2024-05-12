@@ -11,6 +11,8 @@ import DailyTollgateIncome from "../../../pages/report/daily_toll_gate_income_su
 import DailyTollLaneSummary from "../../../pages/report/daily_toll_lane_summary";
 import DailyLaneIncome from "../../../pages/report/daily_lane_income";
 import DailyVehicleReport from "../../../pages/report/daily_vehicle_report";
+import DailyVehicleClassChangeReport from "../../../pages/report/daily_vehicle_class_change_report";
+import DailyTollExtraChargeReport from "../../../pages/report/daily_toll_extra_charge_report";
 
 const ReportRoute = (
   <Route element={<Layout />}>
@@ -26,6 +28,7 @@ const ReportRoute = (
       path={paths.daily_free_pass}
       element={<ProtectedPage page={DailyFreePass} />}
     ></Route>
+
     <Route
       path={paths.daily_free_pass_directions}
       element={<ProtectedPage page={DailyFreePassDirectionsReport} />}
@@ -45,6 +48,18 @@ const ReportRoute = (
     <Route
       path={paths.daily_vehicle_report}
       element={<ProtectedPage page={DailyVehicleReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_vehicle_class_change_report}
+      element={<ProtectedPage page={DailyVehicleClassChangeReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_vehicle_class_change_report}
+      element={<ProtectedPage page={DailyVehicleClassChangeReport} />}
+    ></Route>
+    <Route
+      path={paths.daily_toll_extra_charge}
+      element={<ProtectedPage page={DailyTollExtraChargeReport} />}
     ></Route>
   </Route>
 );
