@@ -16,6 +16,7 @@ using TollLane.TollLane.OnScreenKeyboards;
 using TollLane.OnScreenKeyboards;
 using TollLane.TollLane.LprCameras;
 using IV.ZKAnpr;
+using System.Linq.Expressions;
 
 
 namespace TollLane {
@@ -66,15 +67,30 @@ namespace TollLane {
         }
 
         private void MainForm_Load(object sender, EventArgs e) {
-          
-          //  _ledController = new LedController(AppState.Instance.LedIp, AppState.Instance.Size, AppState.Instance.LineHeight, AppState.Instance.ScreenColor);
-          //  _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
             loadSection();
             LoadData();
             loadTables();
-            InitializeANPRController();
-            _cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
-            _cameraPlayer?.Start();
+            try {
+                string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
+                if (!File.Exists(assemblyPath)) {
+                    throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
+                }
+                Assembly.LoadFrom(assemblyPath);
+                InitializeANPRController();
+                _cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
+                _cameraPlayer?.Start();
+            }
+            catch (Exception ex) {
+                MessageBox.Show(ex.ToString());
+            }
+            //  _ledController = new LedController(AppState.Instance.LedIp, AppState.Instance.Size, AppState.Instance.LineHeight, AppState.Instance.ScreenColor);
+            //  _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
+        
+            
+            //InitializeANPRController();
+            //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
+            //_cameraPlayer?.Start();
+           
 
 
         }
@@ -135,12 +151,17 @@ namespace TollLane {
         #region Function
 
         private void InitializeANPRController() {
-            _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);//, _settings.CameraUserName, _settings.CameraPassword);
-            _anprController.Initialize(IntPtr.Zero);
+            try {
+                _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);//, _settings.CameraUserName, _settings.CameraPassword);
+                _anprController.Initialize(IntPtr.Zero);
 
-            _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
-            _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
+                _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
+                _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
 
+            }
+            catch (Exception ex) {
+                Console.WriteLine(ex.ToString());
+            }
         }
 
         private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEventArgs e) {

@@ -31,8 +31,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\tollgate\apps\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
-    <ProjectReference Include="..\..\express_way\apps\microservices\IV.Utils\IV.Utils.csproj" />
-    <ProjectReference Include="..\..\express_way\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
+    <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
+    <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
+    <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
+    <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>
 
   <ItemGroup>
