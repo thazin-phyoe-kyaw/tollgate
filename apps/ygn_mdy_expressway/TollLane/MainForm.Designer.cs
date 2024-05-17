@@ -29,6 +29,7 @@
             labelGateName = new Label();
             labelTollLaneName = new Label();
             panel2 = new Panel();
+            button22 = new Button();
             logoutButton = new Button();
             linkLabelIntellivale = new LinkLabel();
             labelPowerBy = new Label();
@@ -59,7 +60,7 @@
             button2 = new Button();
             button1 = new Button();
             button21 = new Button();
-            label5 = new Label();
+            labelVideoContainer = new Label();
             label8 = new Label();
             label10 = new Label();
             label11 = new Label();
@@ -71,8 +72,8 @@
             label14 = new Label();
             label15 = new Label();
             CurrentGateLabel = new Button();
-            NextGateLabel1 = new Button();
-            NextGateLabel2 = new Button();
+            NextGateOneLabel = new Button();
+            NextGateTwoLabel = new Button();
             PreviousGateLabel = new Button();
             labelFromGate = new Label();
             labelAllowWeight = new Label();
@@ -80,16 +81,6 @@
             labelToGate = new Label();
             labelClass = new Label();
             label9 = new Label();
-            panel4 = new Panel();
-            sectionAmountLabel = new Label();
-            vipCarLabel = new Label();
-            label3 = new Label();
-            label2 = new Label();
-            payCarLabel = new Label();
-            sectionButton = new Button();
-            newSectionButton = new Button();
-            sectionLabel = new Label();
-            label24 = new Label();
             label22 = new Label();
             label23 = new Label();
             label25 = new Label();
@@ -97,6 +88,17 @@
             label27 = new Label();
             NumberPateButton = new Button();
             qrButton = new Button();
+            ClassAmountButton = new Button();
+            sectionLabel = new Label();
+            payCarLabel = new Label();
+            freeCarLabel = new Label();
+            qrCarLabel = new Label();
+            vipCarLabel = new Label();
+            sectionAmountLabel = new Label();
+            label24 = new Label();
+            newSectionButton = new Button();
+            sectionButton = new Button();
+            panel4 = new Panel();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
@@ -153,6 +155,7 @@
             // 
             panel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = Color.Azure;
+            panel2.Controls.Add(button22);
             panel2.Controls.Add(logoutButton);
             panel2.Controls.Add(linkLabelIntellivale);
             panel2.Controls.Add(labelPowerBy);
@@ -165,6 +168,19 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(1902, 99);
             panel2.TabIndex = 1;
+            // 
+            // button22
+            // 
+            button22.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
+            button22.BackColor = Color.MistyRose;
+            button22.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button22.Location = new Point(840, 26);
+            button22.Name = "button22";
+            button22.Size = new Size(151, 57);
+            button22.TabIndex = 18;
+            button22.Text = "Clear";
+            button22.UseVisualStyleBackColor = false;
+            button22.Click += button22_Click;
             // 
             // logoutButton
             // 
@@ -572,24 +588,24 @@
             button21.Text = "button21";
             button21.UseVisualStyleBackColor = true;
             // 
-            // label5
+            // labelVideoContainer
             // 
-            label5.AccessibleRole = AccessibleRole.None;
-            label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            label5.BorderStyle = BorderStyle.FixedSingle;
-            label5.Location = new Point(29, 94);
-            label5.Name = "label5";
-            label5.Size = new Size(911, 488);
-            label5.TabIndex = 28;
-            label5.Text = "Camera";
-            label5.TextAlign = ContentAlignment.MiddleCenter;
+            labelVideoContainer.AccessibleRole = AccessibleRole.None;
+            labelVideoContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            labelVideoContainer.BorderStyle = BorderStyle.FixedSingle;
+            labelVideoContainer.Location = new Point(29, 94);
+            labelVideoContainer.Name = "labelVideoContainer";
+            labelVideoContainer.Size = new Size(911, 488);
+            labelVideoContainer.TabIndex = 28;
+            labelVideoContainer.Text = "Camera";
+            labelVideoContainer.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label8
             // 
             label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 10.2F);
-            label8.Location = new Point(1118, 608);
+            label8.Location = new Point(1118, 578);
             label8.Name = "label8";
             label8.Size = new Size(97, 23);
             label8.TabIndex = 30;
@@ -600,7 +616,7 @@
             label10.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 10.2F);
-            label10.Location = new Point(1118, 673);
+            label10.Location = new Point(1118, 643);
             label10.Name = "label10";
             label10.Size = new Size(53, 23);
             label10.TabIndex = 34;
@@ -611,7 +627,7 @@
             label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 10.2F);
-            label11.Location = new Point(1118, 731);
+            label11.Location = new Point(1118, 701);
             label11.Name = "label11";
             label11.Size = new Size(31, 23);
             label11.TabIndex = 36;
@@ -622,10 +638,10 @@
             labelTotalAmount.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             labelTotalAmount.AutoSize = true;
             labelTotalAmount.BackColor = SystemColors.ControlLight;
-            labelTotalAmount.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelTotalAmount.Location = new Point(1467, 804);
+            labelTotalAmount.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelTotalAmount.Location = new Point(1475, 776);
             labelTotalAmount.Name = "labelTotalAmount";
-            labelTotalAmount.Size = new Size(59, 38);
+            labelTotalAmount.Size = new Size(71, 46);
             labelTotalAmount.TabIndex = 43;
             labelTotalAmount.Text = "0 K";
             // 
@@ -640,6 +656,7 @@
             cashButton.TabIndex = 44;
             cashButton.Text = "CASH";
             cashButton.UseVisualStyleBackColor = false;
+            cashButton.Click += cashButton_Click;
             // 
             // voucherButton
             // 
@@ -664,7 +681,7 @@
             freeButton.TabIndex = 46;
             freeButton.Text = "FREE";
             freeButton.UseVisualStyleBackColor = false;
-            freeButton.Click += button23_Click;
+            freeButton.Click += freePassButton_Click;
             // 
             // labelNumberPlate
             // 
@@ -672,7 +689,7 @@
             labelNumberPlate.BackColor = SystemColors.Window;
             labelNumberPlate.BorderStyle = BorderStyle.FixedSingle;
             labelNumberPlate.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelNumberPlate.Location = new Point(1261, 594);
+            labelNumberPlate.Location = new Point(1261, 564);
             labelNumberPlate.Margin = new Padding(4, 0, 4, 0);
             labelNumberPlate.Name = "labelNumberPlate";
             labelNumberPlate.Size = new Size(170, 44);
@@ -685,7 +702,7 @@
             label14.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label14.AutoSize = true;
             label14.Font = new Font("Segoe UI", 10.2F);
-            label14.Location = new Point(1525, 731);
+            label14.Location = new Point(1525, 701);
             label14.Name = "label14";
             label14.Size = new Size(114, 23);
             label14.TabIndex = 54;
@@ -696,7 +713,7 @@
             label15.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI", 10.2F);
-            label15.Location = new Point(1525, 673);
+            label15.Location = new Point(1525, 643);
             label15.Name = "label15";
             label15.Size = new Size(68, 23);
             label15.TabIndex = 52;
@@ -716,31 +733,33 @@
             CurrentGateLabel.Text = "Current";
             CurrentGateLabel.UseVisualStyleBackColor = false;
             // 
-            // NextGateLabel1
+            // NextGateOneLabel
             // 
-            NextGateLabel1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            NextGateLabel1.BackColor = Color.FromArgb(192, 255, 192);
-            NextGateLabel1.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            NextGateLabel1.Location = new Point(965, 282);
-            NextGateLabel1.Name = "NextGateLabel1";
-            NextGateLabel1.Size = new Size(141, 90);
-            NextGateLabel1.TabIndex = 56;
-            NextGateLabel1.Tag = "01";
-            NextGateLabel1.Text = "NGate1";
-            NextGateLabel1.UseVisualStyleBackColor = false;
+            NextGateOneLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            NextGateOneLabel.BackColor = Color.FromArgb(192, 255, 192);
+            NextGateOneLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            NextGateOneLabel.Location = new Point(965, 282);
+            NextGateOneLabel.Name = "NextGateOneLabel";
+            NextGateOneLabel.Size = new Size(141, 90);
+            NextGateOneLabel.TabIndex = 56;
+            NextGateOneLabel.Tag = "01";
+            NextGateOneLabel.Text = "NGate1";
+            NextGateOneLabel.UseVisualStyleBackColor = false;
+            NextGateOneLabel.Click += NextGateOneLabel_Click;
             // 
-            // NextGateLabel2
+            // NextGateTwoLabel
             // 
-            NextGateLabel2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            NextGateLabel2.BackColor = Color.FromArgb(192, 255, 192);
-            NextGateLabel2.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            NextGateLabel2.Location = new Point(965, 378);
-            NextGateLabel2.Name = "NextGateLabel2";
-            NextGateLabel2.Size = new Size(141, 90);
-            NextGateLabel2.TabIndex = 57;
-            NextGateLabel2.Tag = "01";
-            NextGateLabel2.Text = "NGate2";
-            NextGateLabel2.UseVisualStyleBackColor = false;
+            NextGateTwoLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            NextGateTwoLabel.BackColor = Color.FromArgb(192, 255, 192);
+            NextGateTwoLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            NextGateTwoLabel.Location = new Point(965, 378);
+            NextGateTwoLabel.Name = "NextGateTwoLabel";
+            NextGateTwoLabel.Size = new Size(141, 90);
+            NextGateTwoLabel.TabIndex = 57;
+            NextGateTwoLabel.Tag = "01";
+            NextGateTwoLabel.Text = "NGate2";
+            NextGateTwoLabel.UseVisualStyleBackColor = false;
+            NextGateTwoLabel.Click += NextGateTwoLabel_Click;
             // 
             // PreviousGateLabel
             // 
@@ -754,6 +773,7 @@
             PreviousGateLabel.Tag = "01";
             PreviousGateLabel.Text = "PGate";
             PreviousGateLabel.UseVisualStyleBackColor = false;
+            PreviousGateLabel.Click += PreviousGateLabel_Click;
             // 
             // labelFromGate
             // 
@@ -761,7 +781,7 @@
             labelFromGate.BackColor = SystemColors.Window;
             labelFromGate.BorderStyle = BorderStyle.FixedSingle;
             labelFromGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelFromGate.Location = new Point(1261, 659);
+            labelFromGate.Location = new Point(1261, 627);
             labelFromGate.Margin = new Padding(4, 0, 4, 0);
             labelFromGate.Name = "labelFromGate";
             labelFromGate.Size = new Size(218, 44);
@@ -775,12 +795,13 @@
             labelAllowWeight.BackColor = SystemColors.Window;
             labelAllowWeight.BorderStyle = BorderStyle.FixedSingle;
             labelAllowWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelAllowWeight.Location = new Point(1659, 719);
+            labelAllowWeight.Location = new Point(1659, 689);
             labelAllowWeight.Margin = new Padding(4, 0, 4, 0);
             labelAllowWeight.Name = "labelAllowWeight";
             labelAllowWeight.Size = new Size(218, 44);
             labelAllowWeight.TabIndex = 63;
-            labelAllowWeight.TextAlign = ContentAlignment.MiddleCenter;
+            labelAllowWeight.Text = "0";
+            labelAllowWeight.TextAlign = ContentAlignment.MiddleRight;
             labelAllowWeight.UseMnemonic = false;
             // 
             // labelWeight
@@ -789,12 +810,13 @@
             labelWeight.BackColor = SystemColors.Window;
             labelWeight.BorderStyle = BorderStyle.FixedSingle;
             labelWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelWeight.Location = new Point(1659, 657);
+            labelWeight.Location = new Point(1659, 629);
             labelWeight.Margin = new Padding(4, 0, 4, 0);
             labelWeight.Name = "labelWeight";
             labelWeight.Size = new Size(218, 44);
             labelWeight.TabIndex = 62;
-            labelWeight.TextAlign = ContentAlignment.MiddleCenter;
+            labelWeight.Text = "0";
+            labelWeight.TextAlign = ContentAlignment.MiddleRight;
             labelWeight.UseMnemonic = false;
             // 
             // labelToGate
@@ -803,7 +825,7 @@
             labelToGate.BackColor = SystemColors.Window;
             labelToGate.BorderStyle = BorderStyle.FixedSingle;
             labelToGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelToGate.Location = new Point(1261, 717);
+            labelToGate.Location = new Point(1261, 687);
             labelToGate.Margin = new Padding(4, 0, 4, 0);
             labelToGate.Name = "labelToGate";
             labelToGate.Size = new Size(218, 44);
@@ -817,10 +839,10 @@
             labelClass.BackColor = SystemColors.Window;
             labelClass.BorderStyle = BorderStyle.FixedSingle;
             labelClass.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelClass.Location = new Point(1659, 599);
+            labelClass.Location = new Point(1659, 564);
             labelClass.Margin = new Padding(4, 0, 4, 0);
             labelClass.Name = "labelClass";
-            labelClass.Size = new Size(218, 44);
+            labelClass.Size = new Size(172, 44);
             labelClass.TabIndex = 65;
             labelClass.TextAlign = ContentAlignment.MiddleCenter;
             labelClass.UseMnemonic = false;
@@ -830,131 +852,11 @@
             label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 10.2F);
-            label9.Location = new Point(1525, 608);
+            label9.Location = new Point(1525, 578);
             label9.Name = "label9";
             label9.Size = new Size(52, 23);
             label9.TabIndex = 64;
             label9.Text = "Class:";
-            // 
-            // panel4
-            // 
-            panel4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            panel4.Controls.Add(sectionAmountLabel);
-            panel4.Controls.Add(vipCarLabel);
-            panel4.Controls.Add(label3);
-            panel4.Controls.Add(label2);
-            panel4.Controls.Add(payCarLabel);
-            panel4.Controls.Add(sectionButton);
-            panel4.Controls.Add(newSectionButton);
-            panel4.Controls.Add(sectionLabel);
-            panel4.Controls.Add(label24);
-            panel4.Font = new Font("Segoe UI", 12F);
-            panel4.Location = new Point(29, 587);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(461, 394);
-            panel4.TabIndex = 5;
-            panel4.Paint += panel5_Paint;
-            // 
-            // sectionAmountLabel
-            // 
-            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionAmountLabel.AutoSize = true;
-            sectionAmountLabel.Font = new Font("Segoe UI", 12F);
-            sectionAmountLabel.Location = new Point(351, 196);
-            sectionAmountLabel.Name = "sectionAmountLabel";
-            sectionAmountLabel.Size = new Size(80, 28);
-            sectionAmountLabel.TabIndex = 53;
-            sectionAmountLabel.Tag = "amount";
-            sectionAmountLabel.Text = "amount";
-            // 
-            // vipCarLabel
-            // 
-            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            vipCarLabel.AutoSize = true;
-            vipCarLabel.Font = new Font("Segoe UI", 12F);
-            vipCarLabel.Location = new Point(365, 168);
-            vipCarLabel.Name = "vipCarLabel";
-            vipCarLabel.Size = new Size(68, 28);
-            vipCarLabel.TabIndex = 52;
-            vipCarLabel.Text = "vipCar";
-            // 
-            // label3
-            // 
-            label3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 12F);
-            label3.Location = new Point(374, 129);
-            label3.Name = "label3";
-            label3.Size = new Size(60, 28);
-            label3.TabIndex = 51;
-            label3.Text = "qrCar";
-            // 
-            // label2
-            // 
-            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 12F);
-            label2.Location = new Point(363, 90);
-            label2.Name = "label2";
-            label2.Size = new Size(74, 28);
-            label2.TabIndex = 50;
-            label2.Text = "freeCar";
-            // 
-            // payCarLabel
-            // 
-            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            payCarLabel.AutoSize = true;
-            payCarLabel.Font = new Font("Segoe UI", 12F);
-            payCarLabel.Location = new Point(366, 52);
-            payCarLabel.Name = "payCarLabel";
-            payCarLabel.Size = new Size(73, 28);
-            payCarLabel.TabIndex = 49;
-            payCarLabel.Text = "payCar";
-            // 
-            // sectionButton
-            // 
-            sectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionButton.BackColor = Color.FromArgb(192, 255, 192);
-            sectionButton.Location = new Point(27, 283);
-            sectionButton.Name = "sectionButton";
-            sectionButton.Size = new Size(190, 80);
-            sectionButton.TabIndex = 48;
-            sectionButton.Text = "SECTION";
-            sectionButton.UseVisualStyleBackColor = false;
-            // 
-            // newSectionButton
-            // 
-            newSectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            newSectionButton.BackColor = Color.FromArgb(255, 224, 192);
-            newSectionButton.Location = new Point(240, 283);
-            newSectionButton.Name = "newSectionButton";
-            newSectionButton.Size = new Size(166, 80);
-            newSectionButton.TabIndex = 47;
-            newSectionButton.Text = "NEW SECTION";
-            newSectionButton.UseVisualStyleBackColor = false;
-            // 
-            // sectionLabel
-            // 
-            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionLabel.AutoSize = true;
-            sectionLabel.Font = new Font("Segoe UI", 12F);
-            sectionLabel.Location = new Point(365, 16);
-            sectionLabel.Name = "sectionLabel";
-            sectionLabel.Size = new Size(74, 28);
-            sectionLabel.TabIndex = 20;
-            sectionLabel.Text = "section";
-            sectionLabel.TextAlign = ContentAlignment.BottomCenter;
-            // 
-            // label24
-            // 
-            label24.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label24.AutoSize = true;
-            label24.Font = new Font("Segoe UI", 12F);
-            label24.Location = new Point(29, 90);
-            label24.Name = "label24";
-            label24.Size = new Size(105, 28);
-            label24.TabIndex = 16;
-            label24.Text = "FREE CAR :";
             // 
             // label22
             // 
@@ -1016,7 +918,7 @@
             NumberPateButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             NumberPateButton.BackgroundImageLayout = ImageLayout.Center;
             NumberPateButton.Image = (Image)resources.GetObject("NumberPateButton.Image");
-            NumberPateButton.Location = new Point(1432, 588);
+            NumberPateButton.Location = new Point(1432, 558);
             NumberPateButton.Name = "NumberPateButton";
             NumberPateButton.Size = new Size(54, 55);
             NumberPateButton.TabIndex = 66;
@@ -1033,6 +935,151 @@
             qrButton.Size = new Size(141, 115);
             qrButton.TabIndex = 67;
             qrButton.UseVisualStyleBackColor = false;
+            qrButton.Click += qrButton_Click;
+            // 
+            // ClassAmountButton
+            // 
+            ClassAmountButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            ClassAmountButton.BackgroundImageLayout = ImageLayout.Center;
+            ClassAmountButton.Image = (Image)resources.GetObject("ClassAmountButton.Image");
+            ClassAmountButton.Location = new Point(1835, 557);
+            ClassAmountButton.Name = "ClassAmountButton";
+            ClassAmountButton.Size = new Size(54, 55);
+            ClassAmountButton.TabIndex = 68;
+            ClassAmountButton.UseVisualStyleBackColor = true;
+            ClassAmountButton.Click += ClassAmountButton_Click;
+            // 
+            // sectionLabel
+            // 
+            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            sectionLabel.BackColor = SystemColors.Menu;
+            sectionLabel.BorderStyle = BorderStyle.FixedSingle;
+            sectionLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            sectionLabel.Location = new Point(392, 607);
+            sectionLabel.Margin = new Padding(4, 0, 4, 0);
+            sectionLabel.Name = "sectionLabel";
+            sectionLabel.Size = new Size(108, 30);
+            sectionLabel.TabIndex = 69;
+            sectionLabel.TextAlign = ContentAlignment.MiddleRight;
+            sectionLabel.UseMnemonic = false;
+            // 
+            // payCarLabel
+            // 
+            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            payCarLabel.BackColor = SystemColors.Menu;
+            payCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            payCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            payCarLabel.Location = new Point(392, 643);
+            payCarLabel.Margin = new Padding(4, 0, 4, 0);
+            payCarLabel.Name = "payCarLabel";
+            payCarLabel.Size = new Size(108, 30);
+            payCarLabel.TabIndex = 70;
+            payCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            payCarLabel.UseMnemonic = false;
+            // 
+            // freeCarLabel
+            // 
+            freeCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            freeCarLabel.BackColor = SystemColors.Menu;
+            freeCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            freeCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            freeCarLabel.Location = new Point(392, 680);
+            freeCarLabel.Margin = new Padding(4, 0, 4, 0);
+            freeCarLabel.Name = "freeCarLabel";
+            freeCarLabel.Size = new Size(108, 30);
+            freeCarLabel.TabIndex = 71;
+            freeCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            freeCarLabel.UseMnemonic = false;
+            // 
+            // qrCarLabel
+            // 
+            qrCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            qrCarLabel.BackColor = SystemColors.Menu;
+            qrCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            qrCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            qrCarLabel.Location = new Point(392, 716);
+            qrCarLabel.Margin = new Padding(4, 0, 4, 0);
+            qrCarLabel.Name = "qrCarLabel";
+            qrCarLabel.Size = new Size(108, 30);
+            qrCarLabel.TabIndex = 72;
+            qrCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            qrCarLabel.UseMnemonic = false;
+            // 
+            // vipCarLabel
+            // 
+            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            vipCarLabel.BackColor = SystemColors.Menu;
+            vipCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            vipCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            vipCarLabel.Location = new Point(392, 750);
+            vipCarLabel.Margin = new Padding(4, 0, 4, 0);
+            vipCarLabel.Name = "vipCarLabel";
+            vipCarLabel.Size = new Size(108, 30);
+            vipCarLabel.TabIndex = 73;
+            vipCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            vipCarLabel.UseMnemonic = false;
+            // 
+            // sectionAmountLabel
+            // 
+            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            sectionAmountLabel.BackColor = SystemColors.Menu;
+            sectionAmountLabel.BorderStyle = BorderStyle.FixedSingle;
+            sectionAmountLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            sectionAmountLabel.Location = new Point(392, 786);
+            sectionAmountLabel.Margin = new Padding(4, 0, 4, 0);
+            sectionAmountLabel.Name = "sectionAmountLabel";
+            sectionAmountLabel.Size = new Size(108, 30);
+            sectionAmountLabel.TabIndex = 74;
+            sectionAmountLabel.TextAlign = ContentAlignment.MiddleRight;
+            sectionAmountLabel.UseMnemonic = false;
+            // 
+            // label24
+            // 
+            label24.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label24.AutoSize = true;
+            label24.Font = new Font("Segoe UI", 12F);
+            label24.Location = new Point(29, 90);
+            label24.Name = "label24";
+            label24.Size = new Size(105, 28);
+            label24.TabIndex = 16;
+            label24.Text = "FREE CAR :";
+            // 
+            // newSectionButton
+            // 
+            newSectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            newSectionButton.BackColor = Color.FromArgb(255, 224, 192);
+            newSectionButton.Location = new Point(240, 283);
+            newSectionButton.Name = "newSectionButton";
+            newSectionButton.Size = new Size(166, 80);
+            newSectionButton.TabIndex = 47;
+            newSectionButton.Text = "NEW SECTION";
+            newSectionButton.UseVisualStyleBackColor = false;
+            newSectionButton.Click += newSectionButton_Click;
+            // 
+            // sectionButton
+            // 
+            sectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            sectionButton.BackColor = Color.FromArgb(192, 255, 192);
+            sectionButton.Location = new Point(27, 283);
+            sectionButton.Name = "sectionButton";
+            sectionButton.Size = new Size(190, 80);
+            sectionButton.TabIndex = 48;
+            sectionButton.Text = "SECTION";
+            sectionButton.UseVisualStyleBackColor = false;
+            sectionButton.Click += sectionButton_Click;
+            // 
+            // panel4
+            // 
+            panel4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            panel4.Controls.Add(sectionButton);
+            panel4.Controls.Add(newSectionButton);
+            panel4.Controls.Add(label24);
+            panel4.Font = new Font("Segoe UI", 12F);
+            panel4.Location = new Point(29, 587);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(513, 394);
+            panel4.TabIndex = 5;
+            panel4.Paint += panel5_Paint;
             // 
             // MainForm
             // 
@@ -1040,6 +1087,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(1902, 1112);
+            Controls.Add(sectionAmountLabel);
+            Controls.Add(vipCarLabel);
+            Controls.Add(qrCarLabel);
+            Controls.Add(freeCarLabel);
+            Controls.Add(payCarLabel);
+            Controls.Add(sectionLabel);
+            Controls.Add(ClassAmountButton);
             Controls.Add(qrButton);
             Controls.Add(NumberPateButton);
             Controls.Add(labelClass);
@@ -1049,8 +1103,8 @@
             Controls.Add(labelToGate);
             Controls.Add(labelFromGate);
             Controls.Add(PreviousGateLabel);
-            Controls.Add(NextGateLabel2);
-            Controls.Add(NextGateLabel1);
+            Controls.Add(NextGateTwoLabel);
+            Controls.Add(NextGateOneLabel);
             Controls.Add(CurrentGateLabel);
             Controls.Add(labelNumberPlate);
             Controls.Add(label27);
@@ -1067,7 +1121,7 @@
             Controls.Add(label11);
             Controls.Add(label10);
             Controls.Add(label8);
-            Controls.Add(label5);
+            Controls.Add(labelVideoContainer);
             Controls.Add(panel4);
             Controls.Add(button21);
             Controls.Add(panel3);
@@ -1127,7 +1181,7 @@
         private Button barrierOpenButton;
         private Button barrierCloseButton;
         private Button vipButton;
-        private Label label5;
+        private Label labelVideoContainer;
         private Button logoutButton;
         private Label label8;
         private Label label9;
@@ -1137,35 +1191,37 @@
         private Button cashButton;
         private Button voucherButton;
         private Button freeButton;
-        private Label payCarLabel;
-        private Label label2;
-        private Label label3;
-        private Label sectionAmountLabel;
-        private Label vipCarLabel;
         private Label label7;
         private Label labelNumberPlate;
         private Label label14;
         private Label label15;
         private Button CurrentGateLabel;
-        private Button NextGateLabel1;
-        private Button NextGateLabel2;
+        private Button NextGateOneLabel;
+        private Button NextGateTwoLabel;
         private Button PreviousGateLabel;
         private Label labelClass;
         private Label labelFromGate;
         private Label labelAllowWeight;
         private Label labelWeight;
         private Label labelToGate;
-        private Panel panel4;
-        private Label sectionLabel;
         private Label label22;
         private Label label23;
-        private Label label24;
         private Label label25;
         private Label label26;
         private Label label27;
         private Button NumberPateButton;
         private Button qrButton;
-        private Button sectionButton;
+        private Button button22;
+        private Button ClassAmountButton;
+        private Label sectionLabel;
+        private Label payCarLabel;
+        private Label freeCarLabel;
+        private Label qrCarLabel;
+        private Label vipCarLabel;
+        private Label sectionAmountLabel;
+        private Label label24;
         private Button newSectionButton;
+        private Button sectionButton;
+        private Panel panel4;
     }
 }

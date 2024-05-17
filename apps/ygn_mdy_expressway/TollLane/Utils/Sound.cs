@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TGMS.TollCollector.Utils {
+namespace TollLane.TollLane.Utils {
     public static class Sound {
         public static void Beep() {
             if (AppState.Instance.TapSound)

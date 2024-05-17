@@ -50,5 +50,6 @@ namespace TollLane.TollLane.DataContext {
         public string PreviousGateCode { get; set;}
         public string NextFirstGateCode { get; set; }
         public string NextSecondGateCode { get; set; }
+        public string DirectionName { get; set; }
     }
 }

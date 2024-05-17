@@ -12,7 +12,7 @@ namespace TollLane.TollLane.LprCameras {
                 player = new RtspPlayer(url, hWnd);
             }
             else if (playerType == LprCameraType.ZK) {
-                player = new ZkPlayer(url, hWnd);
+              player = new ZkPlayer(url, hWnd);
             }
             else if (playerType == LprCameraType.Dahua) {
                 player = new RtspPlayer(url, hWnd);

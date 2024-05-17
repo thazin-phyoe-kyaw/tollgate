@@ -1,6 +1,6 @@
 
 using System.Net.Sockets;
-using TGMS.TollCollector.DataContext;
+using TollLane.TollLane.DataContext;
 
 public class DingTianRelayUtil {
     public static void OnRelay(string ipaddress, int relayNo) {

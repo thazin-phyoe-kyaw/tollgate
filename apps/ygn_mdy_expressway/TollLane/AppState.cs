@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TollLane.DataContext;
-using TollLane.TollLane;
 using TollLane.TollLane.DataContext;
+using TollLane.TollLane;
 using TollLane.TollLane.LprCameras;
+using System.Security.Permissions;
+using System.Security.RightsManagement;
 
 namespace TollLane.TollLane {
     internal class AppState {
@@ -47,7 +48,14 @@ namespace TollLane.TollLane {
         public int AlarmRelayNo => TollLane.AlarmRelayNo;
         public int AlarmDurationSec => TollLane.AlarmDurationSec;
         public string LaneId => TollLane.LaneId;
+        public string TollLaneId =>TollLane.Id;
+        public string DirecitonName => TollLane.DirectionName;
         public string APPType => Settings.APPType;
+        public string GateCode => Settings.GateCode;
+        public string GateId=>Settings.GateId;
+        public string PreviousGate => TollLane.PreviousGateCode;
+        public string NextFirstGate => TollLane.NextFirstGateCode;
+        public string NextSecondGate => TollLane.NextSecondGateCode;
 
         public string FTPServerIP => TollLane.FTPServerIP;
         public string FTPServerUserName => TollLane.FTPServerUserName;
@@ -60,6 +68,8 @@ namespace TollLane.TollLane {
         public int InitializedBy { get; }
         public string AppRootPath { get; private set; }
         public string TimeFormat => "dd/MM/yy hh:mm:ss tt";
+        public string Dateformat => "yyMMdd";
+        public string TimeOnlyFormat => "hhmmss";
 
         public bool TapSound { get; internal set; }
 

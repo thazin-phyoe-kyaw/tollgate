@@ -4,9 +4,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TGMS.TollCollector.ViewModels;
+using TollLane.TollLane.ViewModels;
 
-namespace TGMS.TollCollector.Utils {
+namespace TollLane.TollLane.Utils {
     internal class VehicleEqualityComparer : IEqualityComparer<VehicleInfo> {
         public bool Equals(VehicleInfo? x, VehicleInfo? y) {
             if(x == null && y == null) return true; 

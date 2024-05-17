@@ -6,14 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TollLane.DataContext {
+namespace TollLane.TollLane.DataContext {
     [JsonObject("freepass_types")]
-    internal class FreePassType : CouchDocument {
+    public class FreePassType : CouchDocument {
         public string _id { get; set; }
         public string name { get; set; }
         public Types[] type { get; set; }
     }
-    internal class Types {
+    public class Types {
         public string type { get; set; }
         public string name { get; set; }
     }

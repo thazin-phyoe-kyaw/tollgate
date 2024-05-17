@@ -7,7 +7,7 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
-using TollLane.DataContext;
+using TollLane.TollLane.DataContext;
 
 namespace TollLane.TollLane.DataContext
 {
@@ -15,16 +15,35 @@ namespace TollLane.TollLane.DataContext
     {
         [JsonProperty("tolllanes")]
         public CouchDatabase<TollLane> TollLanes { get; set; }
+
+        [JsonProperty("tollfares")]
         public CouchDatabase<TollFare> TollFares { get; set; }
+
+        [JsonProperty("gates")]
         public CouchDatabase<TollGate> TollGates { get; set; }
+
+        [JsonProperty("tollrecords")]
         public CouchDatabase<TollRecord> TollRecords { get; set; }
+
+        [JsonProperty("systemdata")]
         public CouchDatabase<SystemData> SystemData { get; set; }
+
+        [JsonProperty("users")]
         public CouchDatabase<Users> Users { get; set; }
+
+        [JsonProperty("sections")]
+        public CouchDatabase<Section> Sections { get; set; }
+
+        [JsonProperty("userlogs")]
         public CouchDatabase<UserLog> UserLogs { get; set; }
+
         public CouchDatabase<FreePassType> FreePassTypes { get; set; }
+
+        [JsonProperty("freepasstypes")]
         public CouchDatabase<VehicleClass> VehicleClasses { get; set; }
         protected override void OnConfiguring(CouchOptionsBuilder optionsBuilder)
         {
+            Console.WriteLine(AppState.Instance.Settings.DBUrl);
             optionsBuilder
               .UseEndpoint(AppState.Instance.Settings.DBUrl)
             .EnsureDatabaseExists()

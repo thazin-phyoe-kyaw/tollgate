@@ -6,15 +6,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TollLane.DataContext {
-    [JsonObject("toll_fares")]
+namespace TollLane.TollLane.DataContext {
+    [JsonObject("tollfares")]
     internal class TollFare : CouchDocument {
         public string _id { get; set; }
-        public string vehicleclass { get; set; }
-        public int next_gate1_fare { get; set; }
-        public int next_gate2_fare { get; set; }
-        public string metadata { get; set; }
-        public Boolean active { get; set; }
+        public string VehicleClass { get; set; }
+        public string From { get; set; }
+        public string To { get; set; }
+        public string FromCode { get; set; }
+        public string ToCode { get; set; }
+        public string Metadata { get; set; }
+        public int Fare { get; set; }
+        public Boolean Active { get; set; }
+        public string GateCode { get; set; }
 
     }
 }

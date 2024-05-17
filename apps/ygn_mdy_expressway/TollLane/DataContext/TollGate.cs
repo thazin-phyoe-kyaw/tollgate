@@ -6,8 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TollLane.DataContext {
-    [JsonObject("toll_gates")]
+namespace TollLane.TollLane.DataContext {
+    [JsonObject("gates")]
     internal class TollGate : CouchDocument {
         public string _id { get; set; }
         public string name { get; set; }

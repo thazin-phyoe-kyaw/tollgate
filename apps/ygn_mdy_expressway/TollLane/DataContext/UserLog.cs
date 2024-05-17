@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using TollLane.TollLane.DataContext;
 
-namespace TollLane.DataContext {
+namespace TollLane.TollLane.DataContext {
     internal class UserLog: CouchDocument {
 
         public string _id { get; set; }

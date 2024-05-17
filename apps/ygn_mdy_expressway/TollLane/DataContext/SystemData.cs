@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TollLane.DataContext {
+namespace TollLane.TollLane.DataContext {
         [JsonObject("system_data")]
         internal class SystemData : CouchDocument {
             public string _id { get; set; }

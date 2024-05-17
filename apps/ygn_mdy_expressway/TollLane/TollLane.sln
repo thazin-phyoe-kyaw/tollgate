@@ -5,9 +5,15 @@ VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TollLane", "TollLane.csproj", "{31B768E9-9C70-496B-896F-F44BF9AAC3BF}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.ZKAnpr", "..\..\..\..\tollgate\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj", "{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SlipPrinter", "..\..\..\..\tollgate\apps\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj", "{2E6AA918-8525-46EE-915C-9019366DFEE7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.ZKAnpr", "..\..\express_way\apps\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj", "{1AB45493-0B83-4580-B375-B808392F2B39}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Utils", "..\..\express_way\apps\microservices\IV.Utils\IV.Utils.csproj", "{EE625661-EBD8-48DC-8A45-9D95CCBA78EF}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.FileMover", "..\..\express_way\apps\microservices\IV.FileMover\IV.FileMover.csproj", "{1B8BD8DC-03D5-4C80-85C6-80EFBCC68888}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.LocalFont", "..\..\express_way\apps\microservices\IV.LocalFont\IV.LocalFont.csproj", "{6C7E4CFE-3B89-4A66-B622-DA882E3F0A05}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,14 +25,26 @@ Global
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{31B768E9-9C70-496B-896F-F44BF9AAC3BF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FBFD8CFE-BC8D-4F18-8C2D-77F6F260166D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E6AA918-8525-46EE-915C-9019366DFEE7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1AB45493-0B83-4580-B375-B808392F2B39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1AB45493-0B83-4580-B375-B808392F2B39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1AB45493-0B83-4580-B375-B808392F2B39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1AB45493-0B83-4580-B375-B808392F2B39}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE625661-EBD8-48DC-8A45-9D95CCBA78EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE625661-EBD8-48DC-8A45-9D95CCBA78EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE625661-EBD8-48DC-8A45-9D95CCBA78EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE625661-EBD8-48DC-8A45-9D95CCBA78EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1B8BD8DC-03D5-4C80-85C6-80EFBCC68888}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1B8BD8DC-03D5-4C80-85C6-80EFBCC68888}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1B8BD8DC-03D5-4C80-85C6-80EFBCC68888}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1B8BD8DC-03D5-4C80-85C6-80EFBCC68888}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C7E4CFE-3B89-4A66-B622-DA882E3F0A05}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C7E4CFE-3B89-4A66-B622-DA882E3F0A05}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C7E4CFE-3B89-4A66-B622-DA882E3F0A05}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C7E4CFE-3B89-4A66-B622-DA882E3F0A05}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
