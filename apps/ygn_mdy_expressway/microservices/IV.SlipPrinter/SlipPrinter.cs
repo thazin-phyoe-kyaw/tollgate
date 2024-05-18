@@ -21,7 +21,7 @@ namespace IV.SlipPrinter {
 
         private readonly Font _phs10B = FontLib.Instance.GetPyiHtaungSuFont(10, FontStyle.Bold);
         private readonly Font _blc11 = FontLib.Instance.GetBarlowCondensedFont(11);
-        private readonly Font _courier10 = new Font("Courier New", 10);
+        private readonly Font _courier10 = new Font("Courier New", 11);
         private readonly Font[] _fonts;
 
         private const string _line = "--------------------------------";
@@ -81,10 +81,11 @@ namespace IV.SlipPrinter {
             try {
                 
                 _graphics = args.Graphics;
+                var font = _fonts[0];
                 foreach (var printLine in _printLines) {
 
                     if (printLine.PrintLineType == PrintLineType.Text) {
-                        var font = _fonts[0];
+                       
                         if (string.IsNullOrWhiteSpace(printLine.LeftSideText) && string.IsNullOrWhiteSpace(printLine.RightSideText)) {
                             DrawString(font, "");
                         }
@@ -108,12 +109,14 @@ namespace IV.SlipPrinter {
                         DrawLine();
                     }
                 }
-                DrawLine();
+               // DrawLine();
 
                 if(!string.IsNullOrWhiteSpace(_qrText))
                     DrawQRCode(_qrText, _logo);
 
-                DrawString(_blc11, "\"Thank You\"");
+                //DrawString(_blc11, "\"Thank You\"");
+                DrawString(font, "စလစ် ပျောက်ဆုံး ပျက်စီးပါက");
+                DrawString(font, "ထပ်မံပေးဆောင်ရမည်");
             }
             catch (Exception ex)
             {

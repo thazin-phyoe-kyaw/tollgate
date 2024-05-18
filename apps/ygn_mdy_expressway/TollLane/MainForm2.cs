@@ -264,8 +264,7 @@ namespace TollLane {
                 printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
                 printlines.Add(new PrintLine(AppState.Instance.SlipHeader3));
                 printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
-                printlines.Add(new PrintLine(""));
-                printlines.Add(new PrintLine());
+                printlines.Add(new PrintLine(""));    
                 printlines.Add(new PrintLine($"Voucher No:", $"{slipnumber}"));
                 printlines.Add(new PrintLine($"Section No:", $"{section}"));
                 printlines.Add(new PrintLine("License Plate", $"{vehicleId}"));
@@ -274,7 +273,7 @@ namespace TollLane {
                 printlines.Add(new PrintLine($"From:", $"{from}"));
                 printlines.Add(new PrintLine($"To:", $"{to}"));
                 printlines.Add(new PrintLine($"Charge", $"Ks {price.ToString("#,##0")}"));
-                printlines.Add(new PrintLine());
+ 
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
@@ -624,10 +623,12 @@ namespace TollLane {
            // _context.Dispose(); // Dispose the context when the form is closing
         }
 
-        private void voucherButton_Click(object sender, EventArgs e) { }
+        private void voucherButton_Click(object sender, EventArgs e) {
+            ReprintProcess();
+        }
 
         private void logoutButton_Click(object sender, EventArgs e) {
-            ReprintProcess();
+           
         }
     }
 }
