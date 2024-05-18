@@ -70,18 +70,18 @@ namespace TollLane.TollLane {
 
                             if (AppState.Instance.User.role == Role.CASHIER) {
                                 if (AppState.Instance.APPType == "1024") {
-                                    Application.Run(new MainForm());
+                                    Application.Run(new MainForm2());
                                 }
                                 else {
-                                    Application.Run(new MainForm());
+                                    Application.Run(new MainForm2());
                                 }
                             }
                             else {
                                 if (AppState.Instance.APPType == "1024") {
-                                    Application.Run(new MainForm());
+                                    Application.Run(new MainForm2());
                                 }
                                 else {
-                                    Application.Run(new MainForm());
+                                    Application.Run(new MainForm2());
                                 }
                             }
                         }

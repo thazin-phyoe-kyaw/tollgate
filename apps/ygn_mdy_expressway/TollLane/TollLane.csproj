@@ -30,14 +30,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\tollgate\apps\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
     <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
     <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
+    <ProjectReference Include="..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
     <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
     <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="MainForm2.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="OnScreenKeyboards\FreePassKeyboard.cs" />
     <Compile Update="OnScreenKeyboards\AmountKeyboard.cs">
       <SubType>Form</SubType>
@@ -50,6 +53,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="MainForm2.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="Properties\Resource.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resource.Designer.cs</LastGenOutput>
