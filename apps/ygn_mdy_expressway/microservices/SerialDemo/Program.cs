@@ -10,7 +10,9 @@ class Program {
         //Console.WriteLine("Hello, World!");
         //Relay.OnOff();
 
-        //TFI.SendGreen();
+        COMTest();
+
+        //TFI.SendLine2("000023");
         //Thread.Sleep(1000);
 
         //TFI.SendGreen();
@@ -33,7 +35,7 @@ class Program {
 
         //WeightBridge.Start();
 
-        GetComPortInfo();
+        //GetComPortInfo();
         //GetComPorts();
         return;
 
@@ -99,5 +101,37 @@ class Program {
         }
 
         Console.ReadLine();
+    }
+
+    static void COMTest() {
+        try {
+            using (SerialPort serialPort = new SerialPort("COM4")) {
+                serialPort.BaudRate = 9600;
+                serialPort.Parity = Parity.None;
+                serialPort.StopBits = StopBits.One;
+                serialPort.DataBits = 8;
+                serialPort.Handshake = Handshake.None;
+
+                serialPort.Open();
+                Console.WriteLine("Port opened successfully.");
+
+                // Add your read/write code here
+
+                serialPort.Close();
+                Console.WriteLine("Port closed successfully.");
+            }
+        }
+        catch (UnauthorizedAccessException ex) {
+            Console.WriteLine("UnauthorizedAccessException: " + ex.Message);
+        }
+        catch (IOException ex) {
+            Console.WriteLine("IOException: " + ex.Message);
+        }
+        catch (InvalidOperationException ex) {
+            Console.WriteLine("InvalidOperationException: " + ex.Message);
+        }
+        catch (Exception ex) {
+            Console.WriteLine("Exception: " + ex.Message);
+        }
     }
 }
