@@ -1,6 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using IV.WeightBridge;
 using SerialDemo;
+using System.IO.Ports;
+using System.Management;
 
 class Program {
     static void Main(string[] args) {
@@ -31,6 +33,10 @@ class Program {
 
         //WeightBridge.Start();
 
+        GetComPortInfo();
+        //GetComPorts();
+        return;
+
         Func<byte[], bool> customValidation = packet =>
         {
             return packet.Length == 10 && ChecksumIsValid(packet);
@@ -54,5 +60,44 @@ class Program {
 
     private static bool ChecksumIsValid(byte[] packet) {
         return true;
+    }
+
+    private static void GetComPortInfo() {
+        //ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_SerialPort");
+
+        //foreach (ManagementObject queryObj in searcher.Get()) {
+        //    Console.WriteLine("-----------------------------------");
+        //    Console.WriteLine("Name: {0}", queryObj["Name"]);
+        //    Console.WriteLine("Description: {0}", queryObj["Description"]);
+        //    Console.WriteLine("DeviceID: {0}", queryObj["DeviceID"]);
+        //    Console.WriteLine("PNPDeviceID: {0}", queryObj["PNPDeviceID"]);
+        //    Console.WriteLine("Status: {0}", queryObj["Status"]);
+        //}
+
+        ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity WHERE Name LIKE '%(COM%'");
+
+        foreach (ManagementObject queryObj in searcher.Get()) {
+            Console.WriteLine("-----------------------------------");
+            Console.WriteLine("Name: {0}", queryObj["Name"]);
+            Console.WriteLine("Description: {0}", queryObj["Description"]);
+            Console.WriteLine("DeviceID: {0}", queryObj["DeviceID"]);
+            Console.WriteLine("PNPDeviceID: {0}", queryObj["PNPDeviceID"]);
+            Console.WriteLine("Status: {0}", queryObj["Status"]);
+        }
+
+        Console.WriteLine("------end------");
+        Console.ReadLine();
+
+    }
+
+    private static void GetComPorts() {
+        string[] ports = SerialPort.GetPortNames();
+
+        Console.WriteLine("Available COM ports:");
+        foreach (string port in ports) {
+            Console.WriteLine(port);
+        }
+
+        Console.ReadLine();
     }
 }
