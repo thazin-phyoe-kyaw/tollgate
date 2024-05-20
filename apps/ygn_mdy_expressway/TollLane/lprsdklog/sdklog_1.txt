@@ -1,0 +1,129 @@
+[2024-05-16 15:24:06.921][12924]AlprSDK_Startup(607): Info:hNotifyWnd is NULL.
+[2024-05-16 15:24:06.921][12924]VideoSDK::Initialize(42): Ju long video sdk init success.
+[2024-05-16 15:24:06.921][12924]EZVideoSDK::Initialize(278): Info:SDK Run Path=C:\working\tgms\apps\ygn_mdy_expressway\TollLane\bin\Debug\net8.0-windows\zk--
+[2024-05-16 15:24:06.921][12924]EZVideoSDK::Initialize(281): SDK Load Path=C:\working\tgms\apps\ygn_mdy_expressway\TollLane\bin\Debug\net8.0-windows\zk--
+[2024-05-16 15:24:06.984][12924]EZVideoSDK::Initialize(345): Init ok,KeyPath=C:\working\tgms\apps\ygn_mdy_expressway\TollLane\bin\Debug\net8.0-windows\zk\lpr-Resource\self.pem--
+[2024-05-16 15:24:06.000][12924]AlprSDK_Startup(731): ALPR_SDK_VER=1.0.3.37,MAX_ALPRCLIENT_NUM=1024,sizeof(g_pAlprClient)=4096,sizeof(AlprHandle)=9576--
+[2024-05-16 15:24:09.046][12924]VideoSDK::SearchAllCameras(135): nTimeout=5000,callback=cef185
+[2024-05-16 15:24:09.062][12924]AlprSDK_SearchAllCameras(989): call EZVideoSDK::SearchAllCameras
+[2024-05-16 15:24:09.062][12924]EZVideoSDK::SearchAllCameras(1272): start ez_nTimeout=5000,callback=cef185
+[2024-05-16 15:24:09.484][24140]EZVideoSDK::funDiscoveryCallBack(1055): ez_IP=192.168.1.88,szDeviceType=IPCLPR-B61-1CH--
+[2024-05-16 15:24:17.703][12924]EZVideoSDK::SearchAllCameras(1286): end ez_nTimeout=5000,callback=cef185
+[2024-05-16 15:24:23.328][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:24:23.328][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:24:23.328][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:24:23.328][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:24:23.328][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=2,u16Port=80
+[2024-05-16 15:24:23.328][12924]EZVideoSDK::Init(614): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:24:23.328][12924]EZVideoSDK::Init(643): 111---m_dwPort=0.
+[2024-05-16 15:24:23.328][12924]EZVideoSDK::Init(725): Info:init success,nPlayerID=0.
+[2024-05-16 15:24:23.328][20432]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=20432),start thread
+[2024-05-16 15:24:23.406][12924]EZVideoSDK::TryLoginCamera(1963): I8H_SDK_Loginv3 Error,IP=192.168.1.88,u16Port=80,szUser=admin,nTimeoutMS=5000,errdesc=9--
+[2024-05-16 15:24:23.406][12924]AlprSDK_ConnectDev(1565): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:24:23.406][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:24:23.406][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:24:23.406][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:24:28.421][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:24:28.421][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:24:28.421][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:24:28.421][20432]AlprClient::Entry(1140): dev=,m_nHandleID=2(20432),exit thread
+[2024-05-16 15:24:28.515][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 15:24:33.453][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:24:33.453][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:24:33.453][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:24:33.453][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:24:33.453][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=2,u16Port=80
+[2024-05-16 15:24:33.453][12924]EZVideoSDK::Init(614): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:24:33.453][12924]EZVideoSDK::Init(643): 111---m_dwPort=0.
+[2024-05-16 15:24:33.453][12924]EZVideoSDK::Init(725): Info:init success,nPlayerID=0.
+[2024-05-16 15:24:33.453][27972]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=27972),start thread
+[2024-05-16 15:24:33.468][12924]EZVideoSDK::TryLoginCamera(1963): I8H_SDK_Loginv3 Error,IP=192.168.1.88,u16Port=80,szUser=admin,nTimeoutMS=5000,errdesc=9--
+[2024-05-16 15:24:33.468][12924]AlprSDK_ConnectDev(1565): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:24:33.468][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:24:33.468][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:24:33.468][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:24:38.468][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:24:38.468][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:24:38.468][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:24:38.468][27972]AlprClient::Entry(1140): dev=,m_nHandleID=2(27972),exit thread
+[2024-05-16 15:24:38.562][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 15:25:01.937][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:25:01.937][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:25:01.937][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:25:01.937][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:25:01.937][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=2,u16Port=80
+[2024-05-16 15:25:01.937][12924]EZVideoSDK::Init(614): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:25:01.937][12924]EZVideoSDK::Init(643): 111---m_dwPort=0.
+[2024-05-16 15:25:01.937][12924]EZVideoSDK::Init(725): Info:init success,nPlayerID=0.
+[2024-05-16 15:25:01.937][29228]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=29228),start thread
+[2024-05-16 15:25:01.062][12924]EZVideoSDK::TryLoginCamera(1963): I8H_SDK_Loginv3 Error,IP=192.168.1.88,u16Port=80,szUser=admin,nTimeoutMS=5000,errdesc=9--
+[2024-05-16 15:25:01.062][12924]AlprSDK_ConnectDev(1565): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:25:01.062][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:25:01.062][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:25:01.062][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:25:06.062][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:25:06.062][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:25:06.062][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:25:06.062][29228]AlprClient::Entry(1140): dev=,m_nHandleID=2(29228),exit thread
+[2024-05-16 15:25:06.156][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 15:25:26.484][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:25:26.484][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:25:26.484][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:25:26.484][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:25:26.484][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=1,u16Port=5000
+[2024-05-16 15:25:26.484][12924]VideoSDK::Init(85): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:25:26.484][21712]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=21712),start thread
+[2024-05-16 15:25:27.703][12924]VideoSDK::Init(113): Info:init success,nPlayerID=0.
+[2024-05-16 15:25:29.734][12924]VideoSDK::TryLoginCamera(192): Login Error,IP=192.168.1.88,u16Port=5000,szUser=admin--
+[2024-05-16 15:25:29.734][12924]AlprSDK_ConnectDev(1549): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:25:29.734][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:25:29.734][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:25:29.734][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:25:34.750][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:25:34.750][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:25:34.750][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:25:34.750][21712]AlprClient::Entry(1140): dev=,m_nHandleID=2(21712),exit thread
+[2024-05-16 15:25:34.812][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 15:25:57.515][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:25:57.515][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:25:57.515][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:25:57.515][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:25:57.515][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=2,u16Port=80
+[2024-05-16 15:25:57.515][12924]EZVideoSDK::Init(614): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:25:57.515][12924]EZVideoSDK::Init(643): 111---m_dwPort=0.
+[2024-05-16 15:25:57.515][12924]EZVideoSDK::Init(725): Info:init success,nPlayerID=0.
+[2024-05-16 15:25:57.515][19168]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=19168),start thread
+[2024-05-16 15:25:57.546][12924]EZVideoSDK::TryLoginCamera(1963): I8H_SDK_Loginv3 Error,IP=192.168.1.88,u16Port=80,szUser=admin,nTimeoutMS=5000,errdesc=9--
+[2024-05-16 15:25:57.546][12924]AlprSDK_ConnectDev(1565): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:25:57.546][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:25:57.546][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:25:57.546][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:26:02.546][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:26:02.546][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:26:02.546][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:26:02.546][19168]AlprClient::Entry(1140): dev=,m_nHandleID=2(19168),exit thread
+[2024-05-16 15:26:03.656][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 15:26:08.812][12924]AlprSDK_InitHandle(1157): nHandleID=2,hVideoWnd=0x0
+[2024-05-16 15:26:08.812][12924]AlprSDK_InitHandle(1189): -------g_UseHandleCount=1,nHandleID=2,nIdx=0--------
+[2024-05-16 15:26:08.812][12924]AlprSDK_InitHandle(1223): ----------nHandleID=2,nIdx=0----------
+[2024-05-16 15:26:08.812][12924]AlprSDK_CarInfoRecogInit(117): sizeof(Classifier)=108---
+[2024-05-16 15:26:08.812][12924]AlprSDK_ConnectDev(1537): Info:nHandleID=2,lprDevType=1,u16Port=5000
+[2024-05-16 15:26:08.812][12924]VideoSDK::Init(85): Info:nPlayerID=0,m_hVideoWnd(null),hVideoWnd(null).
+[2024-05-16 15:26:08.812][17040]AlprClient::Entry(945): dev=,m_nHandleID=2(tid=17040),start thread
+[2024-05-16 15:26:08.921][12924]VideoSDK::Init(113): Info:init success,nPlayerID=0.
+[2024-05-16 15:26:10.968][12924]VideoSDK::TryLoginCamera(192): Login Error,IP=192.168.1.88,u16Port=5000,szUser=admin--
+[2024-05-16 15:26:10.968][12924]AlprSDK_ConnectDev(1549): Err:--CannotConnect,nHandleID=2.
+[2024-05-16 15:26:10.968][12924]AlprSDK_DisConnectDev(1679): nHandleID=2
+[2024-05-16 15:26:10.968][12924]AlprClient::SendDevStatus(5501): send a signal to send thread
+[2024-05-16 15:26:10.968][12924]AlprClient::SendDevStatus(5515): m_nHandleID:2,aux1IP:255.255.255.255,aux1Status:-1,aux2IP:255.255.255.255,aux2Status:-1,GateSwitchStatus:255, GateRunStatus:255, FeelStatus:255, HeartBeatStatus:-997, ip_addr:, PhotosensitiveValue:65535, AuxInStatus[0]:255, AuxInStatus[1]:255, AuxInStatus[2]:255, GateOpenStatus:255, GateCloseStatus:255, PrinterStatus:255, TimeoutAlarm:1, ScanCodeStatus:1
+[2024-05-16 15:26:15.968][12924]AlprSDK_DisConnectDev(1774): HandleID = 2 disconnect finish
+[2024-05-16 15:26:15.968][12924]AlprSDK_UnInitHandle(1305): start,nHandleID=2
+[2024-05-16 15:26:15.968][12924]AlprClient::Stop(132): start,m_nHandleID=2,m_bLiving=1--
+[2024-05-16 15:26:15.968][17040]AlprClient::Entry(1140): dev=,m_nHandleID=2(17040),exit thread
+[2024-05-16 15:26:15.046][12924]AlprSDK_UnInitHandle(1336): end nHandleID=2
+[2024-05-16 17:33:03.359][12924]AlprSDK_Cleanup(762): start
+[2024-05-16 17:33:06.906][12924]EZVideoSDK::Cleanup(399): 111
+[2024-05-16 17:33:06.031][12924]EZVideoSDK::Cleanup(401): 222
+[2024-05-16 17:33:06.031][12924]AlprSDK_Cleanup(830): over
+[2024-05-16 17:33:06.046][12924]AlprSDK_Cleanup(762): start
+[2024-05-16 17:33:06.046][12924]AlprSDK_Cleanup(830): over
