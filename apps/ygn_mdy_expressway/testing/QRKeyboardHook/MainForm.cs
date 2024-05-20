@@ -50,9 +50,7 @@ namespace QRKeyboardHook {
         }
 
         private void GlobalHookKeyPress(object sender, KeyPressEventArgs e) {
-
-            
-            kConsole.WriteLine("KeyPress: \t{0}", e.KeyChar);
+            Console.WriteLine("KeyPress: \t{0}", e.KeyChar);
 
             // Append the pressed key to the buffer
             _qrDataBuffer += e.KeyChar;
