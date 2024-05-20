@@ -1,0 +1,75 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRKeyboardHook\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C66F89DC-2EF9-4B7F-B547-0418D0F090B7}|..\\QRCapture\\QRCapture.csproj|d:\\working\\tgms\\apps\\ygn_mdy_expressway\\testing\\qrcapture\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C66F89DC-2EF9-4B7F-B547-0418D0F090B7}|..\\QRCapture\\QRCapture.csproj|d:\\working\\tgms\\apps\\ygn_mdy_expressway\\testing\\qrcapture\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62CEBD7F-02E2-458A-8DD5-5A05A591C050}|QRKeyboardHook.csproj|d:\\working\\tgms\\apps\\ygn_mdy_expressway\\testing\\qrkeyboardhook\\mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{62CEBD7F-02E2-458A-8DD5-5A05A591C050}|QRKeyboardHook.csproj|solutionrelative:mainform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainForm.cs",
+              "DocumentMoniker": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRCapture\\MainForm.cs",
+              "RelativeDocumentMoniker": "..\\QRCapture\\MainForm.cs",
+              "ToolTip": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRCapture\\MainForm.cs",
+              "RelativeToolTip": "..\\QRCapture\\MainForm.cs",
+              "ViewState": "AQIAAD8AAAAAAAAAAAAYwFEAAAAuAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-05-20T06:25:40.785Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainForm.cs [Design]",
+              "DocumentMoniker": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRCapture\\MainForm.cs",
+              "RelativeDocumentMoniker": "..\\QRCapture\\MainForm.cs",
+              "ToolTip": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRCapture\\MainForm.cs [Design]",
+              "RelativeToolTip": "..\\QRCapture\\MainForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-05-20T06:24:51.808Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainForm.cs [Design]",
+              "DocumentMoniker": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRKeyboardHook\\MainForm.cs",
+              "RelativeDocumentMoniker": "MainForm.cs",
+              "ToolTip": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\testing\\QRKeyboardHook\\MainForm.cs [Design]",
+              "RelativeToolTip": "MainForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-05-20T06:12:34.294Z",
+              "EditorCaption": " [Design]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
