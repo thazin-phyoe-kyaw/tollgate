@@ -25,6 +25,7 @@ using CouchDB.Driver.Extensions;
 using System.Drawing.Imaging;
 using TollLane.DataContext;
 using IV.FileMover;
+using TollLane.ViewModels;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
@@ -103,10 +104,10 @@ namespace TollLane {
             LoadData();
             loadTables();
             try {
-                string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
-                if (!File.Exists(assemblyPath)) {
-                    throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
-                }
+                //string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
+                //if (!File.Exists(assemblyPath)) {
+                //    throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
+                //}
                 InitializeANPRController();
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
@@ -362,14 +363,14 @@ namespace TollLane {
                 printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}")));
                 printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
                 printlines.Add(new PrintLine(""));
-                printlines.Add(new PrintLine($"Voucher No:", $"{slipnumber}"));
-                printlines.Add(new PrintLine($"Section No:", $"{section}"));
-                printlines.Add(new PrintLine("License Plate", $"{vehicleId}"));
-                printlines.Add(new PrintLine("Vehicle Class", $"{vehicleClass}"));
-                printlines.Add(new PrintLine($"Weight:", $"{weight}"));
-                printlines.Add(new PrintLine($"From:", $"{from}"));
-                printlines.Add(new PrintLine($"To:", $"{to}"));
-                printlines.Add(new PrintLine($"Charge", $"Ks {price.ToString("#,##0")}"));
+                printlines.Add(new PrintLine($"Voucher No :", $"{slipnumber}"));
+                printlines.Add(new PrintLine($"Section No :", $"{section}"));
+                printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
+                printlines.Add(new PrintLine("Vehicle Class :", $"{vehicleClass}"));
+                printlines.Add(new PrintLine($"Weight :", $"{weight}"));
+                printlines.Add(new PrintLine($"From :", $"{from}"));
+                printlines.Add(new PrintLine($"To :", $"{to}"));
+                printlines.Add(new PrintLine($"Charge :", $"Ks {price.ToString("#,##0")}"));
 
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
@@ -381,6 +382,8 @@ namespace TollLane {
         private void PrintSectionSlip() {
             try {
                 if (_sectionInfo != null) {
+                   var records =  SectionDetailReport(_sectionInfo.section - 2);
+
                     var price = Convert.ToInt16(_sectionInfo.SectionTotalAmount);
                     var printlines = PrintHelper.GetSlipHeader();
                     printlines.Add(new PrintLine(AppState.Instance.SlipHeader1));
@@ -389,9 +392,15 @@ namespace TollLane {
                     printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.Name}-{AppState.Instance.TollLane?.Direction}"));
                     printlines.Add(new PrintLine($"Section Report [{_sectionInfo.section}]"));
 
-                    printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
-                    printlines.Add(new PrintLine(""));
+                    printlines.Add(new PrintLine($"{_sectionInfo.SectionStartTime.ToSlipStr()} To {DateTime.Now.ToSlipStr()}"));
                     printlines.Add(new PrintLine());
+                    if(records.Length>0) {
+                        foreach (var record in records) {
+                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.Count}",$"{record.Amount}"));
+                        }
+                        printlines.Add(new PrintLine());
+                    }
+                  
                     //printlines.Add(new PrintLine("Section:", $"{_sectionInfo.section}"));
                     printlines.Add(new PrintLine("Pay Car:", $"{_sectionInfo.payCar}"));
                     printlines.Add(new PrintLine("Free Car", $"{_sectionInfo.freeCar}"));
@@ -414,7 +423,7 @@ namespace TollLane {
             _section = section;
             if (section != null) {
                 sectionLabel.Text = (section.count).ToString();
-                var startTime = _context.TollRecords.Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).FirstOrDefaultAsync();
+                var startTime = _context.SectionDetail.Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
                 var payCar = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var freeCar = _context.TollRecords.Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var qrCar = _context.TollRecords.Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
@@ -429,6 +438,7 @@ namespace TollLane {
                     vipCar = vipCar,
                     sectionTotalCount = TotalCount,
                     SectionTotalAmount = totalAmount,
+                    SectionStartTime = startTime.Count>0?startTime[0].StartTime:DateTime.Now,
                 };
                 payCarLabel.Text = payCar.ToString();
                 freeCarLabel.Text = freeCar.ToString();
@@ -436,6 +446,23 @@ namespace TollLane {
                 vipCarLabel.Text = vipCar.ToString();
                 sectionAmountLabel.Text = totalAmount.ToString();
             }
+        }
+
+        private  SectionDetailVM[]   SectionDetailReport(int sectionCount) {
+            var records = _context.TollRecords.Where(t => t.section == sectionCount &&  t.tollLaneId == AppState.Instance.TollLane._id).ToList();
+            var groupedRecords = records
+       .GroupBy(r => r.vehicleClassCode)
+       .SelectMany(vehicleClassGroup => vehicleClassGroup
+           .GroupBy(r => r.sublaneName)
+           .Select(sublaneGroup => new SectionDetailVM {
+               VehicleClassCode = vehicleClassGroup.Key,
+               SublaneName = sublaneGroup.Key,
+               Count = sublaneGroup.Count(),
+               Amount = sublaneGroup.Sum(r => r.totalFare)
+           }))
+       .ToArray();
+
+            return groupedRecords;
         }
 
         private void InitializeTimer() {

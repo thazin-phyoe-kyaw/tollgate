@@ -68,6 +68,7 @@ namespace TollLane.TollLane {
         public int InitializedBy { get; }
         public string AppRootPath { get; private set; }
         public string TimeFormat => "dd/MM/yy hh:mm:ss tt";
+        public string TimeSlipFormat => "dd/MM/yy hh:mm:ss";
         public string Dateformat => "yyMMdd";
         public string TimeOnlyFormat => "hhmmss";
 
