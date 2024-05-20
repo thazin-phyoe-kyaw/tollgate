@@ -326,8 +326,8 @@
             button14.Name = "button14";
             button14.Size = new Size(170, 86);
             button14.TabIndex = 11;
-            button14.Tag = "21T";
-            button14.Text = "21T";
+            button14.Tag = "10";
+            button14.Text = "10 (21T)";
             button14.UseVisualStyleBackColor = false;
             button14.Click += Button_OnClick;
             // 
@@ -340,8 +340,8 @@
             button15.Name = "button15";
             button15.Size = new Size(170, 86);
             button15.TabIndex = 10;
-            button15.Tag = "16T";
-            button15.Text = "16T";
+            button15.Tag = "9";
+            button15.Text = "9 (16T)";
             button15.UseVisualStyleBackColor = false;
             button15.Click += Button_OnClick;
             // 
@@ -355,7 +355,7 @@
             button6.Size = new Size(170, 86);
             button6.TabIndex = 9;
             button6.Tag = "12T";
-            button6.Text = "12T";
+            button6.Text = "8 (12T)";
             button6.UseVisualStyleBackColor = false;
             button6.Click += Button_OnClick;
             // 
@@ -368,8 +368,8 @@
             button7.Name = "button7";
             button7.Size = new Size(170, 86);
             button7.TabIndex = 8;
-            button7.Tag = "9T";
-            button7.Text = "9T";
+            button7.Tag = "7";
+            button7.Text = "7 (9T)";
             button7.UseVisualStyleBackColor = false;
             button7.Click += Button_OnClick;
             // 
@@ -382,8 +382,8 @@
             button8.Name = "button8";
             button8.Size = new Size(170, 86);
             button8.TabIndex = 7;
-            button8.Tag = "23T";
-            button8.Text = "23T";
+            button8.Tag = "11";
+            button8.Text = "11(23T)";
             button8.UseVisualStyleBackColor = false;
             button8.Click += Button_OnClick;
             // 
@@ -397,7 +397,7 @@
             button9.Size = new Size(170, 86);
             button9.TabIndex = 6;
             button9.Tag = "6T";
-            button9.Text = "6T";
+            button9.Text = "6 (6T)";
             button9.UseVisualStyleBackColor = false;
             button9.Click += Button_OnClick;
             // 
@@ -410,8 +410,8 @@
             button10.Name = "button10";
             button10.Size = new Size(170, 86);
             button10.TabIndex = 5;
-            button10.Tag = "5T";
-            button10.Text = "5T";
+            button10.Tag = "5";
+            button10.Text = "5 (5T)";
             button10.UseVisualStyleBackColor = false;
             button10.Click += Button_OnClick;
             // 

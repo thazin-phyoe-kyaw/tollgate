@@ -109,14 +109,16 @@ namespace IV.SlipPrinter {
                         DrawLine();
                     }
                 }
-               // DrawLine();
+                // DrawLine();
 
-                if(!string.IsNullOrWhiteSpace(_qrText))
+                if (!string.IsNullOrWhiteSpace(_qrText)) {
                     DrawQRCode(_qrText, _logo);
+                    DrawString(font, "စလစ် ပျောက်ဆုံး ပျက်စီးပါက");
+                    DrawString(font, "ထပ်မံပေးဆောင်ရမည်");
+                }  
 
                 //DrawString(_blc11, "\"Thank You\"");
-                DrawString(font, "စလစ် ပျောက်ဆုံး ပျက်စီးပါက");
-                DrawString(font, "ထပ်မံပေးဆောင်ရမည်");
+   
             }
             catch (Exception ex)
             {
