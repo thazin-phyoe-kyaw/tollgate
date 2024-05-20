@@ -1031,7 +1031,6 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "MainForm2";
             Text = "  ";
-            TopMost = true;
             WindowState = FormWindowState.Maximized;
             Load += MainForm_Load;
             Click += Button_OnClick;

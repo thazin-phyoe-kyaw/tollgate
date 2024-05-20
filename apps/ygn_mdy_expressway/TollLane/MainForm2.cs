@@ -29,7 +29,7 @@ using IV.FileMover;
 namespace TollLane {
     public partial class MainForm2 : Form {
         private Timer timer;
-        private ICameraPlayer? _cameraPlayer;
+        //private ICameraPlayer? _cameraPlayer;
         private AnprController _anprController;
         private string _anprImageFileName = string.Empty;
         private string _anprImageFolderName = string.Empty;
@@ -108,8 +108,8 @@ namespace TollLane {
                     throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
                 }
                 InitializeANPRController();
-                _cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
-                _cameraPlayer?.Start();
+                //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
+                //_cameraPlayer?.Start();
 
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
             }
@@ -242,7 +242,7 @@ namespace TollLane {
         private void InitializeANPRController() {
             try {
                 _anprController = new AnprController(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
-                _anprController.Initialize(IntPtr.Zero);
+                _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
                 _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                 _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
             }
@@ -258,13 +258,15 @@ namespace TollLane {
                 var dateFolder = DateTime.Now.ToString("yyyyMMdd");
                 _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
-                _anprController.CaptureImage();
+                Debug.WriteLine("Plate: " + _anprImageFileName);
+              //  _anprController.CaptureImage();
                 _imagePath = Path.Combine(dateFolder, _anprImageFileName);
             }
             catch (Exception ex) { }
         }
 
         private void AnprController_LPRCCaptureJpgEvent(object sender, LPRCCaptureJpgEventArgs e) {
+            Debug.WriteLine("LPRCCaptureJpgEvent: " + _anprImageFileName);
             if (string.IsNullOrEmpty(_anprImageFolderName) || string.IsNullOrEmpty(_anprImageFileName))
                 return;
 
@@ -274,6 +276,7 @@ namespace TollLane {
 
                 var fullPath = Path.Combine(_anprImageFolderName, _anprImageFileName);
                 var resizedImage = ImageUtil.ResizeImage(e.Image, new System.Drawing.Size(1024, 1024));
+                Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
                 resizedImage.Save(fullPath, System.Drawing.Imaging.ImageFormat.Jpeg);
             }
             catch (Exception ex) {
@@ -546,7 +549,7 @@ namespace TollLane {
                             directionName = AppState.Instance.DirecitonName,
                             sublaneName = subLane,
                             sublaneId = subLaneId,
-                            isQR = _isQRPay
+                            isQR = _isQRPay,
                         };
                         await _context.TollRecords.AddAsync(tollrecord);
 
@@ -780,7 +783,7 @@ namespace TollLane {
         }
 
         private void MainForm2_FormClosing(object sender, FormClosingEventArgs e) {
-            _cameraPlayer?.Dispose();
+            //_cameraPlayer?.Dispose();
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
             // _context.Dispose(); // Dispose the context when the form is closing

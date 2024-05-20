@@ -40,6 +40,7 @@ namespace TollLane.TollLane.DataContext {
         public string directionName {  get; set; }
         public string direction { get; set; }
         public string sublaneName { get; set; }
-        public string sublaneId { get; set; }
+        public string sublaneId { get; set; } 
+      
     }
 }
