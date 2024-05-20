@@ -60,14 +60,15 @@
             iconButton2.UseVisualStyleBackColor = true;
             iconButton2.Click += Button_Click;
             // 
-            // Section
+            // SectionForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(568, 180);
             Controls.Add(iconButton2);
             Controls.Add(PrintButton);
-            Name = "Section";
+            Name = "SectionForm";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Section";
             ResumeLayout(false);
         }

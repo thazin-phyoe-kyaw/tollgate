@@ -7,6 +7,7 @@ using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
+using TollLane.DataContext;
 using TollLane.TollLane.DataContext;
 
 namespace TollLane.TollLane.DataContext
@@ -41,6 +42,16 @@ namespace TollLane.TollLane.DataContext
 
         [JsonProperty("freepasstypes")]
         public CouchDatabase<VehicleClass> VehicleClasses { get; set; }
+
+        [JsonProperty("barrier_action")]
+        public CouchDatabase<BarrierAction> BarrierActions { get; set; }
+
+        [JsonProperty("section_detail")]
+        public CouchDatabase<SectionDetail> SectionDetail { get; set; }
+
+        [JsonProperty("sublane")]
+        public CouchDatabase<SubLane> SubLane { get; set; }
+
         protected override void OnConfiguring(CouchOptionsBuilder optionsBuilder)
         {
             Console.WriteLine(AppState.Instance.Settings.DBUrl);

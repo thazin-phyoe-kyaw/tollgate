@@ -263,6 +263,7 @@
             barrierCloseButton.TabIndex = 6;
             barrierCloseButton.Text = "Barrier Close";
             barrierCloseButton.UseVisualStyleBackColor = false;
+            barrierCloseButton.Click += barrierCloseButton_Click;
             // 
             // barrierOpenButton
             // 
@@ -275,18 +276,20 @@
             barrierOpenButton.TabIndex = 7;
             barrierOpenButton.Text = "Barrier Open";
             barrierOpenButton.UseVisualStyleBackColor = false;
+            barrierOpenButton.Click += barrierOpenButton_Click;
             // 
             // vipButton
             // 
             vipButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             vipButton.BackColor = Color.FromArgb(255, 255, 128);
             vipButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            vipButton.Location = new Point(761, 14);
+            vipButton.Location = new Point(761, 12);
             vipButton.Name = "vipButton";
-            vipButton.Size = new Size(156, 62);
+            vipButton.Size = new Size(156, 66);
             vipButton.TabIndex = 4;
             vipButton.Text = "VIP";
             vipButton.UseVisualStyleBackColor = false;
+            vipButton.Click += vipButton_Click;
             // 
             // panel3
             // 
@@ -335,7 +338,7 @@
             button11.Name = "button11";
             button11.Size = new Size(170, 86);
             button11.TabIndex = 12;
-            button11.Tag = "custom";
+            button11.Tag = "12";
             button11.Text = "သီးခြား";
             button11.UseVisualStyleBackColor = false;
             button11.Click += ClassAmountButton_Click;
@@ -760,7 +763,7 @@
             labelClass.Name = "labelClass";
             labelClass.Size = new Size(218, 50);
             labelClass.TabIndex = 65;
-            labelClass.TextAlign = ContentAlignment.MiddleCenter;
+            labelClass.TextAlign = ContentAlignment.MiddleRight;
             labelClass.UseMnemonic = false;
             // 
             // label9
