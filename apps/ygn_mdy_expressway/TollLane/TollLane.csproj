@@ -6,13 +6,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>tollgate-shortarm-hicolor.ico</ApplicationIcon>
+    <ApplicationIcon>tollgate-hicolor.ico</ApplicationIcon>
     <AppDesignerFolder>Propertie</AppDesignerFolder>
 	<PlatformTarget>x86</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="tollgate-shortarm-hicolor.ico" />
+    <Content Include="tollgate-hicolor.ico" />
   </ItemGroup>
 
   <ItemGroup>

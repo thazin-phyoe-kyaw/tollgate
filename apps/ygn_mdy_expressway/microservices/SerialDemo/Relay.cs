@@ -9,7 +9,7 @@ namespace SerialDemo {
     internal class Relay {
         public static void OnOff() {
             // Create a new SerialPort object with COM port name
-            SerialPort serialPort = new SerialPort("COM1");
+            SerialPort serialPort = new SerialPort("COM4");
 
             try {
                 // Open the serial port
