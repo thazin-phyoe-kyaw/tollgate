@@ -17,9 +17,21 @@ namespace SerialDemo {
             return bytes;
         }
 
+        static string AsciiToHex(string asciiString) {
+            char[] chars = asciiString.ToCharArray();
+            string hex = "";
+
+            foreach (char c in chars) {
+                int value = Convert.ToInt32(c);
+                hex += String.Format("{0:X2}", value);
+            }
+
+            return hex;
+        }
+
         static void Send(byte[] bytesToSend) {
             // Create a new SerialPort object with COM port name
-            SerialPort serialPort = new SerialPort("COM1") {
+            SerialPort serialPort = new SerialPort("COM4") {
                 BaudRate = 9600,
                 Parity = Parity.None,
                 StopBits = StopBits.One,
@@ -75,13 +87,13 @@ namespace SerialDemo {
         }
 
         public static void SendLine1(string twoNumber) {
-            string hexString = $"55FF55FF0004{twoNumber}FF28";
+            string hexString = $"55FF55FF0004{AsciiToHex(twoNumber)}FF28";
             byte[] bytesToSend = HexStringToByteArray(hexString);
             Send(bytesToSend);
         }
 
         public static void SendLine2(string sixNumber) {
-            string hexString = $"55FF55FF0005{sixNumber}FF28";
+            string hexString = $"55FF55FF0005{AsciiToHex(sixNumber)}FF28";
             byte[] bytesToSend = HexStringToByteArray(hexString);
             Send(bytesToSend);
         }
