@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QRCapture", "QRCapture\QRCa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QRCapture2", "QRCapture2\QRCapture2.csproj", "{79B5947C-8B50-411A-840B-2CB323E10C82}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QRHook2", "QRHook2\QRHook2.csproj", "{B6313B85-B8DB-49EE-9208-F8A2AB824088}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{79B5947C-8B50-411A-840B-2CB323E10C82}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{79B5947C-8B50-411A-840B-2CB323E10C82}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{79B5947C-8B50-411A-840B-2CB323E10C82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6313B85-B8DB-49EE-9208-F8A2AB824088}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6313B85-B8DB-49EE-9208-F8A2AB824088}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6313B85-B8DB-49EE-9208-F8A2AB824088}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6313B85-B8DB-49EE-9208-F8A2AB824088}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
