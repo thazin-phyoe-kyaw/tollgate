@@ -35,7 +35,8 @@ const DailyTollLaneSummary = (props) => {
   const [sublane, setSubLane] = useState([]);
   const [shiftId, setShiftId] = useState(4);
   const [tollrecords, SetTollRecords] = useState([]);
-  const [getTollRecord, { called, recordLoading, data: entityData }] = useLazyQuery(get_daily_toll_lane_summary_report);
+  const [getTollRecord, { called, recordLoading, data: entityData }] =
+    useLazyQuery(get_daily_toll_lane_summary_report);
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   let [loading, setLoading] = useState(false);
@@ -57,9 +58,11 @@ const DailyTollLaneSummary = (props) => {
     let shiftCounts = {};
     shiftNames?.forEach((shiftName) => {
       console.log(shiftName);
-      const sortedTollRecord = [...tollrecords[shiftName].toll_record].sort((a, b) => {
-        return a.Name.localeCompare(b.Name, undefined, { numeric: true });
-      });
+      const sortedTollRecord = [...tollrecords[shiftName].toll_record].sort(
+        (a, b) => {
+          return a.Name.localeCompare(b.Name, undefined, { numeric: true });
+        }
+      );
       sortedTollRecord.forEach((record) => {
         if (!shiftCounts[shiftName]) {
           shiftCounts[shiftName] = 1;
@@ -138,7 +141,9 @@ const DailyTollLaneSummary = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Toll Lane Summary </span>
+        <span className="text-3xl font-semibold capitalize ">
+          Toll Lane Summary{" "}
+        </span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -152,8 +157,7 @@ const DailyTollLaneSummary = (props) => {
               enableCellTextSelection={true}
               onChange={(date) => setsDate(date)}
               selected={sdate}
-           
-              autoComplete='off'
+              autoComplete="off"
               maxDate={new Date()}
             />
           </div>
@@ -174,12 +178,18 @@ const DailyTollLaneSummary = (props) => {
           </div>
 
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleGet}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleExport}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Export
             </button>
           </div>

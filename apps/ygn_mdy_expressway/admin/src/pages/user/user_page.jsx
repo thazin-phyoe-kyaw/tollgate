@@ -7,9 +7,16 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
-import { dateFormatter, dateOnlyFormatter } from "../../helpers/ag_grid_helpers";
+import {
+  dateFormatter,
+  dateOnlyFormatter,
+} from "../../helpers/ag_grid_helpers";
 import { DeleteUser, GetUsers } from "../../data";
-import { AddUserIcon, DeleteUserIcon, EditUserIcon } from "../../assets/icons/svg_icons";
+import {
+  AddUserIcon,
+  DeleteUserIcon,
+  EditUserIcon,
+} from "../../assets/icons/svg_icons";
 import DeleteConfirmationBox from "../../components/delete_confirmation_box";
 import LoadingIndicator from "../../components/loading_indicator";
 import withUser from "../../hocs/with_user";
@@ -79,10 +86,17 @@ const UserPage = (props) => {
     console.log("Row render", props.data);
     return (
       <div className="flex flex-row">
-        <div className="grid-btn-primary my-1 cursor-default" onClick={() => handleEdit(props.value)}>
+        <div
+          className="grid-btn-primary my-1 cursor-default"
+          onClick={() => handleEdit(props.value)}
+        >
           <EditUserIcon className="w-8 h-8" />
         </div>
-        <label htmlFor="delete-confirm" className="grid-btn-important mx-2 my-1 modal-button" onClick={() => handleDelete(props.value, props.data.name)}>
+        <label
+          htmlFor="delete-confirm"
+          className="grid-btn-important mx-2 my-1 modal-button"
+          onClick={() => handleDelete(props.value, props.data.name)}
+        >
           <DeleteUserIcon className="w-8 h-8" disabled={true} />
         </label>
       </div>
@@ -93,10 +107,25 @@ const UserPage = (props) => {
 
   const columnDefs = useMemo(
     () => [
-      { headerName: "No", cellRenderer: (params) => params.node.rowIndex + 1, width: 70 },
+      {
+        headerName: "No",
+        cellRenderer: (params) => params.node.rowIndex + 1,
+        width: 70,
+      },
       { headerName: "Name", field: "name" },
-      { headerName: "Role", field: "roles", valueFormatter: dateOnlyFormatter, width: 150 },
-      { headerName: "Actions", width: 150, autoHeight: true, field: "_id", cellRenderer: rowActionsRenderer },
+      {
+        headerName: "Role",
+        field: "roles",
+        valueFormatter: dateOnlyFormatter,
+        width: 150,
+      },
+      {
+        headerName: "Actions",
+        width: 150,
+        autoHeight: true,
+        field: "_id",
+        cellRenderer: rowActionsRenderer,
+      },
     ],
     []
   );
@@ -126,11 +155,17 @@ const UserPage = (props) => {
           </div>
           <div className="w-full flex flex-row py-2">
             <span className="pt-2 px-2 md:text-lg label">Filter</span>
-            <input className="input input-primary lg:w-40  xl:w-60" type="text" onChange={handleTextChange} />
+            <input
+              className="input input-primary lg:w-40  xl:w-60"
+              type="text"
+              onChange={handleTextChange}
+            />
           </div>
         </div>
         <div className=" py-2 hidden lg:flex place-content-center">
-          <span className="px-2 text-3xl font-semibold capitalize ">Toll Fare</span>
+          <span className="px-2 text-3xl font-semibold capitalize ">
+            Toll Fare
+          </span>
         </div>
         <div className="w-full flex flex-row py-1 lg:place-content-center place-content-end">
           <span className="pt-2 pr-2 text-lg">Count :</span>
@@ -150,9 +185,12 @@ const UserPage = (props) => {
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
-        <DeleteConfirmationBox id="delete-confirm" onClose={handleDeleteConfirmPopupClose} />
+        <DeleteConfirmationBox
+          id="delete-confirm"
+          onClose={handleDeleteConfirmPopupClose}
+        />
       </div>
-      <LoadingIndicator loading={loading} color="#000099" />
+      {/* <LoadingIndicator loading={loading} color="#000099" /> */}
     </div>
   );
 };

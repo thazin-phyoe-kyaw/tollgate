@@ -51,5 +51,8 @@ namespace TollLane.TollLane.DataContext {
         public string NextFirstGateCode { get; set; }
         public string NextSecondGateCode { get; set; }
         public string DirectionName { get; set; }
+        public string TFICOMPort {get; set;}
+        public string BarrierCOMPort { get; set; }
+        public string WeightBridgeCOMPosrt { get; set; }
     }
 }

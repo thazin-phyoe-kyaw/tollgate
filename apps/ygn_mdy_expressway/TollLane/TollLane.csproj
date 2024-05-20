@@ -39,6 +39,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="MainForm3.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="MainForm2.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -54,6 +57,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="MainForm3.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="MainForm2.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

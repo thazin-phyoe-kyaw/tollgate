@@ -10,10 +10,11 @@ namespace TollLane.TollLane.DataContext {
     [JsonObject("vehicleclasses")]
     internal class VehicleClass : CouchDocument {
         public string _id { get; set; }
-        public string name { get; set; }
-        public int fare { get; set; }
-        public string metadata { get; set; }
-        public int next_gate1_fare { get; set; }
-        public int next_gate2_fare { get; set; }
+        public string Id { get; set; }
+        public string ClassCode { get; set; }
+        public string Name { get; set; }
+        public int Weight { get; set; }
+        public int AllowWeight { get; set; }
+        public bool HasLoadedUnloadedStatus {  get; set; }
     }
 }

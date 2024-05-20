@@ -57,3 +57,8 @@ body.is-monochrome::before {
   ring: none !important;
   /* You can add other styles here if you want to provide a different focus indicator */
 }
+.btn-accent{
+  background-color: #747bff;
+  color:#fff;
+  border:none;
+}
