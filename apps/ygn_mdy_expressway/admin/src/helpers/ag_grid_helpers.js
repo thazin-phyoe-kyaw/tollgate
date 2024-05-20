@@ -45,6 +45,17 @@ export const durationFormatter = (params) => {
   return "-";
 };
 
+export const stringChangeFormatter = (params) => {
+  if(params.value){
+    const d = String(params.value)
+    return d;
+  }
+  
+  return '0'
+  ;
+};
+
+
 export const durationGetter = (params) => {
   console.log("In duration");
   try {

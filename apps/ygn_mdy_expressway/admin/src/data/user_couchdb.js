@@ -54,3 +54,31 @@ export const DeleteUser = async (id) => {
     console.error("Error fetching data", error);
   }
 };
+
+
+export const GetVehicleClasses = async () => {
+  try {
+    const response = await getDocuments("vehicleclasses");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
+export const GetGates = async () => {
+  try {
+    const response = await getDocuments("gates");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
+export const GetTollFares = async () => {
+  try {
+    const response = await getDocuments("tollfares");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
