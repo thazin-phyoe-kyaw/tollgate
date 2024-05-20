@@ -9,6 +9,9 @@ namespace TollLane.TollLane.Utils {
         public static string ToStr(this DateTime dt) {
             return dt.ToString(AppState.Instance.TimeFormat);
         }
+        public static string ToSlipStr(this DateTime dt) {
+            return dt.ToString(AppState.Instance.TimeSlipFormat);
+        }
         public static string ToDateOnlyStr(this DateTime dt) {
             return dt.ToString(AppState.Instance.Dateformat);
         }
