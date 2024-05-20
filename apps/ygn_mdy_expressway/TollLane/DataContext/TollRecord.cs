@@ -38,6 +38,8 @@ namespace TollLane.TollLane.DataContext {
         public bool isFreePass { get; set; }
         public bool isQR { get; set; }
         public string directionName {  get; set; }
+        public string direction { get; set; }
         public string sublaneName { get; set; }
+        public string sublaneId { get; set; }
     }
 }

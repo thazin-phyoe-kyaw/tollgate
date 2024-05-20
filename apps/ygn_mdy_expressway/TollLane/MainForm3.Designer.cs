@@ -23,7 +23,7 @@
         ///  the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm2));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm3));
             panel1 = new Panel();
             labelCashier = new Label();
             labelGateName = new Label();
@@ -39,6 +39,10 @@
             barrierOpenButton = new Button();
             vipButton = new Button();
             panel3 = new Panel();
+            button5 = new Button();
+            button12 = new Button();
+            button13 = new Button();
+            button16 = new Button();
             NextGateLabel = new Button();
             button11 = new Button();
             button14 = new Button();
@@ -92,10 +96,6 @@
             sectionButton = new Button();
             panel4 = new Panel();
             hiddenTextBox = new TextBox();
-            button5 = new Button();
-            button12 = new Button();
-            button13 = new Button();
-            button16 = new Button();
             customeClassButton = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -297,6 +297,58 @@
             panel3.Name = "panel3";
             panel3.Size = new Size(713, 462);
             panel3.TabIndex = 2;
+            // 
+            // button5
+            // 
+            button5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button5.BackColor = SystemColors.GradientInactiveCaption;
+            button5.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button5.Location = new Point(532, 278);
+            button5.Name = "button5";
+            button5.Size = new Size(170, 86);
+            button5.TabIndex = 63;
+            button5.Tag = "13";
+            button5.Text = "No Load";
+            button5.UseVisualStyleBackColor = false;
+            // 
+            // button12
+            // 
+            button12.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button12.BackColor = SystemColors.GradientInactiveCaption;
+            button12.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button12.Location = new Point(357, 278);
+            button12.Name = "button12";
+            button12.Size = new Size(170, 86);
+            button12.TabIndex = 62;
+            button12.Tag = "11";
+            button12.Text = "55T";
+            button12.UseVisualStyleBackColor = false;
+            // 
+            // button13
+            // 
+            button13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button13.BackColor = SystemColors.GradientInactiveCaption;
+            button13.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button13.Location = new Point(183, 278);
+            button13.Name = "button13";
+            button13.Size = new Size(170, 86);
+            button13.TabIndex = 61;
+            button13.Tag = "10";
+            button13.Text = "46T";
+            button13.UseVisualStyleBackColor = false;
+            // 
+            // button16
+            // 
+            button16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button16.BackColor = SystemColors.GradientInactiveCaption;
+            button16.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button16.Location = new Point(10, 278);
+            button16.Name = "button16";
+            button16.Size = new Size(170, 86);
+            button16.TabIndex = 60;
+            button16.Tag = "9";
+            button16.Text = "25T";
+            button16.UseVisualStyleBackColor = false;
             // 
             // NextGateLabel
             // 
@@ -537,7 +589,7 @@
             labelVideoContainer.BorderStyle = BorderStyle.FixedSingle;
             labelVideoContainer.Location = new Point(29, 86);
             labelVideoContainer.Name = "labelVideoContainer";
-            labelVideoContainer.Size = new Size(1040, 488);
+            labelVideoContainer.Size = new Size(1073, 488);
             labelVideoContainer.TabIndex = 28;
             labelVideoContainer.Text = "Camera";
             labelVideoContainer.TextAlign = ContentAlignment.MiddleCenter;
@@ -980,58 +1032,6 @@
             hiddenTextBox.TabIndex = 75;
             hiddenTextBox.Visible = false;
             // 
-            // button5
-            // 
-            button5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button5.BackColor = SystemColors.GradientInactiveCaption;
-            button5.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button5.Location = new Point(532, 278);
-            button5.Name = "button5";
-            button5.Size = new Size(170, 86);
-            button5.TabIndex = 63;
-            button5.Tag = "13";
-            button5.Text = "No Load";
-            button5.UseVisualStyleBackColor = false;
-            // 
-            // button12
-            // 
-            button12.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button12.BackColor = SystemColors.GradientInactiveCaption;
-            button12.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button12.Location = new Point(357, 278);
-            button12.Name = "button12";
-            button12.Size = new Size(170, 86);
-            button12.TabIndex = 62;
-            button12.Tag = "11";
-            button12.Text = "55T";
-            button12.UseVisualStyleBackColor = false;
-            // 
-            // button13
-            // 
-            button13.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button13.BackColor = SystemColors.GradientInactiveCaption;
-            button13.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button13.Location = new Point(183, 278);
-            button13.Name = "button13";
-            button13.Size = new Size(170, 86);
-            button13.TabIndex = 61;
-            button13.Tag = "10";
-            button13.Text = "46T";
-            button13.UseVisualStyleBackColor = false;
-            // 
-            // button16
-            // 
-            button16.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button16.BackColor = SystemColors.GradientInactiveCaption;
-            button16.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button16.Location = new Point(10, 278);
-            button16.Name = "button16";
-            button16.Size = new Size(170, 86);
-            button16.TabIndex = 60;
-            button16.Tag = "9";
-            button16.Text = "25T";
-            button16.UseVisualStyleBackColor = false;
-            // 
             // customeClassButton
             // 
             customeClassButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
@@ -1044,7 +1044,7 @@
             customeClassButton.UseVisualStyleBackColor = true;
             customeClassButton.Click += ClassAmountButton_Click;
             // 
-            // MainForm2
+            // MainForm3
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -1089,7 +1089,7 @@
             Controls.Add(panel2);
             Controls.Add(panel1);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "MainForm2";
+            Name = "MainForm3";
             Text = "  ";
             TopMost = true;
             WindowState = FormWindowState.Maximized;

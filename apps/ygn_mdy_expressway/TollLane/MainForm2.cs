@@ -28,7 +28,7 @@ namespace TollLane {
     public partial class MainForm2 : Form {
         private Timer timer;
         private ICameraPlayer? _cameraPlayer;
-        private AnprController2 _anprController;
+        private AnprController _anprController;
         private string _anprImageFileName = string.Empty;
         private string _anprImageFolderName = string.Empty;
         private string _imagePath;
@@ -64,7 +64,7 @@ namespace TollLane {
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;
             if (version != null) {
-                labelTollLaneName.Text = String.Format($"{AppState.Instance.TollLane.Name}");
+                labelTollLaneName.Text = String.Format($"{AppState.Instance.TollLane.Name}-{AppState.Instance.TollLane.Direction}");
                 this.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}.{version.Revision}-Cashier");
                 labelCashier.Text = AppState.Instance.User.name;
                 labelGateName.Text = AppState.Instance.TollLane.TollGateName;
@@ -119,6 +119,7 @@ namespace TollLane {
             Clear();
             Action displayAction = () => {
                 labelNumberPlate.Text = vehicleId ?? "";
+                _vehicleId = vehicleId;
             };
 
             if (this.InvokeRequired) {
@@ -164,13 +165,25 @@ namespace TollLane {
             }
         }
 
+        private void NumberPlateClear() {
+            Action displayAction = () => {
+                labelNumberPlate.Text = string.Empty;
+            };
+
+            if (this.InvokeRequired) {
+                this.Invoke(displayAction);
+            }
+            else {
+                this.Invoke(displayAction);
+            }
+        }
         #endregion
 
         #region Function
 
         private void InitializeANPRController() {
             try {
-                _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                _anprController = new AnprController(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
                 _anprController.Initialize(IntPtr.Zero);
                 _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                 _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
@@ -264,7 +277,7 @@ namespace TollLane {
                 printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
                 printlines.Add(new PrintLine(AppState.Instance.SlipHeader3));
                 printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
-                printlines.Add(new PrintLine(""));    
+                printlines.Add(new PrintLine(""));
                 printlines.Add(new PrintLine($"Voucher No:", $"{slipnumber}"));
                 printlines.Add(new PrintLine($"Section No:", $"{section}"));
                 printlines.Add(new PrintLine("License Plate", $"{vehicleId}"));
@@ -273,7 +286,7 @@ namespace TollLane {
                 printlines.Add(new PrintLine($"From:", $"{from}"));
                 printlines.Add(new PrintLine($"To:", $"{to}"));
                 printlines.Add(new PrintLine($"Charge", $"Ks {price.ToString("#,##0")}"));
- 
+
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
@@ -286,8 +299,8 @@ namespace TollLane {
                 if (_sectionInfo != null) {
                     var price = Convert.ToInt16(_sectionInfo.SectionTotalAmount);
                     var printlines = PrintHelper.GetSlipHeader();
-                    printlines.Add(new PrintLine(AppState.Instance.GateCode));
-                    printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.Name}"));
+                    printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}")));
+                    printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.Name}-{AppState.Instance.TollLane?.Direction}"));
                     printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
                     printlines.Add(new PrintLine(""));
                     printlines.Add(new PrintLine());
@@ -297,6 +310,7 @@ namespace TollLane {
                     printlines.Add(new PrintLine("QR Car", $"{_sectionInfo.qrCar}"));
                     printlines.Add(new PrintLine("VIP Car", $"{_sectionInfo.vipCar}"));
                     printlines.Add(new PrintLine());
+                    printlines.Add(new PrintLine($"Total Count", $"{_sectionInfo.sectionTotalCount}"));
                     printlines.Add(new PrintLine($"Total Amount", $"Ks {price.ToString("#,##0")}"));
                     printlines.Add(new PrintLine(""));
                     var slipPrinter = new SlipPrinter(printlines, 0);
@@ -312,9 +326,11 @@ namespace TollLane {
             _section = section;
             if (section != null) {
                 sectionLabel.Text = (section.count).ToString();
+                var startTime = _context.TollRecords.Where(t => t.section == section.count).FirstOrDefaultAsync();
                 var payCar = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0).ToList().Count();
                 var freeCar = _context.TollRecords.Where(t => t.section == section.count && t.isFreePass == true).ToList().Count();
                 var qrCar = _context.TollRecords.Where(t => t.section == section.count && t.isQR == true).ToList().Count();
+                var TotalCount = _context.TollRecords.Where(t => t.section == section.count).ToList().Count();
                 var totalAmount = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0).ToList().Sum(s => s.totalFare);
                 _sectionInfo = new SectionInfo {
                     section = section.count,
@@ -322,6 +338,7 @@ namespace TollLane {
                     freeCar = freeCar,
                     qrCar = qrCar,
                     vipCar = 0,
+                    sectionTotalCount=TotalCount,
                     SectionTotalAmount = totalAmount,
                 };
                 payCarLabel.Text = payCar.ToString();
@@ -441,9 +458,9 @@ namespace TollLane {
             _vclass = null;
             _totalAmount = 0;
             _isQRPay = false;
+            NumberPlateClear();
             _imagePath = "Manual";
             _weight = 0;
-            labelNumberPlate.Text = string.Empty;
             labelFromGate.Text = string.Empty;
             labelToGate.Text = string.Empty;
             labelClass.Text = string.Empty;
@@ -489,10 +506,10 @@ namespace TollLane {
                 if (record != null) {
                     PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
                 }
-                    //&& records.total .Count>0 && records[0].tollFare>0) {
-                    //record = records[0];
-                    //PrintSlip()
-                }
+                //&& records.total .Count>0 && records[0].tollFare>0) {
+                //record = records[0];
+                //PrintSlip()
+            }
             catch { }
         }
 
@@ -516,7 +533,7 @@ namespace TollLane {
             }
         }
 
-        private async void newSectionButton_Click(object sender, EventArgs e) {
+        private async void newSection(){
             if (_process == false) {
                 try {
                     _process = true;
@@ -542,7 +559,24 @@ namespace TollLane {
         }
 
         private void sectionButton_Click(object sender, EventArgs e) {
-            PrintSectionSlip();
+            using (var scForm= new SectionForm()) {
+                scForm.Owner = this;
+                scForm.TopMost = true;
+                scForm.Focus();
+                DialogResult result = scForm.ShowDialog();
+
+                if (result == DialogResult.OK) {
+                    var labelSc = scForm.labelSc;
+                    if (labelSc =="print") {
+                        loadSection();
+                        PrintSectionSlip();
+                    }
+                    if (labelSc == "new") {
+                        newSection();
+                    }
+                }
+            }
+           
         }
 
         private void Button_OnClick(object sender, EventArgs e) {
@@ -611,24 +645,30 @@ namespace TollLane {
             }
         }
 
-        #endregion
-
-        private void button22_Click(object sender, EventArgs e) {
-            Clear();
-        }
-
         private void MainForm2_FormClosing(object sender, FormClosingEventArgs e) {
             _cameraPlayer?.Dispose();
             _anprController?.Dispose();
-           // _context.Dispose(); // Dispose the context when the form is closing
+            // _context.Dispose(); // Dispose the context when the form is closing
         }
+
+        private void iconButtonLogout_Click(object sender, EventArgs e) {
+            this.Close();
+        }
+
 
         private void voucherButton_Click(object sender, EventArgs e) {
             ReprintProcess();
         }
 
         private void logoutButton_Click(object sender, EventArgs e) {
-           
+
         }
+
+        private void iconButtonClearData_Click(object sender, EventArgs e) {
+            Clear();
+        }
+
+        #endregion
+
     }
 }

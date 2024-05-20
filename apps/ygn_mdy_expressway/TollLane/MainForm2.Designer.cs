@@ -25,12 +25,13 @@
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm2));
             panel1 = new Panel();
+            label1 = new Label();
             labelCashier = new Label();
             labelGateName = new Label();
             labelTollLaneName = new Label();
             panel2 = new Panel();
-            button22 = new Button();
-            logoutButton = new Button();
+            iconButtonClearData = new FontAwesome.Sharp.IconButton();
+            logoutButton = new FontAwesome.Sharp.IconButton();
             linkLabelIntellivale = new LinkLabel();
             labelPowerBy = new Label();
             labelTime = new Label();
@@ -88,7 +89,6 @@
             vipCarLabel = new Label();
             sectionAmountLabel = new Label();
             label24 = new Label();
-            newSectionButton = new Button();
             sectionButton = new Button();
             panel4 = new Panel();
             hiddenTextBox = new TextBox();
@@ -102,6 +102,7 @@
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.Azure;
+            panel1.Controls.Add(label1);
             panel1.Controls.Add(labelCashier);
             panel1.Controls.Add(labelGateName);
             panel1.Controls.Add(labelTollLaneName);
@@ -109,6 +110,17 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1902, 79);
             panel1.TabIndex = 0;
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            label1.Location = new Point(453, 19);
+            label1.Name = "label1";
+            label1.Size = new Size(1166, 45);
+            label1.TabIndex = 17;
+            label1.Text = "Toll Gate Management System v5.0";
+            label1.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelCashier
             // 
@@ -127,28 +139,29 @@
             // 
             labelGateName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             labelGateName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            labelGateName.Location = new Point(281, 16);
+            labelGateName.Location = new Point(298, 16);
             labelGateName.Name = "labelGateName";
-            labelGateName.Size = new Size(1166, 45);
+            labelGateName.Size = new Size(1106, 45);
             labelGateName.TabIndex = 14;
             labelGateName.Text = "Toll Gate Management System v5.0";
             labelGateName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelTollLaneName
             // 
-            labelTollLaneName.Location = new Point(4, 8);
+            labelTollLaneName.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelTollLaneName.Location = new Point(28, 14);
             labelTollLaneName.Margin = new Padding(4, 0, 4, 0);
             labelTollLaneName.Name = "labelTollLaneName";
-            labelTollLaneName.Size = new Size(214, 50);
+            labelTollLaneName.Size = new Size(147, 50);
             labelTollLaneName.TabIndex = 1;
-            labelTollLaneName.Text = "0 Mile Tollgate-Lane1";
+            labelTollLaneName.Text = "Lane";
             labelTollLaneName.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = Color.Azure;
-            panel2.Controls.Add(button22);
+            panel2.Controls.Add(iconButtonClearData);
             panel2.Controls.Add(logoutButton);
             panel2.Controls.Add(linkLabelIntellivale);
             panel2.Controls.Add(labelPowerBy);
@@ -162,30 +175,40 @@
             panel2.Size = new Size(1902, 99);
             panel2.TabIndex = 1;
             // 
-            // button22
+            // iconButtonClearData
             // 
-            button22.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            button22.BackColor = Color.MistyRose;
-            button22.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button22.Location = new Point(840, 18);
-            button22.Name = "button22";
-            button22.Size = new Size(151, 60);
-            button22.TabIndex = 18;
-            button22.Text = "Clear";
-            button22.UseVisualStyleBackColor = false;
-            button22.Click += button22_Click;
+            iconButtonClearData.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            iconButtonClearData.Font = new Font("Segoe UI", 9F);
+            iconButtonClearData.IconChar = FontAwesome.Sharp.IconChar.Multiply;
+            iconButtonClearData.IconColor = Color.Black;
+            iconButtonClearData.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            iconButtonClearData.ImageAlign = ContentAlignment.MiddleLeft;
+            iconButtonClearData.Location = new Point(1487, 14);
+            iconButtonClearData.Margin = new Padding(4);
+            iconButtonClearData.Name = "iconButtonClearData";
+            iconButtonClearData.Size = new Size(151, 64);
+            iconButtonClearData.TabIndex = 20;
+            iconButtonClearData.Text = "Clear Data";
+            iconButtonClearData.TextImageRelation = TextImageRelation.ImageBeforeText;
+            iconButtonClearData.UseVisualStyleBackColor = true;
+            iconButtonClearData.Click += iconButtonClearData_Click;
             // 
             // logoutButton
             // 
-            logoutButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            logoutButton.BackColor = Color.White;
-            logoutButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            logoutButton.Location = new Point(1739, 17);
+            logoutButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            logoutButton.Font = new Font("Segoe UI", 9F);
+            logoutButton.IconChar = FontAwesome.Sharp.IconChar.SignOut;
+            logoutButton.IconColor = Color.Black;
+            logoutButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            logoutButton.ImageAlign = ContentAlignment.MiddleLeft;
+            logoutButton.Location = new Point(1726, 12);
+            logoutButton.Margin = new Padding(4);
             logoutButton.Name = "logoutButton";
-            logoutButton.Size = new Size(151, 60);
-            logoutButton.TabIndex = 17;
-            logoutButton.Text = "logout";
-            logoutButton.UseVisualStyleBackColor = false;
+            logoutButton.Size = new Size(151, 64);
+            logoutButton.TabIndex = 19;
+            logoutButton.Text = "Log Out";
+            logoutButton.TextImageRelation = TextImageRelation.ImageBeforeText;
+            logoutButton.UseVisualStyleBackColor = true;
             logoutButton.Click += logoutButton_Click;
             // 
             // linkLabelIntellivale
@@ -234,9 +257,9 @@
             barrierCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierCloseButton.BackColor = Color.White;
             barrierCloseButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            barrierCloseButton.Location = new Point(1525, 20);
+            barrierCloseButton.Location = new Point(1231, 12);
             barrierCloseButton.Name = "barrierCloseButton";
-            barrierCloseButton.Size = new Size(151, 60);
+            barrierCloseButton.Size = new Size(151, 66);
             barrierCloseButton.TabIndex = 6;
             barrierCloseButton.Text = "Barrier Close";
             barrierCloseButton.UseVisualStyleBackColor = false;
@@ -246,9 +269,9 @@
             barrierOpenButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierOpenButton.BackColor = Color.White;
             barrierOpenButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            barrierOpenButton.Location = new Point(1296, 17);
+            barrierOpenButton.Location = new Point(1003, 12);
             barrierOpenButton.Name = "barrierOpenButton";
-            barrierOpenButton.Size = new Size(151, 60);
+            barrierOpenButton.Size = new Size(151, 66);
             barrierOpenButton.TabIndex = 7;
             barrierOpenButton.Text = "Barrier Open";
             barrierOpenButton.UseVisualStyleBackColor = false;
@@ -256,11 +279,11 @@
             // vipButton
             // 
             vipButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            vipButton.BackColor = Color.FromArgb(255, 255, 192);
+            vipButton.BackColor = Color.FromArgb(255, 255, 128);
             vipButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            vipButton.Location = new Point(1066, 17);
+            vipButton.Location = new Point(761, 14);
             vipButton.Name = "vipButton";
-            vipButton.Size = new Size(151, 60);
+            vipButton.Size = new Size(156, 62);
             vipButton.TabIndex = 4;
             vipButton.Text = "VIP";
             vipButton.UseVisualStyleBackColor = false;
@@ -307,13 +330,13 @@
             // 
             button11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             button11.BackColor = SystemColors.GradientInactiveCaption;
-            button11.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            button11.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button11.Location = new Point(531, 282);
             button11.Name = "button11";
             button11.Size = new Size(170, 86);
             button11.TabIndex = 12;
-            button11.Tag = "8";
-            button11.Text = "Custom";
+            button11.Tag = "custom";
+            button11.Text = "သီးခြား";
             button11.UseVisualStyleBackColor = false;
             button11.Click += ClassAmountButton_Click;
             // 
@@ -531,7 +554,7 @@
             labelVideoContainer.Name = "labelVideoContainer";
             labelVideoContainer.Size = new Size(1040, 488);
             labelVideoContainer.TabIndex = 28;
-            labelVideoContainer.Text = "Camera";
+            labelVideoContainer.Text = "Camera Video";
             labelVideoContainer.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label8
@@ -925,18 +948,6 @@
             label24.TabIndex = 16;
             label24.Text = "FREE CAR :";
             // 
-            // newSectionButton
-            // 
-            newSectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            newSectionButton.BackColor = Color.FromArgb(255, 224, 192);
-            newSectionButton.Location = new Point(240, 283);
-            newSectionButton.Name = "newSectionButton";
-            newSectionButton.Size = new Size(166, 80);
-            newSectionButton.TabIndex = 47;
-            newSectionButton.Text = "NEW SECTION";
-            newSectionButton.UseVisualStyleBackColor = false;
-            newSectionButton.Click += newSectionButton_Click;
-            // 
             // sectionButton
             // 
             sectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -953,7 +964,6 @@
             // 
             panel4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             panel4.Controls.Add(sectionButton);
-            panel4.Controls.Add(newSectionButton);
             panel4.Controls.Add(label24);
             panel4.Font = new Font("Segoe UI", 12F);
             panel4.Location = new Point(29, 587);
@@ -1061,7 +1071,6 @@
         private Button barrierCloseButton;
         private Button vipButton;
         private Label labelVideoContainer;
-        private Button logoutButton;
         private Label label8;
         private Label label9;
         private Label label10;
@@ -1090,7 +1099,6 @@
         private Label label27;
         private Button NumberPateButton;
         private Button qrButton;
-        private Button button22;
         private Label sectionLabel;
         private Label payCarLabel;
         private Label freeCarLabel;
@@ -1098,11 +1106,13 @@
         private Label vipCarLabel;
         private Label sectionAmountLabel;
         private Label label24;
-        private Button newSectionButton;
         private Button sectionButton;
         private Panel panel4;
         private Button button11;
         private Button NextGateLabel;
         private TextBox hiddenTextBox;
+        private Label label1;
+        private FontAwesome.Sharp.IconButton iconButtonClearData;
+        private FontAwesome.Sharp.IconButton logoutButton;
     }
 }
