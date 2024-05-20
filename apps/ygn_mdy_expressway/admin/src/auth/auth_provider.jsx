@@ -46,7 +46,13 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  const value = { user: userStore.user, accessToken, updateUser, signIn, signOut };
+  const value = {
+    user: userStore.user,
+    accessToken,
+    updateUser,
+    signIn,
+    signOut,
+  };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
