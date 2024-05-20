@@ -40,6 +40,10 @@ namespace IV.Serial {
         private const uint OPEN_EXISTING = 3;
 
         private readonly string _comPortName = "";
+        private const string _line1Command = "55FF55FF0004";
+        private const string _line2Command = "55FF55FF0005";
+        private const string _line3Command = "55FF55FF0006";
+        private const string _commandSuffix = "FF28";
         public TFIController(string comPortName) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
         }
@@ -104,7 +108,7 @@ namespace IV.Serial {
 
         private bool WriteClassNumber(IntPtr hSerial, int classNumber) {
             var hex = ConvertNumberToAsciiHex(classNumber, 2);
-            var messsage = $"55FF55FF0004{hex}FF28";
+            var messsage = $"{_line1Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -115,7 +119,7 @@ namespace IV.Serial {
 
         private bool WriteTollFare(IntPtr hSerial, int tollFare) {
             var hex = ConvertNumberToAsciiHex(tollFare, 6);
-            var messsage = $"55FF55FF0005{hex}FF28";
+            var messsage = $"{_line2Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -129,7 +133,7 @@ namespace IV.Serial {
                 return true;
             }
             var hex = ConvertNumberToAsciiHex(weight.Value, 6);
-            var messsage = $"55FF55FF0005{hex}FF28";
+            var messsage = $"{_line3Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
