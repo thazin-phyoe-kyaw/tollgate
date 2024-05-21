@@ -94,7 +94,8 @@ namespace IV.Serial {
                     bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
 
                     if (success && bytesRead > 0) {
-                        string receivedData = Encoding.UTF8.GetString(buffer, 0, (int)bytesRead);
+                        string receivedData = Encoding.Default.GetString(buffer, 0, (int)bytesRead);
+                        //+00000001B\u0003\u0002
                         incomingBuffer += receivedData;
                         var messages = incomingBuffer.Split(_startCharacter);
                         var lastPart = messages[messages.Length - 1];
@@ -106,7 +107,7 @@ namespace IV.Serial {
                                 }
                             }
                         }
-                        if(lastPart.Length == 9) {
+                        if(lastPart.Length == _messageLength) {
                             if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
                                 WeightData.OnNext(weight);
                             }

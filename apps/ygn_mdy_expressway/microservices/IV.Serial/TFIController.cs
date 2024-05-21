@@ -44,8 +44,12 @@ namespace IV.Serial {
         private const string _line2Command = "55FF55FF0005";
         private const string _line3Command = "55FF55FF0006";
         private const string _commandSuffix = "FF28";
-        public TFIController(string comPortName) {
+
+        private readonly bool _isWeightLane = false;
+
+        public TFIController(string comPortName, bool isWeightLane = false) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
+            _isWeightLane = isWeightLane;
         }
 
         private static byte[] HexStringToByteArray(string hex) {
@@ -155,7 +159,13 @@ namespace IV.Serial {
             bool success1 = false, success2 = false, success3 = false;
 
             try {
-                success1 = WriteTollFare(hSerial, tollFare);
+                if (_isWeightLane) {
+                    success1 = WriteWeight(hSerial, tollFare);
+                }
+                else {
+
+                    success1 = WriteTollFare(hSerial, tollFare);
+                }
                 Thread.Sleep(100);
             }
             catch (Exception ex) {
@@ -179,7 +189,12 @@ namespace IV.Serial {
             bool success1 = false, success2 = false, success3 = false;
 
             try {
-                success1 = WriteWeight(hSerial, weight);
+                if (_isWeightLane) {
+                    success1 = WriteTollFare(hSerial, weight);
+                }
+                //else {
+                //    success1 = WriteWeight(hSerial, weight);
+                //}
                 Thread.Sleep(100);
             }
             catch (Exception ex) {

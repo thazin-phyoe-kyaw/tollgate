@@ -54,5 +54,6 @@ namespace TollLane.TollLane.DataContext {
         public string TFICOMPort {get; set;}
         public string BarrierCOMPort { get; set; }
         public string WeightBridgeCOMPort { get; set; }
+        public bool IsWeightLane { get; set; }
     }
 }
