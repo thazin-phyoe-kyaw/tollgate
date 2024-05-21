@@ -358,7 +358,7 @@ namespace TollLane {
         private void getTollFare(string vclass) {
             var tollfare = _tollFareList.Find(t => t.FromCode == _fromCode && t.ToCode == _toCode && t.VehicleClass == vclass);
             _totalAmount = tollfare?.Fare ?? 0;
-            _tfiController.DisplayFare(_totalAmount);
+           // _tfiController.DisplayFare(_totalAmount);
             DisplayClassUI(vclass, (tollfare?.Fare).ToString() ?? "");
             if (Convert.ToInt32(vclass) > 4) {
                 DisplayAllowWeightUI(vclass);
@@ -762,7 +762,7 @@ namespace TollLane {
                     _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate)||AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
-                _tfiController.DisplayClass(_vclass);
+                //_tfiController.DisplayClass(_vclass);
             }
         }
 
