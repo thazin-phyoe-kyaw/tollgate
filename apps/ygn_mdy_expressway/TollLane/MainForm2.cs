@@ -118,15 +118,15 @@ namespace TollLane {
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort);
-                _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                //_barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
 
-                _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
-                _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
-                    //display to screen
-                    labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
-                });
-                _weightBridgeReader.OpenPort();
-                _weightBridgeReader.StartReading(64);
+                //_weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
+                //_weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
+                //    //display to screen
+                //    labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
+                //});
+                //_weightBridgeReader.OpenPort();
+                //_weightBridgeReader.StartReading(128);
 
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
             }
@@ -365,7 +365,7 @@ namespace TollLane {
         private void getTollFare(string vclass) {
             var tollfare = _tollFareList.Find(t => t.FromCode == _fromCode && t.ToCode == _toCode && t.VehicleClass == vclass);
             _totalAmount = tollfare?.Fare ?? 0;
-           // _tfiController.DisplayFare(_totalAmount);
+            _tfiController.DisplayFare(_totalAmount);
             DisplayClassUI(vclass, (tollfare?.Fare).ToString() ?? "");
             if (Convert.ToInt32(vclass) > 4) {
                 DisplayAllowWeightUI(vclass);
@@ -769,7 +769,7 @@ namespace TollLane {
                     _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
-                //_tfiController.DisplayClass(_vclass);
+                _tfiController.DisplayClass(_vclass);
             }
         }
 
@@ -836,7 +836,7 @@ namespace TollLane {
             //_cameraPlayer?.Dispose();
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
-            _weightBridgeReader.Dispose();
+            //_weightBridgeReader.Dispose();
             // _context.Dispose(); // Dispose the context when the form is closing
         }
 

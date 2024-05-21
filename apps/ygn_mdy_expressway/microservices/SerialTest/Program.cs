@@ -18,9 +18,15 @@ class Program {
         //    Console.WriteLine(ex.Message);
         //}
 
+        //var tfi = new TFIController("COM3");
+        //tfi.DisplayClass("18");
 
-        //SerialPortCommunicator communicator = new SerialPortCommunicator();
-        //string portName = @"\\.\COM4";  // Adjust the COM port as needed
+        //var sp = new SerialPort("COM3");
+
+
+
+        SerialPortCommunicator communicator = new SerialPortCommunicator();
+        string portName = @"\\.\COM3";  // Adjust the COM port as needed
 
         //string numberStr = AsciiToHex("15");
         //must display full digits with leading zeros
@@ -33,54 +39,59 @@ class Program {
         //VIP open - B-Up - open
         //VIP close - B-Up - close, B-Down - open, 500ms, close
 
-        //string signalopenBU = "55560000000101AD";
-        //string signalcloseBU = "55560000000102AE";
+        string signalopenBU = "55560000000101AD";
+        string signalcloseBU = "55560000000102AE";
 
-        //string signalopenBD = "55560000000201AE";
-        //string signalcloseBD = "55560000000202AF";
+        string signalopenBD = "55560000000201AE";
+        string signalcloseBD = "55560000000202AF";
 
         //try {
         //    //bool success = communicator.SendHexData(portName, hexData);
         //    //Console.WriteLine(success ? "Hex data sent successfully." : "Failed to send hex data.");
 
-        //    bool success2 = communicator.SendHexData(portName, signalopenBD);
+        //    bool success2 = communicator.SendHexData(portName, signalopenBU);
         //    Console.WriteLine(success2 ? "Hex data sent successfully." : "Failed to send hex data.");
         //    Thread.Sleep(500);
 
-        //    bool success3 = communicator.SendHexData(portName, signalcloseBD);
+        //    bool success3 = communicator.SendHexData(portName, signalcloseBU);
         //    Console.WriteLine(success3 ? "Hex data sent successfully." : "Failed to send hex data.");
         //}
         //catch (Exception ex) {
         //    Console.WriteLine("Error: " + ex.Message);
         //}
+        //return;
 
-        SerialPortCommunicator2 communicator = new SerialPortCommunicator2();
-        string portName = @"\\.\COM4";  // Adjust the COM port as needed
-        string hexData = "48656C6C6F2053657269616C20506F7274";  // Hex fo
+        var bc = new BarrierController("COM3");
+        bc.OpenBarrier();
+        return;
+
+        //SerialPortCommunicator2 communicator = new SerialPortCommunicator2();
+        //string portName = @"\\.\COM4";  // Adjust the COM port as needed
+        //string hexData = "48656C6C6F2053657269616C20506F7274";  // Hex fo
 
 
-        try {
-            // Open the serial port
-            communicator.OpenPort(portName);
+        //try {
+        //    // Open the serial port
+        //    communicator.OpenPort(portName);
 
-            // Start reading data
-            communicator.StartReading(256);  // Adjust buffer size as needed
+        //    // Start reading data
+        //    communicator.StartReading(256);  // Adjust buffer size as needed
 
-            // Send data
-            //bool success = communicator.SendHexData(hexData);
-            //Console.WriteLine(success ? "Hex data sent successfully." : "Failed to send hex data.");
+        //    // Send data
+        //    //bool success = communicator.SendHexData(hexData);
+        //    //Console.WriteLine(success ? "Hex data sent successfully." : "Failed to send hex data.");
 
-            // Keep the main thread alive while reading
-            Console.WriteLine("Press Enter to stop reading...");
-            Console.ReadLine();
+        //    // Keep the main thread alive while reading
+        //    Console.WriteLine("Press Enter to stop reading...");
+        //    Console.ReadLine();
 
-            // Stop reading and close the port
-            communicator.StopReading();
-            communicator.ClosePort();
-        }
-        catch (Exception ex) {
-            Console.WriteLine("Error: " + ex.Message);
-        }
+        //    // Stop reading and close the port
+        //    communicator.StopReading();
+        //    communicator.ClosePort();
+        //}
+        //catch (Exception ex) {
+        //    Console.WriteLine("Error: " + ex.Message);
+        //}
     }
 
     static string AsciiToHex(string asciiString) {

@@ -44,7 +44,7 @@ namespace IV.Serial {
         private IntPtr _hSerial;
         private bool _keepReading;
         private const char _startCharacter = '+';
-        private const int _messageLength = 9;
+        private const int _messageLength = 11;
         private const int _dataLength = 6;
         //private HashSet<string> uniqueData;
 
@@ -81,7 +81,7 @@ namespace IV.Serial {
 
         public void StopReading() {
             _keepReading = false;
-            _weightData.OnCompleted();
+            WeightData.OnCompleted();
         }
 
         private void ReadData(int bufferSize) {
@@ -94,7 +94,7 @@ namespace IV.Serial {
                     bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
 
                     if (success && bytesRead > 0) {
-                        string receivedData = Encoding.ASCII.GetString(buffer, 0, (int)bytesRead);
+                        string receivedData = Encoding.UTF8.GetString(buffer, 0, (int)bytesRead);
                         incomingBuffer += receivedData;
                         var messages = incomingBuffer.Split(_startCharacter);
                         var lastPart = messages[messages.Length - 1];
@@ -102,13 +102,13 @@ namespace IV.Serial {
                             var part = messages[i];
                             if(part.Length == _messageLength) {
                                 if(int.TryParse(part.AsSpan(0, _dataLength), out int weight)) {
-                                    _weightData.OnNext(weight);
+                                    WeightData.OnNext(weight);
                                 }
                             }
                         }
                         if(lastPart.Length == 9) {
                             if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
-                                _weightData.OnNext(weight);
+                                WeightData.OnNext(weight);
                             }
                             incomingBuffer = "";
                         }
