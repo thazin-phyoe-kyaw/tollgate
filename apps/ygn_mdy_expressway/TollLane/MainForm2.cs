@@ -403,7 +403,7 @@ namespace TollLane {
         private void PrintSectionSlip() {
             try {
                 if (_sectionInfo != null) {
-                    var records = SectionDetailReport(_sectionInfo.section - 2);
+                    var records = SectionDetailReport(_sectionInfo.section);
 
                     var price = Convert.ToInt16(_sectionInfo.SectionTotalAmount);
                     var printlines = PrintHelper.GetSlipHeader();
@@ -444,13 +444,13 @@ namespace TollLane {
             _section = section;
             if (section != null) {
                 sectionLabel.Text = (section.count).ToString();
-                var startTime = _context.SectionDetail.Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
-                var payCar = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var freeCar = _context.TollRecords.Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var qrCar = _context.TollRecords.Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var TotalCount = _context.TollRecords.Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var vipCar = _context.BarrierActions.Where(t => t.section == section.count && t.type == "VIP" && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
-                var totalAmount = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Sum(s => s.totalFare);
+                var startTime = _context.SectionDetail.Take(100000).Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
+                var payCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
+                var freeCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
+                var qrCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
+                var TotalCount = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
+                var vipCar = _context.BarrierActions.Take(100000).Where(t => t.section == section.count && t.type == "VIP" && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
+                var totalAmount = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Sum(s => s.totalFare);
                 _sectionInfo = new SectionInfo {
                     section = section.count,
                     payCar = payCar,
@@ -470,7 +470,7 @@ namespace TollLane {
         }
 
         private SectionDetailVM[] SectionDetailReport(int sectionCount) {
-            var records = _context.TollRecords.Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).Take(10000).ToList();
+            var records = _context.TollRecords.Take(100000).Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).ToList();
             var groupedRecords = records
        .GroupBy(r => r.vehicleClassCode)
        .SelectMany(vehicleClassGroup => vehicleClassGroup
