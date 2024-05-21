@@ -48,7 +48,7 @@ namespace IV.Serial {
         private const int _dataLength = 6;
         //private HashSet<string> uniqueData;
 
-        private readonly ISubject<int> _weightData = new Subject<int>();
+        public readonly ISubject<int> WeightData = new Subject<int>();
 
         private readonly string _comPortName = "";
 
