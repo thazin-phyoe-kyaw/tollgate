@@ -381,7 +381,7 @@
             button6.Name = "button6";
             button6.Size = new Size(170, 86);
             button6.TabIndex = 9;
-            button6.Tag = "12T";
+            button6.Tag = "8";
             button6.Text = "8 (12T)";
             button6.UseVisualStyleBackColor = false;
             button6.Click += Button_OnClick;
@@ -423,7 +423,7 @@
             button9.Name = "button9";
             button9.Size = new Size(170, 86);
             button9.TabIndex = 6;
-            button9.Tag = "6T";
+            button9.Tag = "6";
             button9.Text = "6 (6T)";
             button9.UseVisualStyleBackColor = false;
             button9.Click += Button_OnClick;

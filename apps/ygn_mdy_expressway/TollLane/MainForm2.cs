@@ -26,12 +26,16 @@ using System.Drawing.Imaging;
 using TollLane.DataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
+using IV.Serial;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
         private Timer timer;
         //private ICameraPlayer? _cameraPlayer;
         private AnprController _anprController;
+        private TFIController _tfiController;
+        private WeightBridgeReader _weightBridgeReader;
+        private BarrierController _barrierController;
         private string _anprImageFileName = string.Empty;
         private string _anprImageFolderName = string.Empty;
         private string _imagePath;
@@ -111,13 +115,20 @@ namespace TollLane {
                 InitializeANPRController();
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
-
+                _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort);
+                _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+               // _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
+                //_weightBridgeReader.
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
+            
+            
             }
             catch (Exception ex) {
                 MessageBox.Show(ex.ToString());
             }
         }
+
+
 
         private void button26_Click(object sender, EventArgs e) { }
 
@@ -287,8 +298,9 @@ namespace TollLane {
 
         private async void loadTables() {
             try {
+                int maxrow = 100;
                 var tollfares = _context.TollFares.ToList();
-                var tollfare = tollfares.Where(t => t.GateCode == AppState.Instance.GateCode).ToList();
+                var tollfare = tollfares.Take(maxrow).ToList();
                 if (tollfare != null) {
                     _tollFareList = tollfare;
                 }
@@ -346,8 +358,9 @@ namespace TollLane {
         private void getTollFare(string vclass) {
             var tollfare = _tollFareList.Find(t => t.FromCode == _fromCode && t.ToCode == _toCode && t.VehicleClass == vclass);
             _totalAmount = tollfare?.Fare ?? 0;
+            _tfiController.DisplayFare(_totalAmount);
             DisplayClassUI(vclass, (tollfare?.Fare).ToString() ?? "");
-            if (Convert.ToInt16(vclass) > 4) {
+            if (Convert.ToInt32(vclass) > 4) {
                 DisplayAllowWeightUI(vclass);
             }
         }
@@ -745,10 +758,11 @@ namespace TollLane {
                     getTollFare(data);
                 }
                 else {
-                    _fromCode = AppState.Instance.GateCode;
-                    _toCode = AppState.Instance.NextFirstGate != null ? AppState.Instance.NextFirstGate : AppState.Instance.PreviousGate;
+                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate)||AppState.Instance.NextFirstGate=="" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
+                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate)||AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
+                _tfiController.DisplayClass(_vclass);
             }
         }
 
@@ -786,11 +800,13 @@ namespace TollLane {
 
         private async void cashButton_Click(object sender, EventArgs e) {
             DataSave();
+            _barrierController.OpenBarrier();
         }
 
         private void freePassButton_Click(object sender, EventArgs e) {
             _freepassId = "General";
             DataSave();
+            _barrierController.OpenBarrier();
         }
 
         private void qrButton_Click(object sender, EventArgs e) {
@@ -834,17 +850,23 @@ namespace TollLane {
         }
 
         private void vipButton_Click(object sender, EventArgs e) {
+            _barrierController.VIPOpenBarrier();
             processBarrierAction("VIP");
             loadSection();
         }
         private void barrierOpenButton_Click(object sender, EventArgs e) {
+            _barrierController.OpenBarrier();
             processBarrierAction("OPEN");
         }
         private void barrierCloseButton_Click(object sender, EventArgs e) {
             if (_isVIP) {
+                _barrierController.VIPCloseBarrier();
                 processBarrierAction("VIPCLOSE");
             }
-            processBarrierAction("CLOSE");
+            else {
+                _barrierController?.CloseBarrier();
+                processBarrierAction("CLOSE");
+            }
         }
         #endregion
 

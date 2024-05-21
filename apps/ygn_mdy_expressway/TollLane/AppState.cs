@@ -52,6 +52,7 @@ namespace TollLane.TollLane {
         public string DirecitonName => TollLane.DirectionName;
         public string APPType => Settings.APPType;
         public string GateCode => Settings.GateCode;
+        public string TLaneId => Settings.TollLaneId;
         public string GateId=>Settings.GateId;
         public string PreviousGate => TollLane.PreviousGateCode;
         public string NextFirstGate => TollLane.NextFirstGateCode;
