@@ -27,6 +27,8 @@ using TollLane.DataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
 using IV.Serial;
+using System.Reactive.Linq;
+using TollLane.Helpers;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
@@ -102,7 +104,7 @@ namespace TollLane {
             }
         }
 
-        private void MainForm_Load(object sender, EventArgs e) {
+        private void MainForm2_Load(object sender, EventArgs e) {
             hiddenTextBox.Focus();
             loadSection();
             LoadData();
@@ -117,11 +119,16 @@ namespace TollLane {
                 //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort);
                 _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
-               // _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
-                //_weightBridgeReader.
+
+                _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
+                _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
+                    //display to screen
+                    labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
+                });
+                _weightBridgeReader.OpenPort();
+                _weightBridgeReader.StartReading(64);
+
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
-            
-            
             }
             catch (Exception ex) {
                 MessageBox.Show(ex.ToString());
@@ -271,7 +278,7 @@ namespace TollLane {
                 _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
                 Debug.WriteLine("Plate: " + _anprImageFileName);
-              //  _anprController.CaptureImage();
+                //  _anprController.CaptureImage();
                 _imagePath = Path.Combine(dateFolder, _anprImageFileName);
             }
             catch (Exception ex) { }
@@ -395,7 +402,7 @@ namespace TollLane {
         private void PrintSectionSlip() {
             try {
                 if (_sectionInfo != null) {
-                   var records =  SectionDetailReport(_sectionInfo.section - 2);
+                    var records = SectionDetailReport(_sectionInfo.section - 2);
 
                     var price = Convert.ToInt16(_sectionInfo.SectionTotalAmount);
                     var printlines = PrintHelper.GetSlipHeader();
@@ -407,13 +414,13 @@ namespace TollLane {
 
                     printlines.Add(new PrintLine($"{_sectionInfo.SectionStartTime.ToSlipStr()} To {DateTime.Now.ToSlipStr()}"));
                     printlines.Add(new PrintLine());
-                    if(records.Length>0) {
+                    if (records.Length > 0) {
                         foreach (var record in records) {
-                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.Count}",$"{record.Amount}"));
+                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.Count}", $"{record.Amount}"));
                         }
                         printlines.Add(new PrintLine());
                     }
-                  
+
                     //printlines.Add(new PrintLine("Section:", $"{_sectionInfo.section}"));
                     printlines.Add(new PrintLine("Pay Car:", $"{_sectionInfo.payCar}"));
                     printlines.Add(new PrintLine("Free Car", $"{_sectionInfo.freeCar}"));
@@ -441,7 +448,7 @@ namespace TollLane {
                 var freeCar = _context.TollRecords.Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var qrCar = _context.TollRecords.Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var TotalCount = _context.TollRecords.Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var vipCar = _context.BarrierActions.Where(t => t.section == section.count && t.type =="VIP"  && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
+                var vipCar = _context.BarrierActions.Where(t => t.section == section.count && t.type == "VIP" && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
                 var totalAmount = _context.TollRecords.Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Sum(s => s.totalFare);
                 _sectionInfo = new SectionInfo {
                     section = section.count,
@@ -451,7 +458,7 @@ namespace TollLane {
                     vipCar = vipCar,
                     sectionTotalCount = TotalCount,
                     SectionTotalAmount = totalAmount,
-                    SectionStartTime = startTime.Count>0?startTime[0].StartTime:DateTime.Now,
+                    SectionStartTime = startTime.Count > 0 ? startTime[0].StartTime : DateTime.Now,
                 };
                 payCarLabel.Text = payCar.ToString();
                 freeCarLabel.Text = freeCar.ToString();
@@ -461,8 +468,8 @@ namespace TollLane {
             }
         }
 
-        private  SectionDetailVM[]   SectionDetailReport(int sectionCount) {
-            var records = _context.TollRecords.Where(t => t.section == sectionCount &&  t.tollLaneId == AppState.Instance.TollLane._id).ToList();
+        private SectionDetailVM[] SectionDetailReport(int sectionCount) {
+            var records = _context.TollRecords.Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).ToList();
             var groupedRecords = records
        .GroupBy(r => r.vehicleClassCode)
        .SelectMany(vehicleClassGroup => vehicleClassGroup
@@ -758,8 +765,8 @@ namespace TollLane {
                     getTollFare(data);
                 }
                 else {
-                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate)||AppState.Instance.NextFirstGate=="" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
-                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate)||AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
+                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
+                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
                 _tfiController.DisplayClass(_vclass);
@@ -829,6 +836,7 @@ namespace TollLane {
             //_cameraPlayer?.Dispose();
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
+            _weightBridgeReader.Dispose();
             // _context.Dispose(); // Dispose the context when the form is closing
         }
 
@@ -869,9 +877,5 @@ namespace TollLane {
             }
         }
         #endregion
-
-
-
-
     }
 }

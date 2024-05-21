@@ -1037,7 +1037,8 @@
             Name = "MainForm2";
             Text = "  ";
             WindowState = FormWindowState.Maximized;
-            Load += MainForm_Load;
+            FormClosing += MainForm2_FormClosing;
+            Load += MainForm2_Load;
             Click += Button_OnClick;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
