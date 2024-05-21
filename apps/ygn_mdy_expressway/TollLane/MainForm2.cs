@@ -117,14 +117,14 @@ namespace TollLane {
                 InitializeANPRController();
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
-                //_tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
+                _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
 
                 _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
                 _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
                     //display to screen
                     labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
-                    //_tfiController?.DisplyWeight(w);
+                    _tfiController?.DisplyWeight(w);
                 });
                 _weightBridgeReader.OpenPort();
                 _weightBridgeReader.StartReading(64);
@@ -308,7 +308,7 @@ namespace TollLane {
             try {
                 int maxrow = 100;
                 var tollfares = _context.TollFares.ToList();
-                var tollfare = tollfares.Take(maxrow).ToList();
+                var tollfare = _context.TollFares.Take(maxrow).ToList();
                 if (tollfare != null) {
                     _tollFareList = tollfare;
                 }
@@ -366,7 +366,7 @@ namespace TollLane {
         private void getTollFare(string vclass) {
             var tollfare = _tollFareList.Find(t => t.FromCode == _fromCode && t.ToCode == _toCode && t.VehicleClass == vclass);
             _totalAmount = tollfare?.Fare ?? 0;
-            _tfiController.DisplayTollFare(_totalAmount);
+            _tfiController?.DisplayTollFare(_totalAmount);
             DisplayClassUI(vclass, (tollfare?.Fare).ToString() ?? "");
             if (Convert.ToInt32(vclass) > 4) {
                 DisplayAllowWeightUI(vclass);
@@ -470,7 +470,7 @@ namespace TollLane {
         }
 
         private SectionDetailVM[] SectionDetailReport(int sectionCount) {
-            var records = _context.TollRecords.Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).ToList();
+            var records = _context.TollRecords.Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).Take(10000).ToList();
             var groupedRecords = records
        .GroupBy(r => r.vehicleClassCode)
        .SelectMany(vehicleClassGroup => vehicleClassGroup
@@ -631,6 +631,7 @@ namespace TollLane {
             labelToGate.Text = string.Empty;
             labelClass.Text = string.Empty;
             labelTotalAmount.Text = "0 K";
+            labelAllowWeight.Text = "0";
         }
 
         private async void ApplyQRCodeProcess(string qrCode) {
@@ -770,7 +771,7 @@ namespace TollLane {
                     _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
-                _tfiController.DisplayClass(_vclass);
+                _tfiController?.DisplayClass(_vclass);
             }
         }
 
@@ -846,6 +847,7 @@ namespace TollLane {
         private void iconButtonLogout_Click(object sender, EventArgs e) {
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
+            _weightBridgeReader?.Dispose();
             this.Close();
         }
 
@@ -855,7 +857,10 @@ namespace TollLane {
         }
 
         private void logoutButton_Click(object sender, EventArgs e) {
-
+            _anprController?.Dispose();
+            _fileMoverWithFtp?.Dispose();
+            _weightBridgeReader?.Dispose();
+            this.Close();
         }
 
         private void iconButtonClearData_Click(object sender, EventArgs e) {

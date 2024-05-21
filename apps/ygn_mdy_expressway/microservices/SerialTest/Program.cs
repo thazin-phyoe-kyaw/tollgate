@@ -25,8 +25,8 @@ class Program {
 
 
 
-        SerialPortCommunicator communicator = new SerialPortCommunicator();
-        string portName = @"\\.\COM3";  // Adjust the COM port as needed
+        //SerialPortCommunicator communicator = new SerialPortCommunicator();
+        //string portName = @"\\.\COM3";  // Adjust the COM port as needed
 
         //string numberStr = AsciiToHex("15");
         //must display full digits with leading zeros
@@ -61,8 +61,13 @@ class Program {
         //}
         //return;
 
-        var bc = new BarrierController("COM3");
-        bc.OpenBarrier();
+        //var bc = new BarrierController("COM3");
+        //bc.OpenBarrier();
+        //return;
+
+        var tfi = new TFIController("COM4", true);
+        //tfi.DisplayClass("34");
+        tfi.DisplyWeight(234561);
         return;
 
         //SerialPortCommunicator2 communicator = new SerialPortCommunicator2();
