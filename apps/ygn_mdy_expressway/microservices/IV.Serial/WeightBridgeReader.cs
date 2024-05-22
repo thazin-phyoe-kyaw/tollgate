@@ -87,11 +87,11 @@ namespace IV.Serial {
         private IntPtr _hSerial;
         private bool _keepReading;
         private const char _startCharacter = '+';
-        private const int _messageLength = 11;
+        private const int _messageLength = 9;
         private const int _dataLength = 6;
         //private HashSet<string> uniqueData;
 
-        public readonly ISubject<int> WeightData = new Subject<int>();
+        private readonly ISubject<int> _weightData = new Subject<int>();
 
         private readonly string _comPortName = "";
 
@@ -125,7 +125,6 @@ namespace IV.Serial {
                 return false;
             }
 
-
             return true;
         }
 
@@ -144,7 +143,7 @@ namespace IV.Serial {
 
         public void StopReading() {
             _keepReading = false;
-            WeightData.OnCompleted();
+            _weightData.OnCompleted();
         }
 
         private void ReadData(int bufferSize) {
@@ -157,8 +156,7 @@ namespace IV.Serial {
                     bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
 
                     if (success && bytesRead > 0) {
-                        string receivedData = Encoding.Default.GetString(buffer, 0, (int)bytesRead);
-                        //+00000001B\u0003\u0002
+                        string receivedData = Encoding.ASCII.GetString(buffer, 0, (int)bytesRead);
                         incomingBuffer += receivedData;
                         var messages = incomingBuffer.Split(_startCharacter);
                         var lastPart = messages[messages.Length - 1];
@@ -172,7 +170,7 @@ namespace IV.Serial {
                         }
                         if (lastPart.Length == _messageLength) {
                             if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
-                                WeightData.OnNext(weight);
+                                _weightData.OnNext(weight);
                             }
                             incomingBuffer = "";
                         }

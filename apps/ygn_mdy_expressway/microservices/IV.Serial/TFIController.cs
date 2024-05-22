@@ -49,11 +49,35 @@ namespace IV.Serial {
         private const string _line3Command = "55FF55FF0006";
         private const string _commandSuffix = "FF28";
 
-        private readonly bool _isWeightLane = false;
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool ReadFile(
+            IntPtr hFile,
+            byte[] lpBuffer,
+            uint nNumberOfBytesToRead,
+            out uint lpNumberOfBytesRead,
+            IntPtr lpOverlapped);
 
-        public TFIController(string comPortName, bool isWeightLane = false) {
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool WriteFile(
+            IntPtr hFile,
+            byte[] lpBuffer,
+            uint nNumberOfBytesToWrite,
+            out uint lpNumberOfBytesWritten,
+            IntPtr lpOverlapped);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CloseHandle(IntPtr hObject);
+
+        private const uint GENERIC_READ = 0x80000000;
+        private const uint GENERIC_WRITE = 0x40000000;
+        private const uint OPEN_EXISTING = 3;
+
+        private readonly string _comPortName = "";
+        public TFIController(string comPortName) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
-            _isWeightLane = isWeightLane;
         }
 
         private static byte[] HexStringToByteArray(string hex) {
@@ -82,11 +106,8 @@ namespace IV.Serial {
             return hexBuilder.ToString();
         }
 
-        private static string ConvertStringNumberToAsciiHex(string asciiString, int totalLength = 0) {
-            // Add leading zeros to the ASCII string if necessary
-            if (totalLength > 0) {
-                asciiString = asciiString.PadLeft(totalLength, '0');
-            }
+        public bool Display(int classNumber, int tollFare, int? weight) {
+            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
 
             // Convert each ASCII character to its hex value
             StringBuilder hexBuilder = new StringBuilder();
@@ -141,11 +162,9 @@ namespace IV.Serial {
             try {
                 success1 = WriteClassNumber(hSerial, classNumber);
                 Thread.Sleep(100);
-            }
-            catch (Exception ex) {
 
-            }
-            finally {
+                success2 = WriteTollFare(hSerial, tollFare);
+                Thread.Sleep(100);
 
                 CloseHandle(hSerial);
             }
@@ -201,7 +220,7 @@ namespace IV.Serial {
                 //}
                 Thread.Sleep(100);
             }
-            catch (Exception ex) {
+            catch(Exception ex) {
 
             }
             finally {
@@ -212,9 +231,9 @@ namespace IV.Serial {
             return success1 && success2 && success3;
         }
 
-        private bool WriteClassNumber(IntPtr hSerial, string classNumber) {
-            var hex = ConvertStringNumberToAsciiHex(classNumber, 2);
-            var messsage = $"{_line1Command}{hex}{_commandSuffix}";
+        private bool WriteClassNumber(IntPtr hSerial, int classNumber) {
+            var hex = ConvertNumberToAsciiHex(classNumber, 2);
+            var messsage = $"55FF55FF0004{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -225,7 +244,7 @@ namespace IV.Serial {
 
         private bool WriteTollFare(IntPtr hSerial, int tollFare) {
             var hex = ConvertNumberToAsciiHex(tollFare, 6);
-            var messsage = $"{_line2Command}{hex}{_commandSuffix}";
+            var messsage = $"55FF55FF0005{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -239,7 +258,7 @@ namespace IV.Serial {
                 return true;
             }
             var hex = ConvertNumberToAsciiHex(weight.Value, 6);
-            var messsage = $"{_line3Command}{hex}{_commandSuffix}";
+            var messsage = $"55FF55FF0005{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
