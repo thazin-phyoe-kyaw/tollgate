@@ -7,42 +7,6 @@ using System.Threading.Tasks;
 
 namespace IV.Serial {
     public class BarrierController {
-        [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern IntPtr CreateFile(
-            string lpFileName,
-            uint dwDesiredAccess,
-            uint dwShareMode,
-            IntPtr lpSecurityAttributes,
-            uint dwCreationDisposition,
-            uint dwFlagsAndAttributes,
-            IntPtr hTemplateFile);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool ReadFile(
-            IntPtr hFile,
-            byte[] lpBuffer,
-            uint nNumberOfBytesToRead,
-            out uint lpNumberOfBytesRead,
-            IntPtr lpOverlapped);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool WriteFile(
-            IntPtr hFile,
-            byte[] lpBuffer,
-            uint nNumberOfBytesToWrite,
-            out uint lpNumberOfBytesWritten,
-            IntPtr lpOverlapped);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool CloseHandle(IntPtr hObject);
-
-        private const uint GENERIC_READ = 0x80000000;
-        private const uint GENERIC_WRITE = 0x40000000;
-        private const uint OPEN_EXISTING = 3;
-
         string _signalOpenBarrierUp = "55560000000101AD";
         string _signalCloseBarrierUp = "55560000000102AE";
 
@@ -63,24 +27,43 @@ namespace IV.Serial {
         }
 
         private bool SendHexData(string hexData) {
-            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+            IntPtr hSerial = WinApi.CreateFile(_comPortName, WinApi.GENERIC_READ | WinApi.GENERIC_WRITE, 0, IntPtr.Zero, WinApi.OPEN_EXISTING, 0, IntPtr.Zero);
 
             if (hSerial == IntPtr.Zero) {
                 throw new IOException("Unable to open serial port");
+            }
+
+            // Configure the serial port
+            WinApi.DCB dcbSerialParams = new WinApi.DCB();
+            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
+
+            if (!WinApi.GetCommState(hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error getting serial port state");
+                return false;
+            }
+
+            dcbSerialParams.BaudRate = 9600;
+            dcbSerialParams.ByteSize = 8;
+            dcbSerialParams.StopBits = 1; // ONESTOPBIT
+            dcbSerialParams.Parity = 0;   // NOPARITY
+
+            if (!WinApi.SetCommState(hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error setting serial port state");
+                return false;
             }
 
             try {
 
                 byte[] buffer = HexStringToByteArray(hexData);
                 uint bytesWritten;
-                bool success = WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
+                bool success = WinApi.WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
                 return success && bytesWritten == buffer.Length;
             }
             catch {
                 return false;
             }
             finally {
-                CloseHandle(hSerial);
+                WinApi.CloseHandle(hSerial);
             }
         }
 
