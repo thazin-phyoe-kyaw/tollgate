@@ -3,17 +3,45 @@ using System.Text;
 
 namespace IV.Serial {
     public class TFIController {
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern IntPtr CreateFile(
+            string lpFileName,
+            uint dwDesiredAccess,
+            uint dwShareMode,
+            IntPtr lpSecurityAttributes,
+            uint dwCreationDisposition,
+            uint dwFlagsAndAttributes,
+            IntPtr hTemplateFile);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool ReadFile(
+            IntPtr hFile,
+            byte[] lpBuffer,
+            uint nNumberOfBytesToRead,
+            out uint lpNumberOfBytesRead,
+            IntPtr lpOverlapped);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool WriteFile(
+            IntPtr hFile,
+            byte[] lpBuffer,
+            uint nNumberOfBytesToWrite,
+            out uint lpNumberOfBytesWritten,
+            IntPtr lpOverlapped);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CloseHandle(IntPtr hObject);
+
+        private const uint GENERIC_READ = 0x80000000;
+        private const uint GENERIC_WRITE = 0x40000000;
+        private const uint OPEN_EXISTING = 3;
+
         private readonly string _comPortName = "";
-        private const string _line1Command = "55FF55FF0004";
-        private const string _line2Command = "55FF55FF0005";
-        private const string _line3Command = "55FF55FF0006";
-        private const string _commandSuffix = "FF28";
-
-        private readonly bool _isWeightLane = false;
-
-        public TFIController(string comPortName, bool isWeightLane = false) {
+        public TFIController(string comPortName) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
-            _isWeightLane = isWeightLane;
         }
 
         private static byte[] HexStringToByteArray(string hex) {
@@ -42,176 +70,56 @@ namespace IV.Serial {
             return hexBuilder.ToString();
         }
 
-        private static string ConvertStringNumberToAsciiHex(string asciiString, int totalLength = 0) {
-            // Add leading zeros to the ASCII string if necessary
-            if (totalLength > 0) {
-                asciiString = asciiString.PadLeft(totalLength, '0');
-            }
-
-            // Convert each ASCII character to its hex value
-            StringBuilder hexBuilder = new StringBuilder();
-            foreach (char c in asciiString) {
-                hexBuilder.Append(((int)c).ToString("X2"));
-            }
-
-            return hexBuilder.ToString();
-        }
-
-        public bool DisplayClass(string classNumber) {
-            IntPtr hSerial = WinApi.CreateFile(_comPortName, WinApi.GENERIC_READ | WinApi.GENERIC_WRITE, 0, IntPtr.Zero, WinApi.OPEN_EXISTING, 0, IntPtr.Zero);
+        public bool Display(int classNumber, int tollFare, int? weight) {
+            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
 
             if (hSerial == IntPtr.Zero) {
                 throw new IOException("Unable to open serial port");
             }
 
-            // Configure the serial port
-            WinApi.DCB dcbSerialParams = new WinApi.DCB();
-            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
-
-            if (!WinApi.GetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error getting serial port state");
-                return false;
-            }
-
-            dcbSerialParams.BaudRate = 9600;
-            dcbSerialParams.ByteSize = 8;
-            dcbSerialParams.StopBits = 1; // ONESTOPBIT
-            dcbSerialParams.Parity = 0;   // NOPARITY
-
-            if (!WinApi.SetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error setting serial port state");
-                return false;
-            }
-
-            bool success= false;
+            bool success1 = false, success2 = false, success3 = false;
 
             try {
-                success = WriteClassNumber(hSerial, classNumber);
+                success1 = WriteClassNumber(hSerial, classNumber);
                 Thread.Sleep(100);
+
+                success2 = WriteTollFare(hSerial, tollFare);
+                Thread.Sleep(100);
+
+                if (weight.HasValue) {
+                    success3 = WriteWeight(hSerial, weight);
+                    Thread.Sleep(100);
+                }
             }
-            catch (Exception ex) {
+            catch(Exception ex) {
 
             }
             finally {
 
-                WinApi.CloseHandle(hSerial);
+                CloseHandle(hSerial);
             }
 
-            return success;
+            return success1 && success2 && success3;
         }
 
-        public bool DisplayTollFare(int tollFare) {
-            IntPtr hSerial = WinApi.CreateFile(_comPortName, WinApi.GENERIC_READ | WinApi.GENERIC_WRITE, 0, IntPtr.Zero, WinApi.OPEN_EXISTING, 0, IntPtr.Zero);
-
-            if (hSerial == IntPtr.Zero) {
-                throw new IOException("Unable to open serial port");
-            }
-
-            // Configure the serial port
-            WinApi.DCB dcbSerialParams = new WinApi.DCB();
-            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
-
-            if (!WinApi.GetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error getting serial port state");
-                return false;
-            }
-
-            dcbSerialParams.BaudRate = 9600;
-            dcbSerialParams.ByteSize = 8;
-            dcbSerialParams.StopBits = 1; // ONESTOPBIT
-            dcbSerialParams.Parity = 0;   // NOPARITY
-
-            if (!WinApi.SetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error setting serial port state");
-                return false;
-            }
-
-            bool success = false;
-
-            try {
-                if (_isWeightLane) {
-                    success = WriteWeight(hSerial, tollFare);
-                }
-                else {
-
-                    success = WriteTollFare(hSerial, tollFare);
-                }
-                Thread.Sleep(100);
-            }
-            catch (Exception ex) {
-
-            }
-            finally {
-
-                WinApi.CloseHandle(hSerial);
-            }
-
-            return success;
-        }
-
-        public bool DisplyWeight(int weight) {
-            IntPtr hSerial = WinApi.CreateFile(_comPortName, WinApi.GENERIC_READ | WinApi.GENERIC_WRITE, 0, IntPtr.Zero, WinApi.OPEN_EXISTING, 0, IntPtr.Zero);
-
-            if (hSerial == IntPtr.Zero) {
-                throw new IOException("Unable to open serial port");
-            }
-
-            // Configure the serial port
-            WinApi.DCB dcbSerialParams = new WinApi.DCB();
-            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
-
-            if (!WinApi.GetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error getting serial port state");
-                return false;
-            }
-
-            dcbSerialParams.BaudRate = 9600;
-            dcbSerialParams.ByteSize = 8;
-            dcbSerialParams.StopBits = 1; // ONESTOPBIT
-            dcbSerialParams.Parity = 0;   // NOPARITY
-
-            if (!WinApi.SetCommState(hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error setting serial port state");
-                return false;
-            }
-
-            bool success = false;
-
-            try {
-                if (_isWeightLane) {
-                    success = WriteTollFare(hSerial, weight);
-                }
-                Thread.Sleep(100);
-            }
-            catch (Exception ex) {
-
-            }
-            finally {
-
-                WinApi.CloseHandle(hSerial);
-            }
-
-            return success;
-        }
-
-        private bool WriteClassNumber(IntPtr hSerial, string classNumber) {
-            var hex = ConvertStringNumberToAsciiHex(classNumber, 2);
-            var messsage = $"{_line1Command}{hex}{_commandSuffix}";
+        private bool WriteClassNumber(IntPtr hSerial, int classNumber) {
+            var hex = ConvertNumberToAsciiHex(classNumber, 2);
+            var messsage = $"55FF55FF0004{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
-            bool success = WinApi.WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
+            bool success = WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
 
             return success;
         }
 
         private bool WriteTollFare(IntPtr hSerial, int tollFare) {
             var hex = ConvertNumberToAsciiHex(tollFare, 6);
-            var messsage = $"{_line2Command}{hex}{_commandSuffix}";
+            var messsage = $"55FF55FF0005{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
-            bool success = WinApi.WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
+            bool success = WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
 
             return success;
         }
@@ -221,11 +129,11 @@ namespace IV.Serial {
                 return true;
             }
             var hex = ConvertNumberToAsciiHex(weight.Value, 6);
-            var messsage = $"{_line3Command}{hex}{_commandSuffix}";
+            var messsage = $"55FF55FF0005{hex}FF28";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
-            bool success = WinApi.WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
+            bool success = WriteFile(hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
 
             return success;
         }
