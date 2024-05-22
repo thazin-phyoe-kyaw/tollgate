@@ -104,11 +104,11 @@
             iconPictureBoxKeyboard.IconChar = FontAwesome.Sharp.IconChar.Keyboard;
             iconPictureBoxKeyboard.IconColor = SystemColors.ControlText;
             iconPictureBoxKeyboard.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            iconPictureBoxKeyboard.IconSize = 40;
-            iconPictureBoxKeyboard.Location = new Point(310, 277);
+            iconPictureBoxKeyboard.IconSize = 70;
+            iconPictureBoxKeyboard.Location = new Point(308, 264);
             iconPictureBoxKeyboard.Margin = new Padding(2);
             iconPictureBoxKeyboard.Name = "iconPictureBoxKeyboard";
-            iconPictureBoxKeyboard.Size = new Size(40, 40);
+            iconPictureBoxKeyboard.Size = new Size(70, 70);
             iconPictureBoxKeyboard.TabIndex = 11;
             iconPictureBoxKeyboard.TabStop = false;
             iconPictureBoxKeyboard.Click += iconPictureBoxKeyboard_Click;

@@ -21,7 +21,7 @@ export const GetSublanesbyDirection = async (direction) => {
   console.log("hi");
   console.log(direction, "dd");
   try {
-    const response = await getDocsBySelector("sublanes", {
+    const response = await getDocsBySelector("sublane", {
       selector: {
         direction: {
           $eq: direction,
@@ -34,14 +34,7 @@ export const GetSublanesbyDirection = async (direction) => {
   }
 };
 
-export const GetTollRecordByDate = async (
-  sdate,
-  edate,
-  lane,
-  cashier,
-  vehicleId,
-  vehicleType
-) => {
+export const GetTollRecordByDate = async (sdate, edate, lane, cashier, vehicleId, vehicleType) => {
   let arr = [];
   console.log(sdate);
   if (sdate && edate) {
@@ -95,10 +88,7 @@ export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
     const classes = await getDocuments("vehicleclasses");
     let arr = [];
     if (sdate) {
-      arr.push(
-        { createdAt: { $gte: startOfDayISO } },
-        { createdAt: { $lte: endOfDayISO } }
-      );
+      arr.push({ createdAt: { $gte: startOfDayISO } }, { createdAt: { $lte: endOfDayISO } });
     }
     if (type == 1) {
       arr.push({ isFreePass: { $eq: true } });

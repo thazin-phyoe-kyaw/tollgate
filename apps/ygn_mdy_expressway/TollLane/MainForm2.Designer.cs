@@ -152,7 +152,7 @@
             labelTollLaneName.Location = new Point(28, 14);
             labelTollLaneName.Margin = new Padding(4, 0, 4, 0);
             labelTollLaneName.Name = "labelTollLaneName";
-            labelTollLaneName.Size = new Size(147, 50);
+            labelTollLaneName.Size = new Size(333, 50);
             labelTollLaneName.TabIndex = 1;
             labelTollLaneName.Text = "Lane";
             labelTollLaneName.TextAlign = ContentAlignment.MiddleLeft;

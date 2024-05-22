@@ -27,8 +27,8 @@ namespace IV.ZKAnpr {
         private readonly int _deviceType = 96;
 
         private string _loginName = "admin";
-        private string _loginPassword = "admin";
-        private string _loginPasswordDgz = "123456";
+        private string _loginPasswordDgz = "admin";
+        private string _loginPassword = "123456";
 
         private int _playHandle = -1;
         private IntPtr _hVideoWnd;
@@ -143,7 +143,7 @@ namespace IV.ZKAnpr {
             _initCaptureHandler = initCaptureHandler;
 
             _heartBeatTimer.Start();
-            InternalInitialize();
+            //InternalInitialize();
         }
 
         private void InternalInitialize() {
@@ -161,7 +161,7 @@ namespace IV.ZKAnpr {
                 else {
                     _camera.Init("IPC", _ip, _port, _loginName, _loginPassword, deviceType);//初始化
                 }
-                //_camera.Init("IPC", _ip, _port, _loginName, _loginPassword, cameraType);
+                //_camera.Init("IPC", _ip, _port, _loginName, _loginPassword, deviceType);
 
                 int ret = 0;
                 if (_camera.szIP != null) //SDKInitialize
@@ -169,7 +169,7 @@ namespace IV.ZKAnpr {
                     ret = AlprSDK.AlprSDK_InitHandle(_controlHandle, _hVideoWnd);
                 }
 
-                if (ret == 0) {
+                if (ret >= 0) {
                     ret = AlprSDK.AlprSDK_SetConnectTimeout(_controlHandle, 10000);
                     _camera.szIP = _ip;
                     _camera.u16Port = 443;
@@ -178,9 +178,8 @@ namespace IV.ZKAnpr {
                     _camera.uUseP2PConn = 0;
                     _camera.lprDevType = (ushort)AlprSDK.ELPRDevType.LPR_DEV_GZ;//默认车牌相机
                     //m_Camera.lprDevType = (ushort)AlprSDK.ELPRDevType.LPR_DEV_GZ_CAR_SPACE;//车位相机
-                    //_camera.lprDevType = (ushort)AlprSDK.ELPRDevType.LPR_DEV_GZ; //Default license plate camera
                     ret = AlprSDK.AlprSDK_ConnectDev(_controlHandle, ref _camera, AlprSDK.EAPIClientType.E_CLIENT_NORMAL);
-
+                    Console.WriteLine(ret);
                     if (ret == 0) {
                         if (_initLPRHandler) {
                             if ((ushort)AlprSDK.ELPRDevType.LPR_DEV_GZ_CAR_SPACE == _camera.lprDevType) {
@@ -200,7 +199,6 @@ namespace IV.ZKAnpr {
 
                         IsConnected = true;
                         _logger?.LogInformation("Camera connected");
-                        _heartBeatTimer.Start();
                     }
                     else {
                         AlprSDK.AlprSDK_DisConnectDev(_controlHandle);
