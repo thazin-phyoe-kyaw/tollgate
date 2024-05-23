@@ -312,7 +312,7 @@ namespace TollLane {
             }
         }
 
-        private async void LoadTables() {
+        private void LoadTables() {
             try {
                 int maxrow = 100;
                 //var tollfares = _context.TollFares.ToList();
