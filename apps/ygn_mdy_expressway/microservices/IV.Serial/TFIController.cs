@@ -50,6 +50,7 @@ namespace IV.Serial {
         private const string _commandSuffix = "FF28";
 
         private readonly bool _isWeightLane = false;
+        private IntPtr _hSerial;
 
         public TFIController(string comPortName, bool isWeightLane = false) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
@@ -95,6 +96,36 @@ namespace IV.Serial {
             }
 
             return hexBuilder.ToString();
+        }
+
+        public bool OpenPort() {
+            _hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+
+            if (_hSerial == IntPtr.Zero) {
+                throw new IOException("Unable to open serial port");
+            }
+
+            return true;
+        }
+
+        public void ClosePort() {
+            if (_hSerial != IntPtr.Zero) {
+                CloseHandle(_hSerial);
+                _hSerial = IntPtr.Zero;
+            }
+        }
+
+        public void Initialize() {
+            try {
+                OpenPort();
+                Thread.Sleep(300);
+            }
+            catch {
+
+            }
+            finally {
+                ClosePort();
+            }
         }
 
         public bool Display(string classNumber, int tollFare, int? weight) {

@@ -73,6 +73,19 @@ namespace IV.Serial {
             }
         }
 
+        public void Initialize() {
+            try {
+                OpenPort();
+                Thread.Sleep(300);
+            }
+            catch {
+
+            }
+            finally {
+                ClosePort();
+            }
+        }
+
         private static byte[] HexStringToByteArray(string hex) {
             int NumberChars = hex.Length;
             byte[] bytes = new byte[NumberChars / 2];

@@ -108,7 +108,7 @@ namespace TollLane {
             hiddenTextBox.Focus();
             loadSection();
             LoadData();
-            loadTables();
+            LoadTables();
             try {
                 //string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
                 //if (!File.Exists(assemblyPath)) {
@@ -118,7 +118,10 @@ namespace TollLane {
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
+                _tfiController.Initialize();
+
                 _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                _barrierController.Initialize();
 
                 if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort!=null) {
 
@@ -263,15 +266,17 @@ namespace TollLane {
         #region Function
 
         private void InitializeANPRController() {
-            try {
-                _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
-                _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
-                _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
-                _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
-            }
-            catch (Exception ex) {
-                Console.WriteLine(ex.ToString());
-            }
+            Task.Run(() => {
+                try {
+                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                    _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
+                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
+                    _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
         }
 
         private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEventArgs e) {
@@ -307,10 +312,10 @@ namespace TollLane {
             }
         }
 
-        private async void loadTables() {
+        private async void LoadTables() {
             try {
                 int maxrow = 100;
-                var tollfares = _context.TollFares.ToList();
+                //var tollfares = _context.TollFares.ToList();
                 var tollfare = _context.TollFares.Take(maxrow).ToList();
                 if (tollfare != null) {
                     _tollFareList = tollfare;
