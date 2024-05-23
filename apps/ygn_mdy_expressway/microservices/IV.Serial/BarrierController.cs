@@ -43,6 +43,8 @@ namespace IV.Serial {
         private const uint GENERIC_WRITE = 0x40000000;
         private const uint OPEN_EXISTING = 3;
 
+        private IntPtr _hSerial;
+
         string _signalOpenBarrierUp = "55560000000101AD";
         string _signalCloseBarrierUp = "55560000000102AE";
 
@@ -52,6 +54,23 @@ namespace IV.Serial {
         private readonly string _comPortName = "";
         public BarrierController(string comPortName) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
+        }
+
+        public bool OpenPort() {
+            _hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+
+            if (_hSerial == IntPtr.Zero) {
+                throw new IOException("Unable to open serial port");
+            }
+
+            return true;
+        }
+
+        public void ClosePort() {
+            if (_hSerial != IntPtr.Zero) {
+                CloseHandle(_hSerial);
+                _hSerial = IntPtr.Zero;
+            }
         }
 
         private static byte[] HexStringToByteArray(string hex) {

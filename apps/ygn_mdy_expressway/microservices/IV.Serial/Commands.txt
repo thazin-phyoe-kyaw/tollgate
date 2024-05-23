@@ -1,0 +1,96 @@
+﻿1 Control commands：
+
+1. Reading status（reading the satus of the relay (on/off)）
+
+0x55 0x56 0x00 0x00 0x00 0x00 0x00 0xAB
+55560000000000AB
+
+ 
+
+2. Relay open (issue this command ，Relay open , COM connect to NO ）
+
+Channel 1 ：0x55 0x56 0x00 0x00 0x00 0x01 0x01 0xAD
+
+Channel 2 ：0x55 0x56 0x00 0x00 0x00 0x02 0x01 0xAE
+
+55560000000101AD
+55560000000201AE
+
+ 
+
+3. Relay close (issue this command ，Relay close , COM disconnect NO , and COM connect to NC ）
+
+Channel 1 ：0x55 0x56 0x00 0x00 0x00 0x01 0x02 0xAE
+
+Channel 2 ：0x55 0x56 0x00 0x00 0x00 0x02 0x02 0xAF
+
+55560000000102AE
+55560000000202AF
+
+4. Relay toggle（Relay status reversal，if COM connect to NO，this commands will Disconnect COM to NO and Reverse COM connect to NC，and vice versa）
+
+Channel 1 ：0x55 0x56 0x00 0x00 0x00 0x01 0x03 0xAF
+
+Channel 2 ：0x55 0x56 0x00 0x00 0x00 0x02 0x03 0xB0
+
+55560000000103AF
+55560000000203B0
+
+ 
+
+5. Relay momentary（Relay COM connect to NO，disconnect after 200MS ）
+
+Channel 1 ：0x55 0x56 0x00 0x00 0x00 0x01 0x04 0xB0
+
+Channel 2 ：0x55 0x56 0x00 0x00 0x00 0x02 0x04 0xB1
+
+55560000000104B0
+55560000000204B1
+
+Once issue a command, will have a return fame , 7th byte of return fame mean the satus of realy .
+
+2 return command
+
+ 
+
+1、Return relay open（return this command，mean COM connect to NO ）
+
+Channel 1 : 0x33 0x3C 0x00 0x00 0x00 0x01 0x01 0x71
+
+Channel 2 : 0x33 0x3C 0x00 0x00 0x00 0x02 0x01 0x72
+
+333C000000010171
+333C000000020172
+
+ 
+
+2、Return relay close（return this command，mean COM disconnect NO , and COM connect to NC ）
+
+Channel 1 : 0x33 0x3C 0x00 0x00 0x00 0x01 0x02 0x72
+
+Channel 2 : 0x33 0x3C 0x00 0x00 0x00 0x02 0x02 0x73
+
+333C000000010272
+333C000000020273
+
+
+Explaination
+-------------
+Command Structure : {prefix}{channel}{command}{checksum}
+Return Structure : {prefix}{channel}{status}{checksum}
+
+Command Prefix : 5556000000
+Channel 1 : 01
+Channel 2 : 02
+Open  : 01
+Close : 02
+Relay toggle : 03
+Relay momentary : 04
+
+Return Prefix : 333C000000
+Channel 1 : 01
+Channel 2 : 02
+Open  : 01
+Close : 02
+
+End : CheckSum8 Modulo 256 (Sum of Bytes % 256)
