@@ -1,5 +1,9 @@
-﻿using System.Runtime.InteropServices;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace IV.Serial {
     public class TFIController {
@@ -40,8 +44,16 @@ namespace IV.Serial {
         private const uint OPEN_EXISTING = 3;
 
         private readonly string _comPortName = "";
-        public TFIController(string comPortName) {
+        private const string _line1Command = "55FF55FF0004";
+        private const string _line2Command = "55FF55FF0005";
+        private const string _line3Command = "55FF55FF0006";
+        private const string _commandSuffix = "FF28";
+
+        private readonly bool _isWeightLane = false;
+
+        public TFIController(string comPortName, bool isWeightLane = false) {
             _comPortName = @"\\.\" + comPortName.ToUpper();
+            _isWeightLane = isWeightLane;
         }
 
         private static byte[] HexStringToByteArray(string hex) {
@@ -70,7 +82,22 @@ namespace IV.Serial {
             return hexBuilder.ToString();
         }
 
-        public bool Display(int classNumber, int tollFare, int? weight) {
+        private static string ConvertStringNumberToAsciiHex(string asciiString, int totalLength = 0) {
+            // Add leading zeros to the ASCII string if necessary
+            if (totalLength > 0) {
+                asciiString = asciiString.PadLeft(totalLength, '0');
+            }
+
+            // Convert each ASCII character to its hex value
+            StringBuilder hexBuilder = new StringBuilder();
+            foreach (char c in asciiString) {
+                hexBuilder.Append(((int)c).ToString("X2"));
+            }
+
+            return hexBuilder.ToString();
+        }
+
+        public bool Display(string classNumber, int tollFare, int? weight) {
             IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
 
             if (hSerial == IntPtr.Zero) {
@@ -91,7 +118,7 @@ namespace IV.Serial {
                     Thread.Sleep(100);
                 }
             }
-            catch(Exception ex) {
+            catch (Exception ex) {
 
             }
             finally {
@@ -102,9 +129,92 @@ namespace IV.Serial {
             return success1 && success2 && success3;
         }
 
-        private bool WriteClassNumber(IntPtr hSerial, int classNumber) {
-            var hex = ConvertNumberToAsciiHex(classNumber, 2);
-            var messsage = $"55FF55FF0004{hex}FF28";
+        public bool DisplayClass(string classNumber) {
+            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+
+            if (hSerial == IntPtr.Zero) {
+                throw new IOException("Unable to open serial port");
+            }
+
+            bool success1 = false, success2 = false, success3 = false;
+
+            try {
+                success1 = WriteClassNumber(hSerial, classNumber);
+                Thread.Sleep(100);
+            }
+            catch (Exception ex) {
+
+            }
+            finally {
+
+                CloseHandle(hSerial);
+            }
+
+            return success1 && success2 && success3;
+        }
+
+        public bool DisplayTollFare(int tollFare) {
+            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+
+            if (hSerial == IntPtr.Zero) {
+                throw new IOException("Unable to open serial port");
+            }
+
+            bool success1 = false, success2 = false, success3 = false;
+
+            try {
+                if (_isWeightLane) {
+                    success1 = WriteWeight(hSerial, tollFare);
+                }
+                else {
+
+                    success1 = WriteTollFare(hSerial, tollFare);
+                }
+                Thread.Sleep(100);
+            }
+            catch (Exception ex) {
+
+            }
+            finally {
+
+                CloseHandle(hSerial);
+            }
+
+            return success1 && success2 && success3;
+        }
+
+        public bool DisplyWeight(int weight) {
+            IntPtr hSerial = CreateFile(_comPortName, GENERIC_READ | GENERIC_WRITE, 0, IntPtr.Zero, OPEN_EXISTING, 0, IntPtr.Zero);
+
+            if (hSerial == IntPtr.Zero) {
+                throw new IOException("Unable to open serial port");
+            }
+
+            bool success1 = false, success2 = false, success3 = false;
+
+            try {
+                if (_isWeightLane) {
+                    success1 = WriteTollFare(hSerial, weight);
+                }
+                //else {
+                //    success1 = WriteWeight(hSerial, weight);
+                //}
+                Thread.Sleep(100);
+            }
+            catch (Exception ex) {
+
+            }
+            finally {
+
+                CloseHandle(hSerial);
+            }
+
+            return success1 && success2 && success3;
+        }
+
+        private bool WriteClassNumber(IntPtr hSerial, string classNumber) {
+            var hex = ConvertStringNumberToAsciiHex(classNumber, 2);
+            var messsage = $"{_line1Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -115,7 +225,7 @@ namespace IV.Serial {
 
         private bool WriteTollFare(IntPtr hSerial, int tollFare) {
             var hex = ConvertNumberToAsciiHex(tollFare, 6);
-            var messsage = $"55FF55FF0005{hex}FF28";
+            var messsage = $"{_line2Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;
@@ -125,11 +235,11 @@ namespace IV.Serial {
         }
 
         private bool WriteWeight(IntPtr hSerial, int? weight) {
-            if(!weight.HasValue) { 
+            if (!weight.HasValue) {
                 return true;
             }
             var hex = ConvertNumberToAsciiHex(weight.Value, 6);
-            var messsage = $"55FF55FF0005{hex}FF28";
+            var messsage = $"{_line3Command}{hex}{_commandSuffix}";
             byte[] buffer = HexStringToByteArray(messsage);
 
             uint bytesWritten;

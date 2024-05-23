@@ -37,45 +37,47 @@ namespace IV.Serial {
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool CloseHandle(IntPtr hObject);
 
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetCommState(IntPtr hFile, ref DCB lpDCB);
-
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool SetCommState(IntPtr hFile, [In] ref DCB lpDCB);
-
+        // Define DCB structure
         [StructLayout(LayoutKind.Sequential)]
-        private struct DCB {
+        public struct DCB {
             public uint DCBlength;
             public uint BaudRate;
-            public uint fBinary;
-            public uint fParity;
-            public uint fOutxCtsFlow;
-            public uint fOutxDsrFlow;
-            public uint fDtrControl;
-            public uint fDsrSensitivity;
-            public uint fTXContinueOnXoff;
-            public uint fOutX;
-            public uint fInX;
-            public uint fErrorChar;
-            public uint fNull;
-            public uint fRtsControl;
-            public uint fAbortOnError;
-            public uint fDummy2;
+            public uint Flags;
             public ushort wReserved;
             public ushort XonLim;
             public ushort XoffLim;
             public byte ByteSize;
             public byte Parity;
             public byte StopBits;
-            public char XonChar;
-            public char XoffChar;
-            public char ErrorChar;
-            public char EofChar;
-            public char EvtChar;
+            public byte XonChar;
+            public byte XoffChar;
+            public byte ErrorChar;
+            public byte EofChar;
+            public byte EvtChar;
             public ushort wReserved1;
         }
+
+        // Define COMMTIMEOUTS structure
+        [StructLayout(LayoutKind.Sequential)]
+        public struct COMMTIMEOUTS {
+            public uint ReadIntervalTimeout;
+            public uint ReadTotalTimeoutMultiplier;
+            public uint ReadTotalTimeoutConstant;
+            public uint WriteTotalTimeoutMultiplier;
+            public uint WriteTotalTimeoutConstant;
+        }
+
+        // Import GetCommState from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool GetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        // Import SetCommState from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool SetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        // Import SetCommTimeouts from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool SetCommTimeouts(IntPtr hFile, ref COMMTIMEOUTS lpCommTimeouts);
 
         private const uint GENERIC_READ = 0x80000000;
         private const uint GENERIC_WRITE = 0x40000000;
@@ -84,11 +86,11 @@ namespace IV.Serial {
         private IntPtr _hSerial;
         private bool _keepReading;
         private const char _startCharacter = '+';
-        private const int _messageLength = 9;
+        private const int _messageLength = 11;
         private const int _dataLength = 6;
         //private HashSet<string> uniqueData;
 
-        private readonly ISubject<int> _weightData = new Subject<int>();
+        public readonly ISubject<int> WeightData = new Subject<int>();
 
         private readonly string _comPortName = "";
         private readonly uint _baudRate = 9600;
@@ -105,21 +107,25 @@ namespace IV.Serial {
                 throw new IOException("Unable to open serial port");
             }
 
-            DCB dcb = new DCB();
-            if (!GetCommState(hSerial, ref dcb)) {
-                CloseHandle(hSerial);
-                throw new IOException("Unable to get comm state");
+            // Configure the serial port
+            DCB dcbSerialParams = new DCB();
+            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
+
+            if (!GetCommState(_hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error getting serial port state");
+                return false;
             }
 
-            dcb.BaudRate = baudRate;
-            dcb.ByteSize = 8;
-            dcb.Parity = 0; // NOPARITY
-            dcb.StopBits = 1; // ONESTOPBIT
+            dcbSerialParams.BaudRate = 9600;
+            dcbSerialParams.ByteSize = 8;
+            dcbSerialParams.StopBits = 1; // ONESTOPBIT
+            dcbSerialParams.Parity = 0;   // NOPARITY
 
-            if (!SetCommState(_hSerial, ref dcb)) {
-                CloseHandle(_hSerial);
-                throw new IOException("Unable to set comm state");
+            if (!SetCommState(_hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error setting serial port state");
+                return false;
             }
+
 
             return true;
         }
@@ -139,7 +145,7 @@ namespace IV.Serial {
 
         public void StopReading() {
             _keepReading = false;
-            _weightData.OnCompleted();
+            WeightData.OnCompleted();
         }
 
         private void ReadData(int bufferSize) {
@@ -152,21 +158,22 @@ namespace IV.Serial {
                     bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
 
                     if (success && bytesRead > 0) {
-                        string receivedData = Encoding.ASCII.GetString(buffer, 0, (int)bytesRead);
+                        string receivedData = Encoding.Default.GetString(buffer, 0, (int)bytesRead);
+                        //+00000001B\u0003\u0002
                         incomingBuffer += receivedData;
                         var messages = incomingBuffer.Split(_startCharacter);
                         var lastPart = messages[messages.Length - 1];
                         for (int i = 0; i < messages.Length - 1; i++) {
                             var part = messages[i];
-                            if(part.Length == _messageLength) {
-                                if(int.TryParse(part.AsSpan(0, _dataLength), out int weight)) {
-                                    _weightData.OnNext(weight);
+                            if (part.Length == _messageLength) {
+                                if (int.TryParse(part.AsSpan(0, _dataLength), out int weight)) {
+                                    WeightData.OnNext(weight);
                                 }
                             }
                         }
-                        if(lastPart.Length == 9) {
+                        if (lastPart.Length == _messageLength) {
                             if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
-                                _weightData.OnNext(weight);
+                                WeightData.OnNext(weight);
                             }
                             incomingBuffer = "";
                         }

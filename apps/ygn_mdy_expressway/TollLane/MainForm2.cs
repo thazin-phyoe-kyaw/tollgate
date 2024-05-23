@@ -34,7 +34,7 @@ namespace TollLane {
     public partial class MainForm2 : Form {
         private Timer timer;
         //private ICameraPlayer? _cameraPlayer;
-        private AnprController _anprController;
+        private AnprController2 _anprController;
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
         private BarrierController _barrierController;
@@ -120,14 +120,17 @@ namespace TollLane {
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
 
-                _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
-                _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
-                    //display to screen
-                    labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
-                    _tfiController?.DisplyWeight(w);
-                });
-                _weightBridgeReader.OpenPort();
-                _weightBridgeReader.StartReading(64);
+                if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort!=null) {
+
+                    _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
+                    _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
+                        //display to screen
+                        labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
+                        _tfiController?.DisplyWeight(w);
+                    });
+                    _weightBridgeReader.OpenPort();
+                    _weightBridgeReader.StartReading(64);
+                }
 
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
             }
@@ -261,7 +264,7 @@ namespace TollLane {
 
         private void InitializeANPRController() {
             try {
-                _anprController = new AnprController(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
                 _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
                 _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                 _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
@@ -279,7 +282,7 @@ namespace TollLane {
                 _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
                 Debug.WriteLine("Plate: " + _anprImageFileName);
-                //  _anprController.CaptureImage();
+              // _anprController.CaptureImage();
                 _imagePath = Path.Combine(dateFolder, _anprImageFileName);
             }
             catch (Exception ex) { }
@@ -405,7 +408,7 @@ namespace TollLane {
                 if (_sectionInfo != null) {
                     var records = SectionDetailReport(_sectionInfo.section);
 
-                    var price = Convert.ToInt16(_sectionInfo.SectionTotalAmount);
+                    var price = Convert.ToInt32(_sectionInfo.SectionTotalAmount);
                     var printlines = PrintHelper.GetSlipHeader();
                     printlines.Add(new PrintLine(AppState.Instance.SlipHeader1));
                     printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
@@ -583,6 +586,7 @@ namespace TollLane {
                             tollLaneId = AppState.Instance.TollLane._id,
                             tollLaneName = AppState.Instance.TollLane.Name,
                             tollGateName = AppState.Instance.TollLane.TollGateName,
+                            tollGateId = AppState.Instance.GateId,
                             fromGateCode = _fromCode,
                             fromGateName = _fromCode,
                             toGateCode = _toCode,
@@ -651,13 +655,14 @@ namespace TollLane {
                 var Wg = weight[1];
                 var dateOnly = date[1];
 
-                if (dateOnly == todayDateOnly) {
+                //if (dateOnly == todayDateOnly) {
                     DisplayClassUI(_vclass, "0");
                     if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
                         _isQRPay = true;
                         _totalAmount = 0;
                         DataSave();
-                    }
+                    _barrierController.OpenBarrier();
+                  //  }
                 }
             }
             catch (Exception ex) { }
