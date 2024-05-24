@@ -387,18 +387,35 @@ namespace TollLane {
                 var date = DateTime.Now.ToDateOnlyStr();
                 var time = DateTime.Now.ToTimeOnlyStr();
                 var printlines = PrintHelper.GetSlipHeader();
-                printlines.Add(new PrintLine(AppState.Instance.SlipHeader1));
-                printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
-                printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}")));
+
+                var header1Line = new PrintLine(AppState.Instance.SlipHeader1) {
+                    FontType = FontType.PyiHtaungSu,
+                    FontSize = 12,
+                };
+                printlines.Add(header1Line);
+
+                var header2Line = new PrintLine(AppState.Instance.SlipHeader2) {
+                    FontType = FontType.PyiHtaungSu,
+                    FontSize = 12,
+                };
+                printlines.Add(header2Line);
+                printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}, {AppState.Instance.TollLane?.Name}")));
                 printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
+
+                var vehicleIdLine = new PrintLine($"{vehicleId}") {
+                    FontSize = 14,
+                    IsBold = true
+                };
+
+                printlines.Add(vehicleIdLine);
                 printlines.Add(new PrintLine(""));
-                printlines.Add(new PrintLine($"Voucher No :", $"{slipnumber}"));
-                printlines.Add(new PrintLine($"Section No :", $"{section}"));
-                printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
-                printlines.Add(new PrintLine("Vehicle Class :", $"{vehicleClass}"));
+                printlines.Add(new PrintLine($"Voucher : {slipnumber}",$"Section : {section}"));
+                //printlines.Add(new PrintLine($"Section No :", $"{section}"));
+                //printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
+                printlines.Add(new PrintLine($"From : {from}, To : {to}", $"Class : {vehicleClass}"));
                 printlines.Add(new PrintLine($"Weight :", $"{weight}"));
-                printlines.Add(new PrintLine($"From :", $"{from}"));
-                printlines.Add(new PrintLine($"To :", $"{to}"));
+                //printlines.Add(new PrintLine($"From : {from}", $"To : {to}"));
+                //printlines.Add(new PrintLine($"To :", $"{to}"));
                 printlines.Add(new PrintLine($"Charge :", $"Ks {price.ToString("#,##0")}"));
 
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));

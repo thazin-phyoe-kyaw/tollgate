@@ -182,7 +182,7 @@ namespace IV.Serial {
             if (!GetCommState(hSerial, ref dcbSerialParams))
             {
                 Console.WriteLine("Error getting serial port state");
-                return false;
+                return;
             }
 
             dcbSerialParams.BaudRate = 9600;
@@ -193,7 +193,7 @@ namespace IV.Serial {
             if (!SetCommState(hSerial, ref dcbSerialParams))
             {
                 Console.WriteLine("Error setting serial port state");
-                return false;
+                return;
             }
         }
 
