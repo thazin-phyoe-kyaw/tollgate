@@ -73,7 +73,7 @@ namespace TollLane.TollLane {
                                     Application.Run(new MainForm3());
                                 }
                                 else {
-                                    Application.Run(new MainForm2());
+                                    Application.Run(new MainForm4());
                                 }
                             }
                             else {
@@ -81,7 +81,7 @@ namespace TollLane.TollLane {
                                     Application.Run(new MainForm3());
                                 }
                                 else {
-                                    Application.Run(new MainForm2());
+                                    Application.Run(new MainForm4());
                                 }
                             }
                         }

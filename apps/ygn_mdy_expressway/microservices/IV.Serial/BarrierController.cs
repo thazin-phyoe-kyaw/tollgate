@@ -39,6 +39,48 @@ namespace IV.Serial {
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool CloseHandle(IntPtr hObject);
 
+        // Define DCB structure
+        [StructLayout(LayoutKind.Sequential)]
+        public struct DCB {
+            public uint DCBlength;
+            public uint BaudRate;
+            public uint Flags;
+            public ushort wReserved;
+            public ushort XonLim;
+            public ushort XoffLim;
+            public byte ByteSize;
+            public byte Parity;
+            public byte StopBits;
+            public byte XonChar;
+            public byte XoffChar;
+            public byte ErrorChar;
+            public byte EofChar;
+            public byte EvtChar;
+            public ushort wReserved1;
+        }
+
+        // Define COMMTIMEOUTS structure
+        [StructLayout(LayoutKind.Sequential)]
+        public struct COMMTIMEOUTS {
+            public uint ReadIntervalTimeout;
+            public uint ReadTotalTimeoutMultiplier;
+            public uint ReadTotalTimeoutConstant;
+            public uint WriteTotalTimeoutMultiplier;
+            public uint WriteTotalTimeoutConstant;
+        }
+
+        // Import GetCommState from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool GetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        // Import SetCommState from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool SetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        // Import SetCommTimeouts from kernel32.dll
+        [DllImport("kernel32.dll")]
+        private static extern bool SetCommTimeouts(IntPtr hFile, ref COMMTIMEOUTS lpCommTimeouts);
+
         private const uint GENERIC_READ = 0x80000000;
         private const uint GENERIC_WRITE = 0x40000000;
         private const uint OPEN_EXISTING = 3;
@@ -63,6 +105,25 @@ namespace IV.Serial {
                 throw new IOException("Unable to open serial port");
             }
 
+            // Configure the serial port
+            DCB dcbSerialParams = new DCB();
+            dcbSerialParams.DCBlength = (uint)Marshal.SizeOf(dcbSerialParams);
+
+            if (!GetCommState(_hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error getting serial port state");
+                return false;
+            }
+
+            dcbSerialParams.BaudRate = 9600;
+            dcbSerialParams.ByteSize = 8;
+            dcbSerialParams.StopBits = 1; // ONESTOPBIT
+            dcbSerialParams.Parity = 0;   // NOPARITY
+
+            if (!SetCommState(_hSerial, ref dcbSerialParams)) {
+                Console.WriteLine("Error setting serial port state");
+                return false;
+            }
+
             return true;
         }
 
@@ -76,7 +137,7 @@ namespace IV.Serial {
         public void Initialize() {
             try {
                 OpenPort();
-                Thread.Sleep(300);
+                Thread.Sleep(500);
             }
             catch {
 

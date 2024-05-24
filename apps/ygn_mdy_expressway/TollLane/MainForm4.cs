@@ -108,7 +108,7 @@ namespace TollLane {
             hiddenTextBox.Focus();
             loadSection();
             LoadData();
-            loadTables();
+            LoadTables();
             try {
                 //string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
                 //if (!File.Exists(assemblyPath)) {
@@ -118,9 +118,12 @@ namespace TollLane {
                 //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
                 //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
-                _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                _tfiController.Initialize();
 
-                if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort!=null) {
+                _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                _barrierController.Initialize();
+
+                if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort != null) {
 
                     _weightBridgeReader = new WeightBridgeReader(AppState.Instance.TollLane.WeightBridgeCOMPort);
                     _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
@@ -148,17 +151,19 @@ namespace TollLane {
         #region Display
 
         private void DisplayUI(string vehicleId) {
-            Clear();
-            Action displayAction = () => {
-                labelNumberPlate.Text = vehicleId ?? "";
-                _vehicleId = vehicleId;
-            };
+            if(vehicleId  != _vehicleId){
+                Clear();
+                Action displayAction = () => {
+                    labelNumberPlate.Text = vehicleId ?? "";
+                    _vehicleId = vehicleId;
+                };
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
+                if (this.InvokeRequired) {
+                    this.Invoke(displayAction);
+                }
+                else {
+                    this.Invoke(displayAction);
+                }
             }
         }
 
@@ -263,15 +268,17 @@ namespace TollLane {
         #region Function
 
         private void InitializeANPRController() {
-            try {
-                _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
-                _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
-                _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
-                _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
-            }
-            catch (Exception ex) {
-                Console.WriteLine(ex.ToString());
-            }
+            Task.Run(() => {
+                try {
+                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                    _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
+                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
+                    _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
         }
 
         private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEventArgs e) {
@@ -282,7 +289,7 @@ namespace TollLane {
                 _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
                 Debug.WriteLine("Plate: " + _anprImageFileName);
-              // _anprController.CaptureImage();
+                // _anprController.CaptureImage();
                 _imagePath = Path.Combine(dateFolder, _anprImageFileName);
             }
             catch (Exception ex) { }
@@ -307,10 +314,10 @@ namespace TollLane {
             }
         }
 
-        private async void loadTables() {
+        private void LoadTables() {
             try {
                 int maxrow = 100;
-                var tollfares = _context.TollFares.ToList();
+                //var tollfares = _context.TollFares.ToList();
                 var tollfare = _context.TollFares.Take(maxrow).ToList();
                 if (tollfare != null) {
                     _tollFareList = tollfare;
@@ -430,8 +437,9 @@ namespace TollLane {
                     printlines.Add(new PrintLine("Free Car", $"{_sectionInfo.freeCar}"));
                     printlines.Add(new PrintLine("QR Car", $"{_sectionInfo.qrCar}"));
                     printlines.Add(new PrintLine("VIP Car", $"{_sectionInfo.vipCar}"));
+                    printlines.Add(new PrintLine("Manual", $"{_sectionInfo.manualCar}"));
                     printlines.Add(new PrintLine());
-                    printlines.Add(new PrintLine($"Total Car", $"{_sectionInfo.sectionTotalCount + _sectionInfo.vipCar}"));
+                    printlines.Add(new PrintLine($"Total Car", $"{_sectionInfo.sectionTotalCount}"));
                     printlines.Add(new PrintLine($"Total Amount", $"Ks {price.ToString("#,##0")}"));
                     printlines.Add(new PrintLine(""));
                     var slipPrinter = new SlipPrinter(printlines, 0);
@@ -453,6 +461,7 @@ namespace TollLane {
                 var qrCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var TotalCount = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var vipCar = _context.BarrierActions.Take(100000).Where(t => t.section == section.count && t.type == "VIP" && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
+                var manualCar = _context.BarrierActions.Take(100000).Where(t => t.section == section.count && t.type == "OPEN" && t.laneId == AppState.Instance.TollLane._id).ToList().Count();
                 var totalAmount = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Sum(s => s.totalFare);
                 _sectionInfo = new SectionInfo {
                     section = section.count,
@@ -460,6 +469,7 @@ namespace TollLane {
                     freeCar = freeCar,
                     qrCar = qrCar,
                     vipCar = vipCar,
+                    manualCar = manualCar,
                     sectionTotalCount = TotalCount,
                     SectionTotalAmount = totalAmount,
                     SectionStartTime = startTime.Count > 0 ? startTime[0].StartTime : DateTime.Now,
@@ -527,7 +537,7 @@ namespace TollLane {
 
         private async void DataSave() {
             try {
-                var vehicleId = labelNumberPlate.Text;
+                var vehicleId = _vehicleId;
                 var vehicleClass = _vclass;
                 var totalfare = _totalAmount;
                 var section = sectionLabel.Text;
@@ -609,7 +619,11 @@ namespace TollLane {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
                         loadSection();
+                        if (_isQRPay) {
+                            _barrierController.OpenBarrier();
+                        }
                         Clear();
+
                     }
                     _cashprocess = false;
                 }
@@ -625,8 +639,9 @@ namespace TollLane {
             _vclass = null;
             _vclass = null;
             _totalAmount = 0;
-            _isQRPay = false;
+            _isQRPay = false;        
             NumberPlateClear();
+            _vehicleId = null;
             _imagePath = "Manual";
             _weight = 0;
             _fromCode = null;
@@ -648,7 +663,9 @@ namespace TollLane {
                 var classes = qrArr[5].Split("-");
                 var weight = qrArr[7].Split("-");
                 var date = qrArr[8].Split("-");
+                var vehicleId = qrArr[2].Split("-");
 
+                _vehicleId = $"{vehicleId[1]}-{vehicleId[2]}";
                 _fromCode = from[1];
                 _toCode = to[1];
                 _vclass = classes[1];
@@ -656,13 +673,13 @@ namespace TollLane {
                 var dateOnly = date[1];
 
                 //if (dateOnly == todayDateOnly) {
-                    DisplayClassUI(_vclass, "0");
-                    if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
-                        _isQRPay = true;
-                        _totalAmount = 0;
-                        DataSave();
+                DisplayClassUI(_vclass, "0");
+                if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
+                    _isQRPay = true;
+                    _totalAmount = 0;
+                    DataSave();
                     _barrierController.OpenBarrier();
-                  //  }
+                    //  }
                 }
             }
             catch (Exception ex) { }
@@ -691,10 +708,8 @@ namespace TollLane {
 
         private void NumberPateButton_Click(object sender, EventArgs e) {
             var lpKb = new LicensePlateKeyboard();
-            if (lpKb.ShowDialog() == DialogResult.OK) {
-                _vehicleId = lpKb.LicensePlate;
+            if (lpKb.ShowDialog() == DialogResult.OK) {              
                 DisplayUI(lpKb.LicensePlate);
-                ClearScreen();
             }
         }
 
@@ -702,6 +717,8 @@ namespace TollLane {
             if (sender is Button button) {
                 _fromCode = button.Text.ToString();
                 _toCode = AppState.Instance.GateCode;
+                getTollFare(_vclass);
+
             }
         }
 
@@ -809,7 +826,7 @@ namespace TollLane {
                 DisplayGateUI();
                 DisplayVClass(_vclass);
                 _tfiController.DisplayClass(_vclass);
-                _tfiController.DisplayTollFare(_totalAmount);   
+                _tfiController.DisplayTollFare(_totalAmount);
                 DisplayAllowWeightUI(_vclass);
             }
         }
@@ -878,12 +895,15 @@ namespace TollLane {
             loadSection();
         }
         private void barrierOpenButton_Click(object sender, EventArgs e) {
-            _barrierController.OpenBarrier();
-            processBarrierAction("OPEN");
+           
+                _barrierController.OpenBarrier();
+                processBarrierAction("OPEN");
+            
         }
         private void barrierCloseButton_Click(object sender, EventArgs e) {
             if (_isVIP) {
                 _barrierController.VIPCloseBarrier();
+                _isVIP = false;
                 processBarrierAction("VIPCLOSE");
             }
             else {
