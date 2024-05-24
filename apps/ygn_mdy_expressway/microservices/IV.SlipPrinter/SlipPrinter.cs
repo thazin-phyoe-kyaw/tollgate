@@ -79,22 +79,22 @@ namespace IV.SlipPrinter {
                     if (printLine.PrintLineType == PrintLineType.Text) {
                         var f = new Font(font.Name, printLine.FontSize, printLine.IsBold ? FontStyle.Bold : FontStyle.Regular );
                         if (string.IsNullOrWhiteSpace(printLine.LeftSideText) && string.IsNullOrWhiteSpace(printLine.RightSideText)) {
-                            DrawString(f, "");
+                            DrawString(printLine, f, "");
                         }
                         else if (string.IsNullOrWhiteSpace(printLine.LeftSideText) && !string.IsNullOrWhiteSpace(printLine.RightSideText)) {
                             var lines = printLine.RightSideText.Split(Environment.NewLine);
                             foreach (var line in lines) {
-                                DrawString(f, line);
+                                DrawString(printLine, f, line);
                             }
                         }
                         else if (!string.IsNullOrWhiteSpace(printLine.LeftSideText) && string.IsNullOrWhiteSpace(printLine.RightSideText)) {
                             var lines = printLine.LeftSideText.Split(Environment.NewLine);
                             foreach (var line in lines) {
-                                DrawString(f, line);
+                                DrawString(printLine, f, line);
                             }
                         }
                         else {
-                            DrawString(f, printLine.LeftSideText, printLine.RightSideText, printLine.Separator);
+                            DrawString(printLine, f, printLine.LeftSideText, printLine.RightSideText, printLine.Separator);
                         }
                     }
                     else if (printLine.PrintLineType == PrintLineType.Line) {
@@ -104,7 +104,7 @@ namespace IV.SlipPrinter {
 
                 if (!string.IsNullOrWhiteSpace(_qrText)) {
                     DrawQRCode(_qrText, _logo);
-                    DrawString(font, "ပျောက်ဆုံး ပျက်စီးပါက ထပ်မံပေးဆောင်ရမည်");
+                    DrawString(null, font, "ပျောက်ဆုံး ပျက်စီးပါက ထပ်မံပေးဆောင်ရမည်");
                     //DrawString(font, "ထပ်မံပေးဆောင်ရမည်");
                 }
             }
@@ -117,17 +117,26 @@ namespace IV.SlipPrinter {
             }
         }
 
-        private void DrawString(Font font, string text) {
+        private void DrawString(PrintLine? printLine, Font font, string text) {
             var lineHeight = font.GetHeight();
+            if (printLine?.FontType == FontType.PyiHtaungSu) {
+                lineHeight = lineHeight * 1.5F;
+            }
+            else {
+                lineHeight = lineHeight * 1.2F;
+            }
             var textRect = new RectangleF(0, _currentY, _paperWidth, lineHeight);
             _graphics.DrawString(text, font, _textBrush, textRect, _centerFormat);
             _currentY += lineHeight;
         }
 
-        private void DrawString(Font font, string text1, string text2, string separator = " :") {
+        private void DrawString(PrintLine? printLine, Font font, string text1, string text2, string separator = " :") {
             var lineHeight = font.GetHeight();
-            if(font.Name == _phs10B.Name) {
-                lineHeight = lineHeight * 1.8F;
+            if (printLine?.FontType == FontType.PyiHtaungSu) {
+                lineHeight = lineHeight * 1.5F;
+            }
+            else {
+                lineHeight = lineHeight * 1.2F;
             }
 
             // Measure the width of the left-side text

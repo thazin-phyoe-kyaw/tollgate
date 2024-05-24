@@ -408,7 +408,7 @@ namespace TollLane {
                 };
 
                 printlines.Add(vehicleIdLine);
-                printlines.Add(new PrintLine(""));
+                //printlines.Add(new PrintLine(""));
                 printlines.Add(new PrintLine($"Voucher : {slipnumber}",$"Section : {section}"));
                 //printlines.Add(new PrintLine($"Section No :", $"{section}"));
                 //printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
