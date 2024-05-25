@@ -27,6 +27,7 @@ namespace TollLane.TollLane {
         public int CameraPort => TollLane.CameraPort;
         public string ImageBaseDir => TollLane.ImageBaseDir;
         public string CameraUrl => TollLane.CameraUrl;
+        public string Resolution => Settings.Resolution;
 
         public int AlarmDuration => TollLane.AlarmDuration;
         public string LedIp => TollLane.LedIp;
@@ -57,6 +58,7 @@ namespace TollLane.TollLane {
         public string PreviousGate => TollLane.PreviousGateCode;
         public string NextFirstGate => TollLane.NextFirstGateCode;
         public string NextSecondGate => TollLane.NextSecondGateCode;
+      
 
         public string FTPServerIP => TollLane.FTPServerIP;
         public string FTPServerUserName => TollLane.FTPServerUserName;

@@ -29,6 +29,7 @@ using TollLane.ViewModels;
 using IV.Serial;
 using System.Reactive.Linq;
 using TollLane.Helpers;
+using System.Globalization;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
@@ -663,6 +664,7 @@ namespace TollLane {
                 var classes = qrArr[5].Split("-");
                 var weight = qrArr[7].Split("-");
                 var date = qrArr[8].Split("-");
+                var time = qrArr[9].Split("-");
                 var vehicleId = qrArr[2].Split("-");
 
                 _vehicleId = $"{vehicleId[1]}-{vehicleId[2]}";
@@ -671,18 +673,48 @@ namespace TollLane {
                 _vclass = classes[1];
                 var Wg = weight[1];
                 var dateOnly = date[1];
-
+                var timeOnly = time[1];
+                var dateTime = ToDateTime(dateOnly, timeOnly);
                 //if (dateOnly == todayDateOnly) {
                     DisplayClassUI(_vclass, "0");
                     if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
+                    if (dateTime >= DateTime.Now) {
                         _isQRPay = true;
                         _totalAmount = 0;
                         DataSave();
-                    _barrierController.OpenBarrier();
-                  //  }
+                        _barrierController.OpenBarrier();
+                    }
+                    else {
+                        MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    }
+                    //  }
+                }
+                else {
+                    MessageBox.Show("Wrong QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 }
             }
             catch (Exception ex) { }
+        }
+
+        private DateTime ToDateTime(string date, string time) {
+            var format = "yyMMdd HHmmss";
+            var timeString = $"{date} {time}";
+
+            try {
+                // Parse the string into a DateTime object
+                DateTime dateTime = DateTime.ParseExact(timeString, format, CultureInfo.InvariantCulture);
+               DateTime newDate =  dateTime.AddHours(24);
+                Console.WriteLine("Parsed DateTime: " + dateTime.ToString("HH:mm:ss"));
+                return newDate;
+            }
+            catch (FormatException ex) {
+                // Handle the exception if the string is not in the correct format
+                Console.WriteLine("Invalid time format: " + ex.Message);
+                return DateTime.Now;
+            }
+
         }
 
         private async void ReprintProcess() {

@@ -663,6 +663,7 @@ namespace TollLane {
                 var classes = qrArr[5].Split("-");
                 var weight = qrArr[7].Split("-");
                 var date = qrArr[8].Split("-");
+                var time = qrArr[9].Split("-");
                 var vehicleId = qrArr[2].Split("-");
 
                 _vehicleId = $"{vehicleId[1]}-{vehicleId[2]}";
@@ -678,8 +679,12 @@ namespace TollLane {
                     _isQRPay = true;
                     _totalAmount = 0;
                     DataSave();
-                    _barrierController.OpenBarrier();
+                   // _barrierController.OpenBarrier();
                     //  }
+                }
+                else {
+                    MessageBox.Show("Wrong QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 }
             }
             catch (Exception ex) { }

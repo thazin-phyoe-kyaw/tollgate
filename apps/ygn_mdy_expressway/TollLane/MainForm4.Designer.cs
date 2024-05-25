@@ -603,7 +603,7 @@
             labelTotalAmount.AutoSize = true;
             labelTotalAmount.BackColor = SystemColors.ControlLight;
             labelTotalAmount.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelTotalAmount.Location = new Point(1182, 621);
+            labelTotalAmount.Location = new Point(1179, 612);
             labelTotalAmount.Name = "labelTotalAmount";
             labelTotalAmount.Size = new Size(71, 46);
             labelTotalAmount.TabIndex = 43;
@@ -616,7 +616,7 @@
             cashButton.BackColor = Color.Gold;
             cashButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             cashButton.ForeColor = Color.Blue;
-            cashButton.Location = new Point(1171, 674);
+            cashButton.Location = new Point(1138, 664);
             cashButton.Name = "cashButton";
             cashButton.Size = new Size(167, 87);
             cashButton.TabIndex = 44;
@@ -631,7 +631,7 @@
             voucherButton.BackColor = Color.FromArgb(255, 128, 128);
             voucherButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             voucherButton.ForeColor = Color.Blue;
-            voucherButton.Location = new Point(972, 674);
+            voucherButton.Location = new Point(952, 665);
             voucherButton.Name = "voucherButton";
             voucherButton.Size = new Size(167, 87);
             voucherButton.TabIndex = 45;
@@ -646,7 +646,7 @@
             freeButton.BackColor = Color.ForestGreen;
             freeButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             freeButton.ForeColor = Color.White;
-            freeButton.Location = new Point(1351, 674);
+            freeButton.Location = new Point(1325, 664);
             freeButton.Name = "freeButton";
             freeButton.Size = new Size(167, 87);
             freeButton.TabIndex = 46;
@@ -860,7 +860,7 @@
             qrButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             qrButton.BackColor = Color.White;
             qrButton.Image = (Image)resources.GetObject("qrButton.Image");
-            qrButton.Location = new Point(779, 673);
+            qrButton.Location = new Point(776, 664);
             qrButton.Name = "qrButton";
             qrButton.Size = new Size(156, 87);
             qrButton.TabIndex = 67;

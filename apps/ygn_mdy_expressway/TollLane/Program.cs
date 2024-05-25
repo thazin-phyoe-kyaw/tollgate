@@ -68,22 +68,31 @@ namespace TollLane.TollLane {
                             Log.Information($"Login User : {loginForm.LoginUser.name} ({loginForm.LoginUser._id})");
                             AppState.Instance.SetUser(loginForm.LoginUser);
 
-                            if (AppState.Instance.User.role == Role.CASHIER) {
-                                if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
+                                if (AppState.Instance.Resolution == "2") {
+                                    if (AppState.Instance.APPType == "TGT") {
+                                        Application.Run(new MainForm3());
+                                    }
+                                    else {
+                                        Application.Run(new MainForm4());
+                                    }
                                 }
                                 else {
-                                    Application.Run(new MainForm4());
+                                    if (AppState.Instance.APPType == "TGT") {
+                                        Application.Run(new MainForm3());
+                                    }
+                                    else {
+                                        Application.Run(new MainForm2());
+                                    }
                                 }
-                            }
-                            else {
-                                if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
-                                }
-                                else {
-                                    Application.Run(new MainForm4());
-                                }
-                            }
+                            
+                            //else {
+                                //if (AppState.Instance.APPType == "TGT") {
+                                //    Application.Run(new MainForm3());
+                                //}
+                                //else {
+                                //    Application.Run(new MainForm2());
+                                //}
+                            //}
                         }
                         catch (Exception ex) {
                             Log.Error(ex, ex.Message);
