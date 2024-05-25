@@ -11,7 +11,7 @@ namespace IV.SlipPrinter {
         public static Bitmap GetQRCode(string text, Bitmap logo) {
             try {
                 QRCodeGenerator qrGenerator = new QRCodeGenerator();
-                QRCodeData qrCodeData = qrGenerator.CreateQrCode(text, QRCodeGenerator.ECCLevel.Q, true);
+                QRCodeData qrCodeData = qrGenerator.CreateQrCode(text, QRCodeGenerator.ECCLevel.H, true);
                 QRCode qrCode = new QRCode(qrCodeData);
                 Bitmap qrCodeImage = logo == null ?  qrCode.GetGraphic(3, Color.Black, Color.White, false) :  qrCode.GetGraphic(3, Color.Black, Color.White, logo, 35, 2, false);
                 return qrCodeImage;

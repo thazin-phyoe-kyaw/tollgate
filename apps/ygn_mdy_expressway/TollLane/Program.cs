@@ -17,7 +17,7 @@ namespace TollLane.TollLane {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            var baseDirEnvVar = "TollCollector_BaseDir";
+            var baseDirEnvVar = "TollLane_BaseDir";
             Environment.SetEnvironmentVariable(baseDirEnvVar, AppContext.BaseDirectory);
 
             Serilog.Debugging.SelfLog.Enable(msg => Debug.WriteLine(msg));
