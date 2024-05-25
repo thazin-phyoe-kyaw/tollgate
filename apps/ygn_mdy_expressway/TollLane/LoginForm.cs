@@ -33,8 +33,15 @@ namespace TollLane.TollLane
             InitializeComponent();
             InitializeUsers();
             LoginUser = new Users();
+
+            textBoxPassword.KeyDown += TextBoxPassword_KeyDown;
         }
 
+        private void TextBoxPassword_KeyDown(object? sender, KeyEventArgs e) {
+            if(e.KeyCode == Keys.Enter) {
+                ProcessLogin();
+            }
+        }
 
         private async void InitializeUsers() {
             await using var context = new TollLaneContext();
@@ -47,6 +54,10 @@ namespace TollLane.TollLane
         }
 
         private void iconButtonLogin_Click(object sender, EventArgs e) {
+            ProcessLogin();
+        }
+
+        private void ProcessLogin() {
             if (ValidateUser()) {
                 DialogResult = DialogResult.OK;
                 this.Close();
@@ -56,6 +67,7 @@ namespace TollLane.TollLane
                 labelErrorMessage.Visible = true;
             }
         }
+
         private bool ValidateUser() {
             if (labelUserName.Tag is Users user &&  user.password == textBoxPassword.Text) {
                 LoginUser = user;
