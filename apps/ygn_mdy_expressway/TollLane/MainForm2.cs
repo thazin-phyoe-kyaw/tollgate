@@ -93,7 +93,7 @@ namespace TollLane {
             NextGateOneLabel.Visible = false;
             NextGateLabel.Visible = false;
             hiddenTextBox.Visible = false;
-            this.KeyPress += MainForm2_KeyPress;
+            //this.KeyPress += MainForm2_KeyPress;
 
             //QR Scanner
             this.KeyPreview = true;
@@ -698,12 +698,11 @@ namespace TollLane {
                             };
                             await _context.TollRecords.AddAsync(tollrecord);
                         }
-
                         if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
-                        loadSection();
-                        if(_isQRPay) {
+                        LoadSection();
+                        if (_isQRPay) {
                             _barrierController.OpenBarrier();
                         }
                         Clear();
@@ -749,21 +748,30 @@ namespace TollLane {
                 var date = qrArr[8].Split("-");
                 var time = qrArr[9].Split("-");
                 var vehicleId = qrArr[2].Split("-");
-
-                _vehicleId = $"{vehicleId[1]}-{vehicleId[2]}";
-                _fromCode = from[1];
-                _toCode = to[1];
-                _vclass = classes[1];
+                var numberPlate = "";
+                if (vehicleId.Length > 2) {
+                    numberPlate = $"{vehicleId[1]}-{vehicleId[2]}";
+                }
+                else {
+                    numberPlate = vehicleId[1];
+                }
+                DisplayUI(numberPlate);
                 var Wg = weight[1];
                 var dateOnly = date[1];
                 var timeOnly = time[1];
-                var dateTime = ToDateTime(dateOnly, timeOnly);
-                //if (dateOnly == todayDateOnly) {
-                    DisplayClassUI(_vclass, "0");
-                    if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
+                var dateTime = ToDateTime(dateOnly, timeOnly);          
+                _vehicleId = numberPlate;
+                _fromCode = from[1];
+                _toCode = to[1];
+                _vclass = classes[1];
+
+                //if (dateOnly == todayDateOnly) {            
+
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
                     if (dateTime >= DateTime.Now) {
                         _isQRPay = true;
                         _totalAmount = 0;
+
                         DataSave();
                         _barrierController.OpenBarrier();
                     }
@@ -774,11 +782,14 @@ namespace TollLane {
                     //  }
                 }
                 else {
-                    MessageBox.Show("Wrong QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Invalid QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
             }
-            catch (Exception ex) { }
+            catch (Exception ex) {
+                MessageBox.Show("Invalid QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Console.WriteLine(ex.ToString());   
+            }
         }
 
         private DateTime ToDateTime(string date, string time) {
