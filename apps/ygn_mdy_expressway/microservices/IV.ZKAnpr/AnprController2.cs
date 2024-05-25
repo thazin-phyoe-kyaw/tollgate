@@ -352,7 +352,7 @@ namespace IV.ZKAnpr {
             var ret = AlprSDK.AlprSDK_CaptureJpg(_controlHandle);
             if (ret != 0) {
                 //AlprSDK_CaptureJpg failed!
-                //return;
+                return;
             }
         }
 
