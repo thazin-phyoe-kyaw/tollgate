@@ -29,6 +29,8 @@ using TollLane.ViewModels;
 using IV.Serial;
 using System.Reactive.Linq;
 using TollLane.Helpers;
+using System.Globalization;
+using QRCoder;
 
 namespace TollLane {
     public partial class MainForm4 : Form {
@@ -69,6 +71,9 @@ namespace TollLane {
         // Add a private field for TollLaneContext
         private TollLaneContext _context;
 
+        private string _qrDataBuffer = "";
+        private System.Windows.Forms.Timer _qrScanTimer;
+
         public MainForm4() {
             InitializeComponent();
             InitializeTimer();
@@ -88,25 +93,64 @@ namespace TollLane {
             NextGateOneLabel.Visible = false;
             NextGateLabel.Visible = false;
             hiddenTextBox.Visible = false;
-            this.KeyPress += MainForm2_KeyPress;
+            //this.KeyPress += MainForm2_KeyPress;
+
+            //QR Scanner
+            this.KeyPreview = true;
+            this.KeyPress += new KeyPressEventHandler(MainForm2_KeyPress);
+            _qrScanTimer = new System.Windows.Forms.Timer();
+            _qrScanTimer.Interval = 200; // 200 milliseconds
+            _qrScanTimer.Tick += QrScanTimer_Tick;
         }
 
         private void MainForm2_KeyPress(object sender, KeyPressEventArgs e) {
-            hiddenTextBox.Focus();
-            hiddenTextBox.AppendText(e.KeyChar.ToString());
+            //hiddenTextBox.Focus();
+            //hiddenTextBox.AppendText(e.KeyChar.ToString());
 
-            if (e.KeyChar == (char)Keys.Enter) {
-                string qrCode = hiddenTextBox.Text.Trim();
-                if (qrCode != null) {
-                    ApplyQRCodeProcess(qrCode);
-                }
-                hiddenTextBox.Clear();
+            //if (e.KeyChar == (char)Keys.Enter) {
+            //    string qrCode = hiddenTextBox.Text.Trim();
+            //    if (qrCode != null) {
+            //        ApplyQRCodeProcess(qrCode);
+            //    }
+            //    hiddenTextBox.Clear();
+            //}
+
+            _qrDataBuffer += e.KeyChar;
+            _qrScanTimer.Stop();
+            _qrScanTimer.Start();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
+            if (keyData == Keys.Enter) {
+                Debug.WriteLine($"ProcessCmdKey : Enter");
+                _qrDataBuffer += '\n';
+                return true; // Indicate that the key was handled
+            }
+            else {
+                return base.ProcessCmdKey(ref msg, keyData);
             }
         }
 
-        private void MainForm4_Load(object sender, EventArgs e) {
+        private void QrScanTimer_Tick(object sender, EventArgs e) {
+            try {
+                _qrScanTimer.Stop();
+                string qrData = _qrDataBuffer.Trim();
+                if (qrData.Length > 0 && qrData.EndsWith('\n')) {
+                    qrData = qrData.TrimEnd('\n');
+                }
+                if (!string.IsNullOrWhiteSpace(qrData)) {
+                    ApplyQRCodeProcess(qrData);
+                }
+            }
+            catch { }
+            finally {
+                _qrDataBuffer = "";
+            }
+        }
+
+        private void MainForm2_Load(object sender, EventArgs e) {
             hiddenTextBox.Focus();
-            loadSection();
+            LoadSection();
             LoadData();
             LoadTables();
             try {
@@ -151,7 +195,7 @@ namespace TollLane {
         #region Display
 
         private void DisplayUI(string vehicleId) {
-            if(vehicleId  != _vehicleId){
+            if (vehicleId != _vehicleId) {
                 Clear();
                 Action displayAction = () => {
                     labelNumberPlate.Text = vehicleId ?? "";
@@ -165,6 +209,7 @@ namespace TollLane {
                     this.Invoke(displayAction);
                 }
             }
+
         }
 
         private void DisplayVClass(string vclass) {
@@ -267,11 +312,32 @@ namespace TollLane {
 
         #region Function
 
-        private void InitializeANPRController() {
+        private void InitializeANPRController_old() {
             Task.Run(() => {
                 try {
                     _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
                     _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
+                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
+                    _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
+        }
+
+        private void InitializeANPRController() {
+            Task.Run(() => {
+                try {
+                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                    IntPtr handle = IntPtr.Zero;
+
+                    // Invoke to get the handle on the UI thread
+                    labelVideoContainer.Invoke((System.Windows.Forms.MethodInvoker)delegate {
+                        handle = labelVideoContainer.Handle;
+                    });
+
+                    _anprController.Initialize(handle);
                     _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                     _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
                 }
@@ -289,7 +355,7 @@ namespace TollLane {
                 _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
                 Debug.WriteLine("Plate: " + _anprImageFileName);
-                // _anprController.CaptureImage();
+                _anprController.CaptureImage();
                 _imagePath = Path.Combine(dateFolder, _anprImageFileName);
             }
             catch (Exception ex) { }
@@ -369,8 +435,7 @@ namespace TollLane {
 
         private void ClearScreen() {
             _vclass = null;
-            labelClass.Text = string.Empty;
-            labelTotalAmount.Text = "0 K";
+            NumberPlateClear();
         }
 
         private void getTollFare(string vclass) {
@@ -389,18 +454,35 @@ namespace TollLane {
                 var date = DateTime.Now.ToDateOnlyStr();
                 var time = DateTime.Now.ToTimeOnlyStr();
                 var printlines = PrintHelper.GetSlipHeader();
-                printlines.Add(new PrintLine(AppState.Instance.SlipHeader1));
-                printlines.Add(new PrintLine(AppState.Instance.SlipHeader2));
-                printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}")));
+
+                var header1Line = new PrintLine(AppState.Instance.SlipHeader1) {
+                    FontType = FontType.PyiHtaungSu,
+                    FontSize = 12,
+                };
+                printlines.Add(header1Line);
+
+                var header2Line = new PrintLine(AppState.Instance.SlipHeader2) {
+                    FontType = FontType.PyiHtaungSu,
+                    FontSize = 12,
+                };
+                printlines.Add(header2Line);
+                printlines.Add(new PrintLine(($"{AppState.Instance.TollLane?.TollGateName}, {AppState.Instance.TollLane?.Name}")));
                 printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
-                printlines.Add(new PrintLine(""));
-                printlines.Add(new PrintLine($"Voucher No :", $"{slipnumber}"));
-                printlines.Add(new PrintLine($"Section No :", $"{section}"));
-                printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
-                printlines.Add(new PrintLine("Vehicle Class :", $"{vehicleClass}"));
+
+                var vehicleIdLine = new PrintLine($"{vehicleId}") {
+                    FontSize = 14,
+                    IsBold = true
+                };
+
+                printlines.Add(vehicleIdLine);
+                //printlines.Add(new PrintLine(""));
+                printlines.Add(new PrintLine($"Voucher : {slipnumber}", $"Section : {section}"));
+                //printlines.Add(new PrintLine($"Section No :", $"{section}"));
+                //printlines.Add(new PrintLine("License Plate :", $"{vehicleId}"));
+                printlines.Add(new PrintLine($"From : {from}, To : {to}", $"Class : {vehicleClass}"));
                 printlines.Add(new PrintLine($"Weight :", $"{weight}"));
-                printlines.Add(new PrintLine($"From :", $"{from}"));
-                printlines.Add(new PrintLine($"To :", $"{to}"));
+                //printlines.Add(new PrintLine($"From : {from}", $"To : {to}"));
+                //printlines.Add(new PrintLine($"To :", $"{to}"));
                 printlines.Add(new PrintLine($"Charge :", $"Ks {price.ToString("#,##0")}"));
 
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
@@ -449,7 +531,7 @@ namespace TollLane {
             catch (Exception ex) { }
         }
 
-        private async void loadSection() {
+        private async void LoadSection() {
             var sections = _context.Sections.ToList();
             var section = sections.FirstOrDefault(s => s.laneId == AppState.Instance.TollLane?._id);
             _section = section;
@@ -582,43 +664,44 @@ namespace TollLane {
                             await _context.SystemData.AddAsync(systemDataRecord);
                         }
                         var subLane = $"{_fromCode}-{_toCode}";
-                        var subLaneId = _subLaneDictionary[subLane];
-                        var cashier = AppState.Instance.User.name;
-                        var tollrecord = new TollRecord {
-                            vehicleId = vehicleId,
-                            vehicleClassCode = vehicleClass,
-                            totalFare = totalfare,
-                            createdAt = date,
-                            tollFare = totalfare,
-                            cashier = AppState.Instance.User.name,
-                            freePass = freepassName,
-                            freePassId = freepassId,
-                            tollLaneId = AppState.Instance.TollLane._id,
-                            tollLaneName = AppState.Instance.TollLane.Name,
-                            tollGateName = AppState.Instance.TollLane.TollGateName,
-                            tollGateId = AppState.Instance.GateId,
-                            fromGateCode = _fromCode,
-                            fromGateName = _fromCode,
-                            toGateCode = _toCode,
-                            toGateName = _toCode,
-                            section = Convert.ToInt32(section),
-                            slipNumber = slipnumber,
-                            weight = weight,
-                            allowedWeight = allowedWeight,
-                            IsLoadedVehicle = isLoadedVehicle,
-                            isFreePass = isFreePass,
-                            imagePath = !string.IsNullOrEmpty(_imagePath) ? _imagePath : "MANUAL",
-                            directionName = AppState.Instance.DirecitonName,
-                            sublaneName = subLane,
-                            sublaneId = subLaneId,
-                            isQR = _isQRPay,
-                        };
-                        await _context.TollRecords.AddAsync(tollrecord);
-
+                        if (_subLaneDictionary.ContainsKey(subLane)) {
+                            var subLaneId = _subLaneDictionary[subLane];
+                            var cashier = AppState.Instance.User.name;
+                            var tollrecord = new TollRecord {
+                                vehicleId = vehicleId,
+                                vehicleClassCode = vehicleClass,
+                                totalFare = totalfare,
+                                createdAt = date,
+                                tollFare = totalfare,
+                                cashier = AppState.Instance.User.name,
+                                freePass = freepassName,
+                                freePassId = freepassId,
+                                tollLaneId = AppState.Instance.TollLane._id,
+                                tollLaneName = AppState.Instance.TollLane.Name,
+                                tollGateName = AppState.Instance.TollLane.TollGateName,
+                                tollGateId = AppState.Instance.GateId,
+                                fromGateCode = _fromCode,
+                                fromGateName = _fromCode,
+                                toGateCode = _toCode,
+                                toGateName = _toCode,
+                                section = Convert.ToInt32(section),
+                                slipNumber = slipnumber,
+                                weight = weight,
+                                allowedWeight = allowedWeight,
+                                IsLoadedVehicle = isLoadedVehicle,
+                                isFreePass = isFreePass,
+                                imagePath = !string.IsNullOrEmpty(_imagePath) ? _imagePath : "MANUAL",
+                                directionName = AppState.Instance.DirecitonName,
+                                sublaneName = subLane,
+                                sublaneId = subLaneId,
+                                isQR = _isQRPay,
+                            };
+                            await _context.TollRecords.AddAsync(tollrecord);
+                        }
                         if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
-                        loadSection();
+                        LoadSection();
                         if (_isQRPay) {
                             _barrierController.OpenBarrier();
                         }
@@ -639,7 +722,7 @@ namespace TollLane {
             _vclass = null;
             _vclass = null;
             _totalAmount = 0;
-            _isQRPay = false;        
+            _isQRPay = false;
             NumberPlateClear();
             _vehicleId = null;
             _imagePath = "Manual";
@@ -665,29 +748,67 @@ namespace TollLane {
                 var date = qrArr[8].Split("-");
                 var time = qrArr[9].Split("-");
                 var vehicleId = qrArr[2].Split("-");
-
-                _vehicleId = $"{vehicleId[1]}-{vehicleId[2]}";
+                var numberPlate = "";
+                if (vehicleId.Length > 2) {
+                    numberPlate = $"{vehicleId[1]}-{vehicleId[2]}";
+                }
+                else {
+                    numberPlate = vehicleId[1];
+                }
+                DisplayUI(numberPlate);
+                var Wg = weight[1];
+                var dateOnly = date[1];
+                var timeOnly = time[1];
+                var dateTime = ToDateTime(dateOnly, timeOnly);
+                _vehicleId = numberPlate;
                 _fromCode = from[1];
                 _toCode = to[1];
                 _vclass = classes[1];
-                var Wg = weight[1];
-                var dateOnly = date[1];
 
-                //if (dateOnly == todayDateOnly) {
-                DisplayClassUI(_vclass, "0");
-                if (_toCode == AppState.Instance.GateCode || _toCode == AppState.Instance.NextFirstGate) {
-                    _isQRPay = true;
-                    _totalAmount = 0;
-                    DataSave();
-                   // _barrierController.OpenBarrier();
+                //if (dateOnly == todayDateOnly) {            
+
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
+                    if (dateTime >= DateTime.Now) {
+                        _isQRPay = true;
+                        _totalAmount = 0;
+
+                        DataSave();
+                        _barrierController.OpenBarrier();
+                    }
+                    else {
+                        MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    }
                     //  }
                 }
                 else {
-                    MessageBox.Show("Wrong QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Invalid QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 }
             }
-            catch (Exception ex) { }
+            catch (Exception ex) {
+                MessageBox.Show("Invalid QR!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Console.WriteLine(ex.ToString());
+            }
+        }
+
+        private DateTime ToDateTime(string date, string time) {
+            var format = "yyMMdd HHmmss";
+            var timeString = $"{date} {time}";
+
+            try {
+                // Parse the string into a DateTime object
+                DateTime dateTime = DateTime.ParseExact(timeString, format, CultureInfo.InvariantCulture);
+                DateTime newDate = dateTime.AddHours(24);
+                Console.WriteLine("Parsed DateTime: " + dateTime.ToString("HH:mm:ss"));
+                return newDate;
+            }
+            catch (FormatException ex) {
+                // Handle the exception if the string is not in the correct format
+                Console.WriteLine("Invalid time format: " + ex.Message);
+                return DateTime.Now;
+            }
+
         }
 
         private async void ReprintProcess() {
@@ -696,6 +817,8 @@ namespace TollLane {
                 var record = await _context.TollRecords
                                  .OrderByDescending(r => r.createdAt) // Assuming CreatedAt is the timestamp
                                  .FirstOrDefaultAsync();
+
+
 
                 if (record != null) {
                     PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
@@ -713,7 +836,8 @@ namespace TollLane {
 
         private void NumberPateButton_Click(object sender, EventArgs e) {
             var lpKb = new LicensePlateKeyboard();
-            if (lpKb.ShowDialog() == DialogResult.OK) {              
+            if (lpKb.ShowDialog() == DialogResult.OK) {
+                // _vehicleId = lpKb.LicensePlate;
                 DisplayUI(lpKb.LicensePlate);
             }
         }
@@ -723,7 +847,6 @@ namespace TollLane {
                 _fromCode = button.Text.ToString();
                 _toCode = AppState.Instance.GateCode;
                 getTollFare(_vclass);
-
             }
         }
 
@@ -757,7 +880,7 @@ namespace TollLane {
                     }
                     await _context.Sections.AddAsync(sectionData);
                     await _context.SectionDetail.AddAsync(sectionDetail);
-                    loadSection();
+                    LoadSection();
                 }
                 finally {
                     _process = false;
@@ -775,7 +898,7 @@ namespace TollLane {
                 if (result == DialogResult.OK) {
                     var labelSc = scForm.labelSc;
                     if (labelSc == "print") {
-                        loadSection();
+                        LoadSection();
                         PrintSectionSlip();
                     }
                     if (labelSc == "new") {
@@ -838,12 +961,15 @@ namespace TollLane {
 
         private async void cashButton_Click(object sender, EventArgs e) {
             DataSave();
+
             _barrierController.OpenBarrier();
         }
 
         private void freePassButton_Click(object sender, EventArgs e) {
             _freepassId = "General";
             DataSave();
+
+            NumberPlateClear();
             _barrierController.OpenBarrier();
         }
 
@@ -897,13 +1023,13 @@ namespace TollLane {
         private void vipButton_Click(object sender, EventArgs e) {
             _barrierController.VIPOpenBarrier();
             processBarrierAction("VIP");
-            loadSection();
+            LoadSection();
         }
         private void barrierOpenButton_Click(object sender, EventArgs e) {
-           
-                _barrierController.OpenBarrier();
-                processBarrierAction("OPEN");
-            
+
+            _barrierController.OpenBarrier();
+            processBarrierAction("OPEN");
+
         }
         private void barrierCloseButton_Click(object sender, EventArgs e) {
             if (_isVIP) {

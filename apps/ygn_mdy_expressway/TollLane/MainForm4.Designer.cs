@@ -1046,7 +1046,7 @@
             Text = "  ";
             WindowState = FormWindowState.Maximized;
             FormClosing += MainForm2_FormClosing;
-            Load += MainForm4_Load;
+            Load += MainForm2_Load;
             Click += Button_OnClick;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
