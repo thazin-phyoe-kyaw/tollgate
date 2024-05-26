@@ -62,6 +62,7 @@ export const GetTollRecordByDate = async (
   section
 ) => {
   let arr = [];
+  console.log(vehicleId);
 
   if (sdate && edate) {
     arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
@@ -106,7 +107,13 @@ export const GetTollRecordByDate = async (
   return docs;
 };
 
-export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
+export const GetClassRecordByDate = async (
+  sdate,
+  edate,
+  type,
+  direction,
+  sublane
+) => {
   try {
     console.log(sdate);
     const startOfDay = new Date(sdate);
@@ -117,11 +124,8 @@ export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
     const endOfDayISO = endOfDay.toISOString();
     const classes = await getDocuments("vehicleclasses");
     let arr = [];
-    if (sdate) {
-      arr.push(
-        { createdAt: { $gte: startOfDayISO } },
-        { createdAt: { $lte: endOfDayISO } }
-      );
+    if (sdate && edate) {
+      arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
     }
     if (type == 1) {
       arr.push({ isFreePass: { $eq: true } });

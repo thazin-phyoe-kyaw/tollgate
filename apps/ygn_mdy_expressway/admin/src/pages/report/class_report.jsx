@@ -39,7 +39,7 @@ const TollLaneDetailReport = (props) => {
   const [count, setCount] = useState(0);
   const [totalprice, setTotalPrice] = useState(0);
   let [loading, setLoading] = useState(false);
-  const [sdate, setsDate] = useState();
+
   const navigate = useNavigate();
   const [directionType, setDirectionType] = useState("");
   const handleTextChange = (e) => {
@@ -47,6 +47,8 @@ const TollLaneDetailReport = (props) => {
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
+  const [sdate, setsDate] = useState();
+  const [edate, seteDate] = useState();
   const modules = useMemo(() => [ClientSideRowModelModule], []);
   const placeNamesFormatter = (params) => {
     if (params && params.value && params.value.length > 0) {
@@ -85,7 +87,9 @@ const TollLaneDetailReport = (props) => {
 
   const fetchLanes = useCallback(async () => {
     const data = await GetSublanesbyDirection(directionType);
-    setSublanes(data);
+    if (data) {
+      setSublanes(data);
+    }
   }, [directionType]);
 
   useEffect(() => {
@@ -97,13 +101,15 @@ const TollLaneDetailReport = (props) => {
     setRowCount(0);
     setTotalAmount(0);
     setLoading(true);
-    let datetime = new Date(sdate);
-    datetime.setHours(0, 0, 0, 0);
-    let formattedDate = datetime.toISOString();
+
+    let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
+    let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
+
     try {
-      if (formattedDate) {
+      if (starttime && endtime) {
         const tollrecords = await GetClassRecordByDate(
-          formattedDate,
+          starttime,
+          endtime,
           freeType,
           directionType,
           sublane
@@ -159,17 +165,35 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap items-center">
-          <div className="flex flex-nowrap mt-2">
+          <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
               id="Time"
               name="Time"
-              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              placeholderText="Select a Date"
-              dateFormat="dd/MM/yyyy"
-              onChange={(date) => setsDate(date)}
+              placeholderText="From Time"
               selected={sdate}
-              autoComplete="off"
               maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
+              onChange={(date) => setsDate(date)}
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              enableCellTextSelection={true}
+              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
+            />
+          </div>
+          <div className="flex flex-nowrap  mt-2">
+            <DatePicker
+              id="Time"
+              name="Time2"
+              placeholderText="To Time"
+              selected={edate}
+              maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
+              onChange={(date) => seteDate(date)}
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
 
@@ -211,7 +235,7 @@ const TollLaneDetailReport = (props) => {
             >
               <option value="">Select Sublane</option>
               {sublanes?.map((dp) => (
-                <option value={dp?.value} key={dp.id}>
+                <option value={dp?.name} key={dp.id}>
                   {dp?.name}
                 </option>
               ))}
