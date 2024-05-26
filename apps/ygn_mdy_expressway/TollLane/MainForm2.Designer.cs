@@ -108,7 +108,7 @@
             panel1.Controls.Add(labelTollLaneName);
             panel1.Location = new Point(1, 1);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1902, 79);
+            panel1.Size = new Size(1902, 92);
             panel1.TabIndex = 0;
             // 
             // label1
@@ -152,7 +152,7 @@
             labelTollLaneName.Location = new Point(28, 14);
             labelTollLaneName.Margin = new Padding(4, 0, 4, 0);
             labelTollLaneName.Name = "labelTollLaneName";
-            labelTollLaneName.Size = new Size(147, 50);
+            labelTollLaneName.Size = new Size(333, 50);
             labelTollLaneName.TabIndex = 1;
             labelTollLaneName.Text = "Lane";
             labelTollLaneName.TextAlign = ContentAlignment.MiddleLeft;
@@ -170,23 +170,23 @@
             panel2.Controls.Add(barrierCloseButton);
             panel2.Controls.Add(barrierOpenButton);
             panel2.Controls.Add(vipButton);
-            panel2.Location = new Point(0, 1011);
+            panel2.Location = new Point(0, 942);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1902, 99);
+            panel2.Size = new Size(1902, 124);
             panel2.TabIndex = 1;
             // 
             // iconButtonClearData
             // 
             iconButtonClearData.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            iconButtonClearData.Font = new Font("Segoe UI", 9F);
+            iconButtonClearData.Font = new Font("Microsoft Sans Serif", 12F);
             iconButtonClearData.IconChar = FontAwesome.Sharp.IconChar.Multiply;
             iconButtonClearData.IconColor = Color.Black;
             iconButtonClearData.IconFont = FontAwesome.Sharp.IconFont.Auto;
             iconButtonClearData.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButtonClearData.Location = new Point(1487, 14);
+            iconButtonClearData.Location = new Point(1491, 12);
             iconButtonClearData.Margin = new Padding(4);
             iconButtonClearData.Name = "iconButtonClearData";
-            iconButtonClearData.Size = new Size(151, 64);
+            iconButtonClearData.Size = new Size(170, 91);
             iconButtonClearData.TabIndex = 20;
             iconButtonClearData.Text = "Clear Data";
             iconButtonClearData.TextImageRelation = TextImageRelation.ImageBeforeText;
@@ -196,15 +196,15 @@
             // logoutButton
             // 
             logoutButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            logoutButton.Font = new Font("Segoe UI", 9F);
+            logoutButton.Font = new Font("Microsoft Sans Serif", 12F);
             logoutButton.IconChar = FontAwesome.Sharp.IconChar.SignOut;
             logoutButton.IconColor = Color.Black;
             logoutButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
             logoutButton.ImageAlign = ContentAlignment.MiddleLeft;
-            logoutButton.Location = new Point(1726, 12);
+            logoutButton.Location = new Point(1715, 10);
             logoutButton.Margin = new Padding(4);
             logoutButton.Name = "logoutButton";
-            logoutButton.Size = new Size(151, 64);
+            logoutButton.Size = new Size(170, 91);
             logoutButton.TabIndex = 19;
             logoutButton.Text = "Log Out";
             logoutButton.TextImageRelation = TextImageRelation.ImageBeforeText;
@@ -256,10 +256,10 @@
             // 
             barrierCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierCloseButton.BackColor = Color.White;
-            barrierCloseButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            barrierCloseButton.Location = new Point(1231, 12);
+            barrierCloseButton.Font = new Font("Microsoft Sans Serif", 12F);
+            barrierCloseButton.Location = new Point(1255, 12);
             barrierCloseButton.Name = "barrierCloseButton";
-            barrierCloseButton.Size = new Size(151, 66);
+            barrierCloseButton.Size = new Size(170, 91);
             barrierCloseButton.TabIndex = 6;
             barrierCloseButton.Text = "Barrier Close";
             barrierCloseButton.UseVisualStyleBackColor = false;
@@ -269,10 +269,10 @@
             // 
             barrierOpenButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierOpenButton.BackColor = Color.White;
-            barrierOpenButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            barrierOpenButton.Location = new Point(1003, 12);
+            barrierOpenButton.Font = new Font("Microsoft Sans Serif", 12F);
+            barrierOpenButton.Location = new Point(1021, 12);
             barrierOpenButton.Name = "barrierOpenButton";
-            barrierOpenButton.Size = new Size(151, 66);
+            barrierOpenButton.Size = new Size(170, 91);
             barrierOpenButton.TabIndex = 7;
             barrierOpenButton.Text = "Barrier Open";
             barrierOpenButton.UseVisualStyleBackColor = false;
@@ -281,11 +281,11 @@
             // vipButton
             // 
             vipButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            vipButton.BackColor = Color.FromArgb(255, 255, 128);
-            vipButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            vipButton.Location = new Point(761, 12);
+            vipButton.BackColor = Color.Gold;
+            vipButton.Font = new Font("Microsoft Sans Serif", 12F);
+            vipButton.Location = new Point(802, 12);
             vipButton.Name = "vipButton";
-            vipButton.Size = new Size(156, 66);
+            vipButton.Size = new Size(170, 91);
             vipButton.TabIndex = 4;
             vipButton.Text = "VIP";
             vipButton.UseVisualStyleBackColor = false;
@@ -294,6 +294,7 @@
             // panel3
             // 
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            panel3.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panel3.Controls.Add(NextGateLabel);
             panel3.Controls.Add(button11);
             panel3.Controls.Add(button14);
@@ -310,17 +311,18 @@
             panel3.Controls.Add(PreviousGateLabel);
             panel3.Controls.Add(CurrentGateLabel);
             panel3.Controls.Add(NextGateOneLabel);
-            panel3.Location = new Point(1164, 86);
+            panel3.Location = new Point(1164, 99);
             panel3.Name = "panel3";
-            panel3.Size = new Size(713, 382);
+            panel3.Size = new Size(713, 386);
             panel3.TabIndex = 2;
             // 
             // NextGateLabel
             // 
             NextGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            NextGateLabel.BackColor = Color.FromArgb(192, 255, 192);
+            NextGateLabel.BackColor = Color.ForestGreen;
             NextGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            NextGateLabel.Location = new Point(531, 12);
+            NextGateLabel.ForeColor = Color.White;
+            NextGateLabel.Location = new Point(531, 11);
             NextGateLabel.Name = "NextGateLabel";
             NextGateLabel.Size = new Size(170, 86);
             NextGateLabel.TabIndex = 59;
@@ -332,9 +334,9 @@
             // button11
             // 
             button11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button11.BackColor = SystemColors.GradientInactiveCaption;
+            button11.BackColor = SystemColors.GradientActiveCaption;
             button11.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button11.Location = new Point(531, 282);
+            button11.Location = new Point(531, 281);
             button11.Name = "button11";
             button11.Size = new Size(170, 86);
             button11.TabIndex = 12;
@@ -346,9 +348,9 @@
             // button14
             // 
             button14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button14.BackColor = SystemColors.GradientInactiveCaption;
+            button14.BackColor = SystemColors.GradientActiveCaption;
             button14.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button14.Location = new Point(183, 282);
+            button14.Location = new Point(183, 281);
             button14.Name = "button14";
             button14.Size = new Size(170, 86);
             button14.TabIndex = 11;
@@ -360,9 +362,9 @@
             // button15
             // 
             button15.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button15.BackColor = SystemColors.GradientInactiveCaption;
+            button15.BackColor = SystemColors.GradientActiveCaption;
             button15.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button15.Location = new Point(9, 282);
+            button15.Location = new Point(9, 281);
             button15.Name = "button15";
             button15.Size = new Size(170, 86);
             button15.TabIndex = 10;
@@ -374,13 +376,13 @@
             // button6
             // 
             button6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button6.BackColor = SystemColors.GradientInactiveCaption;
+            button6.BackColor = SystemColors.GradientActiveCaption;
             button6.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button6.Location = new Point(531, 192);
+            button6.Location = new Point(531, 191);
             button6.Name = "button6";
             button6.Size = new Size(170, 86);
             button6.TabIndex = 9;
-            button6.Tag = "12T";
+            button6.Tag = "8";
             button6.Text = "8 (12T)";
             button6.UseVisualStyleBackColor = false;
             button6.Click += Button_OnClick;
@@ -388,9 +390,9 @@
             // button7
             // 
             button7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button7.BackColor = SystemColors.GradientInactiveCaption;
+            button7.BackColor = SystemColors.GradientActiveCaption;
             button7.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button7.Location = new Point(356, 192);
+            button7.Location = new Point(356, 191);
             button7.Name = "button7";
             button7.Size = new Size(170, 86);
             button7.TabIndex = 8;
@@ -402,9 +404,10 @@
             // button8
             // 
             button8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button8.BackColor = SystemColors.GradientInactiveCaption;
+            button8.BackColor = SystemColors.GradientActiveCaption;
             button8.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button8.Location = new Point(357, 282);
+            button8.ForeColor = Color.Black;
+            button8.Location = new Point(357, 281);
             button8.Name = "button8";
             button8.Size = new Size(170, 86);
             button8.TabIndex = 7;
@@ -416,13 +419,13 @@
             // button9
             // 
             button9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button9.BackColor = SystemColors.GradientInactiveCaption;
+            button9.BackColor = SystemColors.GradientActiveCaption;
             button9.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button9.Location = new Point(182, 192);
+            button9.Location = new Point(182, 191);
             button9.Name = "button9";
             button9.Size = new Size(170, 86);
             button9.TabIndex = 6;
-            button9.Tag = "6T";
+            button9.Tag = "6";
             button9.Text = "6 (6T)";
             button9.UseVisualStyleBackColor = false;
             button9.Click += Button_OnClick;
@@ -430,9 +433,9 @@
             // button10
             // 
             button10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button10.BackColor = SystemColors.GradientInactiveCaption;
+            button10.BackColor = SystemColors.GradientActiveCaption;
             button10.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button10.Location = new Point(9, 192);
+            button10.Location = new Point(9, 191);
             button10.Name = "button10";
             button10.Size = new Size(170, 86);
             button10.TabIndex = 5;
@@ -444,9 +447,9 @@
             // button4
             // 
             button4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button4.BackColor = SystemColors.GradientInactiveCaption;
+            button4.BackColor = SystemColors.GradientActiveCaption;
             button4.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button4.Location = new Point(529, 103);
+            button4.Location = new Point(529, 102);
             button4.Name = "button4";
             button4.Size = new Size(170, 86);
             button4.TabIndex = 3;
@@ -458,9 +461,9 @@
             // button3
             // 
             button3.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button3.BackColor = SystemColors.GradientInactiveCaption;
+            button3.BackColor = SystemColors.GradientActiveCaption;
             button3.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button3.Location = new Point(356, 104);
+            button3.Location = new Point(356, 103);
             button3.Name = "button3";
             button3.Size = new Size(170, 86);
             button3.TabIndex = 2;
@@ -472,9 +475,9 @@
             // button2
             // 
             button2.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button2.BackColor = SystemColors.GradientInactiveCaption;
+            button2.BackColor = SystemColors.GradientActiveCaption;
             button2.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.Location = new Point(182, 104);
+            button2.Location = new Point(182, 103);
             button2.Name = "button2";
             button2.Size = new Size(170, 86);
             button2.TabIndex = 1;
@@ -486,9 +489,9 @@
             // button1
             // 
             button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            button1.BackColor = SystemColors.GradientInactiveCaption;
+            button1.BackColor = SystemColors.GradientActiveCaption;
             button1.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(9, 104);
+            button1.Location = new Point(9, 103);
             button1.Name = "button1";
             button1.Size = new Size(170, 86);
             button1.TabIndex = 0;
@@ -500,9 +503,10 @@
             // PreviousGateLabel
             // 
             PreviousGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            PreviousGateLabel.BackColor = Color.FromArgb(192, 255, 192);
+            PreviousGateLabel.BackColor = Color.ForestGreen;
             PreviousGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            PreviousGateLabel.Location = new Point(9, 12);
+            PreviousGateLabel.ForeColor = Color.White;
+            PreviousGateLabel.Location = new Point(9, 11);
             PreviousGateLabel.Name = "PreviousGateLabel";
             PreviousGateLabel.Size = new Size(170, 86);
             PreviousGateLabel.TabIndex = 58;
@@ -514,10 +518,11 @@
             // CurrentGateLabel
             // 
             CurrentGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            CurrentGateLabel.BackColor = Color.FromArgb(255, 224, 192);
+            CurrentGateLabel.BackColor = Color.FromArgb(255, 128, 128);
             CurrentGateLabel.Enabled = false;
             CurrentGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            CurrentGateLabel.Location = new Point(185, 12);
+            CurrentGateLabel.ForeColor = Color.FromArgb(0, 0, 192);
+            CurrentGateLabel.Location = new Point(183, 11);
             CurrentGateLabel.Name = "CurrentGateLabel";
             CurrentGateLabel.Size = new Size(170, 86);
             CurrentGateLabel.TabIndex = 55;
@@ -528,9 +533,10 @@
             // NextGateOneLabel
             // 
             NextGateOneLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            NextGateOneLabel.BackColor = Color.FromArgb(192, 255, 192);
+            NextGateOneLabel.BackColor = Color.ForestGreen;
             NextGateOneLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            NextGateOneLabel.Location = new Point(356, 12);
+            NextGateOneLabel.ForeColor = Color.White;
+            NextGateOneLabel.Location = new Point(356, 11);
             NextGateOneLabel.Name = "NextGateOneLabel";
             NextGateOneLabel.Size = new Size(170, 86);
             NextGateOneLabel.TabIndex = 56;
@@ -553,9 +559,9 @@
             labelVideoContainer.AccessibleRole = AccessibleRole.None;
             labelVideoContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             labelVideoContainer.BorderStyle = BorderStyle.FixedSingle;
-            labelVideoContainer.Location = new Point(29, 86);
+            labelVideoContainer.Location = new Point(29, 97);
             labelVideoContainer.Name = "labelVideoContainer";
-            labelVideoContainer.Size = new Size(1040, 488);
+            labelVideoContainer.Size = new Size(1040, 444);
             labelVideoContainer.TabIndex = 28;
             labelVideoContainer.Text = "Camera Video";
             labelVideoContainer.TextAlign = ContentAlignment.MiddleCenter;
@@ -565,7 +571,7 @@
             label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 10.2F);
-            label8.Location = new Point(1101, 516);
+            label8.Location = new Point(1080, 511);
             label8.Name = "label8";
             label8.Size = new Size(97, 23);
             label8.TabIndex = 30;
@@ -576,7 +582,7 @@
             label10.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 10.2F);
-            label10.Location = new Point(1101, 598);
+            label10.Location = new Point(1080, 593);
             label10.Name = "label10";
             label10.Size = new Size(53, 23);
             label10.TabIndex = 34;
@@ -587,7 +593,7 @@
             label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 10.2F);
-            label11.Location = new Point(1101, 678);
+            label11.Location = new Point(1080, 673);
             label11.Name = "label11";
             label11.Size = new Size(31, 23);
             label11.TabIndex = 36;
@@ -599,7 +605,7 @@
             labelTotalAmount.AutoSize = true;
             labelTotalAmount.BackColor = SystemColors.ControlLight;
             labelTotalAmount.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelTotalAmount.Location = new Point(1473, 750);
+            labelTotalAmount.Location = new Point(1473, 739);
             labelTotalAmount.Name = "labelTotalAmount";
             labelTotalAmount.Size = new Size(71, 46);
             labelTotalAmount.TabIndex = 43;
@@ -608,9 +614,11 @@
             // cashButton
             // 
             cashButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            cashButton.BackColor = Color.FromArgb(192, 255, 255);
-            cashButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cashButton.Location = new Point(1497, 850);
+            cashButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            cashButton.BackColor = Color.Gold;
+            cashButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
+            cashButton.ForeColor = Color.FromArgb(0, 0, 192);
+            cashButton.Location = new Point(1497, 806);
             cashButton.Name = "cashButton";
             cashButton.Size = new Size(152, 115);
             cashButton.TabIndex = 44;
@@ -621,9 +629,11 @@
             // voucherButton
             // 
             voucherButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            voucherButton.BackColor = Color.FromArgb(255, 224, 192);
-            voucherButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            voucherButton.Location = new Point(1283, 850);
+            voucherButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            voucherButton.BackColor = Color.FromArgb(255, 128, 128);
+            voucherButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
+            voucherButton.ForeColor = Color.FromArgb(0, 0, 192);
+            voucherButton.Location = new Point(1283, 806);
             voucherButton.Name = "voucherButton";
             voucherButton.Size = new Size(152, 115);
             voucherButton.TabIndex = 45;
@@ -634,9 +644,11 @@
             // freeButton
             // 
             freeButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            freeButton.BackColor = Color.FromArgb(192, 255, 192);
-            freeButton.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            freeButton.Location = new Point(1698, 850);
+            freeButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            freeButton.BackColor = Color.FromArgb(0, 192, 0);
+            freeButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
+            freeButton.ForeColor = Color.White;
+            freeButton.Location = new Point(1698, 806);
             freeButton.Name = "freeButton";
             freeButton.Size = new Size(152, 115);
             freeButton.TabIndex = 46;
@@ -649,11 +661,11 @@
             labelNumberPlate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             labelNumberPlate.BackColor = SystemColors.Window;
             labelNumberPlate.BorderStyle = BorderStyle.FixedSingle;
-            labelNumberPlate.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelNumberPlate.Location = new Point(1244, 496);
+            labelNumberPlate.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelNumberPlate.Location = new Point(1210, 491);
             labelNumberPlate.Margin = new Padding(4, 0, 4, 0);
             labelNumberPlate.Name = "labelNumberPlate";
-            labelNumberPlate.Size = new Size(170, 50);
+            labelNumberPlate.Size = new Size(216, 63);
             labelNumberPlate.TabIndex = 46;
             labelNumberPlate.TextAlign = ContentAlignment.MiddleCenter;
             labelNumberPlate.UseMnemonic = false;
@@ -663,7 +675,7 @@
             label14.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label14.AutoSize = true;
             label14.Font = new Font("Segoe UI", 10.2F);
-            label14.Location = new Point(1508, 678);
+            label14.Location = new Point(1508, 673);
             label14.Name = "label14";
             label14.Size = new Size(114, 23);
             label14.TabIndex = 54;
@@ -674,7 +686,7 @@
             label15.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI", 10.2F);
-            label15.Location = new Point(1508, 598);
+            label15.Location = new Point(1508, 593);
             label15.Name = "label15";
             label15.Size = new Size(68, 23);
             label15.TabIndex = 52;
@@ -700,10 +712,10 @@
             labelFromGate.BackColor = SystemColors.Window;
             labelFromGate.BorderStyle = BorderStyle.FixedSingle;
             labelFromGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelFromGate.Location = new Point(1244, 576);
+            labelFromGate.Location = new Point(1210, 571);
             labelFromGate.Margin = new Padding(4, 0, 4, 0);
             labelFromGate.Name = "labelFromGate";
-            labelFromGate.Size = new Size(218, 50);
+            labelFromGate.Size = new Size(218, 63);
             labelFromGate.TabIndex = 60;
             labelFromGate.TextAlign = ContentAlignment.MiddleCenter;
             labelFromGate.UseMnemonic = false;
@@ -714,10 +726,10 @@
             labelAllowWeight.BackColor = SystemColors.Window;
             labelAllowWeight.BorderStyle = BorderStyle.FixedSingle;
             labelAllowWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelAllowWeight.Location = new Point(1642, 660);
+            labelAllowWeight.Location = new Point(1642, 655);
             labelAllowWeight.Margin = new Padding(4, 0, 4, 0);
             labelAllowWeight.Name = "labelAllowWeight";
-            labelAllowWeight.Size = new Size(218, 50);
+            labelAllowWeight.Size = new Size(218, 63);
             labelAllowWeight.TabIndex = 63;
             labelAllowWeight.Text = "0";
             labelAllowWeight.TextAlign = ContentAlignment.MiddleRight;
@@ -729,10 +741,10 @@
             labelWeight.BackColor = SystemColors.Window;
             labelWeight.BorderStyle = BorderStyle.FixedSingle;
             labelWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelWeight.Location = new Point(1642, 578);
+            labelWeight.Location = new Point(1642, 573);
             labelWeight.Margin = new Padding(4, 0, 4, 0);
             labelWeight.Name = "labelWeight";
-            labelWeight.Size = new Size(218, 50);
+            labelWeight.Size = new Size(218, 63);
             labelWeight.TabIndex = 62;
             labelWeight.Text = "0";
             labelWeight.TextAlign = ContentAlignment.MiddleRight;
@@ -744,10 +756,10 @@
             labelToGate.BackColor = SystemColors.Window;
             labelToGate.BorderStyle = BorderStyle.FixedSingle;
             labelToGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelToGate.Location = new Point(1244, 658);
+            labelToGate.Location = new Point(1210, 653);
             labelToGate.Margin = new Padding(4, 0, 4, 0);
             labelToGate.Name = "labelToGate";
-            labelToGate.Size = new Size(218, 50);
+            labelToGate.Size = new Size(218, 63);
             labelToGate.TabIndex = 61;
             labelToGate.TextAlign = ContentAlignment.MiddleCenter;
             labelToGate.UseMnemonic = false;
@@ -758,10 +770,10 @@
             labelClass.BackColor = SystemColors.Window;
             labelClass.BorderStyle = BorderStyle.FixedSingle;
             labelClass.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelClass.Location = new Point(1642, 496);
+            labelClass.Location = new Point(1642, 491);
             labelClass.Margin = new Padding(4, 0, 4, 0);
             labelClass.Name = "labelClass";
-            labelClass.Size = new Size(218, 50);
+            labelClass.Size = new Size(218, 63);
             labelClass.TabIndex = 65;
             labelClass.TextAlign = ContentAlignment.MiddleRight;
             labelClass.UseMnemonic = false;
@@ -771,7 +783,7 @@
             label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 10.2F);
-            label9.Location = new Point(1508, 516);
+            label9.Location = new Point(1508, 511);
             label9.Name = "label9";
             label9.Size = new Size(52, 23);
             label9.TabIndex = 64;
@@ -782,7 +794,7 @@
             label22.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label22.AutoSize = true;
             label22.Font = new Font("Segoe UI", 12F);
-            label22.Location = new Point(58, 603);
+            label22.Location = new Point(58, 559);
             label22.Name = "label22";
             label22.Size = new Size(99, 28);
             label22.TabIndex = 14;
@@ -793,7 +805,7 @@
             label23.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label23.AutoSize = true;
             label23.Font = new Font("Segoe UI", 12F);
-            label23.Location = new Point(58, 639);
+            label23.Location = new Point(58, 595);
             label23.Name = "label23";
             label23.Size = new Size(96, 28);
             label23.TabIndex = 15;
@@ -804,7 +816,7 @@
             label25.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label25.AutoSize = true;
             label25.Font = new Font("Segoe UI", 12F);
-            label25.Location = new Point(58, 716);
+            label25.Location = new Point(58, 672);
             label25.Name = "label25";
             label25.Size = new Size(90, 28);
             label25.TabIndex = 17;
@@ -815,7 +827,7 @@
             label26.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label26.AutoSize = true;
             label26.Font = new Font("Segoe UI", 12F);
-            label26.Location = new Point(58, 755);
+            label26.Location = new Point(58, 711);
             label26.Name = "label26";
             label26.Size = new Size(91, 28);
             label26.TabIndex = 18;
@@ -826,7 +838,7 @@
             label27.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label27.AutoSize = true;
             label27.Font = new Font("Segoe UI", 12F);
-            label27.Location = new Point(58, 795);
+            label27.Location = new Point(58, 751);
             label27.Name = "label27";
             label27.Size = new Size(139, 28);
             label27.TabIndex = 19;
@@ -837,9 +849,9 @@
             NumberPateButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             NumberPateButton.BackgroundImageLayout = ImageLayout.Center;
             NumberPateButton.Image = (Image)resources.GetObject("NumberPateButton.Image");
-            NumberPateButton.Location = new Point(1420, 493);
+            NumberPateButton.Location = new Point(1433, 491);
             NumberPateButton.Name = "NumberPateButton";
-            NumberPateButton.Size = new Size(54, 55);
+            NumberPateButton.Size = new Size(59, 63);
             NumberPateButton.TabIndex = 66;
             NumberPateButton.UseVisualStyleBackColor = true;
             NumberPateButton.Click += NumberPateButton_Click;
@@ -847,9 +859,10 @@
             // qrButton
             // 
             qrButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            qrButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             qrButton.BackColor = Color.White;
             qrButton.Image = (Image)resources.GetObject("qrButton.Image");
-            qrButton.Location = new Point(1077, 850);
+            qrButton.Location = new Point(1077, 806);
             qrButton.Name = "qrButton";
             qrButton.Size = new Size(141, 115);
             qrButton.TabIndex = 67;
@@ -858,11 +871,11 @@
             // 
             // sectionLabel
             // 
-            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             sectionLabel.BackColor = SystemColors.Menu;
             sectionLabel.BorderStyle = BorderStyle.FixedSingle;
             sectionLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            sectionLabel.Location = new Point(392, 607);
+            sectionLabel.Location = new Point(392, 563);
             sectionLabel.Margin = new Padding(4, 0, 4, 0);
             sectionLabel.Name = "sectionLabel";
             sectionLabel.Size = new Size(108, 30);
@@ -872,11 +885,11 @@
             // 
             // payCarLabel
             // 
-            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             payCarLabel.BackColor = SystemColors.Menu;
             payCarLabel.BorderStyle = BorderStyle.FixedSingle;
             payCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            payCarLabel.Location = new Point(392, 643);
+            payCarLabel.Location = new Point(392, 599);
             payCarLabel.Margin = new Padding(4, 0, 4, 0);
             payCarLabel.Name = "payCarLabel";
             payCarLabel.Size = new Size(108, 30);
@@ -886,11 +899,11 @@
             // 
             // freeCarLabel
             // 
-            freeCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            freeCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             freeCarLabel.BackColor = SystemColors.Menu;
             freeCarLabel.BorderStyle = BorderStyle.FixedSingle;
             freeCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            freeCarLabel.Location = new Point(392, 680);
+            freeCarLabel.Location = new Point(392, 636);
             freeCarLabel.Margin = new Padding(4, 0, 4, 0);
             freeCarLabel.Name = "freeCarLabel";
             freeCarLabel.Size = new Size(108, 30);
@@ -900,11 +913,11 @@
             // 
             // qrCarLabel
             // 
-            qrCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            qrCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             qrCarLabel.BackColor = SystemColors.Menu;
             qrCarLabel.BorderStyle = BorderStyle.FixedSingle;
             qrCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            qrCarLabel.Location = new Point(392, 716);
+            qrCarLabel.Location = new Point(392, 672);
             qrCarLabel.Margin = new Padding(4, 0, 4, 0);
             qrCarLabel.Name = "qrCarLabel";
             qrCarLabel.Size = new Size(108, 30);
@@ -914,11 +927,11 @@
             // 
             // vipCarLabel
             // 
-            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             vipCarLabel.BackColor = SystemColors.Menu;
             vipCarLabel.BorderStyle = BorderStyle.FixedSingle;
             vipCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            vipCarLabel.Location = new Point(392, 750);
+            vipCarLabel.Location = new Point(392, 706);
             vipCarLabel.Margin = new Padding(4, 0, 4, 0);
             vipCarLabel.Name = "vipCarLabel";
             vipCarLabel.Size = new Size(108, 30);
@@ -928,11 +941,11 @@
             // 
             // sectionAmountLabel
             // 
-            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             sectionAmountLabel.BackColor = SystemColors.Menu;
             sectionAmountLabel.BorderStyle = BorderStyle.FixedSingle;
             sectionAmountLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            sectionAmountLabel.Location = new Point(392, 786);
+            sectionAmountLabel.Location = new Point(392, 742);
             sectionAmountLabel.Margin = new Padding(4, 0, 4, 0);
             sectionAmountLabel.Name = "sectionAmountLabel";
             sectionAmountLabel.Size = new Size(108, 30);
@@ -945,7 +958,7 @@
             label24.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label24.AutoSize = true;
             label24.Font = new Font("Segoe UI", 12F);
-            label24.Location = new Point(29, 90);
+            label24.Location = new Point(29, 88);
             label24.Name = "label24";
             label24.Size = new Size(105, 28);
             label24.TabIndex = 16;
@@ -954,8 +967,10 @@
             // sectionButton
             // 
             sectionButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionButton.BackColor = Color.FromArgb(192, 255, 192);
-            sectionButton.Location = new Point(27, 283);
+            sectionButton.BackColor = Color.FromArgb(0, 192, 0);
+            sectionButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            sectionButton.ForeColor = Color.White;
+            sectionButton.Location = new Point(27, 244);
             sectionButton.Name = "sectionButton";
             sectionButton.Size = new Size(190, 80);
             sectionButton.TabIndex = 48;
@@ -966,22 +981,23 @@
             // panel4
             // 
             panel4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            panel4.Controls.Add(hiddenTextBox);
             panel4.Controls.Add(sectionButton);
             panel4.Controls.Add(label24);
             panel4.Font = new Font("Segoe UI", 12F);
-            panel4.Location = new Point(29, 587);
+            panel4.Location = new Point(29, 544);
             panel4.Name = "panel4";
-            panel4.Size = new Size(513, 394);
+            panel4.Size = new Size(513, 392);
             panel4.TabIndex = 5;
             panel4.Paint += panel5_Paint;
             // 
             // hiddenTextBox
             // 
             hiddenTextBox.HideSelection = false;
-            hiddenTextBox.Location = new Point(1077, 769);
+            hiddenTextBox.Location = new Point(270, 277);
             hiddenTextBox.Name = "hiddenTextBox";
             hiddenTextBox.ShortcutsEnabled = false;
-            hiddenTextBox.Size = new Size(180, 27);
+            hiddenTextBox.Size = new Size(180, 34);
             hiddenTextBox.TabIndex = 75;
             hiddenTextBox.Visible = false;
             // 
@@ -990,8 +1006,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1902, 1112);
-            Controls.Add(hiddenTextBox);
+            ClientSize = new Size(1902, 1068);
             Controls.Add(sectionAmountLabel);
             Controls.Add(vipCarLabel);
             Controls.Add(qrCarLabel);
@@ -1031,9 +1046,9 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "MainForm2";
             Text = "  ";
-            TopMost = true;
             WindowState = FormWindowState.Maximized;
-            Load += MainForm_Load;
+            FormClosing += MainForm2_FormClosing;
+            Load += MainForm2_Load;
             Click += Button_OnClick;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

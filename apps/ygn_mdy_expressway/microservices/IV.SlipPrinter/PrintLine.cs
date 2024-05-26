@@ -8,10 +8,11 @@ namespace IV.SlipPrinter {
     public class PrintLine {
         public string LeftSideText { get; }
         public string RightSideText { get; }
+        public string CenterText { get; }
         public string Separator { get; }
-        public FontType FontType { get; }
-        public int FontSize { get; }
-        public bool IsBold { get; }
+        public FontType FontType { get; set; }
+        public int FontSize { get; set; }
+        public bool IsBold { get; set; }
         public PrintLineType PrintLineType { get; }
 
         public PrintLine() {
@@ -21,12 +22,12 @@ namespace IV.SlipPrinter {
         public PrintLine(string leftSideText) : this(leftSideText, "") {
         }
 
-        public PrintLine(string leftSideText, string rightSideText, string separator = " :", FontType fontType = FontType.BarlowCondensed) {
+        public PrintLine(string leftSideText, string rightSideText, string separator = " ", FontType fontType = FontType.BarlowCondensed) {
             LeftSideText = leftSideText;
             RightSideText = rightSideText ?? "";
             FontType = fontType;
 
-            FontSize = FontType == FontType.BarlowCondensed ? 11 : 10;
+            FontSize = FontType == FontType.BarlowCondensed ? 9 : 8;
             IsBold = FontType == FontType.PyiHtaungSu;
 
             PrintLineType = PrintLineType.Text;

@@ -17,7 +17,7 @@ namespace TollLane.TollLane {
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            var baseDirEnvVar = "TollCollector_BaseDir";
+            var baseDirEnvVar = "TollLane_BaseDir";
             Environment.SetEnvironmentVariable(baseDirEnvVar, AppContext.BaseDirectory);
 
             Serilog.Debugging.SelfLog.Enable(msg => Debug.WriteLine(msg));
@@ -68,22 +68,31 @@ namespace TollLane.TollLane {
                             Log.Information($"Login User : {loginForm.LoginUser.name} ({loginForm.LoginUser._id})");
                             AppState.Instance.SetUser(loginForm.LoginUser);
 
-                            if (AppState.Instance.User.role == Role.CASHIER) {
-                                if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
+                                if (AppState.Instance.Resolution == "2") {
+                                    if (AppState.Instance.APPType == "TGT") {
+                                        Application.Run(new MainForm3());
+                                    }
+                                    else {
+                                        Application.Run(new MainForm4());
+                                    }
                                 }
                                 else {
-                                    Application.Run(new MainForm2());
+                                    if (AppState.Instance.APPType == "TGT") {
+                                        Application.Run(new MainForm3());
+                                    }
+                                    else {
+                                        Application.Run(new MainForm2());
+                                    }
                                 }
-                            }
-                            else {
-                                if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
-                                }
-                                else {
-                                    Application.Run(new MainForm2());
-                                }
-                            }
+                            
+                            //else {
+                                //if (AppState.Instance.APPType == "TGT") {
+                                //    Application.Run(new MainForm3());
+                                //}
+                                //else {
+                                //    Application.Run(new MainForm2());
+                                //}
+                            //}
                         }
                         catch (Exception ex) {
                             Log.Error(ex, ex.Message);

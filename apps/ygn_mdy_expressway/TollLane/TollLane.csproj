@@ -6,13 +6,13 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
-    <ApplicationIcon>tollgate-shortarm-hicolor.ico</ApplicationIcon>
+    <ApplicationIcon>tollgate-hicolor.ico</ApplicationIcon>
     <AppDesignerFolder>Propertie</AppDesignerFolder>
 	<PlatformTarget>x86</PlatformTarget>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="tollgate-shortarm-hicolor.ico" />
+    <Content Include="tollgate-hicolor.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,12 +33,16 @@
   <ItemGroup>
     <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
     <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
+    <ProjectReference Include="..\microservices\IV.Serial\IV.Serial.csproj" />
     <ProjectReference Include="..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
     <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
     <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="MainForm4.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="MainForm3.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -57,6 +61,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="MainForm4.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="MainForm3.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

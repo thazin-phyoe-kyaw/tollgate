@@ -13,5 +13,6 @@ namespace TollLane {
         public string APPType { get; set; }
         public string GateId { get; set; }
         public string GateCode { get; set; }
+        public string Resolution { get; set; }
     }
 }

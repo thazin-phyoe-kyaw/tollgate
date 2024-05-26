@@ -8,6 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Serilog.Core;
+using System.Diagnostics;
+using System.Drawing;
 
 
 namespace IV.ZKAnpr {
@@ -272,10 +274,13 @@ namespace IV.ZKAnpr {
         }
         #endregion
 
+
         #region Capture Jpg
         private void CaptureJpgCallback(IntPtr pBuf, ref int len) {
             byte[] bytes = new byte[len];
             Marshal.Copy(pBuf, bytes, 0, len);
+
+            Debug.WriteLine("CaptureJpgCallback: img size : " + len);
 
             var args = new LPRCCaptureJpgEventArgs(bytes, "");
             OnCaptureJpgCallback(args);
@@ -285,6 +290,8 @@ namespace IV.ZKAnpr {
         protected virtual void OnCaptureJpgCallback(LPRCCaptureJpgEventArgs e) {
             LPRCCaptureJpgEventHandler handler = LPRCCaptureJpgEvent;
             handler?.Invoke(this, e);
+
+            Debug.WriteLine("OnCaptureJpgCallback: handler : " +( handler == null));
         }
         #endregion
 
@@ -315,7 +322,9 @@ namespace IV.ZKAnpr {
                 //AlprSDK_CaptureJpg failed!
                 //return;
             }
+            Debug.WriteLine("CaptureImage: " + ret);
         }
+
 
         public void OpenBarrier() {
             var ret = AlprSDK.AlprSDK_OpenGate(_controlHandle);

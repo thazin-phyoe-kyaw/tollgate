@@ -10,7 +10,7 @@ class Program {
         //Console.WriteLine("Hello, World!");
         //Relay.OnOff();
 
-        COMTest();
+        //COMTest();
 
         //TFI.SendLine2("000023");
         //Thread.Sleep(1000);
@@ -37,7 +37,7 @@ class Program {
 
         //GetComPortInfo();
         //GetComPorts();
-        return;
+        //return;
 
         Func<byte[], bool> customValidation = packet =>
         {
@@ -46,7 +46,7 @@ class Program {
 
         //{2B}{30}{30}{30}{30}{30}{30}{30}{31}{42}
         //{2B}{30}{30}{30}{31}{30}{30}{30}{31}{41}
-        var weightBridgeReader = new WeightBridgeReader("COM2", 9600, 0x2b, 10, customValidation);
+        var weightBridgeReader = new WeightBridgeReader("COM4", 9600, 0x2b, 10, customValidation);
 
         var subscription = weightBridgeReader.GetWeightDataObservable().Subscribe(packet =>
         {

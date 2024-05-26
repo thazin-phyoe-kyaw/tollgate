@@ -27,6 +27,7 @@ namespace TollLane.TollLane {
         public int CameraPort => TollLane.CameraPort;
         public string ImageBaseDir => TollLane.ImageBaseDir;
         public string CameraUrl => TollLane.CameraUrl;
+        public string Resolution => Settings.Resolution;
 
         public int AlarmDuration => TollLane.AlarmDuration;
         public string LedIp => TollLane.LedIp;
@@ -52,10 +53,12 @@ namespace TollLane.TollLane {
         public string DirecitonName => TollLane.DirectionName;
         public string APPType => Settings.APPType;
         public string GateCode => Settings.GateCode;
+        public string TLaneId => Settings.TollLaneId;
         public string GateId=>Settings.GateId;
         public string PreviousGate => TollLane.PreviousGateCode;
         public string NextFirstGate => TollLane.NextFirstGateCode;
         public string NextSecondGate => TollLane.NextSecondGateCode;
+      
 
         public string FTPServerIP => TollLane.FTPServerIP;
         public string FTPServerUserName => TollLane.FTPServerUserName;
@@ -68,6 +71,7 @@ namespace TollLane.TollLane {
         public int InitializedBy { get; }
         public string AppRootPath { get; private set; }
         public string TimeFormat => "dd/MM/yy hh:mm:ss tt";
+        public string TimeSlipFormat => "dd/MM/yy hh:mm:ss";
         public string Dateformat => "yyMMdd";
         public string TimeOnlyFormat => "hhmmss";
 

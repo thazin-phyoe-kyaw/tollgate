@@ -306,9 +306,7 @@ const TollLaneDetailReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">
-          Detail Report
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -426,10 +424,7 @@ const TollLaneDetailReport = (props) => {
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
               Export
             </button>
           </div>
