@@ -1,6 +1,6 @@
 import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
-const couchdb_server = window._env_.DATA_API || "http://localhost:5984/";
+const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
 // const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
 

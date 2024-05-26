@@ -1,10 +1,10 @@
 const constants = {
   development: {
-    IMAGE_BASE: "http://192.168.0.200:8080",
+    IMAGE_BASE: "http://localhost:8080",
     DATA_API: "http://localhost:5984",
   },
   production: {
-    IMAGE_BASE: "http://192.168.0.200:8080",
+    IMAGE_BASE: "http://localhost:8080",
     DATA_API: "http://localhost:5984",
   },
 };

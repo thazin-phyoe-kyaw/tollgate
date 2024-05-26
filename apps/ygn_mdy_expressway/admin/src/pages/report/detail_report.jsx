@@ -6,6 +6,7 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import {
+  dateFormatter,
   dateOnlyFormatter,
   stringChangeFormatter,
   timeFormatterDetail,
@@ -98,11 +99,12 @@ const TollLaneDetailReport = (props) => {
 
   const fetchLanes = useCallback(async () => {
     const data = await GetLanes();
-    const sortedData = data.sort(
-      (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-    );
-
-    setLanes(sortedData);
+    if (data) {
+      const sortedData = data.sort(
+        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
+      );
+      setLanes(sortedData);
+    }
   }, []);
 
   useEffect(() => {
@@ -111,7 +113,9 @@ const TollLaneDetailReport = (props) => {
 
   const fetchSublanes = useCallback(async () => {
     const data = await GetSublanes();
-    setSublanes(data);
+    if (data) {
+      setSublanes(data);
+    }
   }, []);
 
   useEffect(() => {
@@ -129,10 +133,12 @@ const TollLaneDetailReport = (props) => {
 
   const fetchClasses = useCallback(async () => {
     const data = await GetVehicleClasses();
-    const sortedData = data.sort(
-      (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-    );
-    setClasses(sortedData);
+    if (data) {
+      const sortedData = data.sort(
+        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
+      );
+      setClasses(sortedData);
+    }
   }, []);
 
   useEffect(() => {
@@ -186,10 +192,7 @@ const TollLaneDetailReport = (props) => {
     setLoading(true);
 
     let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
-    console.log(starttime);
-    let endtime = new Date(
-      edate?.getTime() + ((23 * 60 + 59) * 60 + 59) * 1000
-    );
+    let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
 
     try {
       if (starttime && endtime) {
@@ -258,15 +261,15 @@ const TollLaneDetailReport = (props) => {
           {
             headerName: "Date",
             field: "createdAt",
-            valueFormatter: dateOnlyFormatter,
+            valueFormatter: dateFormatter,
             width: 150,
           },
-          {
-            headerName: "Time",
-            field: "createdAt",
-            valueFormatter: timeFormatterDetail,
-            width: 150,
-          },
+          // {
+          //   headerName: "Time",
+          //   field: "createdAt",
+          //   valueFormatter: timeFormatterDetail,
+          //   width: 150,
+          // },
           {
             headerName: "Section",
             field: "section",
@@ -294,8 +297,8 @@ const TollLaneDetailReport = (props) => {
             width: 100,
             cellStyle: { textAlign: "right" },
           },
-          { headerName: "From", field: "from", width: 150 },
-          { headerName: "To", field: "to", width: 150 },
+          { headerName: "From", field: "fromGateCode", width: 150 },
+          { headerName: "To", field: "toGateCode", width: 150 },
           { headerName: "Slip No", field: "slipNumber" },
         ],
       },
@@ -306,7 +309,9 @@ const TollLaneDetailReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
+        <span className="text-3xl font-semibold capitalize ">
+          Detail Report
+        </span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -378,7 +383,7 @@ const TollLaneDetailReport = (props) => {
             >
               <option value="">Select Sublane</option>
               {sublanes?.map((dp) => (
-                <option value={dp?.value} key={dp.id}>
+                <option value={dp?.name} key={dp.id}>
                   {dp?.name}
                 </option>
               ))}
@@ -424,7 +429,10 @@ const TollLaneDetailReport = (props) => {
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+            <button
+              onClick={handleExport}
+              className="p-2 w-20 btn btn-accent btn-sm"
+            >
               Export
             </button>
           </div>
