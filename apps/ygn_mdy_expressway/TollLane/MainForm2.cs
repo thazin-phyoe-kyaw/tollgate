@@ -953,8 +953,16 @@ namespace TollLane {
 
         private void NextGateTwoLabel_Click(object sender, EventArgs e) {
             if (sender is Button button) {
-                _toCode = button.Text.ToString();
-                _fromCode = AppState.Instance.GateCode;
+             var gates  = button.Text.ToString();
+                var gate = gates.Split('-');
+                if (gate.Length > 2) {
+                    _toCode += gate[1];
+                    _fromCode += gate[0];
+                }
+                else {
+                    _toCode = gate[0];
+                   _fromCode = AppState.Instance.GateCode;
+                }
                 getTollFare(_vclass);
             }
         }

@@ -40,8 +40,9 @@ namespace TollLane {
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
         private BarrierController _barrierController;
-        private string _anprImageFileName = string.Empty;
-        private string _anprImageFolderName = string.Empty;
+        //private string _anprImageFileName = string.Empty;
+        //private string _anprImageFolderName = string.Empty;
+        private readonly Queue<VehicleImageLocation> _vehicleNumberQueue = new Queue<VehicleImageLocation>();
         private string _imagePath;
         private string _vehicleId;
         private string _previousVehicleId;
@@ -248,18 +249,20 @@ namespace TollLane {
         }
 
         private void DisplayAllowWeightUI(string vclass) {
-            var allowWeight = _vClassDictionary[vclass];
-            Action displayAction = () => {
-                if (_vehicleId != null && vclass != null) {
-                    labelAllowWeight.Text = allowWeight.ToString();
-                }
-            };
+            if (_vClassDictionary.ContainsKey(vclass)) {
+                var allowWeight = _vClassDictionary[vclass];
+                Action displayAction = () => {
+                    if (_vehicleId != null && vclass != null) {
+                        labelAllowWeight.Text = allowWeight.ToString();
+                    }
+                };
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
+                if (this.InvokeRequired) {
+                    this.Invoke(displayAction);
+                }
+                else {
+                    this.Invoke(displayAction);
+                }
             }
         }
 
@@ -352,28 +355,43 @@ namespace TollLane {
                 var numberPlate = e.CarInfoList[0].NumberPlate;
                 DisplayUI(numberPlate);
                 var dateFolder = DateTime.Now.ToString("yyyyMMdd");
-                _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
-                _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
-                Debug.WriteLine("Plate: " + _anprImageFileName);
+                var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
+                var fileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
+
+                _vehicleNumberQueue.Enqueue(new VehicleImageLocation(folderName, fileName));
                 _anprController.CaptureImage();
-                _imagePath = Path.Combine(dateFolder, _anprImageFileName);
+
+                Debug.WriteLine("Plate: " + fileName);
+                _imagePath = Path.Combine(dateFolder, fileName);
             }
             catch (Exception ex) { }
         }
 
         private void AnprController_LPRCCaptureJpgEvent(object sender, LPRCCaptureJpgEventArgs e) {
-            Debug.WriteLine("LPRCCaptureJpgEvent: " + _anprImageFileName);
-            if (string.IsNullOrEmpty(_anprImageFolderName) || string.IsNullOrEmpty(_anprImageFileName))
-                return;
+            Debug.WriteLine("LPRCCaptureJpgEvent");
+            //if (string.IsNullOrEmpty(_anprImageFolderName) || string.IsNullOrEmpty(_anprImageFileName)) {
+
+            //    var fullPath = Path.Combine("C:\\images", DateTime.Now.ToString("yyyyMMddHHmmss") + ".jpg");
+            //    var resizedImage = ImageUtil.ResizeImage2(e.Image, 1024, 1024);
+            //    Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
+            //    resizedImage.Save(fullPath, ImageFormat.Jpeg);
+
+            //    return;
+            //}
 
             try {
-                if (!Directory.Exists(_anprImageFolderName))
-                    Directory.CreateDirectory(_anprImageFolderName);
+                if (_vehicleNumberQueue.TryDequeue(out var vehicleImageLocation)) {
+                    var folderName = vehicleImageLocation.FolderName;
+                    var fileName = vehicleImageLocation.FileName;
 
-                var fullPath = Path.Combine(_anprImageFolderName, _anprImageFileName);
-                var resizedImage = ImageUtil.ResizeImage(e.Image, new System.Drawing.Size(1024, 1024));
-                Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
-                resizedImage.Save(fullPath, System.Drawing.Imaging.ImageFormat.Jpeg);
+                    if (!Directory.Exists(folderName))
+                        Directory.CreateDirectory(folderName);
+
+                    var fullPath = Path.Combine(folderName, fileName);
+                    var resizedImage = ImageUtil.ResizeImage2(e.Image, 1024, 1024);
+                    Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
+                    resizedImage.Save(fullPath, ImageFormat.Jpeg);
+                }
             }
             catch (Exception ex) {
 
@@ -935,8 +953,17 @@ namespace TollLane {
 
         private void NextGateTwoLabel_Click(object sender, EventArgs e) {
             if (sender is Button button) {
-                _toCode = button.Text.ToString();
-                _fromCode = AppState.Instance.GateCode;
+                var gates = button.Text.ToString();
+                var gate = gates.Split('-');
+                if (gate.Length >= 2) {
+                    _fromCode = gate[0];
+                    _toCode = gate[1];
+                  
+                }
+                else {
+                    _toCode = gate[0];
+                    _fromCode = AppState.Instance.GateCode;
+                }
                 getTollFare(_vclass);
             }
         }
