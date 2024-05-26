@@ -10,5 +10,6 @@ namespace TollLane.ViewModels {
         public string SublaneName { get; set; }
         public int Count { get; set; }
         public int Amount { get; set; }
+        public string TollFareType { get; set; }
     }
 }

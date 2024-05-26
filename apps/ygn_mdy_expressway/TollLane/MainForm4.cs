@@ -527,7 +527,7 @@ namespace TollLane {
                     printlines.Add(new PrintLine());
                     if (records.Length > 0) {
                         foreach (var record in records) {
-                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.Count}", $"{record.Amount}"));
+                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.TollFareType}   {record.Count}",$" {record.Amount}"));
                         }
                         printlines.Add(new PrintLine());
                     }
@@ -583,17 +583,23 @@ namespace TollLane {
         }
 
         private SectionDetailVM[] SectionDetailReport(int sectionCount) {
-            var records = _context.TollRecords.Take(100000).Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).ToList();
+            var records = _context.TollRecords.Take(100000).Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id && !t.isQR).ToList();
             var groupedRecords = records
        .GroupBy(r => r.vehicleClassCode)
        .SelectMany(vehicleClassGroup => vehicleClassGroup
            .GroupBy(r => r.sublaneName)
-           .Select(sublaneGroup => new SectionDetailVM {
-               VehicleClassCode = vehicleClassGroup.Key,
-               SublaneName = sublaneGroup.Key,
-               Count = sublaneGroup.Count(),
-               Amount = sublaneGroup.Sum(r => r.totalFare)
-           }))
+           .SelectMany(sublaneGroup => sublaneGroup
+               .GroupBy(r => r.totalFare > 0 ? "Cash" : "Free")
+               .Select(tollFareGroup => new SectionDetailVM {
+                   VehicleClassCode = vehicleClassGroup.Key,
+                   SublaneName = sublaneGroup.Key,
+                   TollFareType = tollFareGroup.Key, // Assuming TollFareType property exists in SectionDetailVM
+                   Count = tollFareGroup.Count(),
+                   Amount = tollFareGroup.Sum(r => r.totalFare)
+               })
+           )
+       )
+        .OrderBy(vm => vm.VehicleClassCode)
        .ToArray();
 
             return groupedRecords;
@@ -785,7 +791,7 @@ namespace TollLane {
 
                 //if (dateOnly == todayDateOnly) {            
 
-                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate || _fromCode != AppState.Instance.GateCode) {
                     if (dateTime >= DateTime.Now) {
                         _isQRPay = true;
                         _totalAmount = 0;
