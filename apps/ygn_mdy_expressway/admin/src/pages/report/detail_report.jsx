@@ -8,15 +8,16 @@ import { useAuth } from "../../auth/auth_provider";
 import {
   dateOnlyFormatter,
   stringChangeFormatter,
-  timeOnlyFormatter,
+  timeFormatterDetail,
+  vehicleClassFormatter,
 } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { aggridformatMoney, formatMoney } from "../../helpers/number_helper";
-import { addMinutes, format, formatISO, parseISO } from "date-fns";
+import { aggridformatMoney } from "../../helpers/number_helper";
+import { format, isValid } from "date-fns";
 import {
+  GetSublanes,
   GetTollRecordByDate,
-  GetTollRecords,
   GetTollUsers,
 } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
@@ -28,6 +29,7 @@ import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
+import { GetVehicleClasses } from "../../data";
 ModuleRegistry.registerModules([
   ClientSideRowModelModule,
   CsvExportModule,
@@ -52,10 +54,21 @@ const TollLaneDetailReport = (props) => {
   let [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
   const [edate, seteDate] = useState();
-  const [classes, setClasses] = useState();
+  const [classes, setClasses] = useState([]);
+  const [classId, setClassId] = useState("");
   const [users, setUsers] = useState([]);
   const [userId, setUserId] = useState("");
-  const [vehicleType, setVehicleType] = useState("");
+  const [vehicleType, setVehicleType] = useState("4");
+  const [sublanes, setSublanes] = useState([]);
+  const [sublaneId, setSublaneId] = useState("");
+
+  const [sectionId, setSectionId] = useState(null);
+  const numberWithCommas = (x) => {
+    if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+    return "0";
+  };
+  console.log(classId, "CLASS");
   const navigate = useNavigate();
   const handleTextChange = (e) => {
     gridApi.setQuickFilter(e.target.value);
@@ -85,11 +98,24 @@ const TollLaneDetailReport = (props) => {
 
   const fetchLanes = useCallback(async () => {
     const data = await GetLanes();
-    setLanes(data);
+    const sortedData = data.sort(
+      (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
+    );
+
+    setLanes(sortedData);
   }, []);
 
   useEffect(() => {
     fetchLanes().catch(console.error);
+  }, []);
+
+  const fetchSublanes = useCallback(async () => {
+    const data = await GetSublanes();
+    setSublanes(data);
+  }, []);
+
+  useEffect(() => {
+    fetchSublanes().catch(console.error);
   }, []);
 
   const fetchUsers = useCallback(async () => {
@@ -101,22 +127,70 @@ const TollLaneDetailReport = (props) => {
     fetchUsers().catch(console.error);
   }, []);
 
+  const fetchClasses = useCallback(async () => {
+    const data = await GetVehicleClasses();
+    const sortedData = data.sort(
+      (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
+    );
+    setClasses(sortedData);
+  }, []);
+
+  useEffect(() => {
+    fetchClasses().catch(console.error);
+  }, []);
+
   const handleNumberPlate = (e) => {
     setNumberPlate(e.target.value);
   };
-
+  // const handleSection = (e) => {
+  //   setSectionId(e.target.value);
+  // };
+  const handleSection = (e) => {
+    const value = parseInt(e.target.value, 10);
+    setSectionId(value);
+  };
   const VehicleType = [
-    { label: "Fee Collected", value: 0 },
-    { label: "Free Pass", value: 1 },
+    { label: "Free Car", value: 0 },
+    { label: "Pay Car", value: 1 },
     { label: "QR", value: 2 },
   ];
+  const parseDate = (date) => {
+    if (date instanceof Date) {
+      return date;
+    }
+    const parsedDate = new Date(date?.toString());
+    return isValid(parsedDate) ? parsedDate : null;
+  };
+
+  const sd = parseDate(sdate);
+  const ed = parseDate(edate);
+
+  let SDate = "";
+  let EDate = "";
+
+  if (sd) {
+    SDate = format(sd, "dd-MM-yy h:m a");
+  }
+
+  if (ed) {
+    EDate = format(ed, "dd-MM-yy h:m a");
+  }
+
+  let starttime = sd || null;
+  let endtime = ed || null;
+
   const handleGet = async () => {
     setTollRecords([]);
     setRowCount(0);
     setTotalAmount(0);
     setLoading(true);
-    let starttime = new Date(sdate?.getTime() + (6 * 60 + 30) * 60000);
-    let endtime = new Date(edate?.getTime() + (6 * 60 + 30) * 60000);
+
+    let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
+    console.log(starttime);
+    let endtime = new Date(
+      edate?.getTime() + ((23 * 60 + 59) * 60 + 59) * 1000
+    );
+
     try {
       if (starttime && endtime) {
         const tollrecords = await GetTollRecordByDate(
@@ -125,7 +199,10 @@ const TollLaneDetailReport = (props) => {
           laneId,
           userId,
           numberplate,
-          vehicleType
+          vehicleType,
+          sublaneId,
+          classId,
+          sectionId
         );
         if (tollrecords.length > 0) {
           console.log(tollrecords);
@@ -154,57 +231,76 @@ const TollLaneDetailReport = (props) => {
       fileName: "toll_records.xlsx",
     });
   };
+
+  // ${classId ? `Class ${classId}` : ""}
   const columnDefs = useMemo(
     () => [
       {
-        headerName: "No",
-        field: "rowIndex",
-        valueGetter: (params) => String(params.node.rowIndex + 1),
-        valueFormatter: stringChangeFormatter,
-        width: 70,
+        headerName: `Detail Report 
+        ${starttime ? `from ${format(starttime, "yyyy/MM/dd h:mma")}` : ""} 
+        ${endtime ? `to ${format(endtime, "yyyy/MM/dd h:mma")}` : ""} 
+         ${classId ? `Class ${classId}` : ""}
+        `,
+        children: [
+          {
+            headerName: "No",
+            field: "rowIndex",
+            valueGetter: (params) => String(params.node.rowIndex + 1),
+            valueFormatter: stringChangeFormatter,
+            width: 70,
+          },
+          {
+            headerName: "Plate",
+            field: "vehicleId",
+            width: 100,
+            cellRenderer: LinkCellRenderer,
+          },
+          {
+            headerName: "Date",
+            field: "createdAt",
+            valueFormatter: dateOnlyFormatter,
+            width: 150,
+          },
+          {
+            headerName: "Time",
+            field: "createdAt",
+            valueFormatter: timeFormatterDetail,
+            width: 150,
+          },
+          {
+            headerName: "Section",
+            field: "section",
+            width: 100,
+          },
+          {
+            headerName: "Class",
+            field: "vehicleClassCode",
+            valueFormatter: vehicleClassFormatter,
+            width: 100,
+          },
+          { headerName: "Sublane", field: "sublaneName", width: 150 },
+          { headerName: "Lane", field: "tollLaneName", width: 150 },
+          {
+            headerName: "Gate Id",
+            field: "tollGateId",
+            valueFormatter: stringChangeFormatter,
+            width: 150,
+          },
+          { headerName: "Weight", field: "weight", width: 150 },
+          {
+            headerName: "Fare",
+            field: "tollFare",
+            valueFormatter: aggridformatMoney,
+            width: 100,
+            cellStyle: { textAlign: "right" },
+          },
+          { headerName: "From", field: "from", width: 150 },
+          { headerName: "To", field: "to", width: 150 },
+          { headerName: "Slip No", field: "slipNumber" },
+        ],
       },
-      {
-        headerName: "Plate",
-        field: "vehicleId",
-        width: 100,
-        cellRenderer: LinkCellRenderer,
-      },
-      {
-        headerName: "Date",
-        field: "createdAt",
-        valueFormatter: dateOnlyFormatter,
-        width: 150,
-      },
-      {
-        headerName: "Time",
-        field: "createdAt",
-        valueFormatter: timeOnlyFormatter,
-        width: 150,
-      },
-      { headerName: "Operator", field: "cashier", width: 150 },
-      {
-        headerName: "Class",
-        field: "vehicleClass",
-        valueFormatter: stringChangeFormatter,
-        width: 100,
-      },
-      { headerName: "Lane", field: "tollLaneName", width: 150 },
-      {
-        headerName: "Gate Id",
-        field: "tollGateId",
-        valueFormatter: stringChangeFormatter,
-        width: 150,
-      },
-      { headerName: "Weight", field: "weight", width: 150 },
-      {
-        headerName: "Fare",
-        field: "tollFare",
-        valueFormatter: aggridformatMoney,
-        width: 100,
-      },
-      { headerName: "Slip No", field: "slipNumber" },
     ],
-    []
+    [starttime, endtime]
   );
 
   return (
@@ -216,30 +312,35 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
-          <div className="flex flex-nowrap mt-2">
+          <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
               id="Time"
               name="Time"
-              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               placeholderText="From Time"
-              dateFormat="dd/MM/yyyy"
-              onChange={(date) => setsDate(date)}
               selected={sdate}
-              // autoComplete="off"
               maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
+              onChange={(date) => setsDate(date)}
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              enableCellTextSelection={true}
+              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap  mt-2">
             <DatePicker
               id="Time"
               name="Time2"
               placeholderText="To Time"
               selected={edate}
               maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
               onChange={(date) => seteDate(date)}
-              // autoComplete="off"
-              dateFormat="dd/MM/yyyy"
-              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
           <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
@@ -248,7 +349,7 @@ const TollLaneDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setVehicleType(parseInt(e.target.value))}
             >
-              <option value="">Select Vehicle Type</option>
+              <option value="4">Select Vehicle Type</option>
               {VehicleType?.map((lane) => (
                 <option value={lane?.value} key={lane.value}>
                   {lane?.label}
@@ -256,7 +357,7 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
+          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2 ">
             <select
               id="lane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -270,16 +371,32 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
+
           <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
             <select
-              id="lane"
+              id="sublanes"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setUserId(e.target.value)}
+              onChange={(e) => setSublaneId(e.target.value)}
             >
-              <option value="">Select Users</option>
-              {users?.map((user) => (
-                <option value={user?.name} key={user._id}>
-                  {user?.name}
+              <option value="">Select Sublane</option>
+              {sublanes?.map((dp) => (
+                <option value={dp?.value} key={dp.id}>
+                  {dp?.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
+            <select
+              id="classes"
+              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              onChange={(e) => setClassId(e.target.value)}
+            >
+              <option value="">Select Class</option>
+              {classes?.map((dp) => (
+                <option value={dp?.Id} key={dp.Id}>
+                  {dp?.Name}
                 </option>
               ))}
             </select>
@@ -290,6 +407,14 @@ const TollLaneDetailReport = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               placeholder="NumberPlate"
               onChange={handleNumberPlate}
+            ></input>
+          </div>
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <input
+              type="number"
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              placeholder="Section"
+              onChange={handleSection}
             ></input>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -312,9 +437,9 @@ const TollLaneDetailReport = (props) => {
             <span className="pt-0 px-2 text-lg font-semibold w-38">
               Count: {rowCount}
             </span>
-            {/* <span className="pt-0 px-2 text-lg font-semibold w-58">
-              Total Amount: {totalprice}
-            </span> */}
+            <span className="pt-0 px-2 text-lg font-semibold w-58">
+              {`Total Amount: ${numberWithCommas(totalAmount)}`}
+            </span>
           </div>
         </div>
       </div>

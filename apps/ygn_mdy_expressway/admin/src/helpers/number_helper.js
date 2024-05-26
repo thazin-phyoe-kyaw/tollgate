@@ -9,5 +9,6 @@ export const formatMoney = (amount) => {
 };
 
 export const aggridformatMoney = (amount) => {
+ 
   return `${numberWithCommas(amount.value)}`;
 };

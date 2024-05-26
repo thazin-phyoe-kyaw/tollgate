@@ -17,11 +17,27 @@ export const GetTollUsers = async () => {
   }
 };
 
-export const GetSublanesbyDirection = async (direction) => {
-  console.log("hi");
-  console.log(direction, "dd");
+export const GetSublanes = async () => {
   try {
-    const response = await getDocsBySelector("sublanes", {
+    const response = await getDocuments("sublane");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
+export const GetClasses = async () => {
+  try {
+    const response = await getDocuments("vehicleclasses");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
+export const GetSublanesbyDirection = async (direction) => {
+  try {
+    const response = await getDocsBySelector("sublane", {
       selector: {
         direction: {
           $eq: direction,
@@ -40,10 +56,13 @@ export const GetTollRecordByDate = async (
   lane,
   cashier,
   vehicleId,
-  vehicleType
+  vehicleType,
+  sublaneId,
+  classId,
+  section
 ) => {
   let arr = [];
-  console.log(sdate);
+
   if (sdate && edate) {
     arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
   }
@@ -56,11 +75,21 @@ export const GetTollRecordByDate = async (
   if (vehicleId) {
     arr.push({ vehicleId: { $eq: vehicleId } });
   }
+  if (sublaneId) {
+    arr.push({ sublaneName: { $eq: sublaneId } });
+  }
+  if (classId) {
+    arr.push({ vehicleClassCode: { $eq: classId } });
+  }
+  if (section) {
+    arr.push({ section: { $eq: section } });
+  }
+
   if (vehicleType == 1) {
-    arr.push({ totalFare: { $eq: 0 } });
+    arr.push({ isFreePass: { $eq: false } });
   }
   if (vehicleType == 0) {
-    arr.push({ totalFare: { $ne: 0 } });
+    arr.push({ isFreePass: { $eq: true } });
   }
   if (vehicleType == 2) {
     arr.push({ isQR: { $eq: true } });
@@ -78,9 +107,6 @@ export const GetTollRecordByDate = async (
 };
 
 export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
-  console.log(sublane, "SUB");
-  console.log(direction, "DIRECTIOn");
-  console.log(sublane, "SUBLANE");
   try {
     console.log(sdate);
     const startOfDay = new Date(sdate);
@@ -89,9 +115,6 @@ export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
     endOfDay.setDate(endOfDay.getDate() + 1);
     const startOfDayISO = startOfDay.toISOString();
     const endOfDayISO = endOfDay.toISOString();
-    console.log(startOfDayISO);
-    console.log(endOfDayISO);
-    // 2024-05-14T17:30:00.000Z
     const classes = await getDocuments("vehicleclasses");
     let arr = [];
     if (sdate) {
@@ -123,7 +146,6 @@ export const GetClassRecordByDate = async (sdate, type, direction, sublane) => {
       },
       limit: 1000000,
     });
-    console.log(docs, "s");
 
     if (docs.length === 0) {
       return classes.map((vehicleClass) => ({

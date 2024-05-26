@@ -17,7 +17,9 @@ const MainMenu = () => {
 
   const getActiveMenu = (menu) => {
     //console.log(location);
-    const result = menu.filter((m) => m.link != paths.home).filter((m) => location.pathname.startsWith(m.link));
+    const result = menu
+      .filter((m) => m.link != paths.home)
+      .filter((m) => location.pathname.startsWith(m.link));
     if (result.length > 0) return result[0];
     return null;
   };
@@ -25,7 +27,7 @@ const MainMenu = () => {
   const assignOnSelectFunction = (menu, id, onSelect) => {
     for (let index = 0; index < menu.length; index++) {
       const menuItem = menu[index];
-      if (menuItem.id === id) {
+      if (menuItem?.id === id) {
         menuItem.onSelect = onSelect;
         break;
       }
@@ -170,7 +172,9 @@ const MainMenu = () => {
         console.log(menuItem.id, menuId, menuItem.link, parentLink);
 
         // Construct the current link only if menuItem has a non-empty link.
-        const currentLink = menuItem.link ? mergeLink(parentLink, menuItem.link) : parentLink;
+        const currentLink = menuItem.link
+          ? mergeLink(parentLink, menuItem.link)
+          : parentLink;
 
         // Check if this is the matching menu item
         if (menuItem.id === menuId) {
@@ -182,7 +186,10 @@ const MainMenu = () => {
         // Recursively search in children, if any
         if (menuItem.children) {
           // Pass currentLink to children. If menuItem.link is empty, it passes parentLink.
-          const foundLink = findMenuLinkRecursive(menuItem.children, currentLink);
+          const foundLink = findMenuLinkRecursive(
+            menuItem.children,
+            currentLink
+          );
           if (foundLink) {
             // If a link is found in children, return it.
             return foundLink;

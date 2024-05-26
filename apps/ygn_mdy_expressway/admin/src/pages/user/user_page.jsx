@@ -62,7 +62,7 @@ const UserPage = (props) => {
     console.log(confirm);
     try {
       if (confirm) {
-        const user = users.find((u) => u._id === deleteId);
+        const user = users?.find((u) => u?._id === deleteId);
         if (user) {
           await DeleteUser(user);
           fetchData().catch(console.error);
@@ -181,7 +181,7 @@ const UserPage = (props) => {
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          rowData={users}
+          // rowData={users}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>

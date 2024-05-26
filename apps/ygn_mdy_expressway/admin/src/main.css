@@ -62,3 +62,6 @@ body.is-monochrome::before {
   color:#fff;
   border:none;
 }
+.btn-accent:hover{
+  background-color: #535bf2;
+}
