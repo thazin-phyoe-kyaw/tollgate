@@ -36,13 +36,10 @@ namespace TollLane {
     public partial class MainForm2 : Form {
         private Timer timer;
         //private ICameraPlayer? _cameraPlayer;
-        private AnprController2 _anprController;
+        private AnprController3 _anprController;
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
         private BarrierController _barrierController;
-        //private string _anprImageFileName = string.Empty;
-        //private string _anprImageFolderName = string.Empty;
-        private readonly Queue<VehicleImageLocation> _vehicleNumberQueue = new Queue<VehicleImageLocation>();
         private string _imagePath;
         private string _vehicleId;
         private string _previousVehicleId;
@@ -155,13 +152,7 @@ namespace TollLane {
             LoadData();
             LoadTables();
             try {
-                //string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
-                //if (!File.Exists(assemblyPath)) {
-                //    throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
-                //}
                 InitializeANPRController();
-                //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
-                //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _tfiController.Initialize();
 
@@ -315,24 +306,10 @@ namespace TollLane {
 
         #region Function
 
-        private void InitializeANPRController_old() {
-            Task.Run(() => {
-                try {
-                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
-                    _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
-                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
-                    _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
-                }
-                catch (Exception ex) {
-                    Console.WriteLine(ex.ToString());
-                }
-            });
-        }
-
         private void InitializeANPRController() {
             Task.Run(() => {
                 try {
-                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                    _anprController = new AnprController3(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
                     IntPtr handle = IntPtr.Zero;
 
                     // Invoke to get the handle on the UI thread
@@ -341,7 +318,6 @@ namespace TollLane {
                     });
 
                     _anprController.Initialize(handle);
-                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                     _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
                 }
                 catch (Exception ex) {
@@ -350,52 +326,24 @@ namespace TollLane {
             });
         }
 
-        private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEventArgs e) {
+        private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEvent2Args e) {
             try {
-                var numberPlate = e.CarInfoList[0].NumberPlate;
+                var numberPlate = e.CarInfo.NumberPlate;
                 DisplayUI(numberPlate);
                 var dateFolder = DateTime.Now.ToString("yyyyMMdd");
                 var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                var fileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
-                
-                _vehicleNumberQueue.Enqueue(new VehicleImageLocation(folderName, fileName));
-                _anprController.CaptureImage();
 
-                Debug.WriteLine("Plate: " + fileName);
+                if (!Directory.Exists(folderName))
+                    Directory.CreateDirectory(folderName);
+
+                var fullPath = Path.Combine(folderName, fileName);
+                var resizedImage = ImageUtil.ResizeImage2(e.CarInfo.Image, 1024, 1024);
+                resizedImage.Save(fullPath, ImageFormat.Jpeg);
+
                 _imagePath = Path.Combine(dateFolder, fileName);
             }
             catch (Exception ex) { }
-        }
-
-        private void AnprController_LPRCCaptureJpgEvent(object sender, LPRCCaptureJpgEventArgs e) {
-            Debug.WriteLine("LPRCCaptureJpgEvent");
-            //if (string.IsNullOrEmpty(_anprImageFolderName) || string.IsNullOrEmpty(_anprImageFileName)) {
-
-            //    var fullPath = Path.Combine("C:\\images", DateTime.Now.ToString("yyyyMMddHHmmss") + ".jpg");
-            //    var resizedImage = ImageUtil.ResizeImage2(e.Image, 1024, 1024);
-            //    Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
-            //    resizedImage.Save(fullPath, ImageFormat.Jpeg);
-
-            //    return;
-            //}
-
-            try {
-                if (_vehicleNumberQueue.TryDequeue(out var vehicleImageLocation)) {
-                    var folderName = vehicleImageLocation.FolderName;
-                    var fileName = vehicleImageLocation.FileName;
-
-                    if (!Directory.Exists(folderName))
-                        Directory.CreateDirectory(folderName);
-
-                    var fullPath = Path.Combine(folderName, fileName);
-                    var resizedImage = ImageUtil.ResizeImage2(e.Image, 1024, 1024);
-                    Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
-                    resizedImage.Save(fullPath, ImageFormat.Jpeg);
-                }
-            }
-            catch (Exception ex) {
-
-            }
         }
 
         private void LoadTables() {
