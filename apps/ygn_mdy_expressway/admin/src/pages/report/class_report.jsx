@@ -18,6 +18,7 @@ import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
+import { aggridformatMoney } from "../../helpers/number_helper";
 ModuleRegistry.registerModules([
   ClientSideRowModelModule,
   CsvExportModule,
@@ -31,7 +32,7 @@ const TollLaneDetailReport = (props) => {
   const [freeType, setFreeType] = useState("");
   const [sublanes, setSublanes] = useState([]);
   const [sublane, setSublane] = useState("");
-  const [totalAmount, setTotalAmount] = useState("");
+  const [totalAmount, setTotalAmount] = useState("0");
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
@@ -53,7 +54,11 @@ const TollLaneDetailReport = (props) => {
     }
     return "-";
   };
+  const numberWithCommas = (x) => {
+    if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
+    return "0";
+  };
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
@@ -106,7 +111,8 @@ const TollLaneDetailReport = (props) => {
         if (tollrecords.length > 0) {
           setTollRecords(tollrecords);
           setRowCount(tollrecords.length);
-          let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+          console.log(tollrecords);
+          let total = tollrecords.reduce((a, c) => a + c.totalTollFare, 0);
           setTotalAmount(total);
         }
       }
@@ -135,7 +141,13 @@ const TollLaneDetailReport = (props) => {
       },
       { headerName: "Count", field: "count", width: 150 },
 
-      { headerName: "Amount", field: "totalTollFare", width: 150 },
+      {
+        headerName: "Amount",
+        field: "totalTollFare",
+        width: 150,
+        valueFormatter: aggridformatMoney,
+        cellStyle: { textAlign: "right" },
+      },
     ],
     []
   );
@@ -143,12 +155,10 @@ const TollLaneDetailReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">
-          Detail Report hehe
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap items-center">
           <div className="flex flex-nowrap mt-2">
             <DatePicker
               id="Time"
@@ -224,12 +234,12 @@ const TollLaneDetailReport = (props) => {
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            {/* <span className="pt-0 px-2 text-lg font-semibold w-38">
+            <span className="pt-0 px-2 text-lg font-semibold w-38">
               Count: {rowCount}
-            </span> */}
-            {/* <span className="pt-0 px-2 text-lg font-semibold w-58">
-              Total Amount: {totalprice}
-            </span> */}
+            </span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">
+              {`Total Amount: ${numberWithCommas(totalAmount)}`}
+            </span>
           </div>
         </div>
       </div>

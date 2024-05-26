@@ -1,6 +1,7 @@
 import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
-const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
+const couchdb_server = window._env_.DATA_API || "http://localhost:5984/";
+// const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
 
 export const login = async (username, password) => {
@@ -12,7 +13,9 @@ export const login = async (username, password) => {
         Accept: "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
+      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(
+        password
+      )}`,
       credentials: "include",
     });
     if (!response.ok) throw new Error("Login failed");
@@ -66,8 +69,14 @@ export const getSessionFromStorage = () => {
   return sessionData ? JSON.parse(sessionData) : null;
 };
 
-export const getDocsBySingleSelector = async (database, selectorName, selectorValue) => {
-  const data = await getDocsBySelector(database, { selector: { [selectorName]: selectorValue } });
+export const getDocsBySingleSelector = async (
+  database,
+  selectorName,
+  selectorValue
+) => {
+  const data = await getDocsBySelector(database, {
+    selector: { [selectorName]: selectorValue },
+  });
   console.log(data);
   return data;
 };
@@ -96,7 +105,9 @@ export const getDocuments = async (database) => {
     return [];
   }
 
-  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  const documents = response.rows
+    .filter((row) => !row.id.startsWith("_design/"))
+    .map((row) => row.doc);
   return documents;
 };
 
@@ -127,7 +138,9 @@ export const getViewDocuments = async (designDoc, viewName, order, limit) => {
     return [];
   }
 
-  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
+  const documents = response.rows
+    .filter((row) => !row.id.startsWith("_design/"))
+    .map((row) => row.doc);
   return documents;
 };
 

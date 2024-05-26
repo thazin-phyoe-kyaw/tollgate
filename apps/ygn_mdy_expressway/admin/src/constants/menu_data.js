@@ -1,5 +1,11 @@
 import _ from "lodash";
-import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, UsersIcon } from "../assets/icons/svg_icons";
+import {
+  BankIcon,
+  GameItemIcon,
+  HomeIcon,
+  LogoutIcon,
+  UsersIcon,
+} from "../assets/icons/svg_icons";
 import paths from "../routes/paths";
 import { ROLES } from "./index";
 
@@ -12,31 +18,31 @@ const menuData = [
     roles: [ROLES.all],
     active: true,
   },
-  {
-    id: "users",
-    name: "Operators",
-    icon: UsersIcon,
-    roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-    link: paths.user,
-    active: false,
-    open: false,
-    children: [
-      {
-        id: "users.list",
-        name: "List",
-        link: paths.user_list,
-        roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-        active: true,
-      },
-      {
-        id: "users.create",
-        name: "Create",
-        link: paths.user_create,
-        roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-        active: true,
-      },
-    ],
-  },
+  // {
+  //   id: "users",
+  //   name: "Operators",
+  //   icon: UsersIcon,
+  //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+  //   link: paths.user,
+  //   active: false,
+  //   open: false,
+  //   children: [
+  //     {
+  //       id: "users.list",
+  //       name: "List",
+  //       link: paths.user_list,
+  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+  //       active: true,
+  //     },
+  //     {
+  //       id: "users.create",
+  //       name: "Create",
+  //       link: paths.user_create,
+  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+  //       active: true,
+  //     },
+  //   ],
+  // },
   // {
   //   id: "extracharge",
   //   name: "ExtraCharge",
@@ -174,7 +180,9 @@ const menuData = [
 const filterMenuByRoles = (menu, roles) => {
   return menu.filter((item) => {
     if (item.roles) {
-      const hasRole = item.roles.includes(ROLES.all) || item.roles?.some((role) => roles.includes(role));
+      const hasRole =
+        item.roles.includes(ROLES.all) ||
+        item.roles?.some((role) => roles.includes(role));
       if (!hasRole) return false;
     }
 

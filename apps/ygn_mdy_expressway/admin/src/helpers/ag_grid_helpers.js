@@ -1,5 +1,9 @@
 import { format, parseISO } from "date-fns";
-import { getDifferenceInHourAndMin, getDifferenceInHourMinAndSec, getDifferenceInMinAndSec } from "./date_helpers";
+import {
+  getDifferenceInHourAndMin,
+  getDifferenceInHourMinAndSec,
+  getDifferenceInMinAndSec,
+} from "./date_helpers";
 import { formatMoney } from "./number_helper";
 import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 
@@ -7,7 +11,7 @@ export const dateFormatter = (params) => {
   if (params && params.value) {
     const d = new Date(params.value);
     if (isNaN(d)) return "-";
-    return format(d, "dd/MM/yyyy hh:mm a");
+    return format(d, "dd/MM/yyyy h:mm a");
   }
   return "-";
 };
@@ -17,6 +21,18 @@ export const timeOnlyFormatter = (params) => {
     const d = toZonedTime(params.value);
     if (isNaN(d)) return "-";
     return format(d, "hh:mm a");
+  }
+  return "-";
+};
+
+export const timeFormatterDetail = (params) => {
+  if (params && params.value) {
+    const dd = new Date(params.value);
+    const formattedTime = format(dd, "h:mm a");
+    return formattedTime;
+    // const d = toZonedTime(params.value);
+    // if (isNaN(d)) return "-";
+    // return format(d, "hh:mm a");
   }
   return "-";
 };
@@ -46,15 +62,22 @@ export const durationFormatter = (params) => {
 };
 
 export const stringChangeFormatter = (params) => {
-  if(params.value){
-    const d = String(params.value)
+  if (params.value) {
+    const d = String(params.value);
     return d;
   }
-  
-  return '0'
-  ;
+
+  return "0";
 };
 
+export const vehicleClassFormatter = (params) => {
+  if (params.value) {
+    const d = `Class ${params.value}`;
+    return d;
+  }
+
+  return "0";
+};
 
 export const durationGetter = (params) => {
   console.log("In duration");

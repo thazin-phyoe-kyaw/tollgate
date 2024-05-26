@@ -123,91 +123,7 @@ const UserEditor = (props) => {
 
   return (
     <div>
-      <div className="w-full flex flex-wrap p-1 pb-2">
-        <div className="flex flex-wrap">
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
-            <select
-              id="vehicleClass"
-              className=" p-2 w-24 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setVehicle(e.target.value)}
-            >
-              {vehicleClasses &&
-                vehicleClasses.map((vc) => (
-                  <option key={vc.Id} value={vc.Id}>
-                    {vc?.Name}
-                  </option>
-                ))}
-            </select>
-          </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
-            <select
-              id="lane"
-              className=" p-2 w-20 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setFrom(parseInt(e.target.value))}
-            >
-              <option value="">From</option>
-
-              {tollfares.map((r) => (
-                <option key={r._id} value={r._id}>
-                  {r.From}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
-            <select
-              id="lane"
-              className=" p-2 w-20 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setTo(parseInt(e.target.value))}
-            >
-              <option value="">To</option>
-
-              {tollfares.map((r) => (
-                <option key={r._id} value={r._id}>
-                  {r.To}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
-            <select
-              id="lane"
-              className=" p-2 w-28 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setFromCode(parseInt(e.target.value))}
-            >
-              <option value="">From Code</option>
-              {tollfares.map((r) => (
-                <option key={r._id} value={r._id}>
-                  {r.FromCode}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
-            <select
-              id="lane"
-              className=" p-2 w-24 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setToCode(parseInt(e.target.value))}
-            >
-              <option value="">To Code</option>
-
-              {tollfares.map((r) => (
-                <option key={r._id} value={r._id}>
-                  {r.ToCode}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
-            <input
-              type="number"
-              className="form-input w-20 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              placeholder="Fare"
-              // onChange={handleNumberPlate}
-            ></input>
-          </div>
-        </div>
-      </div>
+      <div className="w-full flex flex-wrap p-1 pb-2"></div>
       <form autoComplete="off" onSubmit={handleSubmit(onSubmit)}>
         <div className="form-control">
           <div className="flex flex-nowrap">
@@ -233,7 +149,7 @@ const UserEditor = (props) => {
               >
                 <option value="">Select Role</option>
                 {userRoles &&
-                  userRoles.map((r) => (
+                  userRoles?.map((r) => (
                     <option key={r.value} value={r.value}>
                       {r.label}
                     </option>

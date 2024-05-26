@@ -21,7 +21,7 @@ const FullLayout = (props) => {
 
   return (
     <>
-      <div className="bg-base-100 drawer lg:drawer-open h-[calc(100vh-22px)]">
+      <div className="bg-base-100 drawer lg:drawer-open h-[calc(100vh-22px)]  h-screen overflow-y-scroll">
         <input id="drawer" type="checkbox" className="drawer-toggle"></input>
         <div className="drawer-content">
           <div className="bg-base-100 text-base-content sticky top-0 z-30 flex h-16 w-full justify-center bg-opacity-90 backdrop-blur transition-all duration-100 [transform:translate3d(0,0,0)] shadow-sm">
@@ -44,7 +44,9 @@ const FullLayout = (props) => {
                 <MonochromeModeToggle />
               </div>
               <div className="flex-0">
-                <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
+                <div className="items-center lg:block text-xs md:text-base">
+                  Welcome {auth.user?.name}!
+                </div>
               </div>
 
               {/* <div className="flex-0 mx-2">
@@ -58,8 +60,15 @@ const FullLayout = (props) => {
             <Outlet />
           </div>
         </div>
-        <div className="drawer-side z-40 h-[calc(100vh-22px)] mr-2" style={{ scrollBehavior: "smooth", scrollPaddingTop: "5rem" }}>
-          <label htmlFor="drawer" className="drawer-overlay" aria-label="Close menu"></label>
+        <div
+          className="drawer-side z-40 h-[calc(100vh-22px)] mr-2"
+          style={{ scrollBehavior: "smooth", scrollPaddingTop: "5rem" }}
+        >
+          <label
+            htmlFor="drawer"
+            className="drawer-overlay"
+            aria-label="Close menu"
+          ></label>
           <aside className="bg-base-100 w-72 h-full">
             <AppIdBig />
             <div className="bg-base-200 sticky top-0 z-10 grid grid-row-2 gap-y-2 w-full bg-opacity-90 py-3 px-2 backdrop-blur lg:hidden ">
