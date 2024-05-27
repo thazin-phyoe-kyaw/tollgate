@@ -181,7 +181,7 @@ namespace IV.ZKAnpr {
         }
 
 
-        private const string dllname = "AlprSDK.dll";
+        private const string dllname = "zk\\AlprSDK.dll";
 
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_Startup(IntPtr hNotifyWnd, UInt32 nCommandID);
