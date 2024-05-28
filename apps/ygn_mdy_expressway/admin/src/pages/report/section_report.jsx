@@ -14,7 +14,7 @@ import {
   timeFormatterDetail,
   vehicleClassFormatter,
 } from "../../helpers/ag_grid_helpers";
-import DatePicker from "react-datepicker";
+import DatePicker, { setDefaultLocale } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
@@ -85,7 +85,7 @@ const ClassReportPage = (props) => {
 
   const columnDefs = useMemo(
     () => [
-      { headerName: "Vehicle Class", field: "VehicleClassCode", width: 150, cellStyle: { textAlign: "center" } },
+      { headerName: "Vehicle Class", field: "VehicleClassName", width: 150, cellStyle: { textAlign: "center" } },
       { headerName: "Sublane Name", field: "SublaneName", width: 150, type: "rightAligned" },
       { headerName: "TollFare Type", field: "TollFareType", width: 150, type: "rightAligned" },
       { headerName: "Total Count", field: "Count", width: 150, type: "rightAligned" },
@@ -109,6 +109,7 @@ const ClassReportPage = (props) => {
 
   const handleGet = async () => {
     setLoading(true);
+    setTollRecord([]);
     try {
       if (sdate && edate) {
         let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
@@ -145,6 +146,7 @@ const ClassReportPage = (props) => {
                 .map(([sublaneName, fareTypes]) =>
                   Object.entries(fareTypes).map(([tollFareType, values]) => ({
                     VehicleClassCode: vehicleClassCode,
+                    VehicleClassName: `Class (${vehicleClassCode})`,
                     SublaneName: sublaneName,
                     TollFareType: tollFareType,
                     Count: values.Count,
@@ -154,6 +156,10 @@ const ClassReportPage = (props) => {
                 .flat()
             )
             .flat();
+          const totalCount = tollrecords.length;
+          setRowCount(totalCount);
+          let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+          setTotalAmount(total);
           setTollRecord(groupedRecordsArray);
         }
       }
@@ -180,11 +186,11 @@ const ClassReportPage = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row py-1 place-content-center">
-        <span className="text-3xl font-semibold capitalize mb-2">Class Report</span>
+        <span className="text-3xl font-semibold capitalize mb-2">Section Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2">
+      <div className="w-full flex flex-wrap p-1 ml-5 pb-2">
         <div className="flex flex-wrap">
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mt-2 mx-5">
             <DatePicker
               id="Time"
               name="Time"
@@ -197,10 +203,11 @@ const ClassReportPage = (props) => {
               autoComplete="off"
               dateFormat="dd/MM/yyyy HH:mm"
               enableCellTextSelection={true}
-              className="input input-primary input-sm px-2 w-36"
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2  "
+              style={{ marginLeft: "100px !important" }}
             />
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <DatePicker
               id="Time"
               name="Time2"
@@ -212,16 +219,20 @@ const ClassReportPage = (props) => {
               onChange={(date) => seteDate(date)}
               autoComplete="off"
               dateFormat="dd/MM/yyyy HH:mm"
-              className="input input-primary input-sm w-36"
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
-            <select id="room_type" className="select select-primary select-sm" onChange={(e) => setLaneId(e.target.value)}>
+          <div className="flex flex-nowrap mx-5 mt-2 ">
+            <select
+              id="lane"
+              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              onChange={(e) => setLaneId(e.target.value)}
+            >
               <option value="">Select Lane</option>
               {lane &&
-                lane.map((l) => (
-                  <option key="" value={l.Name}>
-                    {l.Name}
+                lane?.map((lane) => (
+                  <option value={lane?.Name} key={lane.Id}>
+                    {lane?.Name}
                   </option>
                 ))}
             </select>
@@ -235,12 +246,12 @@ const ClassReportPage = (props) => {
             ></input>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 btn btn-primary btn-sm">
+            <button onClick={handleGet} className="p-2 h-10 w-20 btn btn-primary btn-sm">
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mt-2">
-            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+            <button onClick={handleExport} className="p-2 h-10 w-20 btn btn-primary btn-sm">
               Export
             </button>
           </div>
