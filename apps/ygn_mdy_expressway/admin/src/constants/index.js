@@ -4,15 +4,21 @@ import allConsts from "./constants.js";
 //const env = process.env.NODE_ENV || "development";
 //const constants = allConsts[env];
 export const loadEnvVariables = () => {
-  // console.log("loadEnvVariables");
-  console.log(window.location.hostname);
-  console.log(window._env_);
-  if (!window._env_) {
+  const dataApiUrl = import.meta.env.VITE_DATA_API;
+  const imageBase = import.meta.env.VITE_IMAGE_BASE;
+
+  if (dataApiUrl && imageBase) {
+    const constants = {
+      DATA_API: dataApiUrl,
+      IMAGE_BASE: imageBase,
+    };
+    window._env_ = constants;
+  } else {
     const env = window.location.hostname === "localhost" ? "development" : "production";
     const constants = allConsts[env];
     window._env_ = constants;
-    console.log(window._env_);
   }
+  console.log(window._env_);
 };
 
 loadEnvVariables();

@@ -5,22 +5,12 @@ import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-mod
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
-import {
-  dateFormatter,
-  dateOnlyFormatter,
-  stringChangeFormatter,
-  timeFormatterDetail,
-  vehicleClassFormatter,
-} from "../../helpers/ag_grid_helpers";
+import { dateFormatter, dateOnlyFormatter, stringChangeFormatter, timeFormatterDetail, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
-import {
-  GetSublanes,
-  GetTollRecordByDate,
-  GetTollUsers,
-} from "../../data/toll_records_couchdb";
+import { GetSublanes, GetTollRecordByDate, GetTollUsers } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
@@ -31,12 +21,7 @@ import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
-ModuleRegistry.registerModules([
-  ClientSideRowModelModule,
-  CsvExportModule,
-  ExcelExportModule,
-  MenuModule,
-]);
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -100,9 +85,7 @@ const TollLaneDetailReport = (props) => {
   const fetchLanes = useCallback(async () => {
     const data = await GetLanes();
     if (data) {
-      const sortedData = data.sort(
-        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-      );
+      const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
       setLanes(sortedData);
     }
   }, []);
@@ -134,9 +117,7 @@ const TollLaneDetailReport = (props) => {
   const fetchClasses = useCallback(async () => {
     const data = await GetVehicleClasses();
     if (data) {
-      const sortedData = data.sort(
-        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-      );
+      const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
       setClasses(sortedData);
     }
   }, []);
@@ -196,17 +177,7 @@ const TollLaneDetailReport = (props) => {
 
     try {
       if (starttime && endtime) {
-        const tollrecords = await GetTollRecordByDate(
-          starttime,
-          endtime,
-          laneId,
-          userId,
-          numberplate,
-          vehicleType,
-          sublaneId,
-          classId,
-          sectionId
-        );
+        const tollrecords = await GetTollRecordByDate(starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
         if (tollrecords.length > 0) {
           console.log(tollrecords);
           setTollRecords(tollrecords);
@@ -309,9 +280,7 @@ const TollLaneDetailReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">
-          Detail Report
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -422,28 +391,18 @@ const TollLaneDetailReport = (props) => {
             ></input>
           </div>
           <div className="flex flex-nowrap mx-5 mt-2">
-            <button
-              onClick={handleGet}
-              className="p-2 w-20 btn btn-accent btn-sm"
-            >
+            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-5 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Export
             </button>
           </div>
           <div className="flex flex-nowrap mx-5 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">
-              Count: {rowCount}
-            </span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">
-              {`Total Amount: ${numberWithCommas(totalAmount)}`}
-            </span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
           </div>
         </div>
       </div>
