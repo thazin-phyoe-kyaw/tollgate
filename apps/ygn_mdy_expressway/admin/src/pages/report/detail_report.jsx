@@ -315,7 +315,7 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
-          <div className="flex flex-nowrap mt-2 mx-2">
+          <div className="flex flex-nowrap mt-2 mx-5">
             <DatePicker
               id="Time"
               name="Time"
@@ -328,10 +328,11 @@ const TollLaneDetailReport = (props) => {
               autoComplete="off"
               dateFormat="dd/MM/yyyy HH:mm"
               enableCellTextSelection={true}
-              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
+              className="form-input w-52 peer rounded-lg border border-slate-300 bg-transparent p-2  "
+              style={{ marginLeft: "100px !important" }}
             />
           </div>
-          <div className="flex flex-nowrap  mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <DatePicker
               id="Time"
               name="Time2"
@@ -346,7 +347,7 @@ const TollLaneDetailReport = (props) => {
               className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <select
               id="lane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -360,7 +361,7 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2 ">
+          <div className="flex flex-nowrap mx-5 mt-2 ">
             <select
               id="lane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -375,7 +376,7 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
 
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <select
               id="sublanes"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -390,7 +391,7 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
 
-          <div className="flex flex-nowrap mx-0 md:mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <select
               id="classes"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -404,7 +405,7 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <input
               type="text"
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -412,7 +413,7 @@ const TollLaneDetailReport = (props) => {
               onChange={handleNumberPlate}
             ></input>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <input
               type="number"
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -420,7 +421,7 @@ const TollLaneDetailReport = (props) => {
               onChange={handleSection}
             ></input>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <button
               onClick={handleGet}
               className="p-2 w-20 btn btn-accent btn-sm"
@@ -428,7 +429,7 @@ const TollLaneDetailReport = (props) => {
               Get
             </button>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <button
               onClick={handleExport}
               className="p-2 w-20 btn btn-accent btn-sm"
@@ -436,7 +437,7 @@ const TollLaneDetailReport = (props) => {
               Export
             </button>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          <div className="flex flex-nowrap mx-5 mt-2">
             <span className="pt-0 px-2 text-lg font-semibold w-38">
               Count: {rowCount}
             </span>
@@ -446,7 +447,7 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)]">
+      <div className="p-2 w-full h-[calc(100vh-170px)] mx-5">
         <AgGridReact
           className="ag-theme-alpine"
           animateRows="true"

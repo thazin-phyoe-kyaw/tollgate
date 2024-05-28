@@ -152,12 +152,15 @@ export const GetClassRecordByDate = async (
     });
 
     if (docs.length === 0) {
-      return classes.map((vehicleClass) => ({
-        className: vehicleClass.Name,
-        classCode: vehicleClass.ClassCode,
-        count: 0,
-        totalTollFare: 0,
-      }));
+      return classes
+        .map((vehicleClass) => ({
+          className: vehicleClass.Name,
+          classCode: vehicleClass.ClassCode,
+          count: 0,
+          totalTollFare: 0,
+          Id: parseInt(vehicleClass.Id),
+        }))
+        .sort((a, b) => a.Id - b.Id);
     }
 
     const classCountMap = {};
@@ -174,19 +177,22 @@ export const GetClassRecordByDate = async (
       }
     });
 
-    const result = classes.map((vehicleClass) => {
-      const { ClassCode, Name } = vehicleClass;
-      const classData = classCountMap[ClassCode] || {
-        count: 0,
-        totalTollFare: 0,
-      };
-      return {
-        className: Name,
-        classCode: ClassCode,
-        count: classData.count,
-        totalTollFare: classData.totalTollFare,
-      };
-    });
+    const result = classes
+      .map((vehicleClass) => {
+        const { ClassCode, Name, Id } = vehicleClass;
+        const classData = classCountMap[ClassCode] || {
+          count: 0,
+          totalTollFare: 0,
+        };
+        return {
+          className: Name,
+          classCode: ClassCode,
+          count: classData.count,
+          totalTollFare: classData.totalTollFare,
+          Id: parseInt(Id),
+        };
+      })
+      .sort((a, b) => a.Id - b.Id);
 
     return result;
   } catch (error) {
