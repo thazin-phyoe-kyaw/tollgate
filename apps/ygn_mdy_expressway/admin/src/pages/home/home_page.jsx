@@ -33,16 +33,16 @@ const HomePage = () => {
   const [qrcount, setQRCount] = useState(0);
 
   const [classdatacount, setClassDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]);
   const [qrdatacount, setQRDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]);
   const [classdataamount, setClassDataAmount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]);
   const [datedatacount, setDateDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]);
   const [datedataamount, setDateDataAmount] = useState([0, 0, 0, 0, 0, 0, 0]);
 
@@ -56,8 +56,6 @@ const HomePage = () => {
 
     return dates;
   };
-
- 
 
   const getTollRecords = async () => {
     let starttime = new Date();
