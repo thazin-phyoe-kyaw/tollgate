@@ -487,7 +487,7 @@ namespace TollLane {
                     printlines.Add(new PrintLine("VIP Car", $"{_sectionInfo.vipCar}"));
                     printlines.Add(new PrintLine("Manual", $"{_sectionInfo.manualCar}"));
                     printlines.Add(new PrintLine());
-                    printlines.Add(new PrintLine($"Total Car", $"{_sectionInfo.sectionTotalCount}"));
+                    printlines.Add(new PrintLine($"Total Count", $"{_sectionInfo.sectionTotalCount + _sectionInfo.vipCar + _sectionInfo.manualCar}"));
                     printlines.Add(new PrintLine($"Total Amount", $"Ks {price.ToString("#,##0")}"));
                     printlines.Add(new PrintLine(""));
                     var slipPrinter = new SlipPrinter(printlines, 0);

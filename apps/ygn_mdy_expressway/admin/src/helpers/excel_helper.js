@@ -1,15 +1,29 @@
 import ExcelJS from "exceljs";
 import { saveAs } from "file-saver";
-import { durationCalculator, dateFormatterExcel, dateOnlyFormatterExcel } from "../helpers/date_helpers";
+import {
+  durationCalculator,
+  dateFormatterExcel,
+  dateOnlyFormatterExcel,
+} from "../helpers/date_helpers";
 import { format } from "date-fns";
 
-export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
-  console.log("in excel");
+export const TollRecordDetailExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  lane,
+  sublane,
+  classId,
+  numberplate,
+  sectionId,
+  count,
+  totalprice
+) => {
+  console.log(vehicleId);
   try {
     const data = tollrecord;
-    console.log("In excel");
     const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
-    console.log(dateStr);
     const filename = `tollrecord_detail_${dateStr}`;
     const workbook = new ExcelJS.Workbook();
     workbook.creator = "IV";
@@ -17,33 +31,63 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
     workbook.modified = new Date();
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
-    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      "From",
+      "To",
+      "Vehicle Type",
+      "Lane",
+      "Sublane",
+      "Class",
+      "Number Plate",
+      "Section",
+      "Count",
+      "Total Amount",
+    ]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      lane,
+      sublane,
+      classId ? `Class ${classId}` : "",
+      numberplate,
+      sectionId,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
-
-    // const obj = data.reduce(reducer, []);
-    // console.log(obj);
-    // const result = Object.values(obj);
-    // console.log(result);
     const rowValues = [];
-    rowValues[1] = "Vehicle Id";
-    rowValues[2] = "Vehicle Class";
-    rowValues[3] = "Total Amount";
-    rowValues[4] = "Toll Lane";
-    rowValues[5] = "Cashier";
-    rowValues[6] = "Created at";
+    rowValues[1] = "Plate No";
+    rowValues[2] = "Date";
+    rowValues[3] = "Section";
+    rowValues[4] = "Class";
+    rowValues[5] = "Sublane";
+    rowValues[6] = "Lane";
+    rowValues[7] = "Gate ID";
+    rowValues[8] = "Weight";
+    rowValues[9] = "Fare";
+    rowValues[10] = "From";
+    rowValues[11] = "To";
+    rowValues[12] = "Slip No";
+
     sheet.addRow(rowValues);
     console.log(rowValues);
     data.forEach((pr) => {
       const rowValues = [];
       rowValues[1] = pr.vehicleId;
-      rowValues[2] = pr.vehicleClass;
-      rowValues[3] = pr.totalFare;
-      rowValues[4] = pr.tollLaneName;
-      rowValues[5] = pr.cashier;
-      rowValues[6] = dateFormatterExcel(pr.createdAt);
+      rowValues[2] = dateFormatterExcel(pr.createdAt);
+      rowValues[3] = pr.section;
+      rowValues[4] = `Class ${pr.vehicleClassCode}`;
+      rowValues[5] = pr.sublaneName;
+      rowValues[6] = pr.tollLaneName;
+      rowValues[7] = pr.tollGateId;
+      rowValues[8] = pr.weight;
+      rowValues[9] = pr.totalFare;
+      rowValues[10] = pr.fromGateName;
+      rowValues[11] = pr.toGateName;
+      rowValues[12] = pr.slipNumber;
       sheet.addRow(rowValues);
     });
 
@@ -52,7 +96,8 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });
@@ -62,8 +107,16 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
   }
 };
 
-export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
-  console.log("in excel");
+export const TollRecordByClassExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  direction,
+  sublane,
+  count,
+  totalprice
+) => {
   try {
     const data = tollrecord;
     console.log("In excel");
@@ -76,8 +129,24 @@ export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicle
     workbook.modified = new Date();
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
-    sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      "From",
+      "To",
+      "Vehicle Type",
+      "Direction",
+      "Sublane",
+      "Count",
+      "Total Amount",
+    ]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      direction,
+      sublane,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
@@ -88,17 +157,16 @@ export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicle
     // console.log(result);
     const rowValues = [];
     rowValues[1] = "Class";
-    rowValues[2] = "Fee Collected Count";
-    rowValues[3] = "Free Count";
-    rowValues[4] = "Amount";
+    rowValues[2] = " Count";
+    rowValues[3] = "Amount";
+    console.log(data);
     sheet.addRow(rowValues);
     console.log(rowValues);
     data.forEach((pr) => {
       const rowValues = [];
-      rowValues[1] = pr.vclass;
+      rowValues[1] = pr.className;
       rowValues[2] = pr.count;
-      rowValues[3] = pr.freecount;
-      rowValues[4] = pr.amount;
+      rowValues[3] = pr.totalTollFare;
 
       sheet.addRow(rowValues);
     });
@@ -108,7 +176,8 @@ export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicle
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });
@@ -118,7 +187,14 @@ export const TollRecordByClassExcelExport = async (tollrecord, from, to, vehicle
   }
 };
 
-export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+export const TollRecordByCashierExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  count,
+  totalprice
+) => {
   console.log("in excel");
   try {
     const data = tollrecord;
@@ -133,7 +209,13 @@ export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehic
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
     sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
@@ -163,7 +245,8 @@ export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehic
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });
@@ -173,7 +256,14 @@ export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehic
   }
 };
 
-export const TollRecordByFreePassExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+export const TollRecordByFreePassExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  count,
+  totalprice
+) => {
   console.log("in excel");
   try {
     const data = tollrecord;
@@ -188,7 +278,13 @@ export const TollRecordByFreePassExcelExport = async (tollrecord, from, to, vehi
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
     sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
@@ -214,7 +310,8 @@ export const TollRecordByFreePassExcelExport = async (tollrecord, from, to, vehi
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });
@@ -224,7 +321,14 @@ export const TollRecordByFreePassExcelExport = async (tollrecord, from, to, vehi
   }
 };
 
-export const TollRecordByLaneExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+export const TollRecordByLaneExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  count,
+  totalprice
+) => {
   console.log("in excel");
   try {
     const data = tollrecord;
@@ -239,7 +343,13 @@ export const TollRecordByLaneExcelExport = async (tollrecord, from, to, vehicleI
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
     sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
@@ -269,7 +379,8 @@ export const TollRecordByLaneExcelExport = async (tollrecord, from, to, vehicleI
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });
@@ -279,7 +390,14 @@ export const TollRecordByLaneExcelExport = async (tollrecord, from, to, vehicleI
   }
 };
 
-export const TollRecordBySummaryExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
+export const TollRecordBySummaryExcelExport = async (
+  tollrecord,
+  from,
+  to,
+  vehicleId,
+  count,
+  totalprice
+) => {
   console.log("in excel");
   try {
     const data = tollrecord;
@@ -294,7 +412,13 @@ export const TollRecordBySummaryExcelExport = async (tollrecord, from, to, vehic
     workbook.properties.date1904 = true;
     const sheet = workbook.addWorksheet("Detail");
     sheet.addRow(["From", "To", "Vehicle Id", "Count", "Total Amount"]);
-    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, count, totalprice]);
+    sheet.addRow([
+      dateFormatterExcel(from),
+      dateFormatterExcel(to),
+      vehicleId,
+      count,
+      totalprice,
+    ]);
     sheet.addRow();
     console.log(data);
     let i = 0;
@@ -324,7 +448,8 @@ export const TollRecordBySummaryExcelExport = async (tollrecord, from, to, vehic
     console.log(workbook);
     const buffer = await workbook.xlsx.writeBuffer();
     console.log(buffer);
-    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileType =
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const fileExtension = ".xlsx";
 
     const blob = new Blob([buffer], { type: fileType });

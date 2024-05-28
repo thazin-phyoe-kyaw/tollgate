@@ -11,7 +11,7 @@ export const dateFormatter = (params) => {
   if (params && params.value) {
     const d = new Date(params.value);
     if (isNaN(d)) return "-";
-    return format(d, "dd/MM/yyyy h:mm a");
+    return format(d, "dd/MM/yyyy HH:mm");
   }
   return "-";
 };

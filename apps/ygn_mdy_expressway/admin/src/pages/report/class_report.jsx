@@ -7,7 +7,10 @@ import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { GetClassRecordByDate, GetSublanesbyDirection } from "../../data/toll_records_couchdb";
+import {
+  GetClassRecordByDate,
+  GetSublanesbyDirection,
+} from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
@@ -16,7 +19,13 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
-ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
+ModuleRegistry.registerModules([
+  ClientSideRowModelModule,
+  CsvExportModule,
+  ExcelExportModule,
+  MenuModule,
+]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -48,6 +57,9 @@ const TollLaneDetailReport = (props) => {
     }
     return "-";
   };
+  console.log(sublane, "SUBLANE");
+  console.log(directionType, "DIRECTION TYPE");
+
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -60,11 +72,10 @@ const TollLaneDetailReport = (props) => {
   };
 
   const optionsType = [
-    { name: "Pay Car", value: "0" },
-    { name: "QR Car", value: "2" },
-    { name: "Free Car", value: "1" },
+    { label: "Free Car", value: 0 },
+    { label: "Pay Car", value: 1 },
+    { label: "QR", value: 2 },
   ];
-
   const directionTypes = [
     { name: "Up", value: "UP" },
     { name: "Down", value: "DOWN" },
@@ -99,10 +110,19 @@ const TollLaneDetailReport = (props) => {
 
     try {
       if (starttime && endtime) {
-        const tollrecords = await GetClassRecordByDate(starttime, endtime, freeType, directionType, sublane);
+        const tollrecords = await GetClassRecordByDate(
+          starttime,
+          endtime,
+          freeType,
+          directionType,
+          sublane
+        );
         if (tollrecords.length > 0) {
           setTollRecords(tollrecords);
-          const totalCount = tollrecords.reduce((acc, record) => acc + record.count, 0);
+          const totalCount = tollrecords.reduce(
+            (acc, record) => acc + record.count,
+            0
+          );
           setRowCount(totalCount);
           let total = tollrecords.reduce((a, c) => a + c.totalTollFare, 0);
           setTotalAmount(total);
@@ -115,13 +135,18 @@ const TollLaneDetailReport = (props) => {
   };
 
   const handleExport = () => {
-    if (!gridApi || !gridApi.exportDataAsExcel || !tollrecords.length) {
-      console.log("No data to export");
-      return;
+    if (tollrecords) {
+      TollRecordByClassExcelExport(
+        tollrecords,
+        sdate,
+        edate,
+        optionsType[freeType]?.label,
+        directionType,
+        sublane,
+        rowCount,
+        totalAmount
+      );
     }
-    gridApi.exportDataAsExcel({
-      fileName: "toll_records.xlsx",
-    });
   };
 
   const columnDefs = useMemo(
@@ -149,9 +174,9 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2">
+      <div className="w-full flex flex-wrap p-1 pb-2 ml-6">
         <div className="flex flex-wrap items-center">
-          <div className="flex flex-nowrap mt-2 mx-5">
+          <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
               id="Time"
               name="Time"
@@ -164,10 +189,10 @@ const TollLaneDetailReport = (props) => {
               autoComplete="off"
               dateFormat="dd/MM/yyyy HH:mm"
               enableCellTextSelection={true}
-              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
-          <div className="flex flex-nowrap  mt-2 mx-5">
+          <div className="flex flex-nowrap  mt-2 mx-2">
             <DatePicker
               id="Time"
               name="Time2"
@@ -179,11 +204,11 @@ const TollLaneDetailReport = (props) => {
               onChange={(date) => seteDate(date)}
               autoComplete="off"
               dateFormat="dd/MM/yyyy HH:mm"
-              className="form-input w-48 peer rounded-lg border border-slate-300 bg-transparent p-2 "
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
 
-          <div className="flex flex-nowrap mx-5 mt-2">
+          <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="types"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -192,13 +217,13 @@ const TollLaneDetailReport = (props) => {
               <option value="">Select Type</option>
               {optionsType?.map((tp) => (
                 <option value={tp?.value} key={tp.value}>
-                  {tp?.name}
+                  {tp?.label}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="flex flex-nowrap mx-5 mt-2">
+          <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="directions"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -213,7 +238,7 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
 
-          <div className="flex flex-nowrap mx-5 mt-2">
+          <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="sublanes"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -227,19 +252,29 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <button
+              onClick={handleGet}
+              className="p-2 w-20 h-10 btn btn-accent btn-sm"
+            >
               Get
             </button>
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2">
-            <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <button
+              onClick={handleExport}
+              className="p-2 w-20 h-10 btn btn-accent btn-sm"
+            >
               Export
             </button>
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <span className="pt-0 px-2 text-lg font-semibold w-38">
+              Count: {rowCount}
+            </span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(
+              totalAmount
+            )}`}</span>
           </div>
         </div>
       </div>

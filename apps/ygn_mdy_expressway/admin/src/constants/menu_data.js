@@ -1,11 +1,5 @@
 import _ from "lodash";
-import {
-  BankIcon,
-  GameItemIcon,
-  HomeIcon,
-  LogoutIcon,
-  UsersIcon,
-} from "../assets/icons/svg_icons";
+import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, UsersIcon } from "../assets/icons/svg_icons";
 import paths from "../routes/paths";
 import { ROLES } from "./index";
 
@@ -110,6 +104,13 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
+          {
+            id: "tolllane.section",
+            name: "Section Report",
+            link: paths.section_report,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
           // {
           //   id: "tolllane.timerange",
           //   name: "Daily Toll Lane(Time Range)",
@@ -180,9 +181,7 @@ const menuData = [
 const filterMenuByRoles = (menu, roles) => {
   return menu.filter((item) => {
     if (item.roles) {
-      const hasRole =
-        item.roles.includes(ROLES.all) ||
-        item.roles?.some((role) => roles.includes(role));
+      const hasRole = item.roles.includes(ROLES.all) || item.roles?.some((role) => roles.includes(role));
       if (!hasRole) return false;
     }
 
