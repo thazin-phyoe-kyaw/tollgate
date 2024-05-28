@@ -1,0 +1,271 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AgGridReact } from "@ag-grid-community/react";
+import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-alpine.css";
+import { useAuth } from "../../auth/auth_provider";
+import {
+  dateFormatter,
+  dateOnlyFormatter,
+  stringChangeFormatter,
+  thousandsSeparator,
+  timeFormatterDetail,
+  vehicleClassFormatter,
+} from "../../helpers/ag_grid_helpers";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import { aggridformatMoney } from "../../helpers/number_helper";
+import { format, isValid } from "date-fns";
+import { ModuleRegistry } from "@ag-grid-community/core";
+import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-quartz.css";
+import { CsvExportModule } from "@ag-grid-community/csv-export";
+import { MenuModule } from "@ag-grid-enterprise/menu";
+import { useCallback } from "react";
+import { GetLanes } from "../../data/lanes_couchdb";
+import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
+import { GetUsers, GetVehicleClasses } from "../../data";
+import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
+import LoadingIndicator from "../../components/loading_indicator";
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+
+const ClassReportPage = (props) => {
+  const [users, setUsers] = useState([]);
+  const [sdate, setsDate] = useState();
+  const [edate, seteDate] = useState();
+  const [tollrecord, setTollRecord] = useState([]);
+  const [gridApi, setGridApi] = useState(null);
+  const [laneId, setLaneId] = useState();
+  const [userId, setUserId] = useState();
+  const [lane, setLane] = useState([]);
+  const [vehicleid, setVehicleId] = useState();
+
+  const [sectionId, setSectionId] = useState(null);
+
+  const [gridColumnApi, setGridColumnApi] = useState(null);
+  const [rowCount, setRowCount] = useState(0);
+  const [totalAmount, setTotalAmount] = useState(0);
+  let [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+  let auth = useAuth();
+  //console.log(auth.user);
+
+  const loadLane = async () => {
+    const allLanes = await GetLanes();
+    console.log(allLanes);
+    setLane(allLanes);
+  };
+
+  const loadUser = async () => {
+    const allusers = await GetUsers();
+    let cashierUser = allusers.filter((u) => u.role === "CASHIER");
+    console.log(cashierUser);
+    setUsers(cashierUser);
+  };
+
+  useEffect(() => {
+    const loadLanesTemp = async () => loadLane();
+    const loadUserTemp = async () => loadUser();
+    loadLanesTemp();
+    loadUserTemp();
+    setLoading(false);
+  }, []);
+
+  const modules = useMemo(() => [ClientSideRowModelModule], []);
+
+  const placeNamesFormatter = (params) => {
+    if (params && params.value && params.value.length > 0) {
+      return params.value.map((p) => p.name).join(", ");
+    }
+    return "-";
+  };
+
+  const columnDefs = useMemo(
+    () => [
+      { headerName: "Vehicle Class", field: "VehicleClassCode", width: 150, cellStyle: { textAlign: "center" } },
+      { headerName: "Sublane Name", field: "SublaneName", width: 150, type: "rightAligned" },
+      { headerName: "TollFare Type", field: "TollFareType", width: 150, type: "rightAligned" },
+      { headerName: "Total Count", field: "Count", width: 150, type: "rightAligned" },
+      { headerName: "Total  Amount ", field: "Amount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
+    ],
+    []
+  );
+
+  const defaultColDef = useMemo(
+    () => ({
+      resizable: true,
+      sortable: true,
+    }),
+    []
+  );
+
+  const onGridReady = (params) => {
+    setGridApi(params.api);
+    setGridColumnApi(params.columnApi);
+  };
+
+  const handleGet = async () => {
+    setLoading(true);
+    try {
+      if (sdate && edate) {
+        let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
+        let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
+        const tollrecords = await GetSectionRecordByDate(starttime, endtime, laneId, sectionId);
+        if (tollrecords.length > 0) {
+          const groupedRecords = tollrecords.reduce((acc, r) => {
+            const key = r.vehicleClassCode;
+            const subKey = r.sublaneName;
+            const fareType = r.totalFare > 0 ? "Cash" : "Free";
+
+            if (!acc[key]) {
+              acc[key] = {};
+            }
+            if (!acc[key][subKey]) {
+              acc[key][subKey] = {};
+            }
+            if (!acc[key][subKey][fareType]) {
+              acc[key][subKey][fareType] = {
+                Count: 0,
+                Amount: 0,
+              };
+            }
+
+            acc[key][subKey][fareType].Count++;
+            acc[key][subKey][fareType].Amount += r.totalFare;
+
+            return acc;
+          }, {});
+
+          const groupedRecordsArray = Object.entries(groupedRecords)
+            .map(([vehicleClassCode, sublanes]) =>
+              Object.entries(sublanes)
+                .map(([sublaneName, fareTypes]) =>
+                  Object.entries(fareTypes).map(([tollFareType, values]) => ({
+                    VehicleClassCode: vehicleClassCode,
+                    SublaneName: sublaneName,
+                    TollFareType: tollFareType,
+                    Count: values.Count,
+                    Amount: values.Amount,
+                  }))
+                )
+                .flat()
+            )
+            .flat();
+          setTollRecord(groupedRecordsArray);
+        }
+      }
+      setLoading(false);
+    } catch {
+      setLoading(false);
+    }
+  };
+
+  const handleVehicleId = (e) => {
+    let vId = e.target.value.toUpperCase();
+    setVehicleId(vId);
+  };
+
+  const handleExport = () => {
+    //TollRecordBySectionExcelExport(tollrecord, sdate, edate, laneId, sectionId);
+  };
+
+  const handleSection = (e) => {
+    const value = parseInt(e.target.value, 10);
+    setSectionId(value);
+  };
+
+  return (
+    <div className="relative flex flex-col h-full">
+      <div className="w-full flex flex-row py-1 place-content-center">
+        <span className="text-3xl font-semibold capitalize mb-2">Class Report</span>
+      </div>
+      <div className="w-full flex flex-wrap p-1 pb-2">
+        <div className="flex flex-wrap">
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <DatePicker
+              id="Time"
+              name="Time"
+              placeholderText="From Time"
+              selected={sdate}
+              maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
+              onChange={(date) => setsDate(date)}
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              enableCellTextSelection={true}
+              className="input input-primary input-sm px-2 w-36"
+            />
+          </div>
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <DatePicker
+              id="Time"
+              name="Time2"
+              placeholderText="To Time"
+              selected={edate}
+              maxDate={new Date()}
+              showTimeSelect
+              timeFormat="HH:mm"
+              onChange={(date) => seteDate(date)}
+              autoComplete="off"
+              dateFormat="dd/MM/yyyy HH:mm"
+              className="input input-primary input-sm w-36"
+            />
+          </div>
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <select id="room_type" className="select select-primary select-sm" onChange={(e) => setLaneId(e.target.value)}>
+              <option value="">Select Lane</option>
+              {lane &&
+                lane.map((l) => (
+                  <option key="" value={l.Name}>
+                    {l.Name}
+                  </option>
+                ))}
+            </select>
+          </div>
+          <div className="flex flex-nowrap mx-5 mt-2">
+            <input
+              type="number"
+              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+              placeholder="Section"
+              onChange={handleSection}
+            ></input>
+          </div>
+          <div className="flex flex-nowrap mx-2 mt-2">
+            <button onClick={handleGet} className="p-2 w-20 btn btn-primary btn-sm">
+              Get
+            </button>
+          </div>
+          <div className="flex flex-nowrap mt-2">
+            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
+              Export
+            </button>
+          </div>
+        </div>
+        <div className="flex flex-nowrap mx-2 mt-2">
+          <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+          <span className="pt-0 px-2 text-lg font-semibold w-58">Total Cash Amount: {totalAmount}</span>
+        </div>
+      </div>
+      <div className="p-2 w-full h-[calc(100vh-200px)]">
+        <AgGridReact
+          className="ag-theme-alpine"
+          animateRows="true"
+          modules={modules}
+          columnDefs={columnDefs}
+          defaultColDef={defaultColDef}
+          rowSelection="single"
+          suppressRowClickSelection="true"
+          rowData={tollrecord}
+          enableCellTextSelection={true}
+          onGridReady={onGridReady}
+        ></AgGridReact>
+      </div>
+      <LoadingIndicator loading={loading} color="#000099" />
+    </div>
+  );
+};
+export default ClassReportPage;

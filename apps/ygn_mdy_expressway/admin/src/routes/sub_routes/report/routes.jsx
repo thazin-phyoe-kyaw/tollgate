@@ -5,21 +5,17 @@ import ProtectedPage from "../../protected_page";
 import Layout from "../layout";
 import TollLaneDetailReport from "../../../pages/report/detail_report";
 import DailyTollLaneSummary from "../../../pages/report/class_report";
+import SectionReport from "../../../pages/report/section_report";
 
 const ReportRoute = (
   <Route element={<Layout />}>
-    <Route
-      path={paths.detail_report}
-      element={<ProtectedPage page={TollLaneDetailReport} />}
-    ></Route>
+    <Route path={paths.detail_report} element={<ProtectedPage page={TollLaneDetailReport} />}></Route>
     {/* <Route
       path={paths.daily_shift_summary}
       element={<ProtectedPage page={DailyShiftSummaryReport} />}
     ></Route> */}
-    <Route
-      path={paths.class_report}
-      element={<ProtectedPage page={DailyTollLaneSummary} />}
-    ></Route>
+    <Route path={paths.class_report} element={<ProtectedPage page={DailyTollLaneSummary} />}></Route>
+    <Route path={paths.section_report} element={<ProtectedPage page={SectionReport} />}></Route>
     {/* <Route
       path={paths.daily_free_pass}
       element={<ProtectedPage page={DailyFreePassReport} />}
