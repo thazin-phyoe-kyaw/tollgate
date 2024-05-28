@@ -47,12 +47,10 @@ const TollLaneDetailReport = (props) => {
   const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
   const [totalAmount, setTotalAmount] = useState("");
-  const [deleteId, setDeleteId] = useState();
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
   const [count, setCount] = useState(0);
-  const [totalprice, setTotalPrice] = useState(0);
   let [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
   const [edate, seteDate] = useState();
@@ -63,14 +61,12 @@ const TollLaneDetailReport = (props) => {
   const [vehicleType, setVehicleType] = useState("4");
   const [sublanes, setSublanes] = useState([]);
   const [sublaneId, setSublaneId] = useState("");
-  console.log(laneId, "FSKHk");
   const [sectionId, setSectionId] = useState(null);
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
     return "0";
   };
-  console.log(classId, "CLASS");
   const navigate = useNavigate();
   const handleTextChange = (e) => {
     gridApi.setQuickFilter(e.target.value);
@@ -150,7 +146,7 @@ const TollLaneDetailReport = (props) => {
   const handleNumberPlate = (e) => {
     setNumberPlate(e.target.value);
   };
-  console.log(classId);
+
   const handleSection = (e) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
