@@ -1007,6 +1007,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(1902, 1068);
+            Controls.Add(labelVideoContainer);
             Controls.Add(sectionAmountLabel);
             Controls.Add(vipCarLabel);
             Controls.Add(qrCarLabel);
@@ -1037,7 +1038,6 @@
             Controls.Add(label11);
             Controls.Add(label10);
             Controls.Add(label8);
-            Controls.Add(labelVideoContainer);
             Controls.Add(panel4);
             Controls.Add(button21);
             Controls.Add(panel3);

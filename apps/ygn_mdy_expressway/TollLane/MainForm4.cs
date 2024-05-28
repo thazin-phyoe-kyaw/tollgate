@@ -36,12 +36,10 @@ namespace TollLane {
     public partial class MainForm4 : Form {
         private Timer timer;
         //private ICameraPlayer? _cameraPlayer;
-        private AnprController2 _anprController;
+        private AnprController3 _anprController;
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
         private BarrierController _barrierController;
-        private string _anprImageFileName = string.Empty;
-        private string _anprImageFolderName = string.Empty;
         private string _imagePath;
         private string _vehicleId;
         private string _previousVehicleId;
@@ -154,13 +152,7 @@ namespace TollLane {
             LoadData();
             LoadTables();
             try {
-                //string assemblyPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "IV.ZKAnpr.dll");
-                //if (!File.Exists(assemblyPath)) {
-                //    throw new FileNotFoundException($"The assembly 'IV.ZKAnpr.dll' was not found in the expected location: {assemblyPath}");
-                //}
                 InitializeANPRController();
-                //_cameraPlayer = LprCameraBuilder.Build(AppState.Instance.LprCameraType, AppState.Instance.CameraUrl, labelVideoContainer.Handle);
-                //_cameraPlayer?.Start();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _tfiController.Initialize();
 
@@ -248,18 +240,20 @@ namespace TollLane {
         }
 
         private void DisplayAllowWeightUI(string vclass) {
-            var allowWeight = _vClassDictionary[vclass];
-            Action displayAction = () => {
-                if (_vehicleId != null && vclass != null) {
-                    labelAllowWeight.Text = allowWeight.ToString();
-                }
-            };
+            if (_vClassDictionary.ContainsKey(vclass)) {
+                var allowWeight = _vClassDictionary[vclass];
+                Action displayAction = () => {
+                    if (_vehicleId != null && vclass != null) {
+                        labelAllowWeight.Text = allowWeight.ToString();
+                    }
+                };
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
+                if (this.InvokeRequired) {
+                    this.Invoke(displayAction);
+                }
+                else {
+                    this.Invoke(displayAction);
+                }
             }
         }
 
@@ -312,24 +306,10 @@ namespace TollLane {
 
         #region Function
 
-        private void InitializeANPRController_old() {
-            Task.Run(() => {
-                try {
-                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
-                    _anprController.Initialize(labelVideoContainer.Handle);// IntPtr.Zero);
-                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
-                    _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
-                }
-                catch (Exception ex) {
-                    Console.WriteLine(ex.ToString());
-                }
-            });
-        }
-
         private void InitializeANPRController() {
             Task.Run(() => {
                 try {
-                    _anprController = new AnprController2(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
+                    _anprController = new AnprController3(AppState.Instance.CameraIp, AppState.Instance.CameraPort);
                     IntPtr handle = IntPtr.Zero;
 
                     // Invoke to get the handle on the UI thread
@@ -338,7 +318,6 @@ namespace TollLane {
                     });
 
                     _anprController.Initialize(handle);
-                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
                     _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
                 }
                 catch (Exception ex) {
@@ -347,37 +326,24 @@ namespace TollLane {
             });
         }
 
-        private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEventArgs e) {
+        private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEvent2Args e) {
             try {
-                var numberPlate = e.CarInfoList[0].NumberPlate;
+                var numberPlate = e.CarInfo.NumberPlate;
                 DisplayUI(numberPlate);
                 var dateFolder = DateTime.Now.ToString("yyyyMMdd");
-                _anprImageFolderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
-                _anprImageFileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
-                Debug.WriteLine("Plate: " + _anprImageFileName);
-                _anprController.CaptureImage();
-                _imagePath = Path.Combine(dateFolder, _anprImageFileName);
+                var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
+                var fileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
+
+                if (!Directory.Exists(folderName))
+                    Directory.CreateDirectory(folderName);
+
+                var fullPath = Path.Combine(folderName, fileName);
+                var resizedImage = ImageUtil.ResizeImage2(e.CarInfo.Image, 1024, 1024);
+                resizedImage.Save(fullPath, ImageFormat.Jpeg);
+
+                _imagePath = Path.Combine(dateFolder, fileName);
             }
             catch (Exception ex) { }
-        }
-
-        private void AnprController_LPRCCaptureJpgEvent(object sender, LPRCCaptureJpgEventArgs e) {
-            Debug.WriteLine("LPRCCaptureJpgEvent: " + _anprImageFileName);
-            if (string.IsNullOrEmpty(_anprImageFolderName) || string.IsNullOrEmpty(_anprImageFileName))
-                return;
-
-            try {
-                if (!Directory.Exists(_anprImageFolderName))
-                    Directory.CreateDirectory(_anprImageFolderName);
-
-                var fullPath = Path.Combine(_anprImageFolderName, _anprImageFileName);
-                var resizedImage = ImageUtil.ResizeImage(e.Image, new System.Drawing.Size(1024, 1024));
-                Debug.WriteLine("LPRCCaptureJpgEvent: " + fullPath);
-                resizedImage.Save(fullPath, System.Drawing.Imaging.ImageFormat.Jpeg);
-            }
-            catch (Exception ex) {
-
-            }
         }
 
         private void LoadTables() {
@@ -509,7 +475,7 @@ namespace TollLane {
                     printlines.Add(new PrintLine());
                     if (records.Length > 0) {
                         foreach (var record in records) {
-                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.Count}", $"{record.Amount}"));
+                            printlines.Add(new PrintLine($"Class-{(Convert.ToInt16(record.VehicleClassCode)).ToString("D2")}   {record.SublaneName}   {record.TollFareType}   {record.Count}",$" {record.Amount}"));
                         }
                         printlines.Add(new PrintLine());
                     }
@@ -565,17 +531,23 @@ namespace TollLane {
         }
 
         private SectionDetailVM[] SectionDetailReport(int sectionCount) {
-            var records = _context.TollRecords.Take(100000).Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id).ToList();
+            var records = _context.TollRecords.Take(100000).Where(t => t.section == sectionCount && t.tollLaneId == AppState.Instance.TollLane._id && !t.isQR).ToList();
             var groupedRecords = records
        .GroupBy(r => r.vehicleClassCode)
        .SelectMany(vehicleClassGroup => vehicleClassGroup
            .GroupBy(r => r.sublaneName)
-           .Select(sublaneGroup => new SectionDetailVM {
-               VehicleClassCode = vehicleClassGroup.Key,
-               SublaneName = sublaneGroup.Key,
-               Count = sublaneGroup.Count(),
-               Amount = sublaneGroup.Sum(r => r.totalFare)
-           }))
+           .SelectMany(sublaneGroup => sublaneGroup
+               .GroupBy(r => r.totalFare > 0 ? "Cash" : "Free")
+               .Select(tollFareGroup => new SectionDetailVM {
+                   VehicleClassCode = vehicleClassGroup.Key,
+                   SublaneName = sublaneGroup.Key,
+                   TollFareType = tollFareGroup.Key, // Assuming TollFareType property exists in SectionDetailVM
+                   Count = tollFareGroup.Count(),
+                   Amount = tollFareGroup.Sum(r => r.totalFare)
+               })
+           )
+       )
+        .OrderBy(vm => vm.VehicleClassCode)
        .ToArray();
 
             return groupedRecords;
@@ -767,7 +739,7 @@ namespace TollLane {
 
                 //if (dateOnly == todayDateOnly) {            
 
-                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate || _fromCode != AppState.Instance.GateCode) {
                     if (dateTime >= DateTime.Now) {
                         _isQRPay = true;
                         _totalAmount = 0;
@@ -935,8 +907,17 @@ namespace TollLane {
 
         private void NextGateTwoLabel_Click(object sender, EventArgs e) {
             if (sender is Button button) {
-                _toCode = button.Text.ToString();
-                _fromCode = AppState.Instance.GateCode;
+                var gates = button.Text.ToString();
+                var gate = gates.Split('-');
+                if (gate.Length >= 2) {
+                    _fromCode = gate[0];
+                    _toCode = gate[1];
+                  
+                }
+                else {
+                    _toCode = gate[0];
+                    _fromCode = AppState.Instance.GateCode;
+                }
                 getTollFare(_vclass);
             }
         }

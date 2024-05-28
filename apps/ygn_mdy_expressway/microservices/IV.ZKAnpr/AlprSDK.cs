@@ -1,22 +1,22 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace IV.ZKAnpr
-{
-    public class AlprSDK
-    {
+namespace IV.ZKAnpr {
+    public class AlprSDK {
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct XRect
-        {
+        public struct XRect {
             public int left;
             public int right;
             public int top;
             public int bottom;
         };
         [StructLayout(LayoutKind.Sequential)]
-        public struct PLATERESULT
-        {
+        public struct PLATERESULT {
             //[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 24)]
             //public string szLicense;
             [MarshalAs(UnmanagedType.ByValArray, SizeConst = 24)]
@@ -34,8 +34,7 @@ namespace IV.ZKAnpr
         };
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct LICENSE_PLATE
-        {
+        public struct LICENSE_PLATE {
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 20)]
             public string szTime;
             public int nProcessTime;        //当前图片的识别时间 -- image recognition time
@@ -46,19 +45,17 @@ namespace IV.ZKAnpr
         };
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct XDate
-        {
+        public struct XDate {
             public ushort nYear;  //取值是完整的年，例如2016 -- In 2016, for example
             public byte nMonth;   //月取值1,2，...， 12 --  monthly value is 1,2..., 12
             public byte nDay;     //日取值：1,2,...,31  --  day value is 1,2..., 12
         };
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct PLATE_INFO_EXT
-        {
+        public struct PLATE_INFO_EXT {
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
             public string szPlate;
-            public XDate fromDate;
+            public XDate fromData;
             public XDate toDate;
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
             public string szName;
@@ -70,8 +67,7 @@ namespace IV.ZKAnpr
 
         }
 
-        public struct DEVINFO
-        {
+        public struct DEVINFO {
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
             public string szIP;
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
@@ -93,8 +89,7 @@ namespace IV.ZKAnpr
             public ushort lprDevType;//增加设备类型 -- device type
             IntPtr hPullHandle;
 
-            public void Init(string devName, string ip, ushort port, string userName, string password, ushort Devtype)
-            {
+            public void Init(string devName, string ip, ushort port, string userName, string password, ushort Devtype) {
                 szIP = ip;
                 szDevName = devName;
                 u16Port = port;
@@ -103,18 +98,16 @@ namespace IV.ZKAnpr
                 szPicturesSavePath = "";
                 lprDevType = Devtype;//增加设备类型 -- device type
             }
-            
+
         };
 
-        public enum EAPIClientType
-        {
+        public enum EAPIClientType {
             E_CLIENT_NORMAL = 0,	//normal client 
             E_CLIENT_DEV_OCX,		//use for webserver of device
             E_CLIENT_DEMO,         //use for testing demo
         };
 
-        public enum ELPRDevType
-        {
+        public enum ELPRDevType {
             LPR_DEV_UNKNOWN = 0,		/**< 未知设备	unknown device*/
             LPR_DEV_JL = 1,				/**< 巨龙车牌设备 JL device   */
             LPR_DEV_GZ = 2,				/**< 感知车牌设备 GZ device   */
@@ -123,19 +116,17 @@ namespace IV.ZKAnpr
 
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct JPG_BYTES
-        {
+        public struct JPG_BYTES {
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 20)]
             public string szTime;   //捕获的时间,格式为：20161012163417050,即2016年10月12日16点34分17秒050毫秒 -- Identify time elapsed
             public int nBytesLen;    //jpg数据长度 -- jpg data length
             public IntPtr pJpgBytes;    //jpg数据，可直接保存为jpg文件 -- jpg data
         }
-     
+
         [StructLayout(LayoutKind.Sequential)]
-        public struct RECOG_ALL_INFO
-        {
+        public struct RECOG_ALL_INFO {
             public LICENSE_PLATE PlateInfo; //识别的车牌信息 -- plate infomation
-            public JPG_BYTES JpgBytes; 
+            public JPG_BYTES JpgBytes;
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
             public string nReserve; //预留字段
         }
@@ -144,8 +135,7 @@ namespace IV.ZKAnpr
 
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct CARSPACEINFO
-        {
+        public struct CARSPACEINFO {
             //[MarshalAs(UnmanagedType.ByValTStr, SizeConst = 24)]
             //public string szLicense;
             [MarshalAs(UnmanagedType.ByValArray, SizeConst = 24)]
@@ -171,8 +161,7 @@ namespace IV.ZKAnpr
 
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct CAR_SPACES
-        {
+        public struct CAR_SPACES {
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 20)]
             public string szTime;
             public int nProcessTime;           //当前图片的识别时间 -- image recognition time
@@ -184,22 +173,11 @@ namespace IV.ZKAnpr
 
 
         [StructLayout(LayoutKind.Sequential)]
-        public struct CAR_SPACE_INFO
-        {
+        public struct CAR_SPACE_INFO {
             public CAR_SPACES CarSpaces; //识别的车位信息
             public JPG_BYTES JpgBytes;  //识别的
             [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
             public string nReserve; //预留字段
-        }
-
-        public enum DATA_TABLE_TYPE_E {
-            FCT_TEMP_CAR_CHARGE_RULE	= 3,
-            FCT_GEN_CHARGE_RULE			= 4,
-            FCT_RECORD_IN_OUT_LOG		= 5,
-            FCT_CHARGE_LOG				= 7,
-            FCT_REPORT_LOG              = 9,          	
-            FCT_RECORD_IN_OUT_LOG_EXT   = 10, 
-            FCT_RECORD_IN_OUT_LOG_WITH_JPG		= 61,
         }
 
 
@@ -226,7 +204,7 @@ namespace IV.ZKAnpr
 
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_ConnectDev(int nHandleID, ref DEVINFO pDev, EAPIClientType type);
-       
+
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_DisConnectDev(int nHandleID);
 
@@ -234,7 +212,7 @@ namespace IV.ZKAnpr
         public static extern int AlprSDK_StartVideo(int nHandleID);
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_StopVideo(int nHandleID);
-        
+
         public delegate void RecogAllInfoCallback(ref RECOG_ALL_INFO pRecogAllInfo, IntPtr pUserData);
 
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
@@ -256,7 +234,7 @@ namespace IV.ZKAnpr
 
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_SendHeartBeat(int nHandleID);
-    
+
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_SetConnectTimeout(int nHandleID, int nTimeout);
         public delegate void DevStatusCallback(IntPtr pBuf, ref int len, IntPtr pUserData);
@@ -275,35 +253,5 @@ namespace IV.ZKAnpr
 
         [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
         public static extern int AlprSDK_CommTransparentTransfer(int nHandleID, byte[] pdata, int len);
-
-
-        //ant
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_AddPlateListExt(int nHandleID, int t, PLATE_INFO_EXT[] pPlateList, int count);
-
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_DelPlateListExt(int nHandleID, int t, PLATE_INFO_EXT[] pPlateList, int count);
-
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_ClearPlateListExt(int nHandleID, int t);
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_ExportPlateListExt(int nHandleID, int t, IntPtr pPlateList, out int count);
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_ExportPlateList(int nHandleID, int t, IntPtr pPlateList, out int count);
-        //[MarshalAs(UnmanagedType.LPArray, SizeParamIndex=0)] ref PLATE_INFO_EXT[]
-
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_GetDeviceDataCount(int nHandleID, DATA_TABLE_TYPE_E tType, int offset, out int nCount);
-
-
-        [DllImport(dllname, CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Unicode)]
-        public static extern int AlprSDK_GetDeviceData(int nHandleID, DATA_TABLE_TYPE_E tType, int offset, ref string pBuf, out int nCount);
-
-        
     }
 }

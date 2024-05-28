@@ -15,11 +15,20 @@ namespace IV.ZKAnpr {
         }
     }
 
+    public delegate void RecogizedNumberPlateEvent2Handler(object sender, RecogizedNumberPlateEvent2Args e);
+    public class RecogizedNumberPlateEvent2Args : EventArgs {
+        public CarInfo CarInfo { get; private set; }
+
+        public RecogizedNumberPlateEvent2Args(CarInfo carInfo) {
+            CarInfo = carInfo;
+        }
+    }
+
     public class CarInfo{
         public string NumberPlate { get; set; }
         public string PlateColor { get; set; }
         public float Confidence { get; set; } //1 - 1000
-        //public Image Image { get; set; }
+        public Image Image { get; set; }
         public Rectangle Rectangle { get; set; }
         public int ProcessTime { get; set; }
         public string AnprReading { get; set; }
