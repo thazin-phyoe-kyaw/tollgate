@@ -28,6 +28,7 @@ namespace TollLane.TollLane {
         public string ImageBaseDir => TollLane.ImageBaseDir;
         public string CameraUrl => TollLane.CameraUrl;
         public string Resolution => Settings.Resolution;
+        public int DisplayIdelSec => Settings.DisplayIdelSec;
 
         public int AlarmDuration => TollLane.AlarmDuration;
         public string LedIp => TollLane.LedIp;

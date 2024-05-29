@@ -12,68 +12,6 @@ const menuData = [
     roles: [ROLES.all],
     active: true,
   },
-  // {
-  //   id: "users",
-  //   name: "Operators",
-  //   icon: UsersIcon,
-  //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //   link: paths.user,
-  //   active: false,
-  //   open: false,
-  //   children: [
-  //     {
-  //       id: "users.list",
-  //       name: "List",
-  //       link: paths.user_list,
-  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //       active: true,
-  //     },
-  //     {
-  //       id: "users.create",
-  //       name: "Create",
-  //       link: paths.user_create,
-  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //       active: true,
-  //     },
-  //   ],
-  // },
-  // {
-  //   id: "extracharge",
-  //   name: "ExtraCharge",
-  //   link: paths.extracharge,
-  //   icon: MoneyIconBlack,
-  //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //   active: true,
-  // },
-  // {
-  //   id: "extracharge",
-  //   name: "ExtraCharge",
-  //   icon: TransactionIcon,
-  //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //   link: paths.extracharge,
-  //   active: false,
-  //   open: false,
-  //   children: [
-  //     {
-  //       id: "extracharge.list",
-  //       name: "List",
-  //       link: paths.extracharge,
-  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //       active: true,
-  //     },
-  //     {
-  //       id: "players.create",
-  //       name: "Create",
-  //       link: paths.player_create,
-  //       roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-  //       active: true,
-  //     },
-  //   ],
-  // },
-
-  // {
-  //   id: "separator1",
-  // },
   {
     id: "reports",
     name: "Reports",
@@ -92,14 +30,14 @@ const menuData = [
         children: [
           {
             id: "tolllane.detail",
-            name: " Detail Report",
+            name: "Detail Report",
             link: paths.detail_report,
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
           {
             id: "tolllane.class",
-            name: " Class Report",
+            name: "Class Report",
             link: paths.class_report,
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
@@ -111,60 +49,10 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
-          // {
-          //   id: "tolllane.timerange",
-          //   name: "Daily Toll Lane(Time Range)",
-          //   link: paths.daily_tolllane_timerange,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.tolllane",
-          //   name: "Daily Toll Lane Summary",
-          //   link: paths.detail_report,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.shiftsummary",
-          //   name: "Daily Shift Summary",
-          //   link: paths.daily_shift_summary,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.freepass",
-          //   name: "Daily Free Pass Report (By Type)",
-          //   link: paths.daily_free_pass,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.freepassdirections",
-          //   name: "Daily Toll Report (Free)",
-          //   link: paths.daily_free_pass_directions,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.dailytollgateincome",
-          //   name: "Daily Tollgate Income Summary",
-          //   link: paths.daily_toll_gate_income_summary,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
-          // {
-          //   id: "tolllane.dailytolllaneincome",
-          //   name: "Daily Toll Lane Income Summary",
-          //   link: paths.daily_toll_lane_income_summary,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
         ],
       },
     ],
   },
-
   {
     id: "separator2",
   },
@@ -208,5 +96,38 @@ const getMenu = (userRoles) => {
   console.log("Filtered Menu", filteredMenu);
   return filteredMenu;
 };
+const assignOnSelectFunction = (menuItem, onSelectFunction) => {
+  const descriptor = Object.getOwnPropertyDescriptor(menuItem, "onSelect");
+  if (descriptor && descriptor.writable) {
+    menuItem.onSelect = onSelectFunction;
+  } else {
+    console.error("Cannot assign onSelect to a read-only property.");
+  }
+};
 
-export default getMenu;
+// Assuming you have a method to initialize the menu
+const initializeMenu = (userRoles) => {
+  const menu = getMenu(userRoles);
+  menu.forEach((item) => {
+    if (item.id === "logout") {
+      assignOnSelectFunction(item, () => {
+        console.log("Logout function triggered");
+        // Your logout logic here
+      });
+    }
+    if (item.children) {
+      item.children.forEach((subItem) => {
+        // Recursively set onSelect if needed
+        if (subItem.id === "someChildId") {
+          assignOnSelectFunction(subItem, () => {
+            console.log("Child function triggered");
+            // Your child logic here
+          });
+        }
+      });
+    }
+  });
+  return menu;
+};
+
+export { initializeMenu, getMenu };

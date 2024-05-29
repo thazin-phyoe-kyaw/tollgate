@@ -31,6 +31,7 @@ using System.Reactive.Linq;
 using TollLane.Helpers;
 using System.Globalization;
 using QRCoder;
+using System.Runtime;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
@@ -71,6 +72,7 @@ namespace TollLane {
 
         private string _qrDataBuffer = "";
         private System.Windows.Forms.Timer _qrScanTimer;
+        private System.Windows.Forms.Timer _displayTimer;
 
         public MainForm2() {
             InitializeComponent();
@@ -99,7 +101,22 @@ namespace TollLane {
             _qrScanTimer = new System.Windows.Forms.Timer();
             _qrScanTimer.Interval = 200; // 200 milliseconds
             _qrScanTimer.Tick += QrScanTimer_Tick;
+
+            _vehicleIdleTimer = new System.Timers.Timer();
+            _vehicleIdleTimer.Interval = 1000;
+            _vehicleIdleTimer.Elapsed += VehicleIdleTimer_Elapsed;
         }
+
+        private void VehicleIdleTimer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e) {
+            _idleSec++;
+
+            if (_idleSec > AppState.Instance.DisplayIdelSec) {
+                _idleSec = 0;
+                _vehicleIdleTimer.Stop();
+               Clear();
+            }
+        }
+
 
         private void MainForm2_KeyPress(object sender, KeyPressEventArgs e) {
             //hiddenTextBox.Focus();
@@ -216,6 +233,23 @@ namespace TollLane {
                 this.Invoke(displayAction);
             }
         }
+        
+
+        private void DisplayQR( string vclass, string from, string to) {
+            Action displayAction = () => {
+                labelClass.Text = vclass ?? "";
+                labelFromGate.Text = from ?? "";
+                labelToGate.Text = to ?? "";
+
+            };
+
+            if (this.InvokeRequired) {
+                this.Invoke(displayAction);
+            }
+            else {
+                this.Invoke(displayAction);
+            }
+        }
 
         private void DisplayClassUI(string vclass, string amount) {
             Action displayAction = () => {
@@ -293,6 +327,8 @@ namespace TollLane {
         private void NumberPlateClear() {
             Action displayAction = () => {
                 labelNumberPlate.Text = string.Empty;
+                labelFromGate.Text = string.Empty;
+                labelToGate.Text = string.Empty;
             };
 
             if (this.InvokeRequired) {
@@ -302,6 +338,21 @@ namespace TollLane {
                 this.Invoke(displayAction);
             }
         }
+        
+
+    private void LabelClassClear() {
+            Action displayAction = () => {
+                labelClass.Text = string.Empty;
+            };
+
+            if (this.InvokeRequired) {
+                this.Invoke(displayAction);
+            }
+            else {
+                this.Invoke(displayAction);
+            }
+        }
+
         #endregion
 
         #region Function
@@ -677,7 +728,9 @@ namespace TollLane {
                         if (_isQRPay) {
                             _barrierController.OpenBarrier();
                         }
-                        Clear();
+                        else {
+                            Clear();
+                        }
 
                     }
                     _cashprocess = false;
@@ -685,7 +738,7 @@ namespace TollLane {
             }
             finally {
                 _cashprocess = false;
-                Clear();
+                //Clear();
             }
         }
 
@@ -696,14 +749,13 @@ namespace TollLane {
             _totalAmount = 0;
             _isQRPay = false;
             NumberPlateClear();
+            LabelClassClear();
             _vehicleId = null;
             _imagePath = "Manual";
             _weight = 0;
             _fromCode = null;
             _toCode = null;
-            labelFromGate.Text = string.Empty;
-            labelToGate.Text = string.Empty;
-            labelClass.Text = string.Empty;
+       
             labelTotalAmount.Text = "0 K";
             labelAllowWeight.Text = "0";
         }
@@ -728,6 +780,7 @@ namespace TollLane {
                     numberPlate = vehicleId[1];
                 }
                 DisplayUI(numberPlate);
+            
                 var Wg = weight[1];
                 var dateOnly = date[1];
                 var timeOnly = time[1];
@@ -739,13 +792,15 @@ namespace TollLane {
 
                 //if (dateOnly == todayDateOnly) {            
 
-                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate || _fromCode != AppState.Instance.GateCode) {
-                    if (dateTime >= DateTime.Now) {
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate ) {
+                    if (dateTime >= DateTime.Now && _fromCode != AppState.Instance.GateCode) {
                         _isQRPay = true;
                         _totalAmount = 0;
-
+                        _idleSec = 0;
+                        _vehicleIdleTimer.Start();
+                        DisplayQR( classes[1], from[1], to[1]);
                         DataSave();
-                        _barrierController.OpenBarrier();
+                      //  _barrierController.OpenBarrier();
                     }
                     else {
                         MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
