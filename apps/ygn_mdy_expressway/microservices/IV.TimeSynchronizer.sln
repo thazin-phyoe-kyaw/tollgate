@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.Time", "IV.Time.csproj", "{C7267A56-8EF0-43DF-874C-8DFAFA6AFF3E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Time", "IV.Time\IV.Time.csproj", "{C7267A56-8EF0-43DF-874C-8DFAFA6AFF3E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TimeSyncServer", "IV.TimeSyncServer\IV.TimeSyncServer.csproj", "{FAD49003-9E6D-46AD-9F23-02F35B952F7B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{C7267A56-8EF0-43DF-874C-8DFAFA6AFF3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C7267A56-8EF0-43DF-874C-8DFAFA6AFF3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C7267A56-8EF0-43DF-874C-8DFAFA6AFF3E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FAD49003-9E6D-46AD-9F23-02F35B952F7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FAD49003-9E6D-46AD-9F23-02F35B952F7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FAD49003-9E6D-46AD-9F23-02F35B952F7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FAD49003-9E6D-46AD-9F23-02F35B952F7B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
