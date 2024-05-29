@@ -1,0 +1,59 @@
+Barrier Commands
+Reading Status
+55560000000000AB
+
+Relay open
+55560000000101AD
+55560000000201AE
+
+Relay close
+55560000000102AE
+55560000000202AF
+
+
+Barrier Open
+55560000000101AD
+55560000000102AE
+
+
+Barrier Close
+55560000000201AE
+55560000000202AF
+
+{33}{3C}{0}{0}{0}{0}{0}{6F}
+
+{66}{3C}{0}{0}{0}{0}{0}{6F}
+
+
+TFI
+Display Numbers
+0 => 30
+1 => 31
+2 => 32
+3 => 33
+4 => 34
+5 => 35
+6 => 36
+7 => 37
+8 => 38
+9 => 39
+
+Line 1 - 
+	2 Digit
+	Prefix - 55FF55FF0004, Suffix - FF28
+
+Line 2
+	6 Digit
+	Prefix - 55FF55FF0005, Suffix - FF28
+
+Line 3 
+	6 Digit
+	Prefix - 55FF55FF0006, Suffix - FF28t
+
+Displat 12 in TFI Line 1
+55FF55FF00043132FF28
+
+Display 123456 in Line 2
+55FF55FF0005313233343536FF28
+
+
