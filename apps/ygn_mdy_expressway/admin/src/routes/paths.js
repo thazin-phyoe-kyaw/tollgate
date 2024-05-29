@@ -4,6 +4,7 @@ const paths = {
   getHomeFullPath: (subPath) => `/${subPath}`,
   home: "/",
   login: "/login",
+  gate_detail: "/gate_detail",
 
   user: "/user",
   user_create: "create",
@@ -24,7 +25,10 @@ const paths = {
 };
 
 paths.combine = (...args) => {
-  return args.reduce((final, current) => `${final}/${current}`, paths.home_base);
+  return args.reduce(
+    (final, current) => `${final}/${current}`,
+    paths.home_base
+  );
 };
 
 export default paths;
