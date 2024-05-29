@@ -443,7 +443,7 @@ const HomePage = () => {
             )}
           </div>
         </div>
-        {gateCode === "portal" ? (
+        {gateCode === "PORTAL" ? (
           <div className="flex justify-between mt-20 gap-5">
             <button
               className="btn btn-primary btn-md w-24"
@@ -469,23 +469,23 @@ const HomePage = () => {
             <button
               className="btn btn-primary btn-md w-24"
               type="submit"
-              onClick={() => navigate("gate_detail?gatecode=CJun")}
+              onClick={() => navigate("gate_detail?gatecode=MTL")}
             >
               MTL
             </button>
             <button
               className="btn btn-primary btn-md w-24"
               type="submit"
-              onClick={() => navigate("gate_detail?gatecode=CJun")}
+              onClick={() => navigate("gate_detail?gatecode=SKI")}
             >
-              Gate 5
+              SKI
             </button>
             <button
               className="btn btn-primary btn-md w-24"
               type="submit"
-              onClick={() => navigate("gate_detail?gatecode=CJun")}
+              onClick={() => navigate("gate_detail?gatecode=TGT")}
             >
-              Gate 6
+              TGT
             </button>
           </div>
         ) : (
