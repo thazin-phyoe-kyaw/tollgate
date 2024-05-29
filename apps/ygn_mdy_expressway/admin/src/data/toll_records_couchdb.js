@@ -50,18 +50,7 @@ export const GetSublanesbyDirection = async (direction) => {
   }
 };
 
-export const GetTollRecordByDate = async (
-  gateCode,
-  sdate,
-  edate,
-  lane,
-  cashier,
-  vehicleId,
-  vehicleType,
-  sublaneId,
-  classId,
-  section
-) => {
+export const GetTollRecordByDate = async (gateCode, sdate, edate, lane, cashier, vehicleId, vehicleType, sublaneId, classId, section) => {
   let arr = [];
   console.log(vehicleId);
   if (gateCode !== "portal") {
@@ -134,33 +123,21 @@ export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
   return docs;
 };
 
-export const GetClassRecordByDate = async (
-  sdate,
-  edate,
-  type,
-  direction,
-  sublane
-) => {
+export const GetClassRecordByDate = async (sdate, edate, type, direction, sublane) => {
   try {
-    console.log(sdate);
-    const startOfDay = new Date(sdate);
-    startOfDay.setHours(0, 0, 0, 0);
-    const endOfDay = new Date(startOfDay);
-    endOfDay.setDate(endOfDay.getDate() + 1);
-    const startOfDayISO = startOfDay.toISOString();
-    const endOfDayISO = endOfDay.toISOString();
     const classes = await getDocuments("vehicleclasses");
     let arr = [];
+    console.log("Type", type);
     if (sdate && edate) {
       arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
     }
-    if (type == 1) {
+    if (type === "0") {
       arr.push({ isFreePass: { $eq: true } });
     }
-    if (type == 0) {
-      arr.push({ isFreePass: { $eq: false } });
+    if (type === "1") {
+      arr.push({ totalFare: { $gt: 0 } });
     }
-    if (type == 2) {
+    if (type === "2") {
       arr.push({ isQR: { $eq: true } });
     }
     if (direction) {
@@ -170,7 +147,8 @@ export const GetClassRecordByDate = async (
     if (sublane) {
       arr.push({ sublaneName: { $eq: sublane } });
     }
-    console.log(arr);
+
+    console.log("Arr", arr);
     const docs = await getDocsBySelector("tollrecords", {
       selector: {
         $and: arr,
@@ -179,6 +157,7 @@ export const GetClassRecordByDate = async (
     });
 
     if (docs.length === 0) {
+      console.log(docs);
       return classes
         .map((vehicleClass) => ({
           className: vehicleClass.Name,
