@@ -6,7 +6,7 @@ import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
 import _ from "lodash";
 import MainMenuItem from "./menu/main_menu_item";
-import getMenu from "../../constants/menu_data";
+import { getMenu } from "../../constants/menu_data";
 
 const MainMenu = () => {
   const [activeMenu, setActiveMenu] = useState([]);
@@ -17,9 +17,7 @@ const MainMenu = () => {
 
   const getActiveMenu = (menu) => {
     //console.log(location);
-    const result = menu
-      .filter((m) => m.link != paths.home)
-      .filter((m) => location.pathname.startsWith(m.link));
+    const result = menu.filter((m) => m.link != paths.home).filter((m) => location.pathname.startsWith(m.link));
     if (result.length > 0) return result[0];
     return null;
   };
@@ -28,7 +26,12 @@ const MainMenu = () => {
     for (let index = 0; index < menu.length; index++) {
       const menuItem = menu[index];
       if (menuItem?.id === id) {
-        menuItem.onSelect = onSelect;
+        const descriptor = Object.getOwnPropertyDescriptor(menuItem, "onSelect");
+        if (descriptor && descriptor.writable) {
+          menuItem.onSelect = onSelect;
+        } else {
+          console.error("Cannot assign onSelect to a read-only property.");
+        }
         break;
       }
       if (menuItem.children) {
@@ -73,22 +76,20 @@ const MainMenu = () => {
   const initializeMenu = () => {
     const menuToShow = getMenu(auth?.user?.roles);
     const currentMenu = getActiveMenu(menuToShow);
-    console.log(currentMenu);
+
     if (currentMenu) {
-      // for (let index = 0; index < menuToShow.length; index++) {
-      //   const menuItem = menuToShow[index];
-      //   menuItem.active = menuItem.name === currentMenu.name;
-      // }
       currentMenu.active = true;
     } else {
       menuToShow[0].active = true;
     }
 
     assignOnSelectFunction(menuToShow, "logout", handleLogout);
-
-    console.log("initializeMenu", menuToShow);
     setActiveMenu(menuToShow);
   };
+
+  useEffect(() => {
+    initializeMenu();
+  }, []);
 
   // useEffect(() => {
   //   initializeMenu();
@@ -172,9 +173,7 @@ const MainMenu = () => {
         console.log(menuItem.id, menuId, menuItem.link, parentLink);
 
         // Construct the current link only if menuItem has a non-empty link.
-        const currentLink = menuItem.link
-          ? mergeLink(parentLink, menuItem.link)
-          : parentLink;
+        const currentLink = menuItem.link ? mergeLink(parentLink, menuItem.link) : parentLink;
 
         // Check if this is the matching menu item
         if (menuItem.id === menuId) {
@@ -186,10 +185,7 @@ const MainMenu = () => {
         // Recursively search in children, if any
         if (menuItem.children) {
           // Pass currentLink to children. If menuItem.link is empty, it passes parentLink.
-          const foundLink = findMenuLinkRecursive(
-            menuItem.children,
-            currentLink
-          );
+          const foundLink = findMenuLinkRecursive(menuItem.children, currentLink);
           if (foundLink) {
             // If a link is found in children, return it.
             return foundLink;

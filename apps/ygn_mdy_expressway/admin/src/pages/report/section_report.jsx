@@ -30,6 +30,7 @@ import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
 import { GetUsers, GetVehicleClasses } from "../../data";
 import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
 import LoadingIndicator from "../../components/loading_indicator";
+import { TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const ClassReportPage = (props) => {
@@ -175,7 +176,7 @@ const ClassReportPage = (props) => {
   };
 
   const handleExport = () => {
-    //TollRecordBySectionExcelExport(tollrecord, sdate, edate, laneId, sectionId);
+    TollRecordBySectionExcelExport(tollrecord, sdate, edate, laneId, sectionId, rowCount, totalAmount);
   };
 
   const handleSection = (e) => {
@@ -188,9 +189,9 @@ const ClassReportPage = (props) => {
       <div className="w-full flex flex-row py-1 place-content-center">
         <span className="text-3xl font-semibold capitalize mb-2">Section Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 ml-5 pb-2">
+      <div className="w-full flex flex-wrap p-1 ml-10 pb-2">
         <div className="flex flex-wrap">
-          <div className="flex flex-nowrap mt-2 mx-5">
+          <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
               id="Time"
               name="Time"
@@ -207,7 +208,7 @@ const ClassReportPage = (props) => {
               style={{ marginLeft: "100px !important" }}
             />
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2">
+          <div className="flex flex-nowrap mx-2 mt-2">
             <DatePicker
               id="Time"
               name="Time2"
@@ -222,7 +223,7 @@ const ClassReportPage = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2 ">
+          <div className="flex flex-nowrap mx-2 mt-2 ">
             <select
               id="lane"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -237,7 +238,7 @@ const ClassReportPage = (props) => {
                 ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-5 mt-2">
+          <div className="flex flex-nowrap mx-2 mt-2">
             <input
               type="number"
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
