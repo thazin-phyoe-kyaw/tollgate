@@ -57,7 +57,10 @@ const ClassReportPage = (props) => {
   const loadLane = async () => {
     const allLanes = await GetLanes();
     console.log(allLanes);
-    setLane(allLanes);
+    if (allLanes) {
+      const sortedData = allLanes.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
+      setLane(sortedData);
+    }
   };
 
   const loadUser = async () => {
@@ -120,7 +123,7 @@ const ClassReportPage = (props) => {
           const groupedRecords = tollrecords.reduce((acc, r) => {
             const key = r.vehicleClassCode;
             const subKey = r.sublaneName;
-            const fareType = r.totalFare > 0 ? "Cash" : "Free";
+            const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
 
             if (!acc[key]) {
               acc[key] = {};
@@ -157,6 +160,7 @@ const ClassReportPage = (props) => {
                 .flat()
             )
             .flat();
+          groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
           const totalCount = tollrecords.length;
           setRowCount(totalCount);
           let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);

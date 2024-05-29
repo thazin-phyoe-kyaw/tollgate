@@ -77,7 +77,7 @@ export const GetTollRecordByDate = async (sdate, edate, lane, cashier, vehicleId
   }
 
   if (vehicleType == 1) {
-    arr.push({ isFreePass: { $eq: false } });
+    arr.push({ totalFare: { $gt: 0 } });
   }
   if (vehicleType == 0) {
     arr.push({ isFreePass: { $eq: true } });
