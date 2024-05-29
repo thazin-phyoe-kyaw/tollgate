@@ -50,10 +50,23 @@ export const GetSublanesbyDirection = async (direction) => {
   }
 };
 
-export const GetTollRecordByDate = async (sdate, edate, lane, cashier, vehicleId, vehicleType, sublaneId, classId, section) => {
+export const GetTollRecordByDate = async (
+  gateCode,
+  sdate,
+  edate,
+  lane,
+  cashier,
+  vehicleId,
+  vehicleType,
+  sublaneId,
+  classId,
+  section
+) => {
   let arr = [];
   console.log(vehicleId);
-
+  if (gateCode !== "portal") {
+    arr.push({ tollGateName: { $eq: `${gateCode} TOLLGATE` } });
+  }
   if (sdate && edate) {
     arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
   }
@@ -77,7 +90,7 @@ export const GetTollRecordByDate = async (sdate, edate, lane, cashier, vehicleId
   }
 
   if (vehicleType == 1) {
-    arr.push({ isFreePass: { $eq: false } });
+    arr.push({ totalFare: { $gt: 0 } });
   }
   if (vehicleType == 0) {
     arr.push({ isFreePass: { $eq: true } });
@@ -121,7 +134,13 @@ export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
   return docs;
 };
 
-export const GetClassRecordByDate = async (sdate, edate, type, direction, sublane) => {
+export const GetClassRecordByDate = async (
+  sdate,
+  edate,
+  type,
+  direction,
+  sublane
+) => {
   try {
     console.log(sdate);
     const startOfDay = new Date(sdate);

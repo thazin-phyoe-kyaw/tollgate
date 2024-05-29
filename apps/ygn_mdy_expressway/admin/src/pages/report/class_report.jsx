@@ -7,10 +7,7 @@ import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import {
-  GetClassRecordByDate,
-  GetSublanesbyDirection,
-} from "../../data/toll_records_couchdb";
+import { GetClassRecordByDate, GetSublanesbyDirection } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
@@ -20,12 +17,7 @@ import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
-ModuleRegistry.registerModules([
-  ClientSideRowModelModule,
-  CsvExportModule,
-  ExcelExportModule,
-  MenuModule,
-]);
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -110,19 +102,10 @@ const TollLaneDetailReport = (props) => {
 
     try {
       if (starttime && endtime) {
-        const tollrecords = await GetClassRecordByDate(
-          starttime,
-          endtime,
-          freeType,
-          directionType,
-          sublane
-        );
+        const tollrecords = await GetClassRecordByDate(starttime, endtime, freeType, directionType, sublane);
         if (tollrecords.length > 0) {
           setTollRecords(tollrecords);
-          const totalCount = tollrecords.reduce(
-            (acc, record) => acc + record.count,
-            0
-          );
+          const totalCount = tollrecords.reduce((acc, record) => acc + record.count, 0);
           setRowCount(totalCount);
           let total = tollrecords.reduce((a, c) => a + c.totalTollFare, 0);
           setTotalAmount(total);
@@ -136,16 +119,7 @@ const TollLaneDetailReport = (props) => {
 
   const handleExport = () => {
     if (tollrecords) {
-      TollRecordByClassExcelExport(
-        tollrecords,
-        sdate,
-        edate,
-        optionsType[freeType]?.label,
-        directionType,
-        sublane,
-        rowCount,
-        totalAmount
-      );
+      TollRecordByClassExcelExport(tollrecords, sdate, edate, optionsType[freeType]?.label, directionType, sublane, rowCount, totalAmount);
     }
   };
 
@@ -253,28 +227,18 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleGet}
-              className="p-2 w-20 h-10 btn btn-accent btn-sm"
-            >
+            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 h-10 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Export
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">
-              Count: {rowCount}
-            </span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(
-              totalAmount
-            )}`}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
           </div>
         </div>
       </div>
