@@ -1,11 +1,14 @@
 ﻿using System.Net.Sockets;
 using System.Net;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+using System.Diagnostics;
 
 namespace IV.Time {
     public static class NPTClient {
-        public static DateTime GetNetworkTime(string ntpServer = "pool.ntp.org") {
+        private static DateTime GetNetworkTime() {
             // NTP server address
-            //const string ntpServer = "pool.ntp.org";
+            const string ntpServer = "pool.ntp.org";
 
             // NTP message size - 16 bytes of the digest (RFC 2030)
             var ntpData = new byte[48];
@@ -47,12 +50,98 @@ namespace IV.Time {
             return networkDateTime;
         }
 
+        private static ServerTimeInfo GetServerTimeInfo() {
+            using (var client = new HttpClient()) {
+                var response = client.GetStringAsync("http://your-server-address/api/time").Result;
+                return System.Text.Json.JsonSerializer.Deserialize<ServerTimeInfo>(response);
+            }
+        }
+
         // Convert from big-endian to little-endian
         private static uint SwapEndianness(ulong x) {
             return (uint)(((x & 0x000000ff) << 24) +
                           ((x & 0x0000ff00) << 8) +
                           ((x & 0x00ff0000) >> 8) +
                           ((x & 0xff000000) >> 24));
+        }
+
+        private static void SetSystemTime(DateTime serverTime) {
+            SYSTEMTIME st = new SYSTEMTIME {
+                wYear = (short)serverTime.Year,
+                wMonth = (short)serverTime.Month,
+                wDay = (short)serverTime.Day,
+                wHour = (short)serverTime.Hour,
+                wMinute = (short)serverTime.Minute,
+                wSecond = (short)serverTime.Second,
+                wMilliseconds = (short)serverTime.Millisecond
+            };
+            SetLocalTime(ref st);
+        }
+
+        private static void SetTimeZone(string timeZoneId) {
+            // This requires administrative privileges.
+            try {
+                using (RegistryKey key = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\TimeZoneInformation", true)) {
+                    if (key != null) {
+                        key.SetValue("TimeZoneKeyName", timeZoneId);
+                        key.SetValue("DynamicDaylightTimeDisabled", 0);
+                    }
+                }
+            }
+            catch (Exception ex) {
+                // Log error
+                throw new Exception("Error setting timezone: " + ex.Message);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct SYSTEMTIME {
+            public short wYear;
+            public short wMonth;
+            public short wDayOfWeek;
+            public short wDay;
+            public short wHour;
+            public short wMinute;
+            public short wSecond;
+            public short wMilliseconds;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool SetLocalTime(ref SYSTEMTIME st);
+
+        private class ServerTimeInfo {
+            public DateTime CurrentTime { get; set; }
+            public string TimeZoneId { get; set; }
+        }
+
+        public static DateTime? CheckAndSyncTime(string ntpServer = "pool.ntp.org") {
+            try {
+                var serverTime = GetNetworkTime();
+                var localTime = DateTime.UtcNow;
+                Debug.WriteLine(serverTime.ToLocalTime().ToString());
+                if (Math.Abs((localTime - serverTime).TotalSeconds) > 1) {
+                    var newLocalTime = serverTime.ToLocalTime();
+                    SetSystemTime(newLocalTime);
+                    return newLocalTime;
+                }
+            }
+            catch (Exception ex) {
+                // Log the error
+            }
+            return null;
+        }
+
+        public static void CheckAndSyncTimeZone() {
+            try {
+                var serverTimeInfo = GetServerTimeInfo();
+                var localTimeZone = TimeZoneInfo.Local;
+                if (localTimeZone.Id != serverTimeInfo.TimeZoneId) {
+                    SetTimeZone(serverTimeInfo.TimeZoneId);
+                }
+            }
+            catch (Exception ex) {
+                // Log the error
+            }
         }
 
     }
