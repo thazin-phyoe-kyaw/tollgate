@@ -13,6 +13,7 @@ import {
 } from "chart.js";
 import { AllClasses, AllClassId } from "../../data/helpers";
 import { GetTollRecordByDate } from "../../data/toll_records_couchdb";
+import { useNavigate, useNavigation } from "react-router-dom";
 ChartJS.register(
   CategoryScale,
   LinearScale,
@@ -24,6 +25,7 @@ ChartJS.register(
 );
 
 const HomePage = () => {
+  const navigate = useNavigate();
   const [last7Days, setLast7Days] = useState([]);
   const [laneId, setLaneId] = useState();
   const [tollrecord, setTollRecords] = useState([]);
@@ -31,7 +33,6 @@ const HomePage = () => {
   const [totalAmount, setTotalAmount] = useState(0);
   const [freecount, setFreeCount] = useState(0);
   const [qrcount, setQRCount] = useState(0);
-
   const [classdatacount, setClassDataCount] = useState([
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   ]);
@@ -56,13 +57,24 @@ const HomePage = () => {
 
     return dates;
   };
+  const gateCode = import.meta.env.VITE_GATE_CODE;
 
   const getTollRecords = async () => {
-    let starttime = new Date();
-    starttime.setHours(6, 30, 0, 0);
-    let etime = new Date();
-    let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    const tollrecords = await GetTollRecordByDate(starttime, endtime, laneId);
+    // let starttime = new Date();
+    // starttime.setHours(6, 30, 0, 0);
+    // let etime = new Date();
+    // let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
+    let starttime = new Date("2024-05-15T06:30:00");
+    let endtime = new Date("2024-05-28T18:30:00");
+    const tollrecords = await GetTollRecordByDate(
+      gateCode,
+      starttime,
+      endtime,
+      laneId
+    );
+    console.log(starttime);
+    console.log(endtime);
+    console.log(tollrecords, "TOLLRECOREDA");
     if (tollrecords.length > 0) {
       for (let i = 23; i >= 1; i--) {
         if (tollrecords.length > 0) {
@@ -431,6 +443,54 @@ const HomePage = () => {
             )}
           </div>
         </div>
+        {gateCode === "portal" ? (
+          <div className="flex justify-between mt-20 gap-5">
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=3Jun")}
+            >
+              3Jun
+            </button>
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=PHYU")}
+            >
+              PHYU
+            </button>
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=CJun")}
+            >
+              CJun
+            </button>
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=CJun")}
+            >
+              MTL
+            </button>
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=CJun")}
+            >
+              Gate 5
+            </button>
+            <button
+              className="btn btn-primary btn-md w-24"
+              type="submit"
+              onClick={() => navigate("gate_detail?gatecode=CJun")}
+            >
+              Gate 6
+            </button>
+          </div>
+        ) : (
+          ""
+        )}
       </div>
     </div>
   );
