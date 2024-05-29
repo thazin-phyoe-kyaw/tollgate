@@ -241,7 +241,7 @@ const HomePage = () => {
     plugins: {
       title: {
         display: true,
-        text: "Today Class Report(QR)",
+        text: "Today Class Report(Cash)",
       },
     },
     scales: {
