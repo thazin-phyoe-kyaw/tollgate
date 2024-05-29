@@ -64,11 +64,13 @@ export const GetTollRecordByDate = async (
 ) => {
   let arr = [];
   console.log(vehicleId);
-  if (gateCode !== "portal") {
-    arr.push({ tollGateName: { $eq: `${gateCode} TOLLGATE` } });
-  }
-  if (sdate && edate) {
-    arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
+
+  if (sdate && edate && gateCode) {
+    arr.push(
+      { createdAt: { $gte: sdate } },
+      { createdAt: { $lte: edate } },
+      { tollGateName: { $eq: `${gateCode} TOLLGATE` } }
+    );
   }
   if (lane) {
     arr.push({ tollLaneName: { $eq: lane } });

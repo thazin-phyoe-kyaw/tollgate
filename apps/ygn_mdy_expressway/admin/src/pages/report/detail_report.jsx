@@ -62,6 +62,17 @@ const TollLaneDetailReport = (props) => {
   const [sublanes, setSublanes] = useState([]);
   const [sublaneId, setSublaneId] = useState("");
   const [sectionId, setSectionId] = useState(null);
+  const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
+
+  const gates = [
+    { name: "3Jun", id: 1 },
+    { name: "PHYU", id: 2 },
+    { name: "CJun", id: 3 },
+    { name: "MTL", id: 4 },
+    { name: "SKI", id: 5 },
+    { name: "TGT", id: 6 },
+  ];
+  console.log(gate);
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -193,6 +204,7 @@ const TollLaneDetailReport = (props) => {
     try {
       if (starttime && endtime) {
         const tollrecords = await GetTollRecordByDate(
+          gate,
           starttime,
           endtime,
           laneId,
@@ -407,6 +419,25 @@ const TollLaneDetailReport = (props) => {
               onChange={handleSection}
             ></input>
           </div>
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
+            <div>
+              <select
+                id="gates"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setGate(e.target.value)}
+              >
+                <option value="">Select Gate</option>
+                {gates?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            ""
+          )}
+
           <div className="flex flex-nowrap mx-2 mt-2">
             <button
               onClick={handleGet}
