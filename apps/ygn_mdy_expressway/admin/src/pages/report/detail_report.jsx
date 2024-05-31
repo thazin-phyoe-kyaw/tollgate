@@ -19,9 +19,10 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
-import ImageLinkCellRenderer from "../../omponents/ag_grid/image_link_cell_renderer";
+import ImageLinkCellRenderer from "../../components/ag_grid/image_link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
+import { getDisplayMode } from "../../helpers/display_mode_helpers";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const TollLaneDetailReport = (props) => {
@@ -424,7 +425,7 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={getDisplayMode() == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}
