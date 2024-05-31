@@ -19,7 +19,7 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
-import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
+import ImageLinkCellRenderer from "../../omponents/ag_grid/image_link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
@@ -232,7 +232,7 @@ const TollLaneDetailReport = (props) => {
         headerName: "Plate",
         field: "vehicleId",
         width: 100,
-        cellRenderer: LinkCellRenderer,
+        cellRenderer: ImageLinkCellRenderer,
       },
       {
         headerName: "Date",
