@@ -505,6 +505,9 @@ namespace TollLane {
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
+                _barrierController.OpenBarrier();
+                Clear();
+
             }
             catch (Exception ex) { }
         }
@@ -725,12 +728,7 @@ namespace TollLane {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
                         LoadSection();
-                        if (_isQRPay) {
-                            _barrierController.OpenBarrier();
-                        }
-                        else {
-                            Clear();
-                        }
+
 
                     }
                     _cashprocess = false;
@@ -800,7 +798,7 @@ namespace TollLane {
                         _vehicleIdleTimer.Start();
                         DisplayQR(classes[1], from[1], to[1]);
                         DataSave();
-                        //  _barrierController.OpenBarrier();
+                        _barrierController.OpenBarrier();
                     }
                     else {
                         MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -847,7 +845,7 @@ namespace TollLane {
 
 
 
-                if (record != null) {
+                if (record != null && record.tollFare > 0) {
                     PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
                 }
                 //&& records.total .Count>0 && records[0].tollFare>0) {
@@ -996,9 +994,13 @@ namespace TollLane {
         }
 
         private async void cashButton_Click(object sender, EventArgs e) {
-            DataSave();
+            if (_totalAmount > 0) {
+                DataSave();
+            }
+            else {
+                MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            _barrierController.OpenBarrier();
+            }
         }
 
         private void freePassButton_Click(object sender, EventArgs e) {
