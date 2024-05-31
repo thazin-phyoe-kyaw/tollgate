@@ -4,7 +4,7 @@ const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
 // const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
 
-export const login = async (username, password) => {
+export const login_old = async (username, password) => {
   try {
     const url = `${couchdb_server}/_session`;
     const response = await fetch(url, {
@@ -32,6 +32,44 @@ export const login = async (username, password) => {
     throw error;
   }
 };
+
+export const login = async (username, password) => {
+  try {
+    const url = `${couchdb_server}/_session`;
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(`Login failed: ${errorData.reason}`);
+    }
+
+    const responseData = await response.json();
+    const sessionData = { name: responseData.name, roles: responseData.roles };
+
+    // Store session data securely in localStorage
+    localStorage.setItem(couchdb_session, JSON.stringify(sessionData));
+
+    // Extract and store the AuthSession cookie manually if necessary
+    const authSession = response.headers.get('set-cookie')?.match(/AuthSession=([^;]+)/)?.[1];
+    if (authSession) {
+      document.cookie = `AuthSession=${authSession}; path=/;`;
+    }
+
+    return sessionData;
+  } catch (error) {
+    console.error("Error logging in:", error);
+    throw error;
+  }
+};
+
 
 export const logout = async () => {
   try {
@@ -91,24 +129,32 @@ export const getDocsBySelector = async (database, selector) => {
 };
 
 export const getDocuments = async (database) => {
-  console.log(couchdb_server);
-  console.log(database);
-  const url = `${couchdb_server}/${database}/_all_docs?include_docs=true`;
-  console.log(url);
-  const response = await getjSON(url);
-  console.log("Success:", response);
-  if (response.error) {
-    return [];
-  }
-  console.log(response);
-  if (response.rows.length === 0) {
-    return [];
-  }
+  try {
+    const url = `${couchdb_server}/${database}/_all_docs?include_docs=true`;
+    console.log(`Fetching documents from: ${url}`);
 
-  const documents = response.rows
-    .filter((row) => !row.id.startsWith("_design/"))
-    .map((row) => row.doc);
-  return documents;
+    const response = await getjSON(url);
+
+    if (!response || response.error) {
+      console.error("Failed to fetch documents:", response);
+      return [];
+    }
+
+    if (response.rows.length === 0) {
+      console.log("No documents found.");
+      return [];
+    }
+
+    const documents = response.rows
+      .filter(row => !row.id.startsWith("_design/"))
+      .map(row => row.doc);
+
+    console.log("Documents fetched successfully:", documents);
+    return documents;
+  } catch (error) {
+    console.error("Error fetching documents:", error);
+    return [];
+  }
 };
 
 export const getDocumentById = async (database, id) => {

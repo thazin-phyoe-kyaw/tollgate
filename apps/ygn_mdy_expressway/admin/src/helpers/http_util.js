@@ -31,15 +31,19 @@ export const getjSON = async (url) => {
       },
       credentials: "include",
     });
+
     if (!response.ok) {
-      console.error("Error:", response);
-      return null;
+      const errorData = await response.json();
+      console.error("Error:", errorData);
+      throw new Error(`Request failed: ${errorData.reason}`);
     }
+
     const result = await response.json();
     console.log("Success:", result);
     return result;
   } catch (error) {
     console.error("Error:", error);
+    return null;
   }
 };
 
