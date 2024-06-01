@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IV.TimeSynchronizer {
+namespace IV.TimeSyncServer {
     [ApiController]
     [Route("api/[controller]")]
     public class TimeController : ControllerBase {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IV.LoadCellController {
+namespace IV.TimeSyncServer {
     internal class AppSettings {
         public string NTPServer { get; set; }
         public int TimeSyncIntervalMin { get; set; }

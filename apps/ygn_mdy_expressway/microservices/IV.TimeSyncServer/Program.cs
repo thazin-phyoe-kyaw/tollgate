@@ -1,6 +1,4 @@
-﻿using IV.LoadCellController;
-using IV.TimeSynchronizer;
-using IV.TimeSyncServer;
+﻿using IV.TimeSyncServer;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,9 +6,6 @@ using Microsoft.Extensions.Hosting;
 using Serilog;
 using System;
 using System.Diagnostics;
-using System.IO;
-using System.Net;
-using System.Threading.Tasks;
 
 var serviceName = "IV.TimeSyncServer";
 if (args.Length > 0) {
