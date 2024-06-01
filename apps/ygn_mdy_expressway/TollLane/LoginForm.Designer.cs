@@ -41,7 +41,7 @@
             textBoxPassword.Location = new Point(125, 278);
             textBoxPassword.Name = "textBoxPassword";
             textBoxPassword.PasswordChar = '*';
-            textBoxPassword.Size = new Size(180, 39);
+            textBoxPassword.Size = new Size(180, 32);
             textBoxPassword.TabIndex = 4;
             // 
             // iconButtonLogin
@@ -82,7 +82,7 @@
             label3.ForeColor = SystemColors.ActiveCaptionText;
             label3.Location = new Point(58, 27);
             label3.Name = "label3";
-            label3.Size = new Size(340, 32);
+            label3.Size = new Size(265, 25);
             label3.TabIndex = 7;
             label3.Text = "Toll Gate Management System";
             // 
@@ -92,7 +92,7 @@
             labelErrorMessage.ForeColor = Color.Red;
             labelErrorMessage.Location = new Point(185, 402);
             labelErrorMessage.Name = "labelErrorMessage";
-            labelErrorMessage.Size = new Size(65, 32);
+            labelErrorMessage.Size = new Size(53, 25);
             labelErrorMessage.TabIndex = 9;
             labelErrorMessage.Text = "label";
             labelErrorMessage.TextAlign = ContentAlignment.BottomCenter;
@@ -120,7 +120,7 @@
             labelUserName.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelUserName.Location = new Point(160, 219);
             labelUserName.Name = "labelUserName";
-            labelUserName.Size = new Size(90, 38);
+            labelUserName.Size = new Size(70, 30);
             labelUserName.TabIndex = 14;
             labelUserName.Text = "name";
             // 
@@ -138,7 +138,7 @@
             // 
             // LoginForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 31F);
+            AutoScaleDimensions = new SizeF(11F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(452, 443);
             Controls.Add(pictureBox1);
