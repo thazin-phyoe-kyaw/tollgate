@@ -5,22 +5,12 @@ import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-mod
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
-import {
-  dateFormatter,
-  dateOnlyFormatter,
-  stringChangeFormatter,
-  timeFormatterDetail,
-  vehicleClassFormatter,
-} from "../../helpers/ag_grid_helpers";
+import { dateFormatter, dateOnlyFormatter, stringChangeFormatter, timeFormatterDetail, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
-import {
-  GetSublanes,
-  GetTollRecordByDate,
-  GetTollUsers,
-} from "../../data/toll_records_couchdb";
+import { GetSublanes, GetTollRecordByDate, GetTollUsers } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
@@ -29,15 +19,12 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
-import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
+import ImageLinkCellRenderer from "../../components/ag_grid/image_link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
-ModuleRegistry.registerModules([
-  ClientSideRowModelModule,
-  CsvExportModule,
-  ExcelExportModule,
-  MenuModule,
-]);
+import { getDisplayMode } from "../../helpers/display_mode_helpers";
+import useUIStateStore from "../../store/ui_state_store";
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -62,6 +49,19 @@ const TollLaneDetailReport = (props) => {
   const [sublanes, setSublanes] = useState([]);
   const [sublaneId, setSublaneId] = useState("");
   const [sectionId, setSectionId] = useState(null);
+  const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
+
+  const displayMode = useUIStateStore.getState().displayMode;
+
+  const gates = [
+    { name: "3Jun", id: 1 },
+    { name: "PHYU", id: 2 },
+    { name: "CJun", id: 3 },
+    { name: "MTL", id: 4 },
+    { name: "SKI", id: 5 },
+    { name: "TGT", id: 6 },
+  ];
+  console.log(gate);
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -98,9 +98,7 @@ const TollLaneDetailReport = (props) => {
     const data = await GetLanes();
 
     if (data) {
-      const sortedData = data.sort(
-        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-      );
+      const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
       setLanes(sortedData);
     }
   }, []);
@@ -132,9 +130,7 @@ const TollLaneDetailReport = (props) => {
   const fetchClasses = useCallback(async () => {
     const data = await GetVehicleClasses();
     if (data) {
-      const sortedData = data.sort(
-        (a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10)
-      );
+      const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
       setClasses(sortedData);
     }
   }, []);
@@ -152,8 +148,8 @@ const TollLaneDetailReport = (props) => {
     setSectionId(value);
   };
   const VehicleType = [
-    { label: "Free Car", value: 0 },
     { label: "Pay Car", value: 1 },
+    { label: "Free Car", value: 0 },
     { label: "QR", value: 2 },
   ];
   const parseDate = (date) => {
@@ -192,17 +188,7 @@ const TollLaneDetailReport = (props) => {
 
     try {
       if (starttime && endtime) {
-        const tollrecords = await GetTollRecordByDate(
-          starttime,
-          endtime,
-          laneId,
-          userId,
-          numberplate,
-          vehicleType,
-          sublaneId,
-          classId,
-          sectionId
-        );
+        const tollrecords = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
         if (tollrecords.length > 0) {
           console.log(tollrecords);
           setTollRecords(tollrecords);
@@ -250,7 +236,7 @@ const TollLaneDetailReport = (props) => {
         headerName: "Plate",
         field: "vehicleId",
         width: 100,
-        cellRenderer: LinkCellRenderer,
+        cellRenderer: ImageLinkCellRenderer,
       },
       {
         headerName: "Date",
@@ -295,9 +281,7 @@ const TollLaneDetailReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">
-          Detail Report
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2 ml-10">
         <div className="flex flex-wrap">
@@ -407,35 +391,44 @@ const TollLaneDetailReport = (props) => {
               onChange={handleSection}
             ></input>
           </div>
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
+            <div>
+              <select
+                id="gates"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setGate(e.target.value)}
+              >
+                <option value="">Select Gate</option>
+                {gates?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            ""
+          )}
+
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleGet}
-              className="p-2 w-20 h-10 btn btn-accent btn-sm"
-            >
+            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 h-10 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Export
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">
-              Count: {rowCount}
-            </span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(
-              totalAmount
-            )}`}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
           </div>
         </div>
       </div>
       <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}

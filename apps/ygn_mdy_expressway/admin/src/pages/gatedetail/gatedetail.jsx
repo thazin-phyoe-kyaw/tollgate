@@ -218,7 +218,7 @@ const GateDetail = () => {
     plugins: {
       title: {
         display: true,
-        text: "Today Class Report(QR)",
+        text: "Today Class Report(Cash)",
       },
     },
     scales: {
@@ -394,7 +394,7 @@ const GateDetail = () => {
             )}
           </div>
         </div>
-        {gateCode === "portal" ? (
+        {gateCode === "PORTAL" ? (
           <div className="flex justify-between mt-20 gap-5">
             <button
               className="btn btn-primary btn-md w-24"

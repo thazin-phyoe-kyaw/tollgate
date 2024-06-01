@@ -64,14 +64,16 @@ const TollLaneDetailReport = (props) => {
   };
 
   const optionsType = [
-    { label: "Free Car", value: 0 },
-    { label: "Pay Car", value: 1 },
-    { label: "QR", value: 2 },
+    { label: "Pay Car", value: "1" },
+    { label: "Free Car", value: "0" },
+    { label: "QR", value: "2" },
   ];
+
   const directionTypes = [
     { name: "Up", value: "UP" },
     { name: "Down", value: "DOWN" },
   ];
+
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -96,9 +98,9 @@ const TollLaneDetailReport = (props) => {
     setRowCount(0);
     setTotalAmount(0);
     setLoading(true);
-
-    let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
-    let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
+    console.log("FreeType", freeType);
+    let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
+    let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
 
     try {
       if (starttime && endtime) {

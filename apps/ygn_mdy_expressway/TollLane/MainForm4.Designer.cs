@@ -659,7 +659,7 @@
             labelNumberPlate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             labelNumberPlate.BackColor = SystemColors.Window;
             labelNumberPlate.BorderStyle = BorderStyle.FixedSingle;
-            labelNumberPlate.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            labelNumberPlate.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelNumberPlate.Location = new Point(918, 437);
             labelNumberPlate.Margin = new Padding(5, 0, 5, 0);
             labelNumberPlate.Name = "labelNumberPlate";

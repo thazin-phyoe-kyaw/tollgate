@@ -74,7 +74,7 @@ namespace TollLane.TollLane {
         public string TimeFormat => "dd/MM/yy hh:mm:ss tt";
         public string TimeSlipFormat => "dd/MM/yy hh:mm:ss";
         public string Dateformat => "yyMMdd";
-        public string TimeOnlyFormat => "hhmmss";
+        public string TimeOnlyFormat => "HHmmss";
 
         public bool TapSound { get; internal set; }
 
