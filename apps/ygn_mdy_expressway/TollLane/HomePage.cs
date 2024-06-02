@@ -20,6 +20,8 @@ using IV.Serial;
 using System.Reactive.Linq;
 using TollLane.Helpers;
 using System.Globalization;
+using TollLane.Properties;
+using System.Windows.Forms;
 
 namespace TollLane {
     public partial class HomePage : Form {
@@ -64,10 +66,25 @@ namespace TollLane {
         private System.Windows.Forms.Timer _qrScanTimer;
         private System.Windows.Forms.Timer _displayTimer;
 
+        private Image[] _barrierStatusImages;
+
+        private BarrierStatus _barrierStatus = BarrierStatus.CLOSE;
+        private BarrierStatus BarrierStatus {
+            get {
+                return _barrierStatus;
+            }
+            set {
+                _barrierStatus = value;
+                UpdateBarrierSTatusBoxImage();
+            }
+        }
+
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public HomePage() {
             try {
                 InitializeComponent();
+
+                Load += HomePage_Load;
             }
             catch (Exception ex) {
                 //MessageBox.Show($"Error during initialization: {ex.Message}");
@@ -75,18 +92,21 @@ namespace TollLane {
         }
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
 
-        protected virtual void PerformRuntimeInitialization() {
-            if (DesignModeHelper.IsInDesignMode(this)) {
+        protected virtual void PerformRuntimeInitialization()
+        {
+            if (DesignModeHelper.IsInDesignMode(this))
+            {
                 return;
             }
-
-            InitializeTimer();
 
             // Initialize the context in the constructor
             _lazyContext = new Lazy<TollLaneContext>(() => new TollLaneContext());
 
+            InitializeTimer();
+
             var version = Assembly.GetExecutingAssembly().GetName().Version;
-            if (version != null) {
+            if (version != null)
+            {
                 labelTollLaneName.Text = String.Format($"{AppState.Instance.TollLane.Name}-{AppState.Instance.TollLane.Direction}");
                 this.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}.{version.Revision}-Cashier");
                 labelCashier.Text = AppState.Instance.User.name;
@@ -110,7 +130,17 @@ namespace TollLane {
             _vehicleIdleTimer.Interval = 1000;
             _vehicleIdleTimer.Elapsed += VehicleIdleTimer_Elapsed;
 
-            Load += HomePage_Load;
+            
+
+            _barrierStatusImages = new Image[] {
+                Resource.barrier_down,
+                Resource.barrier_up,
+                Resource.barrier_up_vip
+            };
+        }
+
+        private void UpdateBarrierSTatusBoxImage() {
+            pictureBoxBarrierStatus.InvokeIfRequired(c => c.Image = _barrierStatusImages[(int)BarrierStatus]);
         }
 
         public void CopyControlProperties(Form sourceForm) {
@@ -124,9 +154,9 @@ namespace TollLane {
         }
 
         protected override void OnLoad(EventArgs e) {
-            base.OnLoad(e);
-
             PerformRuntimeInitialization();
+
+            base.OnLoad(e);
         }
 
         private void VehicleIdleTimer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e) {
@@ -205,12 +235,6 @@ namespace TollLane {
                 MessageBox.Show(ex.ToString());
             }
         }
-
-
-
-        private void button26_Click(object sender, EventArgs e) { }
-
-        private void panel5_Paint(object sender, PaintEventArgs e) { }
 
         #region Display
 
@@ -643,7 +667,6 @@ namespace TollLane {
                     gateId = AppState.Instance.GateId,
                     gateName = AppState.Instance.TollLane.TollGateName,
                 };
-                _isVIP = true;
                 if (barrierRecord != null) {
                     await _context.BarrierActions.AddAsync(barrierRecord);
                 }
@@ -1038,7 +1061,7 @@ namespace TollLane {
             }
         }
 
-        private void MainForm2_FormClosing(object sender, FormClosingEventArgs e) {
+        private void HomePage_FormClosing(object sender, FormClosingEventArgs e) {
             //_cameraPlayer?.Dispose();
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
@@ -1073,23 +1096,28 @@ namespace TollLane {
             _barrierController.VIPOpenBarrier();
             processBarrierAction("VIP");
             LoadSection();
+
+            BarrierStatus = BarrierStatus.VIP_OPEN;
+            
         }
         private void barrierOpenButton_Click(object sender, EventArgs e) {
 
             _barrierController.OpenBarrier();
             processBarrierAction("OPEN");
 
+            BarrierStatus = BarrierStatus.OPEN;
         }
         private void barrierCloseButton_Click(object sender, EventArgs e) {
-            if (_isVIP) {
+            if (BarrierStatus == BarrierStatus.VIP_OPEN) {
                 _barrierController.VIPCloseBarrier();
-                _isVIP = false;
                 processBarrierAction("VIPCLOSE");
             }
             else {
                 _barrierController?.CloseBarrier();
                 processBarrierAction("CLOSE");
             }
+
+            BarrierStatus = BarrierStatus.CLOSE;
         }
         #endregion
     }

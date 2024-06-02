@@ -22,15 +22,17 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
+        private void InitializeComponent()
+        {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePage));
-            panel1 = new Panel();
+            panelHeader = new Panel();
             label1 = new Label();
             labelCashier = new Label();
             labelGateName = new Label();
             labelTollLaneName = new Label();
-            panel2 = new Panel();
-            pictureBox1 = new PictureBox();
+            panelFooter = new Panel();
+            pictureBoxBarrierStatus = new PictureBox();
+            pictureBoxIVLogo = new PictureBox();
             iconButtonClearData = new FontAwesome.Sharp.IconButton();
             logoutButton = new FontAwesome.Sharp.IconButton();
             linkLabelIntellivale = new LinkLabel();
@@ -57,7 +59,6 @@
             PreviousGateLabel = new Button();
             CurrentGateLabel = new Button();
             NextGateOneLabel = new Button();
-            button21 = new Button();
             labelVideoContainer = new Label();
             label8 = new Label();
             label10 = new Label();
@@ -76,42 +77,47 @@
             labelToGate = new Label();
             labelClass = new Label();
             label9 = new Label();
-            label22 = new Label();
-            label23 = new Label();
-            label25 = new Label();
-            label26 = new Label();
-            label27 = new Label();
             NumberPateButton = new Button();
             qrButton = new Button();
-            sectionLabel = new Label();
-            payCarLabel = new Label();
-            freeCarLabel = new Label();
-            qrCarLabel = new Label();
-            vipCarLabel = new Label();
-            sectionAmountLabel = new Label();
             label24 = new Label();
             sectionButton = new Button();
-            panel4 = new Panel();
             hiddenTextBox = new TextBox();
-            panel1.SuspendLayout();
-            panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            button12 = new Button();
+            sectionAmountLabel = new Label();
+            vipCarLabel = new Label();
+            qrCarLabel = new Label();
+            freeCarLabel = new Label();
+            payCarLabel = new Label();
+            sectionLabel = new Label();
+            label27 = new Label();
+            label26 = new Label();
+            label25 = new Label();
+            label23 = new Label();
+            label22 = new Label();
+            panel5 = new Panel();
+            textBox2 = new TextBox();
+            label2 = new Label();
+            panelHeader.SuspendLayout();
+            panelFooter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).BeginInit();
             panel3.SuspendLayout();
+            panel5.SuspendLayout();
             SuspendLayout();
             // 
-            // panel1
+            // panelHeader
             // 
-            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel1.BackColor = Color.Azure;
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(labelCashier);
-            panel1.Controls.Add(labelGateName);
-            panel1.Controls.Add(labelTollLaneName);
-            panel1.Location = new Point(1, 1);
-            panel1.Margin = new Padding(3, 2, 3, 2);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1664, 69);
-            panel1.TabIndex = 0;
+            panelHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            panelHeader.BackColor = Color.Azure;
+            panelHeader.Controls.Add(label1);
+            panelHeader.Controls.Add(labelCashier);
+            panelHeader.Controls.Add(labelGateName);
+            panelHeader.Controls.Add(labelTollLaneName);
+            panelHeader.Location = new Point(1, 1);
+            panelHeader.Margin = new Padding(3, 2, 3, 2);
+            panelHeader.Name = "panelHeader";
+            panelHeader.Size = new Size(1664, 69);
+            panelHeader.TabIndex = 0;
             // 
             // label1
             // 
@@ -159,35 +165,45 @@
             labelTollLaneName.Text = "Lane";
             labelTollLaneName.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // panel2
+            // panelFooter
             // 
-            panel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            panel2.BackColor = Color.Azure;
-            panel2.Controls.Add(pictureBox1);
-            panel2.Controls.Add(iconButtonClearData);
-            panel2.Controls.Add(logoutButton);
-            panel2.Controls.Add(linkLabelIntellivale);
-            panel2.Controls.Add(labelPowerBy);
-            panel2.Controls.Add(labelTime);
-            panel2.Controls.Add(labelDate);
-            panel2.Controls.Add(barrierCloseButton);
-            panel2.Controls.Add(barrierOpenButton);
-            panel2.Controls.Add(vipButton);
-            panel2.Location = new Point(0, 706);
-            panel2.Margin = new Padding(3, 2, 3, 2);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(1664, 93);
-            panel2.TabIndex = 1;
+            panelFooter.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            panelFooter.BackColor = Color.Azure;
+            panelFooter.Controls.Add(pictureBoxIVLogo);
+            panelFooter.Controls.Add(iconButtonClearData);
+            panelFooter.Controls.Add(logoutButton);
+            panelFooter.Controls.Add(linkLabelIntellivale);
+            panelFooter.Controls.Add(labelPowerBy);
+            panelFooter.Controls.Add(labelTime);
+            panelFooter.Controls.Add(labelDate);
+            panelFooter.Controls.Add(barrierCloseButton);
+            panelFooter.Controls.Add(barrierOpenButton);
+            panelFooter.Controls.Add(vipButton);
+            panelFooter.Location = new Point(0, 706);
+            panelFooter.Margin = new Padding(3, 2, 3, 2);
+            panelFooter.Name = "panelFooter";
+            panelFooter.Size = new Size(1664, 93);
+            panelFooter.TabIndex = 1;
             // 
-            // pictureBox1
+            // pictureBoxBarrierStatus
             // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(17, 36);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(50, 50);
-            pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox1.TabIndex = 76;
-            pictureBox1.TabStop = false;
+            pictureBoxBarrierStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            pictureBoxBarrierStatus.BorderStyle = BorderStyle.FixedSingle;
+            pictureBoxBarrierStatus.Location = new Point(709, 599);
+            pictureBoxBarrierStatus.Name = "pictureBoxBarrierStatus";
+            pictureBoxBarrierStatus.Size = new Size(100, 100);
+            pictureBoxBarrierStatus.TabIndex = 77;
+            pictureBoxBarrierStatus.TabStop = false;
+            // 
+            // pictureBoxIVLogo
+            // 
+            pictureBoxIVLogo.Image = (Image)resources.GetObject("pictureBoxIVLogo.Image");
+            pictureBoxIVLogo.Location = new Point(17, 36);
+            pictureBoxIVLogo.Name = "pictureBoxIVLogo";
+            pictureBoxIVLogo.Size = new Size(50, 50);
+            pictureBoxIVLogo.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBoxIVLogo.TabIndex = 76;
+            pictureBoxIVLogo.TabStop = false;
             // 
             // iconButtonClearData
             // 
@@ -197,7 +213,7 @@
             iconButtonClearData.IconColor = Color.Black;
             iconButtonClearData.IconFont = FontAwesome.Sharp.IconFont.Auto;
             iconButtonClearData.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButtonClearData.Location = new Point(1305, 9);
+            iconButtonClearData.Location = new Point(1300, 9);
             iconButtonClearData.Margin = new Padding(4, 3, 4, 3);
             iconButtonClearData.Name = "iconButtonClearData";
             iconButtonClearData.Size = new Size(149, 68);
@@ -215,7 +231,7 @@
             logoutButton.IconColor = Color.Black;
             logoutButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
             logoutButton.ImageAlign = ContentAlignment.MiddleLeft;
-            logoutButton.Location = new Point(1501, 8);
+            logoutButton.Location = new Point(1497, 8);
             logoutButton.Margin = new Padding(4, 3, 4, 3);
             logoutButton.Name = "logoutButton";
             logoutButton.Size = new Size(149, 68);
@@ -269,9 +285,9 @@
             // barrierCloseButton
             // 
             barrierCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            barrierCloseButton.BackColor = Color.White;
+            barrierCloseButton.BackColor = Color.OrangeRed;
             barrierCloseButton.Font = new Font("Microsoft Sans Serif", 12F);
-            barrierCloseButton.Location = new Point(1098, 9);
+            barrierCloseButton.Location = new Point(1103, 9);
             barrierCloseButton.Margin = new Padding(3, 2, 3, 2);
             barrierCloseButton.Name = "barrierCloseButton";
             barrierCloseButton.Size = new Size(149, 68);
@@ -283,9 +299,9 @@
             // barrierOpenButton
             // 
             barrierOpenButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            barrierOpenButton.BackColor = Color.White;
+            barrierOpenButton.BackColor = Color.FromArgb(0, 192, 0);
             barrierOpenButton.Font = new Font("Microsoft Sans Serif", 12F);
-            barrierOpenButton.Location = new Point(893, 9);
+            barrierOpenButton.Location = new Point(906, 9);
             barrierOpenButton.Margin = new Padding(3, 2, 3, 2);
             barrierOpenButton.Name = "barrierOpenButton";
             barrierOpenButton.Size = new Size(149, 68);
@@ -299,7 +315,7 @@
             vipButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             vipButton.BackColor = Color.Gold;
             vipButton.Font = new Font("Microsoft Sans Serif", 12F);
-            vipButton.Location = new Point(702, 9);
+            vipButton.Location = new Point(709, 9);
             vipButton.Margin = new Padding(3, 2, 3, 2);
             vipButton.Name = "vipButton";
             vipButton.Size = new Size(149, 68);
@@ -579,16 +595,6 @@
             NextGateOneLabel.UseVisualStyleBackColor = false;
             NextGateOneLabel.Click += NextGateOneLabel_Click;
             // 
-            // button21
-            // 
-            button21.Location = new Point(237, 92);
-            button21.Margin = new Padding(3, 2, 3, 2);
-            button21.Name = "button21";
-            button21.Size = new Size(7, 6);
-            button21.TabIndex = 4;
-            button21.Text = "button21";
-            button21.UseVisualStyleBackColor = true;
-            // 
             // labelVideoContainer
             // 
             labelVideoContainer.AccessibleRole = AccessibleRole.None;
@@ -828,61 +834,6 @@
             label9.TabIndex = 64;
             label9.Text = "Class:";
             // 
-            // label22
-            // 
-            label22.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label22.AutoSize = true;
-            label22.Font = new Font("Segoe UI", 12F);
-            label22.Location = new Point(51, 419);
-            label22.Name = "label22";
-            label22.Size = new Size(80, 21);
-            label22.TabIndex = 14;
-            label22.Text = "SECTION :";
-            // 
-            // label23
-            // 
-            label23.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label23.AutoSize = true;
-            label23.Font = new Font("Segoe UI", 12F);
-            label23.Location = new Point(51, 446);
-            label23.Name = "label23";
-            label23.Size = new Size(77, 21);
-            label23.TabIndex = 15;
-            label23.Text = "PAY CAR :";
-            // 
-            // label25
-            // 
-            label25.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label25.AutoSize = true;
-            label25.Font = new Font("Segoe UI", 12F);
-            label25.Location = new Point(51, 504);
-            label25.Name = "label25";
-            label25.Size = new Size(73, 21);
-            label25.TabIndex = 17;
-            label25.Text = "QR CAR :";
-            // 
-            // label26
-            // 
-            label26.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label26.AutoSize = true;
-            label26.Font = new Font("Segoe UI", 12F);
-            label26.Location = new Point(51, 533);
-            label26.Name = "label26";
-            label26.Size = new Size(74, 21);
-            label26.TabIndex = 18;
-            label26.Text = "VIP CAR :";
-            // 
-            // label27
-            // 
-            label27.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            label27.AutoSize = true;
-            label27.Font = new Font("Segoe UI", 12F);
-            label27.Location = new Point(51, 563);
-            label27.Name = "label27";
-            label27.Size = new Size(109, 21);
-            label27.TabIndex = 19;
-            label27.Text = "Total Amount :";
-            // 
             // NumberPateButton
             // 
             NumberPateButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
@@ -910,90 +861,6 @@
             qrButton.UseVisualStyleBackColor = false;
             qrButton.Click += qrButton_Click;
             // 
-            // sectionLabel
-            // 
-            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionLabel.BackColor = SystemColors.Menu;
-            sectionLabel.BorderStyle = BorderStyle.FixedSingle;
-            sectionLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            sectionLabel.Location = new Point(343, 422);
-            sectionLabel.Margin = new Padding(4, 0, 4, 0);
-            sectionLabel.Name = "sectionLabel";
-            sectionLabel.Size = new Size(95, 23);
-            sectionLabel.TabIndex = 69;
-            sectionLabel.TextAlign = ContentAlignment.MiddleRight;
-            sectionLabel.UseMnemonic = false;
-            // 
-            // payCarLabel
-            // 
-            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            payCarLabel.BackColor = SystemColors.Menu;
-            payCarLabel.BorderStyle = BorderStyle.FixedSingle;
-            payCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            payCarLabel.Location = new Point(343, 449);
-            payCarLabel.Margin = new Padding(4, 0, 4, 0);
-            payCarLabel.Name = "payCarLabel";
-            payCarLabel.Size = new Size(95, 23);
-            payCarLabel.TabIndex = 70;
-            payCarLabel.TextAlign = ContentAlignment.MiddleRight;
-            payCarLabel.UseMnemonic = false;
-            // 
-            // freeCarLabel
-            // 
-            freeCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            freeCarLabel.BackColor = SystemColors.Menu;
-            freeCarLabel.BorderStyle = BorderStyle.FixedSingle;
-            freeCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            freeCarLabel.Location = new Point(343, 477);
-            freeCarLabel.Margin = new Padding(4, 0, 4, 0);
-            freeCarLabel.Name = "freeCarLabel";
-            freeCarLabel.Size = new Size(95, 23);
-            freeCarLabel.TabIndex = 71;
-            freeCarLabel.TextAlign = ContentAlignment.MiddleRight;
-            freeCarLabel.UseMnemonic = false;
-            // 
-            // qrCarLabel
-            // 
-            qrCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            qrCarLabel.BackColor = SystemColors.Menu;
-            qrCarLabel.BorderStyle = BorderStyle.FixedSingle;
-            qrCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            qrCarLabel.Location = new Point(343, 504);
-            qrCarLabel.Margin = new Padding(4, 0, 4, 0);
-            qrCarLabel.Name = "qrCarLabel";
-            qrCarLabel.Size = new Size(95, 23);
-            qrCarLabel.TabIndex = 72;
-            qrCarLabel.TextAlign = ContentAlignment.MiddleRight;
-            qrCarLabel.UseMnemonic = false;
-            // 
-            // vipCarLabel
-            // 
-            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            vipCarLabel.BackColor = SystemColors.Menu;
-            vipCarLabel.BorderStyle = BorderStyle.FixedSingle;
-            vipCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            vipCarLabel.Location = new Point(343, 530);
-            vipCarLabel.Margin = new Padding(4, 0, 4, 0);
-            vipCarLabel.Name = "vipCarLabel";
-            vipCarLabel.Size = new Size(95, 23);
-            vipCarLabel.TabIndex = 73;
-            vipCarLabel.TextAlign = ContentAlignment.MiddleRight;
-            vipCarLabel.UseMnemonic = false;
-            // 
-            // sectionAmountLabel
-            // 
-            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            sectionAmountLabel.BackColor = SystemColors.Menu;
-            sectionAmountLabel.BorderStyle = BorderStyle.FixedSingle;
-            sectionAmountLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            sectionAmountLabel.Location = new Point(343, 556);
-            sectionAmountLabel.Margin = new Padding(4, 0, 4, 0);
-            sectionAmountLabel.Name = "sectionAmountLabel";
-            sectionAmountLabel.Size = new Size(95, 23);
-            sectionAmountLabel.TabIndex = 74;
-            sectionAmountLabel.TextAlign = ContentAlignment.MiddleRight;
-            sectionAmountLabel.UseMnemonic = false;
-            // 
             // label24
             // 
             label24.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
@@ -1020,13 +887,6 @@
             sectionButton.UseVisualStyleBackColor = false;
             sectionButton.Click += sectionButton_Click;
             // 
-            // panel4
-            // 
-            panel4.Location = new Point(0, 0);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(200, 100);
-            panel4.TabIndex = 75;
-            // 
             // hiddenTextBox
             // 
             hiddenTextBox.Location = new Point(0, 0);
@@ -1034,19 +894,213 @@
             hiddenTextBox.Size = new Size(100, 23);
             hiddenTextBox.TabIndex = 0;
             // 
+            // button12
+            // 
+            button12.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button12.BackColor = Color.FromArgb(0, 192, 0);
+            button12.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button12.ForeColor = Color.White;
+            button12.Location = new Point(24, 190);
+            button12.Margin = new Padding(3, 2, 3, 2);
+            button12.Name = "button12";
+            button12.Size = new Size(166, 60);
+            button12.TabIndex = 69;
+            button12.Text = "SECTION";
+            button12.UseVisualStyleBackColor = false;
+            // 
+            // sectionAmountLabel
+            // 
+            sectionAmountLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            sectionAmountLabel.BackColor = SystemColors.Menu;
+            sectionAmountLabel.BorderStyle = BorderStyle.FixedSingle;
+            sectionAmountLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            sectionAmountLabel.Location = new Point(316, 146);
+            sectionAmountLabel.Margin = new Padding(4, 0, 4, 0);
+            sectionAmountLabel.Name = "sectionAmountLabel";
+            sectionAmountLabel.Size = new Size(95, 23);
+            sectionAmountLabel.TabIndex = 86;
+            sectionAmountLabel.TextAlign = ContentAlignment.MiddleRight;
+            sectionAmountLabel.UseMnemonic = false;
+            // 
+            // vipCarLabel
+            // 
+            vipCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            vipCarLabel.BackColor = SystemColors.Menu;
+            vipCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            vipCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            vipCarLabel.Location = new Point(316, 120);
+            vipCarLabel.Margin = new Padding(4, 0, 4, 0);
+            vipCarLabel.Name = "vipCarLabel";
+            vipCarLabel.Size = new Size(95, 23);
+            vipCarLabel.TabIndex = 85;
+            vipCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            vipCarLabel.UseMnemonic = false;
+            // 
+            // qrCarLabel
+            // 
+            qrCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            qrCarLabel.BackColor = SystemColors.Menu;
+            qrCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            qrCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            qrCarLabel.Location = new Point(316, 94);
+            qrCarLabel.Margin = new Padding(4, 0, 4, 0);
+            qrCarLabel.Name = "qrCarLabel";
+            qrCarLabel.Size = new Size(95, 23);
+            qrCarLabel.TabIndex = 84;
+            qrCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            qrCarLabel.UseMnemonic = false;
+            // 
+            // freeCarLabel
+            // 
+            freeCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            freeCarLabel.BackColor = SystemColors.Menu;
+            freeCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            freeCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            freeCarLabel.Location = new Point(316, 67);
+            freeCarLabel.Margin = new Padding(4, 0, 4, 0);
+            freeCarLabel.Name = "freeCarLabel";
+            freeCarLabel.Size = new Size(95, 23);
+            freeCarLabel.TabIndex = 83;
+            freeCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            freeCarLabel.UseMnemonic = false;
+            // 
+            // payCarLabel
+            // 
+            payCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            payCarLabel.BackColor = SystemColors.Menu;
+            payCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            payCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            payCarLabel.Location = new Point(316, 39);
+            payCarLabel.Margin = new Padding(4, 0, 4, 0);
+            payCarLabel.Name = "payCarLabel";
+            payCarLabel.Size = new Size(95, 23);
+            payCarLabel.TabIndex = 82;
+            payCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            payCarLabel.UseMnemonic = false;
+            // 
+            // sectionLabel
+            // 
+            sectionLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            sectionLabel.BackColor = SystemColors.Menu;
+            sectionLabel.BorderStyle = BorderStyle.FixedSingle;
+            sectionLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            sectionLabel.Location = new Point(316, 12);
+            sectionLabel.Margin = new Padding(4, 0, 4, 0);
+            sectionLabel.Name = "sectionLabel";
+            sectionLabel.Size = new Size(95, 23);
+            sectionLabel.TabIndex = 81;
+            sectionLabel.TextAlign = ContentAlignment.MiddleRight;
+            sectionLabel.UseMnemonic = false;
+            // 
+            // label27
+            // 
+            label27.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label27.AutoSize = true;
+            label27.Font = new Font("Segoe UI", 12F);
+            label27.Location = new Point(24, 153);
+            label27.Name = "label27";
+            label27.Size = new Size(109, 21);
+            label27.TabIndex = 80;
+            label27.Text = "Total Amount :";
+            // 
+            // label26
+            // 
+            label26.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label26.AutoSize = true;
+            label26.Font = new Font("Segoe UI", 12F);
+            label26.Location = new Point(24, 123);
+            label26.Name = "label26";
+            label26.Size = new Size(74, 21);
+            label26.TabIndex = 79;
+            label26.Text = "VIP CAR :";
+            // 
+            // label25
+            // 
+            label25.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label25.AutoSize = true;
+            label25.Font = new Font("Segoe UI", 12F);
+            label25.Location = new Point(24, 94);
+            label25.Name = "label25";
+            label25.Size = new Size(73, 21);
+            label25.TabIndex = 78;
+            label25.Text = "QR CAR :";
+            // 
+            // label23
+            // 
+            label23.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label23.AutoSize = true;
+            label23.Font = new Font("Segoe UI", 12F);
+            label23.Location = new Point(24, 36);
+            label23.Name = "label23";
+            label23.Size = new Size(77, 21);
+            label23.TabIndex = 77;
+            label23.Text = "PAY CAR :";
+            // 
+            // label22
+            // 
+            label22.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label22.AutoSize = true;
+            label22.Font = new Font("Segoe UI", 12F);
+            label22.Location = new Point(24, 9);
+            label22.Name = "label22";
+            label22.Size = new Size(80, 21);
+            label22.TabIndex = 76;
+            label22.Text = "SECTION :";
+            // 
+            // panel5
+            // 
+            panel5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            panel5.Controls.Add(sectionAmountLabel);
+            panel5.Controls.Add(button12);
+            panel5.Controls.Add(vipCarLabel);
+            panel5.Controls.Add(textBox2);
+            panel5.Controls.Add(qrCarLabel);
+            panel5.Controls.Add(label27);
+            panel5.Controls.Add(freeCarLabel);
+            panel5.Controls.Add(label26);
+            panel5.Controls.Add(label2);
+            panel5.Controls.Add(label25);
+            panel5.Controls.Add(payCarLabel);
+            panel5.Controls.Add(label22);
+            panel5.Controls.Add(sectionLabel);
+            panel5.Controls.Add(label23);
+            panel5.Font = new Font("Segoe UI", 12F);
+            panel5.Location = new Point(25, 409);
+            panel5.Margin = new Padding(3, 2, 3, 2);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(449, 294);
+            panel5.TabIndex = 75;
+            // 
+            // textBox2
+            // 
+            textBox2.HideSelection = false;
+            textBox2.Location = new Point(236, 208);
+            textBox2.Margin = new Padding(3, 2, 3, 2);
+            textBox2.Name = "textBox2";
+            textBox2.ShortcutsEnabled = false;
+            textBox2.Size = new Size(158, 29);
+            textBox2.TabIndex = 75;
+            textBox2.Visible = false;
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 12F);
+            label2.Location = new Point(26, 63);
+            label2.Name = "label2";
+            label2.Size = new Size(85, 21);
+            label2.TabIndex = 16;
+            label2.Text = "FREE CAR :";
+            // 
             // HomePage
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(1664, 801);
+            Controls.Add(pictureBoxBarrierStatus);
             Controls.Add(labelVideoContainer);
-            Controls.Add(sectionAmountLabel);
-            Controls.Add(vipCarLabel);
-            Controls.Add(qrCarLabel);
-            Controls.Add(freeCarLabel);
-            Controls.Add(payCarLabel);
-            Controls.Add(sectionLabel);
             Controls.Add(qrButton);
             Controls.Add(NumberPateButton);
             Controls.Add(labelClass);
@@ -1057,13 +1111,8 @@
             Controls.Add(labelFromGate);
             Controls.Add(NextGateTwoLabel);
             Controls.Add(labelNumberPlate);
-            Controls.Add(label27);
             Controls.Add(label14);
-            Controls.Add(label26);
-            Controls.Add(label25);
             Controls.Add(label15);
-            Controls.Add(label23);
-            Controls.Add(label22);
             Controls.Add(freeButton);
             Controls.Add(voucherButton);
             Controls.Add(cashButton);
@@ -1071,34 +1120,35 @@
             Controls.Add(label11);
             Controls.Add(label10);
             Controls.Add(label8);
-            Controls.Add(panel4);
-            Controls.Add(button21);
             Controls.Add(panel3);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            Controls.Add(panelHeader);
+            Controls.Add(panel5);
+            Controls.Add(panelFooter);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 2, 3, 2);
             Name = "HomePage";
             Text = "  ";
-            WindowState = FormWindowState.Maximized;
-            FormClosing += MainForm2_FormClosing;
+            FormClosing += HomePage_FormClosing;
             Click += Button_OnClick;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            panelHeader.ResumeLayout(false);
+            panelHeader.PerformLayout();
+            panelFooter.ResumeLayout(false);
+            panelFooter.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).EndInit();
             panel3.ResumeLayout(false);
+            panel5.ResumeLayout(false);
+            panel5.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
         private Label label7;
-        protected internal Panel panel1;
+        protected internal Panel panelHeader;
         protected internal Label labelGateName;
         protected internal Label labelTollLaneName;
-        protected internal Panel panel2;
+        protected internal Panel panelFooter;
         protected internal Label labelCashier;
         protected internal LinkLabel linkLabelIntellivale;
         protected internal Label labelPowerBy;
@@ -1116,7 +1166,6 @@
         protected internal Button button8;
         protected internal Button button9;
         protected internal Button button10;
-        protected internal Button button21;
         protected internal Button barrierOpenButton;
         protected internal Button barrierCloseButton;
         protected internal Button vipButton;
@@ -1141,28 +1190,32 @@
         protected internal Label labelAllowWeight;
         protected internal Label labelWeight;
         protected internal Label labelToGate;
-        protected internal Label label22;
-        protected internal Label label23;
-        protected internal Label label25;
-        protected internal Label label26;
-        protected internal Label label27;
         protected internal Button NumberPateButton;
         protected internal Button qrButton;
-        protected internal Label sectionLabel;
-        protected internal Label payCarLabel;
-        protected internal Label freeCarLabel;
-        protected internal Label qrCarLabel;
-        protected internal Label vipCarLabel;
-        protected internal Label sectionAmountLabel;
         protected internal Label label24;
         protected internal Button sectionButton;
-        protected internal Panel panel4;
         protected internal Button button11;
         protected internal Button NextGateLabel;
         protected internal TextBox hiddenTextBox;
         protected internal Label label1;
         protected internal FontAwesome.Sharp.IconButton iconButtonClearData;
         protected internal FontAwesome.Sharp.IconButton logoutButton;
-        protected internal PictureBox pictureBox1;
+        protected internal PictureBox pictureBoxIVLogo;
+        protected internal Button button12;
+        protected internal Label sectionAmountLabel;
+        protected internal Label vipCarLabel;
+        protected internal Label qrCarLabel;
+        protected internal Label freeCarLabel;
+        protected internal Label payCarLabel;
+        protected internal Label sectionLabel;
+        protected internal Label label27;
+        protected internal Label label26;
+        protected internal Label label25;
+        protected internal Label label23;
+        protected internal Label label22;
+        protected internal Panel panel5;
+        protected internal TextBox textBox2;
+        protected internal Label label2;
+        protected internal PictureBox pictureBoxBarrierStatus;
     }
 }
