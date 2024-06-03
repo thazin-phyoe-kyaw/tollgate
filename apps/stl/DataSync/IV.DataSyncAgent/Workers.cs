@@ -79,7 +79,7 @@ namespace IV.DataSyncAgent {
                                 
                                 //  setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
                                 setup.Tables["Tolls"].SyncDirection = SyncDirection.UploadOnly;
-                                setup.Tables["Vehicles"].SyncDirection = SyncDirection.UploadOnly;
+                               // setup.Tables["Vehicles"].SyncDirection = SyncDirection.UploadOnly;
                                 setup.Tables["TollExtraCharges"].SyncDirection = SyncDirection.UploadOnly;
 
                                 //setup.Filters.Add("Tolls", "TollDate");

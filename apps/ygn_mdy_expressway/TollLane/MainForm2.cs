@@ -113,7 +113,7 @@ namespace TollLane {
             if (_idleSec > AppState.Instance.DisplayIdelSec) {
                 _idleSec = 0;
                 _vehicleIdleTimer.Stop();
-               Clear();
+                Clear();
             }
         }
 
@@ -233,9 +233,9 @@ namespace TollLane {
                 this.Invoke(displayAction);
             }
         }
-        
 
-        private void DisplayQR( string vclass, string from, string to) {
+
+        private void DisplayQR(string vclass, string from, string to) {
             Action displayAction = () => {
                 labelClass.Text = vclass ?? "";
                 labelFromGate.Text = from ?? "";
@@ -338,9 +338,9 @@ namespace TollLane {
                 this.Invoke(displayAction);
             }
         }
-        
 
-    private void LabelClassClear() {
+
+        private void LabelClassClear() {
             Action displayAction = () => {
                 labelClass.Text = string.Empty;
             };
@@ -505,9 +505,9 @@ namespace TollLane {
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
-                _barrierController.OpenBarrier();               
+                _barrierController.OpenBarrier();
                 Clear();
-                
+
             }
             catch (Exception ex) { }
         }
@@ -653,6 +653,8 @@ namespace TollLane {
                 var allowedWeight = 0;
                 var isLoadedVehicle = false;
                 var isFreePass = false;
+                Console.WriteLine(_isQRPay);
+                var qrPay = _isQRPay;
                 if (!String.IsNullOrEmpty(vehicleId) && !String.IsNullOrEmpty(vehicleClass) && vehicleId != _previousVehicleId && _cashprocess == false) {
                     _cashprocess = true;
                     var slipnumber = "";
@@ -720,15 +722,15 @@ namespace TollLane {
                                 directionName = AppState.Instance.DirecitonName,
                                 sublaneName = subLane,
                                 sublaneId = subLaneId,
-                                isQR = _isQRPay,
+                                isQR = qrPay,
                             };
                             await _context.TollRecords.AddAsync(tollrecord);
                         }
-                        if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
+                        if (string.IsNullOrEmpty(freepassName) && !qrPay) {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
                         LoadSection();
-                       
+
 
                     }
                     _cashprocess = false;
@@ -753,7 +755,7 @@ namespace TollLane {
             _weight = 0;
             _fromCode = null;
             _toCode = null;
-       
+
             labelTotalAmount.Text = "0 K";
             labelAllowWeight.Text = "0";
         }
@@ -778,7 +780,7 @@ namespace TollLane {
                     numberPlate = vehicleId[1];
                 }
                 DisplayUI(numberPlate);
-            
+
                 var Wg = weight[1];
                 var dateOnly = date[1];
                 var timeOnly = time[1];
@@ -790,13 +792,13 @@ namespace TollLane {
 
                 //if (dateOnly == todayDateOnly) {            
 
-                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate ) {
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
                     if (dateTime >= DateTime.Now && _fromCode != AppState.Instance.GateCode) {
                         _isQRPay = true;
                         _totalAmount = 0;
                         _idleSec = 0;
                         _vehicleIdleTimer.Start();
-                        DisplayQR( classes[1], from[1], to[1]);
+                        DisplayQR(classes[1], from[1], to[1]);
                         DataSave();
                         _barrierController.OpenBarrier();
                     }
@@ -845,7 +847,7 @@ namespace TollLane {
 
 
 
-                if (record != null && record.tollFare>0) {
+                if (record != null && record.tollFare > 0) {
                     PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
                 }
                 //&& records.total .Count>0 && records[0].tollFare>0) {
@@ -982,8 +984,8 @@ namespace TollLane {
                 _totalAmount = Convert.ToInt32(pwdKb.Password);
                 _vclass = "12";
                 if (_fromCode == null && _toCode == null) {
-                    _fromCode = AppState.Instance.GateCode;
-                    _toCode = AppState.Instance.NextFirstGate != null ? AppState.Instance.NextFirstGate : AppState.Instance.PreviousGate;
+                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
+                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                 }
                 DisplayGateUI();
                 DisplayVClass(_vclass);
@@ -997,8 +999,8 @@ namespace TollLane {
             if (_totalAmount > 0) {
                 DataSave();
             }
-            else {               
-                    MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information); 
+            else {
+                MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
         }

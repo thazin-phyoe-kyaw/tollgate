@@ -653,6 +653,8 @@ namespace TollLane {
                 var allowedWeight = 0;
                 var isLoadedVehicle = false;
                 var isFreePass = false;
+                Console.WriteLine(_isQRPay);
+                var qrPay = _isQRPay;
                 if (!String.IsNullOrEmpty(vehicleId) && !String.IsNullOrEmpty(vehicleClass) && vehicleId != _previousVehicleId && _cashprocess == false) {
                     _cashprocess = true;
                     var slipnumber = "";
@@ -720,11 +722,11 @@ namespace TollLane {
                                 directionName = AppState.Instance.DirecitonName,
                                 sublaneName = subLane,
                                 sublaneId = subLaneId,
-                                isQR = _isQRPay,
+                                isQR = qrPay,
                             };
                             await _context.TollRecords.AddAsync(tollrecord);
                         }
-                        if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
+                        if (string.IsNullOrEmpty(freepassName) && !qrPay) {
                             PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                         }
                         LoadSection();
@@ -982,8 +984,8 @@ namespace TollLane {
                 _totalAmount = Convert.ToInt32(pwdKb.Password);
                 _vclass = "12";
                 if (_fromCode == null && _toCode == null) {
-                    _fromCode = AppState.Instance.GateCode;
-                    _toCode = AppState.Instance.NextFirstGate != null ? AppState.Instance.NextFirstGate : AppState.Instance.PreviousGate;
+                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
+                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                 }
                 DisplayGateUI();
                 DisplayVClass(_vclass);

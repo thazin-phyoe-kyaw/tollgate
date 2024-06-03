@@ -1,28 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Line, Bar } from "react-chartjs-2";
 import "chart.js/auto";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
+import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
 import { AllClasses, AllClassId } from "../../data/helpers";
 import { GetTollRecordByDate } from "../../data/toll_records_couchdb";
 import { useNavigate, useNavigation } from "react-router-dom";
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -33,18 +16,10 @@ const HomePage = () => {
   const [totalAmount, setTotalAmount] = useState(0);
   const [freecount, setFreeCount] = useState(0);
   const [qrcount, setQRCount] = useState(0);
-  const [classdatacount, setClassDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  ]);
-  const [qrdatacount, setQRDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  ]);
-  const [classdataamount, setClassDataAmount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  ]);
-  const [datedatacount, setDateDataCount] = useState([
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-  ]);
+  const [classdatacount, setClassDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const [qrdatacount, setQRDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const [classdataamount, setClassDataAmount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const [datedatacount, setDateDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   const [datedataamount, setDateDataAmount] = useState([0, 0, 0, 0, 0, 0, 0]);
 
   const getLast7Days = () => {
@@ -60,18 +35,13 @@ const HomePage = () => {
   const gateCode = import.meta.env.VITE_GATE_CODE;
 
   const getTollRecords = async () => {
-    // let starttime = new Date();
-    // starttime.setHours(6, 30, 0, 0);
-    // let etime = new Date();
-    // let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    let starttime = new Date("2024-05-15T06:30:00");
-    let endtime = new Date("2024-05-28T18:30:00");
-    const tollrecords = await GetTollRecordByDate(
-      gateCode,
-      starttime,
-      endtime,
-      laneId
-    );
+    let starttime = new Date();
+    starttime.setHours(6, 30, 0, 0);
+    let etime = new Date();
+    let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
+    // let starttime = new Date("2024-05-15T06:30:00");
+    // let endtime = new Date("2024-05-28T18:30:00");
+    const tollrecords = await GetTollRecordByDate(gateCode, starttime, endtime, laneId);
     console.log(starttime);
     console.log(endtime);
     console.log(tollrecords, "TOLLRECOREDA");
@@ -129,10 +99,7 @@ const HomePage = () => {
             }
           }
           let totalCarCount = tollrecords.length;
-          let totalAmount = tollrecords.reduce(
-            (a, b) => a + parseInt(b.tollFare),
-            0
-          );
+          let totalAmount = tollrecords.reduce((a, b) => a + parseInt(b.tollFare), 0);
           let freeCount = tollrecords.filter((t) => t.tollFare <= 0);
           if (freeCount.length > 0) {
             fcount = freeCount.length;
@@ -162,10 +129,7 @@ const HomePage = () => {
     if (tollrecord.length > 0) {
       const tollrecords = tollrecord;
       let totalCarCount = tollrecord.length();
-      let totalAmount = tollrecord.reduce(
-        (a, b) => a + parseInt(b.tollFare),
-        0
-      );
+      let totalAmount = tollrecord.reduce((a, b) => a + parseInt(b.tollFare), 0);
     }
   };
 
@@ -383,14 +347,10 @@ const HomePage = () => {
             <div className="card-body">
               <h2 className="card-title text-white">Today Cash</h2>
               <div className="flex flex-row">
-                <label className="pl-5 text-white">
-                  Total Count: {totalCount}
-                </label>
+                <label className="pl-5 text-white">Total Count: {totalCount}</label>
               </div>
               <div className="flex flex-row">
-                <label className="pl-5 text-white">
-                  Total Fare: {totalAmount.toLocaleString("en-US")}
-                </label>
+                <label className="pl-5 text-white">Total Fare: {totalAmount.toLocaleString("en-US")}</label>
               </div>
             </div>
           </div>
@@ -407,18 +367,12 @@ const HomePage = () => {
             <div className="card-body">
               <h2 className="card-title text-white">Today QR</h2>
               <div className="flex flex-wrap">
-                <label className="text-white font-semibold">
-                  Total Car Count:
-                </label>
+                <label className="text-white font-semibold">Total Car Count:</label>
                 <label className="pl-5 text-white text-right">{qrcount}</label>
               </div>
             </div>
           </div>
-          <div>
-            {classdataamount.length > 0 && (
-              <Bar options={option1} data={data3} width={700} height={300} />
-            )}
-          </div>
+          <div>{classdataamount.length > 0 && <Bar options={option1} data={data3} width={700} height={300} />}</div>
         </div>
       </div>
 
@@ -428,63 +382,31 @@ const HomePage = () => {
             <div className="card-body">
               <h2 className="card-title text-white">Today Free</h2>
               <div className="flex flex-wrap">
-                <label className="text-white font-semibold">
-                  Total Car Count:
-                </label>
-                <label className="pl-5 text-white text-right">
-                  {freecount}
-                </label>
+                <label className="text-white font-semibold">Total Car Count:</label>
+                <label className="pl-5 text-white text-right">{freecount}</label>
               </div>
             </div>
           </div>
-          <div>
-            {classdataamount.length > 0 && (
-              <Bar options={options} data={data} width={700} height={300} />
-            )}
-          </div>
+          <div>{classdataamount.length > 0 && <Bar options={options} data={data} width={700} height={300} />}</div>
         </div>
         {gateCode === "PORTAL" ? (
           <div className="flex justify-between mt-20 gap-5">
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=3Jun")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=3Jun")}>
               3Jun
             </button>
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=PHYU")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=PHYU")}>
               PHYU
             </button>
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=CJun")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
               CJun
             </button>
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=MTL")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=MTL")}>
               MTL
             </button>
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=SKI")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=SKI")}>
               SKI
             </button>
-            <button
-              className="btn btn-primary btn-md w-24"
-              type="submit"
-              onClick={() => navigate("gate_detail?gatecode=TGT")}
-            >
+            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=TGT")}>
               TGT
             </button>
           </div>
