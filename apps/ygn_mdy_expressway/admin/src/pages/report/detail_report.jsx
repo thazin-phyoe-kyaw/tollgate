@@ -22,6 +22,8 @@ import { GetLanes } from "../../data/lanes_couchdb";
 import ImageLinkCellRenderer from "../../components/ag_grid/image_link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
+import { getDisplayMode } from "../../helpers/display_mode_helpers";
+import useUIStateStore from "../../store/ui_state_store";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
 
 const TollLaneDetailReport = (props) => {
@@ -48,6 +50,8 @@ const TollLaneDetailReport = (props) => {
   const [sublaneId, setSublaneId] = useState("");
   const [sectionId, setSectionId] = useState(null);
   const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
+
+  const displayMode = useUIStateStore.getState().displayMode;
 
   const gates = [
     { name: "3Jun", id: 1 },
@@ -424,7 +428,7 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}

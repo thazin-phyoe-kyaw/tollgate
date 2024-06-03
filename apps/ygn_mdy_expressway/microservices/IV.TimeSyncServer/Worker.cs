@@ -3,7 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Timers;
 
-namespace IV.LoadCellController {
+namespace IV.TimeSyncServer {
     internal class Worker : BackgroundService {
         private readonly ILogger<Worker> _logger;
         private readonly AppSettings _settings;

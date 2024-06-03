@@ -2,7 +2,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace IV.TimeSynchronizer {
+namespace IV.TimeSyncServer {
     public class Startup {
         public void ConfigureServices(IServiceCollection services) {
             services.AddControllers(); // Adds support for controllers and API endpoints

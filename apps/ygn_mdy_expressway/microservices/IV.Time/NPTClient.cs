@@ -144,5 +144,31 @@ namespace IV.Time {
             }
         }
 
+        public static DateTime GetServerTime(string serverUrl) {
+            // Example of getting server time (implement your actual logic here)
+            using (var client = new System.Net.Http.HttpClient()) {
+                var requestUrl = $"{serverUrl}/api/time";
+                var response = client.GetStringAsync(requestUrl).Result;
+                return DateTime.Parse(response);
+            }
+        }
+
+        public static DateTime? CheckAndSyncWithServerTime(string serverUrl) {
+            try {
+                var serverTime = GetServerTime(serverUrl);
+                var localTime = DateTime.UtcNow;
+                Debug.WriteLine(serverTime.ToLocalTime().ToString());
+                if (Math.Abs((localTime - serverTime).TotalSeconds) > 1) {
+                    var newLocalTime = serverTime.ToLocalTime();
+                    SetSystemTime(newLocalTime);
+                    return newLocalTime;
+                }
+            }
+            catch (Exception ex) {
+                // Log the error
+            }
+            return null;
+        }
+
     }
 }
