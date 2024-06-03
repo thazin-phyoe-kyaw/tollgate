@@ -10,8 +10,9 @@ using System.Windows.Forms;
 
 namespace TollLane {
     public partial class BigScreenPage : HomePage {
-        public BigScreenPage() {
+        public BigScreenPage() : base() {
             InitializeComponent();
+            PerformRuntimeInitialization();
         }
     }
 }

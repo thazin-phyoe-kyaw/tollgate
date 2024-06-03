@@ -14,6 +14,7 @@ namespace TollLane {
     public partial class SmallScreenPage : HomePage {
         public SmallScreenPage() {
             InitializeComponent();
+            PerformRuntimeInitialization();
         }
     }
 }

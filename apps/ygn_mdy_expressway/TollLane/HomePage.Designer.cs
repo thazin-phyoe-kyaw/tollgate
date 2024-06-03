@@ -22,8 +22,7 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent()
-        {
+        private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePage));
             panelHeader = new Panel();
             label1 = new Label();
@@ -169,6 +168,7 @@
             // 
             panelFooter.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panelFooter.BackColor = Color.Azure;
+            panelFooter.Controls.Add(pictureBoxBarrierStatus);
             panelFooter.Controls.Add(pictureBoxIVLogo);
             panelFooter.Controls.Add(iconButtonClearData);
             panelFooter.Controls.Add(logoutButton);
@@ -188,10 +188,11 @@
             // pictureBoxBarrierStatus
             // 
             pictureBoxBarrierStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            pictureBoxBarrierStatus.BorderStyle = BorderStyle.FixedSingle;
-            pictureBoxBarrierStatus.Location = new Point(709, 599);
+            pictureBoxBarrierStatus.BackColor = Color.Transparent;
+            pictureBoxBarrierStatus.Location = new Point(614, 6);
             pictureBoxBarrierStatus.Name = "pictureBoxBarrierStatus";
-            pictureBoxBarrierStatus.Size = new Size(100, 100);
+            pictureBoxBarrierStatus.Size = new Size(80, 80);
+            pictureBoxBarrierStatus.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxBarrierStatus.TabIndex = 77;
             pictureBoxBarrierStatus.TabStop = false;
             // 
@@ -213,7 +214,7 @@
             iconButtonClearData.IconColor = Color.Black;
             iconButtonClearData.IconFont = FontAwesome.Sharp.IconFont.Auto;
             iconButtonClearData.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButtonClearData.Location = new Point(1300, 9);
+            iconButtonClearData.Location = new Point(1303, 13);
             iconButtonClearData.Margin = new Padding(4, 3, 4, 3);
             iconButtonClearData.Name = "iconButtonClearData";
             iconButtonClearData.Size = new Size(149, 68);
@@ -231,7 +232,7 @@
             logoutButton.IconColor = Color.Black;
             logoutButton.IconFont = FontAwesome.Sharp.IconFont.Auto;
             logoutButton.ImageAlign = ContentAlignment.MiddleLeft;
-            logoutButton.Location = new Point(1497, 8);
+            logoutButton.Location = new Point(1500, 12);
             logoutButton.Margin = new Padding(4, 3, 4, 3);
             logoutButton.Name = "logoutButton";
             logoutButton.Size = new Size(149, 68);
@@ -287,7 +288,7 @@
             barrierCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierCloseButton.BackColor = Color.OrangeRed;
             barrierCloseButton.Font = new Font("Microsoft Sans Serif", 12F);
-            barrierCloseButton.Location = new Point(1103, 9);
+            barrierCloseButton.Location = new Point(1106, 13);
             barrierCloseButton.Margin = new Padding(3, 2, 3, 2);
             barrierCloseButton.Name = "barrierCloseButton";
             barrierCloseButton.Size = new Size(149, 68);
@@ -301,7 +302,7 @@
             barrierOpenButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierOpenButton.BackColor = Color.FromArgb(0, 192, 0);
             barrierOpenButton.Font = new Font("Microsoft Sans Serif", 12F);
-            barrierOpenButton.Location = new Point(906, 9);
+            barrierOpenButton.Location = new Point(909, 13);
             barrierOpenButton.Margin = new Padding(3, 2, 3, 2);
             barrierOpenButton.Name = "barrierOpenButton";
             barrierOpenButton.Size = new Size(149, 68);
@@ -315,7 +316,7 @@
             vipButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             vipButton.BackColor = Color.Gold;
             vipButton.Font = new Font("Microsoft Sans Serif", 12F);
-            vipButton.Location = new Point(709, 9);
+            vipButton.Location = new Point(712, 13);
             vipButton.Margin = new Padding(3, 2, 3, 2);
             vipButton.Name = "vipButton";
             vipButton.Size = new Size(149, 68);
@@ -1099,7 +1100,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(1664, 801);
-            Controls.Add(pictureBoxBarrierStatus);
             Controls.Add(labelVideoContainer);
             Controls.Add(qrButton);
             Controls.Add(NumberPateButton);

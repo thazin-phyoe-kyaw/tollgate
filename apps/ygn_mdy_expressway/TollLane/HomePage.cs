@@ -75,24 +75,15 @@ namespace TollLane {
             }
             set {
                 _barrierStatus = value;
-                UpdateBarrierSTatusBoxImage();
+                UpdateBarrierStatusBoxImage();
             }
         }
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public HomePage() {
-            try {
-                InitializeComponent();
-
-                Load += HomePage_Load;
-            }
-            catch (Exception ex) {
-                //MessageBox.Show($"Error during initialization: {ex.Message}");
-            }
+            InitializeComponent();
         }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
 
-        protected virtual void PerformRuntimeInitialization()
+        protected void PerformRuntimeInitialization()
         {
             if (DesignModeHelper.IsInDesignMode(this))
             {
@@ -130,16 +121,18 @@ namespace TollLane {
             _vehicleIdleTimer.Interval = 1000;
             _vehicleIdleTimer.Elapsed += VehicleIdleTimer_Elapsed;
 
-            
+            Load += HomePage_Load;
 
             _barrierStatusImages = new Image[] {
                 Resource.barrier_down,
                 Resource.barrier_up,
                 Resource.barrier_up_vip
             };
+
+            pictureBoxBarrierStatus.BackColor = Color.Transparent;
         }
 
-        private void UpdateBarrierSTatusBoxImage() {
+        private void UpdateBarrierStatusBoxImage() {
             pictureBoxBarrierStatus.InvokeIfRequired(c => c.Image = _barrierStatusImages[(int)BarrierStatus]);
         }
 
@@ -151,12 +144,6 @@ namespace TollLane {
                     targetControl.Size = sourceControl.Size;
                 }
             }
-        }
-
-        protected override void OnLoad(EventArgs e) {
-            PerformRuntimeInitialization();
-
-            base.OnLoad(e);
         }
 
         private void VehicleIdleTimer_Elapsed(object? sender, System.Timers.ElapsedEventArgs e) {
@@ -209,6 +196,9 @@ namespace TollLane {
             LoadSection();
             LoadData();
             LoadTables();
+
+            UpdateBarrierStatusBoxImage();
+
             try {
                 InitializeANPRController();
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);

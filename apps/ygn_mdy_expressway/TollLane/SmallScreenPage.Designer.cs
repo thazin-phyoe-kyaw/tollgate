@@ -30,6 +30,7 @@ namespace TollLane {
             panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).BeginInit();
             panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).BeginInit();
             SuspendLayout();
             // 
             // panelHeader
@@ -349,6 +350,11 @@ namespace TollLane {
             // 
             label2.Location = new Point(21, 88);
             // 
+            // pictureBoxBarrierStatus
+            // 
+            pictureBoxBarrierStatus.Location = new Point(453, 6);
+            pictureBoxBarrierStatus.Size = new Size(60, 60);
+            // 
             // SmallScreenPage
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -364,6 +370,7 @@ namespace TollLane {
             ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).EndInit();
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
