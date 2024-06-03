@@ -73,7 +73,7 @@ namespace TollLane.TollLane {
                                         Application.Run(new MainForm3());
                                     }
                                     else {
-                                        Application.Run(new MainForm4());
+                                        Application.Run(new SmallScreenPage());
                                     }
                                 }
                                 else {
@@ -84,6 +84,7 @@ namespace TollLane.TollLane {
                                         Application.Run(new BigScreenPage());
                                     }
                                 }
+
                             
                             //else {
                                 //if (AppState.Instance.APPType == "TGT") {
