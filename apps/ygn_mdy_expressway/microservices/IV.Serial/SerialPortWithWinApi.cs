@@ -140,6 +140,17 @@ namespace IV.Serial {
         public bool SendHexData(string hexData) {
             try {
                 byte[] buffer = HexStringToByteArray(hexData);
+                return SendByteArray(buffer);
+            }
+            catch {
+                return false;
+            }
+            finally {
+            }
+        }
+
+        public bool SendByteArray(byte[] buffer) {
+            try {
                 uint bytesWritten;
                 bool success = WriteFile(_hSerial, buffer, (uint)buffer.Length, out bytesWritten, IntPtr.Zero);
                 return success && bytesWritten == buffer.Length;
