@@ -7,7 +7,7 @@ namespace IV.SerialRelay {
         private string _comPort;
         private uint _baudRate = 2;
         private int _channelCount = 2;
-        private WinApiSerialPort _winApiSerialPort = new();
+        private readonly WinApiSerialPort _winApiSerialPort;
 
         //55560000000101AD
         //55560000000102AE
@@ -18,7 +18,7 @@ namespace IV.SerialRelay {
             _comPort = comPort;
             _baudRate = (uint)baudRate;
             _channelCount = channelCount;
-            _winApiSerialPort = new();
+            _winApiSerialPort = new(_comPort, _baudRate);
         }
 
         public void Initialize() {
@@ -33,11 +33,19 @@ namespace IV.SerialRelay {
             SendCommand(channel, "OFF");
         }
 
-        public void ReadChannel(int channel) {
+        public RelayStatus ReadChannel(int channel) {
             var ret = SendCommand(channel, "READ");
-            if (HasPrefix(ret, _replyPrefix)) {
-
+            if (HasPrefix(ret, _replyPrefix) && ret[5] == channel) {
+                if(ret[6] == 0x01) {
+                    Debug.WriteLine("Channel " + channel + " is ON");
+                    return RelayStatus.Open;
+                }
+                else {
+                    Debug.WriteLine("Channel " + channel + " is OFF");
+                    return RelayStatus.Close;
+                }
             }
+            return RelayStatus.Unknown;
         }
 
         private byte[] SendCommand(int channel, string relayCommand) {

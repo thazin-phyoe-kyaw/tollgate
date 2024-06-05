@@ -55,10 +55,18 @@ namespace IV.Serial {
         }
 
         private IntPtr _hSerialPort;
+        private string _portName;
+        private uint _baudRate;
 
-        public bool Open(string portName, uint baudRate) {
+        public WinApiSerialPort(string portName, uint baudRate) {
+            _portName = portName;
+            _baudRate = baudRate;
+            _hSerialPort = IntPtr.Zero;
+        }
+
+        public bool Open() {
             _hSerialPort = CreateFile(
-                $"\\\\.\\{portName}",
+                $"\\\\.\\{_portName}",
                 0xC0000000, // GENERIC_READ | GENERIC_WRITE
                 0,
                 IntPtr.Zero,
@@ -66,7 +74,7 @@ namespace IV.Serial {
                 0,
                 IntPtr.Zero);
 
-            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+            if (!IsOpen()) {
                 Console.WriteLine($"Failed to create file handle. Error: {Marshal.GetLastWin32Error()}");
                 return false;
             }
@@ -81,7 +89,7 @@ namespace IV.Serial {
             }
 
             // Set the minimal DCB values
-            dcb.BaudRate = baudRate;
+            dcb.BaudRate = _baudRate;
             dcb.ByteSize = 8;
             dcb.Parity = 0; // NOPARITY
             dcb.StopBits = 0; // ONESTOPBIT
@@ -90,7 +98,8 @@ namespace IV.Serial {
             dcb.Flags = DCB.fBinary;
 
             if (!SetCommState(_hSerialPort, ref dcb)) {
-                Console.WriteLine($"SetCommState failed with error: {Marshal.GetLastWin32Error()}");
+                var error = Marshal.GetLastWin32Error();
+                Console.WriteLine($"SetCommState failed with error: {error}");
                 Close();
                 return false;
             }
@@ -98,16 +107,25 @@ namespace IV.Serial {
             return true;
         }
 
+        public bool Open(string portName, uint baudRate) {
+            _portName = portName;
+            _baudRate = baudRate;
+            return Open();
+        }
+
         public void Close() {
-            if (_hSerialPort != IntPtr.Zero && _hSerialPort != (IntPtr)(-1)) {
+            if (IsOpen()) {
                 CloseHandle(_hSerialPort);
                 _hSerialPort = IntPtr.Zero;
             }
         }
 
         public bool Write(string data) {
-            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
-                return false;
+            if (!IsOpen()) {
+                var ret = Open();
+                if (ret == false) {
+                    return false;
+                }
             }
 
             byte[] buffer = Encoding.ASCII.GetBytes(data);
@@ -115,16 +133,22 @@ namespace IV.Serial {
         }
 
         public bool Write(byte[] data) {
-            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
-                return false;
+            if (!IsOpen()) {
+                var ret = Open();
+                if (ret == false) {
+                    return false;
+                }
             }
 
             return WriteFile(_hSerialPort, data, (uint)data.Length, out _, IntPtr.Zero);
         }
 
-        public string Read(uint numBytes) {
-            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
-                return null;
+        public string? Read(uint numBytes) {
+            if (!IsOpen()) {
+                var ret = Open();
+                if (ret == false) {
+                    return null;
+                }
             }
 
             byte[] buffer = new byte[numBytes];
@@ -134,9 +158,12 @@ namespace IV.Serial {
             return null;
         }
 
-        public byte[] ReadBytes(uint numBytes) {
-            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
-                return null;
+        public byte[]? ReadBytes(uint numBytes) {
+            if (!IsOpen()) {
+                var ret = Open();
+                if (ret == false) {
+                    return null;
+                }
             }
 
             byte[] buffer = new byte[numBytes];

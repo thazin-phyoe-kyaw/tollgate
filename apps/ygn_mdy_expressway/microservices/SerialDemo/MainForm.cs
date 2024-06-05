@@ -72,7 +72,24 @@ namespace SerialDemo {
         }
 
         private void buttonReadStatus_Click(object? sender, EventArgs e) {
-            _serialRelayController.ReadChannel(1);
+            var channel1 = _serialRelayController.ReadChannel(1);
+            if(channel1 == RelayStatus.Open) {
+                buttonChannel1.BackColor = Color.Green;
+                _isChannel1Open = true;
+            }
+            else {
+                buttonChannel1.BackColor = Color.Red;
+                _isChannel1Open = false;
+            }
+            var channel2 = _serialRelayController.ReadChannel(2);
+            if(channel2 == RelayStatus.Open) {
+                buttonChannel2.BackColor = Color.Green;
+                _isChannel2Open = true;
+            }
+            else {
+                buttonChannel2.BackColor = Color.Red;
+                _isChannel2Open = false;
+            }
         }
 
         private void MainForm_Load(object sender, EventArgs e) {
