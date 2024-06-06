@@ -3,6 +3,7 @@ using IV.SerialRelay;
 using System.Diagnostics.Eventing.Reader;
 using System.Management;
 using System.Text.RegularExpressions;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace SerialDemo {
     public partial class MainForm : Form {
@@ -46,28 +47,36 @@ namespace SerialDemo {
 
         private void buttonChannel1_Click(object? sender, EventArgs e) {
             if (_isChannel1Open) {
-                _serialRelayController.CloseChannel(1);
-                _isChannel1Open = false;
-                buttonChannel1.BackColor = Color.Red;
+                var status = _serialRelayController.CloseChannel(1);
+                if(status == RelayStatus.Close) {
+                    _isChannel1Open = false;
+                    buttonChannel1.BackColor = Color.Red;
+                }
             }
             else {
-                _serialRelayController.OpenChannel(1);
-                _isChannel1Open = true;
-                buttonChannel1.BackColor = Color.Red;
+                var status = _serialRelayController.OpenChannel(1);
+                if (status == RelayStatus.Open) {
+                    _isChannel1Open = true;
+                    buttonChannel1.BackColor = Color.Red;
+                }
             }
             
         }
 
         private void buttonChannel2_Click(object? sender, EventArgs e) {
             if (_isChannel2Open) {
-                _serialRelayController.CloseChannel(2);
-                _isChannel2Open = false;
-                buttonChannel2.BackColor = Color.Red;
+                var status = _serialRelayController.CloseChannel(2);
+                if (status == RelayStatus.Open) {
+                    _isChannel2Open = false;
+                    buttonChannel2.BackColor = Color.Red;
+                }
             }
             else {
-                _serialRelayController.OpenChannel(2);
-                _isChannel2Open = true;
-                buttonChannel2.BackColor = Color.Green;
+                var status = _serialRelayController.OpenChannel(2);
+                if (status == RelayStatus.Open) {
+                    _isChannel2Open = true;
+                    buttonChannel2.BackColor = Color.Green;
+                }
             }
         }
 
@@ -77,7 +86,7 @@ namespace SerialDemo {
                 buttonChannel1.BackColor = Color.Green;
                 _isChannel1Open = true;
             }
-            else {
+            else if(channel1 == RelayStatus.Close)  {
                 buttonChannel1.BackColor = Color.Red;
                 _isChannel1Open = false;
             }
@@ -86,7 +95,7 @@ namespace SerialDemo {
                 buttonChannel2.BackColor = Color.Green;
                 _isChannel2Open = true;
             }
-            else {
+            else if (channel1 == RelayStatus.Close) {
                 buttonChannel2.BackColor = Color.Red;
                 _isChannel2Open = false;
             }
