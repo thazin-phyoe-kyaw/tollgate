@@ -128,6 +128,7 @@ namespace TollLane {
                 Resource.barrier_up,
                 Resource.barrier_up_vip
             };
+          
 
             pictureBoxBarrierStatus.BackColor = Color.Transparent;
         }
@@ -198,6 +199,7 @@ namespace TollLane {
             LoadTables();
 
             UpdateBarrierStatusBoxImage();
+            EnableButtonsUI(false);
 
             try {
                 InitializeANPRController();
@@ -246,6 +248,19 @@ namespace TollLane {
 
         }
 
+        private void EnableButtonsUI(bool btnStatus) {
+                Action displayAction = () => {
+                    cashButton.Enabled = btnStatus;
+                    freeButton.Enabled = btnStatus;
+                };
+
+                if (this.InvokeRequired) {
+                    this.Invoke(displayAction);
+                }
+                else {
+                    this.Invoke(displayAction);
+                }
+            }
         private void DisplayVClass(string vclass) {
             Action displayAction = () => {
                 labelClass.Text = vclass ?? "";
@@ -277,6 +292,7 @@ namespace TollLane {
         }
 
         private void DisplayClassUI(string vclass, string amount) {
+            EnableButtonsUI(true);
             Action displayAction = () => {
                 if (_vehicleId != null) {
                     if (vclass != null) {
@@ -313,7 +329,9 @@ namespace TollLane {
                 else {
                     this.Invoke(displayAction);
                 }
+                EnableButtonsUI(true);
             }
+
         }
 
         private void DisplayWeightUI(int weight) {
@@ -677,6 +695,7 @@ namespace TollLane {
                 var allowedWeight = 0;
                 var isLoadedVehicle = false;
                 var isFreePass = false;
+                var qrPay = _isQRPay;
                 if (!String.IsNullOrEmpty(vehicleId) && !String.IsNullOrEmpty(vehicleClass) && vehicleId != _previousVehicleId && _cashprocess == false) {
                     _cashprocess = true;
                     var slipnumber = "";
@@ -744,16 +763,21 @@ namespace TollLane {
                                 directionName = AppState.Instance.DirecitonName,
                                 sublaneName = subLane,
                                 sublaneId = subLaneId,
-                                isQR = _isQRPay,
+                                isQR = qrPay,
                             };
-                            await _context.TollRecords.AddAsync(tollrecord);
+                           var saveRecord = await _context.TollRecords.AddAsync(tollrecord);
+                            if (saveRecord != null && !string.IsNullOrEmpty(saveRecord.Id)) {
+                                if (string.IsNullOrEmpty(freepassName) && !qrPay) {
+                                    PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
+                                }
+                                if (!string.IsNullOrEmpty(freepassName)) {
+                                    _barrierController.OpenBarrier();
+                                    Clear();
+                                }
+                                LoadSection();
+                                EnableButtonsUI(false);
+                            }
                         }
-                        if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
-                            PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
-                        }
-                        LoadSection();
-                       
-
                     }
                     _cashprocess = false;
                 }
@@ -778,7 +802,7 @@ namespace TollLane {
             _fromCode = null;
             _toCode = null;
        
-            labelTotalAmount.Text = "0 K";
+           // labelTotalAmount.Text = "0 K";
             labelAllowWeight.Text = "0";
         }
 
@@ -1030,9 +1054,8 @@ namespace TollLane {
         private void freePassButton_Click(object sender, EventArgs e) {
             _freepassId = "General";
             DataSave();
-
-            NumberPlateClear();
-            _barrierController.OpenBarrier();
+         //   NumberPlateClear();
+           
         }
 
         private void qrButton_Click(object sender, EventArgs e) {
