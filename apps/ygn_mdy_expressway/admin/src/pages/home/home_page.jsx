@@ -45,7 +45,7 @@ const HomePage = () => {
     console.log(starttime);
     console.log(endtime);
     console.log(tollrecords, "TOLLRECOREDA");
-    if (tollrecords.length > 0) {
+    if (tollrecords?.length > 0) {
       for (let i = 23; i >= 1; i--) {
         if (tollrecords.length > 0) {
           let i = 0;

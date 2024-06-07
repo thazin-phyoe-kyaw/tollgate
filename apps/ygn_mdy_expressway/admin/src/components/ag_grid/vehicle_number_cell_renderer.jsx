@@ -1,0 +1,84 @@
+import { useEffect, useState } from "react";
+
+//const defaultImageUrl = `${window._env_.IMAGE_BASE}/default-car.png`;
+const defaultImageUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z/C/HgAGgwJ/lK3Q6wAAAABJRU5ErkJggg==";
+
+const cx = (mods) => {
+  const cns = [];
+
+  for (const k in mods) {
+    if (mods[k]) {
+      cns.push(k);
+    }
+  }
+
+  return cns.join(" ");
+};
+
+const checkImage = (url, callback) => {
+  const img = new Image();
+  img.onload = () => callback(true);
+  img.onerror = () => callback(false);
+  img.src = url;
+};
+
+const checkImageExists = (url) => {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+};
+
+const VehicleNumberImageCellRenderer = (props) => {
+  const [imageExists, setImageExists] = useState(true);
+  const [imageUrl, setImageUrl] = useState(defaultImageUrl);
+  const { value, data } = props; // Assuming value contains the image URL
+
+  useEffect(() => {
+    if (value) {
+      const imageUrl = `${window._env_.IMAGE_BASE}/${value}.jpg`;
+      checkImage(imageUrl, (exists) => {
+        setImageUrl(exists ? imageUrl : defaultImageUrl);
+        setImageExists(exists);
+      });
+    } else {
+      setImageUrl(defaultImageUrl);
+    }
+  }, [value]);
+
+  const handleImageClick = () => {
+    props.onButtonClick(props.data);
+  };
+
+  const imageContainerStyle = {
+    width: "150px",
+    height: data.imagePath != "MANUAL" && imageExists ? "150px" : "50px",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "hidden",
+  };
+
+  const imageStyle = {
+    maxWidth: "100%",
+    maxHeight: "100%",
+    objectFit: "contain",
+  };
+
+  const handleImageError = (event) => {
+    event.target.src = defaultImageUrl;
+  };
+
+  return (
+    <div className="flex flex-col" style={imageContainerStyle}>
+      <div className="font-semibold text-lg">{value}</div>
+      {data.imagePath != "MANUAL" && (
+        <img src={imageUrl} alt="thumbnail" style={imageStyle} loading="lazy" onError={handleImageError} onClick={handleImageClick} />
+      )}
+    </div>
+  );
+};
+
+export default VehicleNumberImageCellRenderer;

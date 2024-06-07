@@ -19,11 +19,9 @@ import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
 import { ModuleRegistry } from "@ag-grid-community/core";
-import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
-import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
@@ -31,7 +29,7 @@ import { GetUsers, GetVehicleClasses } from "../../data";
 import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
 import LoadingIndicator from "../../components/loading_indicator";
 import { TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
-ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const ClassReportPage = (props) => {
   const [users, setUsers] = useState([]);
