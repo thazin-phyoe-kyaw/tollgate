@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TollLane.TollLane.DataContext;
+using IV.TGMSDataContext;
 using TollLane.TollLane;
 using TollLane.TollLane.LprCameras;
 using System.Security.Permissions;
@@ -16,7 +16,7 @@ namespace TollLane.TollLane {
         public static AppState Instance => _lazy.Value;
 
         public AppSettings Settings { get; private set; }
-        public TollLane.DataContext.TollLane? TollLane { get; private set; }
+        public IV.TGMSDataContext.TollLane? TollLane { get; private set; }
 
 
         public LprCameraType lprCameraType;
@@ -90,7 +90,7 @@ namespace TollLane.TollLane {
             Settings = settings;
 
             //Enum.TryParse(_settings?.LprCameraType, true, out lprCameraType);
-            await using var context = new TollLaneContext();
+            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var tollLane = context.TollLanes.FirstOrDefault(tl => tl._id == Settings.TollLaneId);
             if (tollLane != null) {
                 TollLane = tollLane;

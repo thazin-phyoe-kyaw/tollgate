@@ -8,7 +8,7 @@ using System.Reactive.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using TollLane.TollLane.DataContext;
+using IV.TGMSDataContext;
 using TollLane.TollLane.OnScreenKeyboards;
 
 namespace TollLane.TollLane
@@ -44,7 +44,7 @@ namespace TollLane.TollLane
         }
 
         private async void InitializeUsers() {
-            await using var context = new TollLaneContext();
+            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var users = context.Users.ToList();
             var user = users.FirstOrDefault(u => u.role == Role.CASHIER);
                 if (user != null) {
