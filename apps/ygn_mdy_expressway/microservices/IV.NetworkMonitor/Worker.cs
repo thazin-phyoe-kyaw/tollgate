@@ -29,7 +29,7 @@ namespace IV.TimeSyncServer {
             //Console.WriteLine("Service Start");
             _logger.Log(LogLevel.Information, "Service Start");
 
-            _couchDbClient = new CouchClient("http://localhost:5984", "devices");
+            _couchDbClient = new CouchClient("http://localhost:5984");
 
 
             _timeCheckTimer = new System.Timers.Timer {
