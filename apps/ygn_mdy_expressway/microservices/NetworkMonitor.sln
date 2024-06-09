@@ -3,9 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetworkMonitor", "NetworkMonitor\NetworkMonitor.csproj", "{8DCC5032-9970-4882-80D6-4885819B3ADE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NetworkMonitor", "NetworkMonitor\NetworkMonitor.csproj", "{8DCC5032-9970-4882-80D6-4885819B3ADE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.NetworkMonitor", "IV.NetworkMonitor\IV.NetworkMonitor.csproj", "{915D9A26-21C9-48F0-A82F-29234FDE750E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.NetworkMonitor", "IV.NetworkMonitor\IV.NetworkMonitor.csproj", "{915D9A26-21C9-48F0-A82F-29234FDE750E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TGMSDataContext", "IV.TGMSDataContext\IV.TGMSDataContext.csproj", "{F29901F6-2006-4468-A31D-F817F454A7FF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{915D9A26-21C9-48F0-A82F-29234FDE750E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{915D9A26-21C9-48F0-A82F-29234FDE750E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{915D9A26-21C9-48F0-A82F-29234FDE750E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F29901F6-2006-4468-A31D-F817F454A7FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F29901F6-2006-4468-A31D-F817F454A7FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F29901F6-2006-4468-A31D-F817F454A7FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F29901F6-2006-4468-A31D-F817F454A7FF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

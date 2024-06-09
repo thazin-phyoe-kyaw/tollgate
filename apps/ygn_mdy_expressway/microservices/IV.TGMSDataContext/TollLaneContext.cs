@@ -53,6 +53,9 @@ namespace IV.TGMSDataContext {
         [JsonProperty("sublane")]
         public CouchDatabase<SubLane> SubLane { get; set; }
 
+        [JsonProperty("devices")]
+        public CouchDatabase<Device> Device { get; set; }
+
         public TollLaneContext(string dbUrl, string userName, string password) {
             _dbUrl = dbUrl;
             _userName = userName;
