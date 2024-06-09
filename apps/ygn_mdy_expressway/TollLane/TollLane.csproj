@@ -42,6 +42,7 @@
     <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
     <ProjectReference Include="..\microservices\IV.Serial\IV.Serial.csproj" />
     <ProjectReference Include="..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
     <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
     <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>

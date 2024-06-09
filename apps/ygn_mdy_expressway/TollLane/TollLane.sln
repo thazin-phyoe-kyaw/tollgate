@@ -23,7 +23,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Interfaces", "..\microse
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.BarrierController", "..\microservices\IV.BarrierController\IV.BarrierController.csproj", "{7929E5AF-D00F-4218-B234-26332523168C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.TGMSDataContext", "..\IV.TGMSDataContext\IV.TGMSDataContext.csproj", "{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.TGMSDataContext", "..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj", "{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
