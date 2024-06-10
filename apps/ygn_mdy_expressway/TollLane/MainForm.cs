@@ -3,7 +3,6 @@ using PMS.Terminal.OnScreenKeyboards;
 using System;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
@@ -17,6 +16,7 @@ using TollLane.OnScreenKeyboards;
 using TollLane.TollLane.LprCameras;
 using IV.ZKAnpr;
 using System.Linq.Expressions;
+using IV.TGMSDataContext;
 
 
 namespace TollLane {
@@ -201,7 +201,7 @@ namespace TollLane {
         }
 
         private async void loadTables() {
-            await using var context = new TollLaneContext();
+            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var tollfares = context.TollFares.ToList();
             var tollfare = tollfares.Where(t => t.GateCode == AppState.Instance.GateCode).ToList();
             if (tollfare != null) {
@@ -323,7 +323,7 @@ namespace TollLane {
         }
 
         private async void loadSection() {
-            await using var context = new TollLaneContext();
+            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var sections = context.Sections.ToList();
             var section = sections.FirstOrDefault(s => s.laneId == AppState.Instance.TollLane?._id);
             _section = section;
@@ -396,7 +396,7 @@ namespace TollLane {
                     };
                     var date = DateTime.Now;
                     if (!String.IsNullOrEmpty(vehicleId) && !String.IsNullOrEmpty(vehicleClass)) {
-                        await using var context = new TollLaneContext();
+                        await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
 
                         var slip = context.SystemData.FirstOrDefault(s => s.name == AppState.Instance.LaneId);
                         if (slip != null) {
@@ -535,7 +535,7 @@ namespace TollLane {
             if (_process == false) {
                 try {
                     _process = true;
-                    var context = new TollLaneContext();
+                    var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
                     var section = _section;
                     var sectionCount = section.count + 1;
                     var sectionData = new Section();

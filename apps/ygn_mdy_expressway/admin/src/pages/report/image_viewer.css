@@ -1,0 +1,13 @@
+/* ImageViewer.css */
+/* .yarl__navigation_prev,
+.yarl__navigation_next {
+  display: none !important;
+} */
+
+.yarl__portal_open {
+  opacity: 0.9;
+}
+
+.yarl__slide_captions_container {
+  background: rgb(0, 0, 0, 0);
+}

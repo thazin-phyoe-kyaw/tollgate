@@ -12,19 +12,19 @@ import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
 import { GetSublanes, GetTollRecordByDate, GetTollUsers } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
-import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
-import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
-import ImageLinkCellRenderer from "../../components/ag_grid/image_link_cell_renderer";
 import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 import { getDisplayMode } from "../../helpers/display_mode_helpers";
 import useUIStateStore from "../../store/ui_state_store";
-ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
+import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
+
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -50,6 +50,8 @@ const TollLaneDetailReport = (props) => {
   const [sublaneId, setSublaneId] = useState("");
   const [sectionId, setSectionId] = useState(null);
   const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
+  const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
+  const [currentViewingImage, setCurrentViewingImage] = useState();
 
   const displayMode = useUIStateStore.getState().displayMode;
 
@@ -67,12 +69,15 @@ const TollLaneDetailReport = (props) => {
 
     return "0";
   };
+
   const navigate = useNavigate();
+
   const handleTextChange = (e) => {
     gridApi.setQuickFilter(e.target.value);
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
+
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
   const placeNamesFormatter = (params) => {
@@ -81,11 +86,13 @@ const TollLaneDetailReport = (props) => {
     }
     return "-";
   };
+
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
     params.api.setQuickFilter("");
   };
+
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -190,7 +197,6 @@ const TollLaneDetailReport = (props) => {
       if (starttime && endtime) {
         const tollrecords = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
         if (tollrecords.length > 0) {
-          console.log(tollrecords);
           setTollRecords(tollrecords);
           setRowCount(tollrecords.length);
           let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
@@ -201,6 +207,8 @@ const TollLaneDetailReport = (props) => {
     } catch {
       setLoading(false);
     }
+
+    console.log("handleGet");
   };
 
   const handleTollLane = (e) => {
@@ -223,6 +231,18 @@ const TollLaneDetailReport = (props) => {
       );
     }
   };
+
+  const onCellRendererViewImageClick = useCallback((value) => {
+    const imageUrl = `${window._env_.IMAGE_BASE}/${value.imagePath}`;
+    var imageInfo = {
+      url: imageUrl,
+      ...value,
+    };
+    setCurrentViewingImage(imageInfo);
+    setIsImageViewerOpen(true);
+    //alert(`Button clicked in row with value: ${value}`);
+  }, []);
+
   const columnDefs = useMemo(
     () => [
       {
@@ -235,8 +255,11 @@ const TollLaneDetailReport = (props) => {
       {
         headerName: "Plate",
         field: "vehicleId",
-        width: 100,
-        cellRenderer: ImageLinkCellRenderer,
+        width: 200,
+        cellRenderer: VehicleNumberImageCellRenderer,
+        cellRendererParams: {
+          onButtonClick: onCellRendererViewImageClick,
+        },
       },
       {
         headerName: "Class",
@@ -277,6 +300,14 @@ const TollLaneDetailReport = (props) => {
     ],
     [starttime, endtime]
   );
+
+  const getRowHeight = (params) => {
+    return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 150; // Default height
+  };
+
+  const handleImageViewrClose = () => {
+    setIsImageViewerOpen(false);
+  };
 
   return (
     <div className="relative flex flex-col h-full">
@@ -438,7 +469,13 @@ const TollLaneDetailReport = (props) => {
           rowData={tollrecords}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
+          getRowHeight={getRowHeight}
         ></AgGridReact>
+      </div>
+      <div>
+        {isImageViewerOpen && currentViewingImage && (
+          <VehicleImageViewer data={currentViewingImage} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
+        )}
       </div>
     </div>
   );

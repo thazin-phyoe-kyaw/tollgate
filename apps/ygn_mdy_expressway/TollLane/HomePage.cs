@@ -1,7 +1,6 @@
 using PMS.Terminal.OnScreenKeyboards;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
@@ -13,7 +12,6 @@ using TollLane.OnScreenKeyboards;
 using IV.ZKAnpr;
 using CouchDB.Driver.Extensions;
 using System.Drawing.Imaging;
-using TollLane.DataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
 using IV.Serial;
@@ -22,6 +20,7 @@ using TollLane.Helpers;
 using System.Globalization;
 using TollLane.Properties;
 using System.Windows.Forms;
+using IV.TGMSDataContext;
 
 namespace TollLane {
     public partial class HomePage : Form {
@@ -41,7 +40,7 @@ namespace TollLane {
         private string _selectedGate;
         private List<TollFare> _tollFareList;
         private List<FreePassType> _freePassList;
-        private List<SubLane> _subLaneList;
+        private List<IV.TGMSDataContext.SubLane> _subLaneList;
         private string _freepassId;
         // Dictionary<string, string> _freePassDictionary = new Dictionary<string, string>();
         Dictionary<string, string> _subLaneDictionary = new Dictionary<string, string>();
@@ -91,7 +90,7 @@ namespace TollLane {
             }
 
             // Initialize the context in the constructor
-            _lazyContext = new Lazy<TollLaneContext>(() => new TollLaneContext());
+            _lazyContext = new Lazy<TollLaneContext>(() => new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd));
 
             InitializeTimer();
 

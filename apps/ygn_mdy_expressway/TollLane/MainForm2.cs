@@ -1,37 +1,24 @@
 using PMS.Terminal.OnScreenKeyboards;
-using System;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
 using TollLane.TollLane.Utils;
-using TGMS.TollCollector.Utils;
 using System.Diagnostics;
 using TollLane.TollLane.ViewModels;
-using System.Windows.Media.Animation;
 using TollLane.TollLane.OnScreenKeyboards;
 using TollLane.OnScreenKeyboards;
-using TollLane.TollLane.LprCameras;
 using IV.ZKAnpr;
-using System.Linq.Expressions;
-using System.Windows.Forms;
-using System.IO;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using CouchDB.Driver.Extensions;
 using System.Drawing.Imaging;
-using TollLane.DataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
 using IV.Serial;
 using System.Reactive.Linq;
 using TollLane.Helpers;
 using System.Globalization;
-using QRCoder;
-using System.Runtime;
+using IV.TGMSDataContext;
 
 namespace TollLane {
     public partial class MainForm2 : Form {
@@ -44,13 +31,13 @@ namespace TollLane {
         private string _imagePath;
         private string _vehicleId;
         private string _previousVehicleId;
-        private Section _section;
+        private IV.TGMSDataContext.Section _section;
         private bool _process;
         private bool _cashprocess;
         private SectionInfo _sectionInfo;
         private string _selectedGate;
-        private List<TollFare> _tollFareList;
-        private List<FreePassType> _freePassList;
+        private List<IV.TGMSDataContext.TollFare> _tollFareList;
+        private List<IV.TGMSDataContext.FreePassType> _freePassList;
         private List<SubLane> _subLaneList;
         private string _freepassId;
         // Dictionary<string, string> _freePassDictionary = new Dictionary<string, string>();
@@ -79,7 +66,8 @@ namespace TollLane {
             InitializeTimer();
 
             // Initialize the context in the constructor
-            _context = new TollLaneContext();
+            _context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
+
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;
             if (version != null) {

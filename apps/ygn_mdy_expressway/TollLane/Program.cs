@@ -4,7 +4,7 @@ using Serilog;
 using System.Diagnostics;
 using System.Threading;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
+using IV.TGMSDataContext;
 
 namespace TollLane.TollLane {
     internal static class Program {

@@ -9,15 +9,13 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { GetClassRecordByDate, GetSublanesbyDirection } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
-import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
-import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
-ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();

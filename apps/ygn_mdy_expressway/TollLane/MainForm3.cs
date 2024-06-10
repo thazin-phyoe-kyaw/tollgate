@@ -2,7 +2,7 @@ using PMS.Terminal.OnScreenKeyboards;
 using System;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
+using IV.TGMSDataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
@@ -61,7 +61,7 @@ namespace TollLane {
             InitializeTimer();
 
             // Initialize the context in the constructor
-            _context = new TollLaneContext();
+            _context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;
             if (version != null) {
