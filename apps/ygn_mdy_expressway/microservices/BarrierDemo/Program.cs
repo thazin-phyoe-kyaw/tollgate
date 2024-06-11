@@ -1,8 +1,10 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using IV.BarrierController;
 using IV.Dingtian;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using System.Net.NetworkInformation;
 
 class Program {
     static void Main(string[] args) {
@@ -12,35 +14,57 @@ class Program {
             ipAddress = args[0];
         }
 
+        // Build configuration
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .Build();
+
         // Set up a DI container
         var serviceCollection = new ServiceCollection();
-        ConfigureServices(serviceCollection, ipAddress);
+        ConfigureServices(serviceCollection, configuration, ipAddress);
 
         // Build the service provider
         var serviceProvider = serviceCollection.BuildServiceProvider();
 
+        var logger = serviceProvider.GetRequiredService<ILogger<Program>>();
+
+
         var controller = serviceProvider.GetService<ExpressWayBarrierControllerWithDingTian>();
 
 
-        Console.WriteLine("Relay Demo starting...");
+        logger.LogInformation("Relay Demo starting...");
 
-        Console.WriteLine("Press enter to open the barrier...");
-        Console.ReadLine();
+        Ping pinger = new();
 
-        controller?.Open();
+        var pingReply = pinger.Send(ipAddress);
+        if (pingReply.Status == IPStatus.Success) {
 
-        Console.WriteLine("Press enter to close the barrier...");
-        Console.ReadLine();
+            logger.LogInformation("Press enter to open the barrier...");
+            Console.ReadLine();
 
-        controller?.Close();
+            controller?.Open();
+
+            logger.LogInformation("Press enter to close the barrier...");
+            Console.ReadLine();
+
+            controller?.Close();
+        }
+        else {
+            logger.LogInformation("Cannot detect host ...");
+        }
 
 
         Console.WriteLine("Relay Demo finished.");
     }
 
-    private static void ConfigureServices(IServiceCollection services, string ipAddress) {
+    private static void ConfigureServices(IServiceCollection services, IConfiguration configuration, string ipAddress) {
         // Configure logging
-        services.AddLogging(configure => configure.AddConsole())
+        services.AddLogging(configure => {
+            configure.AddConfiguration(configuration.GetSection("Logging"))
+                     .AddConsole();
+        })
+        //services.AddLogging(configure => configure.AddConsole())
                 .AddTransient<ExpressWayBarrierControllerWithDingTian>()
                 .AddTransient<DingtianController>();
 
