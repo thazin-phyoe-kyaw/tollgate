@@ -1,4 +1,4 @@
-﻿using IV.TimeSyncServer;
+﻿using IV.NetworkMonitor;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

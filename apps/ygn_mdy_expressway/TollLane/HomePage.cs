@@ -371,6 +371,7 @@ namespace TollLane {
                 labelNumberPlate.Text = string.Empty;
                 labelFromGate.Text = string.Empty;
                 labelToGate.Text = string.Empty;
+                labelTotalAmount.Text = "0 K";
             };
 
             if (this.InvokeRequired) {
@@ -795,6 +796,7 @@ namespace TollLane {
             _isQRPay = false;
             NumberPlateClear();
             LabelClassClear();
+        
             _vehicleId = null;
             _imagePath = "Manual";
             _weight = 0;
