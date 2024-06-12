@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 namespace IV.TGMSDataContext {
     [JsonObject("devices")]
     public class Device : CouchDocument {
+        public string _id { get; set; }
         public string name { get; set; }
         public string description { get; set; }
         public string ip { get; set; }
