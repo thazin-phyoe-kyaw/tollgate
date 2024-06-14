@@ -90,7 +90,7 @@ namespace TollLane {
             }
 
             // Initialize the context in the constructor
-            _lazyContext = new Lazy<TollLaneContext>(() => new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd));
+            _lazyContext = new Lazy<TollLaneContext>(() => TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd));
 
             InitializeTimer();
 

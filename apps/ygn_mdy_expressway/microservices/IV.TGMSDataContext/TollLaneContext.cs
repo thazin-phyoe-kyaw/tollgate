@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 namespace IV.TGMSDataContext {
     public class TollLaneContext : CouchContext {
 
-        private readonly string _dbUrl;
-        private readonly string _userName;
-        private readonly string _password;
+        private static string _dbUrl;
+        private static string _userName;
+        private static string _password;
 
         [JsonProperty("tolllanes")]
         public CouchDatabase<TollLane> TollLanes { get; set; }
@@ -56,10 +56,22 @@ namespace IV.TGMSDataContext {
         [JsonProperty("devices")]
         public CouchDatabase<Device> Device { get; set; }
 
-        public TollLaneContext(string dbUrl, string userName, string password) {
+        private TollLaneContext() : base() {
+        }
+
+
+        public static TollLaneContext Create(string dbUrl, string userName, string password) {
             _dbUrl = dbUrl;
             _userName = userName;
             _password = password;
+
+            var context = new TollLaneContext();
+            context.Initialize();
+            return context;
+        }
+
+        private void Initialize() {
+            // Any additional initialization can be done here
         }
 
         protected override void OnConfiguring(CouchOptionsBuilder optionsBuilder) {

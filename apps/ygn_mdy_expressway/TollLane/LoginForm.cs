@@ -44,7 +44,7 @@ namespace TollLane.TollLane
         }
 
         private async void InitializeUsers() {
-            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
+            await using var context = TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var users = context.Users.ToList();
             var user = users.FirstOrDefault(u => u.role == Role.CASHIER);
                 if (user != null) {

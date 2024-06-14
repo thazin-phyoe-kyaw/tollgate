@@ -1,5 +1,6 @@
 using CouchDB.Driver;
 using IV.TGMSDataContext;
+using System.Diagnostics;
 using System.Drawing;
 using System.Runtime;
 
@@ -10,6 +11,7 @@ namespace NetworkMonitor {
         private List<Device> _devices;
         private readonly AppSettings _appSettings;
         private readonly Bitmap[] _bitmaps = new Bitmap[4];
+        private System.Windows.Forms.Timer _dataRefreshTimer = new System.Windows.Forms.Timer();
 
 
         public MainForm(AppSettings appSettings) {
@@ -41,6 +43,35 @@ namespace NetworkMonitor {
                 var thumbnail = GetDeviceThumbnail(device.type);
                 networkDevice.UpdateDeviceInfo(device.name, device.ip, device.type, thumbnail);
                 flowLayoutPanelDevices.Controls.Add(networkDevice);
+            }
+
+            _dataRefreshTimer.Interval = 1000 * 15;
+            _dataRefreshTimer.Tick += DataRefreshTimer_Tick;
+            _dataRefreshTimer.Start();
+        }
+
+        private void DataRefreshTimer_Tick(object? sender, EventArgs e) {
+            UpdateDeviceStatus();
+        }
+
+        private void UpdateDeviceStatus() {
+            try {
+                var devices = _couchDbClient.GetDatabase<Device>().Where(d => d.tollGateCode == _appSettings.TollGateCode && d.active).ToDictionary(d => d._id, d => d);
+
+                foreach (Control control in flowLayoutPanelDevices.Controls) {
+                    var networkDevice = (control as NetworkDevice);
+                    if (networkDevice != null) {
+                        if (devices.ContainsKey(networkDevice.Id)) {
+                            var d = devices[networkDevice.Id];
+                            networkDevice.UpdateDeviceStatus(DateTime.Now - d.statusStartTime, DateTime.Now - d.lastChecked, d.status);
+                        }
+
+                    }
+                }
+
+            }
+            catch (Exception ex) {
+                Debug.WriteLine(ex);
             }
         }
 

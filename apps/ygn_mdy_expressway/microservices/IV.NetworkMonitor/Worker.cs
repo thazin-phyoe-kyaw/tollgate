@@ -1,4 +1,5 @@
 ﻿using CouchDB.Driver;
+using CouchDB.Driver.Options;
 using IV.TGMSDataContext;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -12,7 +13,7 @@ namespace IV.NetworkMonitor {
 
         private System.Timers.Timer? _deviceMonitorTimer;
 
-        CouchClient _couchDbClient;
+        TollLaneContext _tollLaneContext;
         private List<Device> _devices;
 
         public Worker(ILogger<Worker> logger, AppSettings settings) {
@@ -31,24 +32,36 @@ namespace IV.NetworkMonitor {
 
             //Console.WriteLine("Service Start");
             _logger.Log(LogLevel.Information, "Service Start");
+            try {
 
-            _couchDbClient = new CouchClient("http://localhost:5984", builder => { });
-            _devices = GetDevicesFromConfig();
+                //CouchOptionsBuilder optionsBuilder = new CouchOptionsBuilder<TollLaneContext>()
+                //    .UseEndpoint(_settings.DbServerUrl)
+                //    .UseBasicAuthentication(_settings.DbUser, _settings.DbPassword)
+                //    .EnsureDatabaseExists();
 
-            _deviceMonitorTimer = new System.Timers.Timer {
-                Interval = _settings.MonitorIntervalSec * 1000 // Convert seconds to milliseconds
-            };
-            _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
-            _deviceMonitorTimer.Start();
+                //var options = optionsBuilder.Options as CouchOptions<TollLaneContext>;
 
-            PingDevices();
+                _tollLaneContext = TollLaneContext.Create(_settings.DbServerUrl, _settings.DbUser, _settings.DbPassword);
+                _devices = GetDevicesFromConfig();
+
+                _deviceMonitorTimer = new System.Timers.Timer {
+                    Interval = _settings.MonitorIntervalSec * 1000 // Convert seconds to milliseconds
+                };
+                _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
+                _deviceMonitorTimer.Start();
+
+                PingDevices();
+            }
+            catch(Exception ex) {
+                _logger.LogError(ex.Message);
+            }
 
             await base.StartAsync(cancellationToken);
         }
 
         public List<Device> GetDevicesFromConfig() {
 
-            var dbDevices = _couchDbClient.GetDatabase<Device>().Where(d => d.tollGateCode == _settings.TollGateCode && d.active).ToList();
+            var dbDevices = _tollLaneContext.Device.Where(d => d.tollGateCode == _settings.TollGateCode && d.active).ToList();
             return dbDevices;
         }
 
@@ -65,24 +78,30 @@ namespace IV.NetworkMonitor {
             base.Dispose();
         }
 
-        private void PingDevices() {
+        private async void PingDevices() {
             _logger.Log(LogLevel.Information, "Ping Start");
-
-            var dbDevices = _couchDbClient.GetDatabase<Device>();
 
             int aliveCount = 0;
             int deadCount = 0;
+            var devices = new List<Device>();
             foreach (var device in _devices) {
                 bool isAlive = PingDevice(device.ip);
                 //if (isAlive) aliveCount++; else deadCount++;
                 (isAlive ? ref aliveCount : ref deadCount)++;
                 string newStatus = isAlive ? "Alive" : "Dead";
+
+                _logger.Log(LogLevel.Information, $"Ping {device.ip} : {newStatus}");
                 if (device.status != newStatus) {
                     device.status = newStatus;
                     device.statusStartTime = DateTime.Now;
                 }
                 device.lastChecked = DateTime.Now;
-                dbDevices.AddOrUpdateAsync(device); // Update status in CouchDB
+                devices.Add(device);
+                
+            }
+
+            if(devices.Count > 0) {
+                await _tollLaneContext.Device.AddOrUpdateRangeAsync(devices);
             }
         }
 
