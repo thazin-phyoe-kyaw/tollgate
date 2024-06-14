@@ -23,12 +23,32 @@
         ///  the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form1";
+            flowLayoutPanelDevices = new FlowLayoutPanel();
+            SuspendLayout();
+            // 
+            // flowLayoutPanelDevices
+            // 
+            flowLayoutPanelDevices.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            flowLayoutPanelDevices.AutoScroll = true;
+            flowLayoutPanelDevices.Location = new Point(12, 12);
+            flowLayoutPanelDevices.Name = "flowLayoutPanelDevices";
+            flowLayoutPanelDevices.Size = new Size(464, 426);
+            flowLayoutPanelDevices.TabIndex = 0;
+            // 
+            // MainForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(488, 450);
+            Controls.Add(flowLayoutPanelDevices);
+            Name = "MainForm";
+            Text = "Network Status";
+            Load += MainForm_Load;
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private FlowLayoutPanel flowLayoutPanelDevices;
     }
 }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace IV.NetworkMonitor {
     public class AppSettings {
         public string TollGateCode { get; set; }
-        public int MonitorIntervalMin { get; set; }
+        public int MonitorIntervalSec { get; set; }
         public string DbServer { get; set; }
         public string Secret { get; set; }
     }

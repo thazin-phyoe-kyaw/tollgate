@@ -36,7 +36,7 @@ namespace IV.NetworkMonitor {
             _devices = GetDevicesFromConfig();
 
             _deviceMonitorTimer = new System.Timers.Timer {
-                Interval = _settings.MonitorIntervalMin * 60 * 1000 // Convert minutes to milliseconds
+                Interval = _settings.MonitorIntervalSec * 1000 // Convert seconds to milliseconds
             };
             _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
             _deviceMonitorTimer.Start();
@@ -66,10 +66,16 @@ namespace IV.NetworkMonitor {
         }
 
         private void PingDevices() {
+            _logger.Log(LogLevel.Information, "Ping Start");
+
             var dbDevices = _couchDbClient.GetDatabase<Device>();
 
+            int aliveCount = 0;
+            int deadCount = 0;
             foreach (var device in _devices) {
                 bool isAlive = PingDevice(device.ip);
+                //if (isAlive) aliveCount++; else deadCount++;
+                (isAlive ? ref aliveCount : ref deadCount)++;
                 string newStatus = isAlive ? "Alive" : "Dead";
                 if (device.status != newStatus) {
                     device.status = newStatus;

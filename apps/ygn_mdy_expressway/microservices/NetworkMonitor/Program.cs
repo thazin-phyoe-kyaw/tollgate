@@ -1,3 +1,7 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
+
 namespace NetworkMonitor {
     internal static class Program {
         /// <summary>
@@ -5,10 +9,27 @@ namespace NetworkMonitor {
         /// </summary>
         [STAThread]
         static void Main() {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+
+
+            var services = new ServiceCollection();
+            ConfigureServices(services);
+
+            var serviceProvider = services.BuildServiceProvider();
+            var form = serviceProvider.GetRequiredService<MainForm>();
+
+            Application.Run(form);
+        }
+
+        private static void ConfigureServices(IServiceCollection services) {
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+
+            services.Configure<AppSettings>(configuration.GetSection("Settings"));
+            services.AddSingleton(s => s.GetRequiredService<IOptions<AppSettings>>().Value);
+            services.AddTransient<MainForm>();
         }
     }
 }
