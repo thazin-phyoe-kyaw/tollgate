@@ -15,6 +15,7 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
+import useUIStateStore from "../../store/ui_state_store";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const TollLaneDetailReport = (props) => {
@@ -31,10 +32,13 @@ const TollLaneDetailReport = (props) => {
   const [totalprice, setTotalPrice] = useState(0);
   let [loading, setLoading] = useState(false);
 
+  const displayMode = useUIStateStore((state) => state.displayMode);
+
   const navigate = useNavigate();
   const [directionType, setDirectionType] = useState("");
   const handleTextChange = (e) => {
-    gridApi.setQuickFilter(e.target.value);
+    //gridApi.setQuickFilter(e.target.value);
+    gridApi.updateGridOptions({ quickFilterText: e.target.value });
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
@@ -58,7 +62,8 @@ const TollLaneDetailReport = (props) => {
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
-    params.api.setQuickFilter("");
+    //params.api.setQuickFilter("");
+    params.api.updateGridOptions({ quickFilterText: "" });
   };
 
   const optionsType = [
@@ -148,7 +153,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2 ml-6">
+      <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap items-center">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
@@ -242,9 +247,9 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)] mx-5">
+      <div className="p-2 w-full h-[calc(100vh-170px)] px-5">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}

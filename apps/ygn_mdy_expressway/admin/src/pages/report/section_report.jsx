@@ -29,6 +29,7 @@ import { GetUsers, GetVehicleClasses } from "../../data";
 import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
 import LoadingIndicator from "../../components/loading_indicator";
 import { TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
+import useUIStateStore from "../../store/ui_state_store";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const ClassReportPage = (props) => {
@@ -51,6 +52,8 @@ const ClassReportPage = (props) => {
   const navigate = useNavigate();
   let auth = useAuth();
   //console.log(auth.user);
+
+  const displayMode = useUIStateStore((state) => state.displayMode);
 
   const loadLane = async () => {
     const allLanes = await GetLanes();
@@ -191,7 +194,7 @@ const ClassReportPage = (props) => {
       <div className="w-full flex flex-row py-1 place-content-center">
         <span className="text-3xl font-semibold capitalize mb-2">Section Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 ml-10 pb-2">
+      <div className="w-full flex flex-wrap p-1 pl-4 pb-2">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
@@ -266,7 +269,7 @@ const ClassReportPage = (props) => {
       </div>
       <div className="p-2 w-full h-[calc(100vh-200px)]">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}
