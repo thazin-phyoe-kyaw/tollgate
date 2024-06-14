@@ -32,7 +32,7 @@ namespace TollLane.TollLane {
             AppState.Instance.ApplyAppSettings(appSettings);
 
             if (AppState.Instance.TollLane == null) {
-                MessageBox.Show("Invalid TollLane Id");
+                MessageBox.Show("Invalid TollLane Id", "Error in TGMS", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             var logger = new LoggerConfiguration()
