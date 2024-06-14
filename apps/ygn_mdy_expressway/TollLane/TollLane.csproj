@@ -37,7 +37,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
     <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
     <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
     <ProjectReference Include="..\microservices\IV.Serial\IV.Serial.csproj" />

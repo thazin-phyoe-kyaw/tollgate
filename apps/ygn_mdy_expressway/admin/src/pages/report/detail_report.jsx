@@ -457,7 +457,7 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
+      <div className="p-2 w-full h-[calc(100vh-170px)]">
         <AgGridReact
           className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
