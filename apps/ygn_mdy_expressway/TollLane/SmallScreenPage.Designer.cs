@@ -196,19 +196,13 @@
             // 
             // cashButton
             // 
-            cashButton.Location = new Point(1317, 741);
+            cashButton.Location = new Point(1266, 742);
             cashButton.Margin = new Padding(3, 4, 3, 4);
             cashButton.Size = new Size(152, 92);
             // 
-            // voucherButton
-            // 
-            voucherButton.Location = new Point(1103, 741);
-            voucherButton.Margin = new Padding(3, 4, 3, 4);
-            voucherButton.Size = new Size(152, 92);
-            // 
             // freeButton
             // 
-            freeButton.Location = new Point(1518, 741);
+            freeButton.Location = new Point(1487, 741);
             freeButton.Margin = new Padding(3, 4, 3, 4);
             freeButton.Size = new Size(152, 92);
             // 
@@ -292,7 +286,7 @@
             // 
             // qrButton
             // 
-            qrButton.Location = new Point(897, 741);
+            qrButton.Location = new Point(1043, 745);
             qrButton.Margin = new Padding(3, 4, 3, 4);
             qrButton.Size = new Size(141, 92);
             // 
@@ -412,7 +406,7 @@
             // pictureBoxBarrierStatus
             // 
             pictureBoxBarrierStatus.Location = new Point(494, 3);
-            pictureBoxBarrierStatus.Margin = new Padding(3, 3, 3, 3);
+            pictureBoxBarrierStatus.Margin = new Padding(3);
             pictureBoxBarrierStatus.Size = new Size(91, 112);
             // 
             // SmallScreenPage

@@ -971,16 +971,25 @@ namespace TollLane {
 
                 if (result == DialogResult.OK) {
                     var labelSc = scForm.labelSc;
-                    if (labelSc == "print") {
-                        LoadSection();
-                        PrintSectionSlip();
-                    }
                     if (labelSc == "new") {
                         newSection();
                     }
+                    else {
+                        var printCount = Convert.ToInt32(labelSc);
+                        LoadSection();
+                        PrintSlips(printCount);
+                        
+                    }
+                   
                 }
             }
 
+        }
+
+        private void PrintSlips(int count) {
+            for (int i = 0; i < count; i++) {
+                PrintSectionSlip();
+            }
         }
 
         private void Button_OnClick(object sender, EventArgs e) {

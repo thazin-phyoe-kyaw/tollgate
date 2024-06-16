@@ -639,7 +639,6 @@
             voucherButton.TabIndex = 45;
             voucherButton.Text = "REPRINT";
             voucherButton.UseVisualStyleBackColor = false;
-            voucherButton.Click += voucherButton_Click;
             // 
             // freeButton
             // 

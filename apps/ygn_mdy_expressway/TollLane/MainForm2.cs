@@ -826,24 +826,24 @@ namespace TollLane {
 
         }
 
-        private async void ReprintProcess() {
-            try {
+        //private async void ReprintProcess() {
+        //    try {
 
-                var record = await _context.TollRecords
-                                 .OrderByDescending(r => r.createdAt) // Assuming CreatedAt is the timestamp
-                                 .FirstOrDefaultAsync();
+        //        var record = await _context.TollRecords
+        //                         .OrderByDescending(r => r.createdAt) // Assuming CreatedAt is the timestamp
+        //                         .FirstOrDefaultAsync();
 
 
 
-                if (record != null && record.tollFare > 0) {
-                    PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
-                }
-                //&& records.total .Count>0 && records[0].tollFare>0) {
-                //record = records[0];
-                //PrintSlip()
-            }
-            catch { }
-        }
+        //        if (record != null && record.tollFare > 0) {
+        //            PrintSlip(record.vehicleId, record.vehicleClassCode, record.totalFare, record.slipNumber, record.weight, (record.section).ToString(), record.fromGateCode, record.toGateCode);
+        //        }
+        //        //&& records.total .Count>0 && records[0].tollFare>0) {
+        //        //record = records[0];
+        //        //PrintSlip()
+        //    }
+        //    catch { }
+        //}
 
         #endregion
 
@@ -1030,11 +1030,6 @@ namespace TollLane {
             _fileMoverWithFtp?.Dispose();
             _weightBridgeReader?.Dispose();
             this.Close();
-        }
-
-
-        private void voucherButton_Click(object sender, EventArgs e) {
-            ReprintProcess();
         }
 
         private void logoutButton_Click(object sender, EventArgs e) {
