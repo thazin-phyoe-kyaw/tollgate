@@ -43,7 +43,7 @@ namespace PMS.Terminal.OnScreenKeyboards {
         }
 
         private void ButtonOK_Click(object sender, EventArgs e) {
-           // Sound.Beep();
+            // Sound.Beep();
 
             LicensePlate = textBoxNumberPlate.Text;
             this.DialogResult = DialogResult.OK;
@@ -60,9 +60,22 @@ namespace PMS.Terminal.OnScreenKeyboards {
         }
 
         private void ButtonClear_Click(object sender, EventArgs e) {
-         //   Sound.Beep();
+            //   Sound.Beep();
 
             textBoxNumberPlate.Text = string.Empty;
+        }
+
+        private void buttonBackSpace_Click(object sender, EventArgs e) {
+            var texts = textBoxNumberPlate.Text;
+            string resultText = RemoveLastCharacter(texts);
+            textBoxNumberPlate.Text = resultText;
+        }
+
+        private string RemoveLastCharacter(string text) {
+            if (string.IsNullOrEmpty(text))
+                return text;
+
+            return text.Substring(0, text.Length - 1);
         }
     }
 }

@@ -67,25 +67,26 @@ namespace PMS.Terminal.OnScreenKeyboards {
             buttonSlash = new Button();
             buttonHSE = new Button();
             buttonO = new Button();
+            buttonBackSpace = new FontAwesome.Sharp.IconButton();
             SuspendLayout();
             // 
             // textBoxNumberPlate
             // 
             textBoxNumberPlate.AcceptsTab = true;
-            textBoxNumberPlate.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point);
-            textBoxNumberPlate.Location = new Point(6, 4);
+            textBoxNumberPlate.Font = new Font("Segoe UI", 24F);
+            textBoxNumberPlate.Location = new Point(7, 15);
             textBoxNumberPlate.Margin = new Padding(5, 6, 5, 6);
             textBoxNumberPlate.Name = "textBoxNumberPlate";
-            textBoxNumberPlate.Size = new Size(270, 61);
+            textBoxNumberPlate.Size = new Size(320, 61);
             textBoxNumberPlate.TabIndex = 0;
             textBoxNumberPlate.TextAlign = HorizontalAlignment.Center;
             // 
             // buttonA
             // 
             buttonA.BackColor = Color.FromArgb(192, 255, 255);
-            buttonA.Location = new Point(1, 84);
+            buttonA.Location = new Point(7, 84);
             buttonA.Name = "buttonA";
-            buttonA.Size = new Size(90, 80);
+            buttonA.Size = new Size(120, 90);
             buttonA.TabIndex = 1;
             buttonA.Text = "A";
             buttonA.UseVisualStyleBackColor = false;
@@ -94,9 +95,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonB
             // 
             buttonB.BackColor = Color.FromArgb(192, 255, 255);
-            buttonB.Location = new Point(94, 84);
+            buttonB.Location = new Point(128, 84);
             buttonB.Name = "buttonB";
-            buttonB.Size = new Size(90, 80);
+            buttonB.Size = new Size(120, 90);
             buttonB.TabIndex = 2;
             buttonB.Text = "B";
             buttonB.UseVisualStyleBackColor = false;
@@ -105,9 +106,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonC
             // 
             buttonC.BackColor = Color.FromArgb(192, 255, 255);
-            buttonC.Location = new Point(187, 84);
+            buttonC.Location = new Point(248, 84);
             buttonC.Name = "buttonC";
-            buttonC.Size = new Size(90, 80);
+            buttonC.Size = new Size(120, 90);
             buttonC.TabIndex = 3;
             buttonC.Text = "C";
             buttonC.UseVisualStyleBackColor = false;
@@ -116,9 +117,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonD
             // 
             buttonD.BackColor = Color.FromArgb(192, 255, 255);
-            buttonD.Location = new Point(280, 84);
+            buttonD.Location = new Point(367, 84);
             buttonD.Name = "buttonD";
-            buttonD.Size = new Size(90, 80);
+            buttonD.Size = new Size(120, 90);
             buttonD.TabIndex = 4;
             buttonD.Text = "D";
             buttonD.UseVisualStyleBackColor = false;
@@ -127,9 +128,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonE
             // 
             buttonE.BackColor = Color.FromArgb(192, 255, 255);
-            buttonE.Location = new Point(373, 84);
+            buttonE.Location = new Point(486, 84);
             buttonE.Name = "buttonE";
-            buttonE.Size = new Size(90, 80);
+            buttonE.Size = new Size(120, 90);
             buttonE.TabIndex = 5;
             buttonE.Text = "E";
             buttonE.UseVisualStyleBackColor = false;
@@ -138,9 +139,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonJ
             // 
             buttonJ.BackColor = Color.FromArgb(192, 255, 255);
-            buttonJ.Location = new Point(187, 167);
+            buttonJ.Location = new Point(248, 174);
             buttonJ.Name = "buttonJ";
-            buttonJ.Size = new Size(90, 80);
+            buttonJ.Size = new Size(120, 90);
             buttonJ.TabIndex = 10;
             buttonJ.Text = "J";
             buttonJ.UseVisualStyleBackColor = false;
@@ -149,9 +150,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonI
             // 
             buttonI.BackColor = Color.FromArgb(192, 255, 255);
-            buttonI.Location = new Point(94, 167);
+            buttonI.Location = new Point(128, 174);
             buttonI.Name = "buttonI";
-            buttonI.Size = new Size(90, 80);
+            buttonI.Size = new Size(120, 90);
             buttonI.TabIndex = 9;
             buttonI.Text = "I";
             buttonI.UseVisualStyleBackColor = false;
@@ -160,9 +161,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonH
             // 
             buttonH.BackColor = Color.FromArgb(192, 255, 255);
-            buttonH.Location = new Point(1, 167);
+            buttonH.Location = new Point(7, 174);
             buttonH.Name = "buttonH";
-            buttonH.Size = new Size(90, 80);
+            buttonH.Size = new Size(120, 90);
             buttonH.TabIndex = 8;
             buttonH.Text = "H";
             buttonH.UseVisualStyleBackColor = false;
@@ -171,9 +172,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonG
             // 
             buttonG.BackColor = Color.FromArgb(192, 255, 255);
-            buttonG.Location = new Point(559, 84);
+            buttonG.Location = new Point(725, 84);
             buttonG.Name = "buttonG";
-            buttonG.Size = new Size(90, 80);
+            buttonG.Size = new Size(120, 90);
             buttonG.TabIndex = 7;
             buttonG.Text = "G";
             buttonG.UseVisualStyleBackColor = false;
@@ -182,9 +183,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonF
             // 
             buttonF.BackColor = Color.FromArgb(192, 255, 255);
-            buttonF.Location = new Point(466, 84);
+            buttonF.Location = new Point(605, 84);
             buttonF.Name = "buttonF";
-            buttonF.Size = new Size(90, 80);
+            buttonF.Size = new Size(120, 90);
             buttonF.TabIndex = 6;
             buttonF.Text = "F";
             buttonF.UseVisualStyleBackColor = false;
@@ -193,9 +194,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonT
             // 
             buttonT.BackColor = Color.FromArgb(192, 255, 255);
-            buttonT.Location = new Point(466, 250);
+            buttonT.Location = new Point(605, 264);
             buttonT.Name = "buttonT";
-            buttonT.Size = new Size(90, 80);
+            buttonT.Size = new Size(120, 90);
             buttonT.TabIndex = 20;
             buttonT.Text = "T";
             buttonT.UseVisualStyleBackColor = false;
@@ -204,9 +205,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonS
             // 
             buttonS.BackColor = Color.FromArgb(192, 255, 255);
-            buttonS.Location = new Point(373, 250);
+            buttonS.Location = new Point(486, 264);
             buttonS.Name = "buttonS";
-            buttonS.Size = new Size(90, 80);
+            buttonS.Size = new Size(120, 90);
             buttonS.TabIndex = 19;
             buttonS.Text = "S";
             buttonS.UseVisualStyleBackColor = false;
@@ -215,9 +216,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonR
             // 
             buttonR.BackColor = Color.FromArgb(192, 255, 255);
-            buttonR.Location = new Point(280, 250);
+            buttonR.Location = new Point(367, 264);
             buttonR.Name = "buttonR";
-            buttonR.Size = new Size(90, 80);
+            buttonR.Size = new Size(120, 90);
             buttonR.TabIndex = 18;
             buttonR.Text = "R";
             buttonR.UseVisualStyleBackColor = false;
@@ -226,9 +227,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonQ
             // 
             buttonQ.BackColor = Color.FromArgb(192, 255, 255);
-            buttonQ.Location = new Point(187, 250);
+            buttonQ.Location = new Point(248, 264);
             buttonQ.Name = "buttonQ";
-            buttonQ.Size = new Size(90, 80);
+            buttonQ.Size = new Size(120, 90);
             buttonQ.TabIndex = 17;
             buttonQ.Text = "Q";
             buttonQ.UseVisualStyleBackColor = false;
@@ -237,9 +238,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonP
             // 
             buttonP.BackColor = Color.FromArgb(192, 255, 255);
-            buttonP.Location = new Point(94, 250);
+            buttonP.Location = new Point(128, 264);
             buttonP.Name = "buttonP";
-            buttonP.Size = new Size(90, 80);
+            buttonP.Size = new Size(120, 90);
             buttonP.TabIndex = 16;
             buttonP.Text = "P";
             buttonP.UseVisualStyleBackColor = false;
@@ -248,9 +249,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonN
             // 
             buttonN.BackColor = Color.FromArgb(192, 255, 255);
-            buttonN.Location = new Point(559, 167);
+            buttonN.Location = new Point(725, 174);
             buttonN.Name = "buttonN";
-            buttonN.Size = new Size(90, 80);
+            buttonN.Size = new Size(120, 90);
             buttonN.TabIndex = 14;
             buttonN.Text = "N";
             buttonN.UseVisualStyleBackColor = false;
@@ -259,9 +260,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonM
             // 
             buttonM.BackColor = Color.FromArgb(192, 255, 255);
-            buttonM.Location = new Point(466, 167);
+            buttonM.Location = new Point(605, 174);
             buttonM.Name = "buttonM";
-            buttonM.Size = new Size(90, 80);
+            buttonM.Size = new Size(120, 90);
             buttonM.TabIndex = 13;
             buttonM.Text = "M";
             buttonM.UseVisualStyleBackColor = false;
@@ -270,9 +271,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonL
             // 
             buttonL.BackColor = Color.FromArgb(192, 255, 255);
-            buttonL.Location = new Point(373, 167);
+            buttonL.Location = new Point(486, 174);
             buttonL.Name = "buttonL";
-            buttonL.Size = new Size(90, 80);
+            buttonL.Size = new Size(120, 90);
             buttonL.TabIndex = 12;
             buttonL.Text = "L";
             buttonL.UseVisualStyleBackColor = false;
@@ -281,9 +282,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonK
             // 
             buttonK.BackColor = Color.FromArgb(192, 255, 255);
-            buttonK.Location = new Point(280, 167);
+            buttonK.Location = new Point(367, 174);
             buttonK.Name = "buttonK";
-            buttonK.Size = new Size(90, 80);
+            buttonK.Size = new Size(120, 90);
             buttonK.TabIndex = 11;
             buttonK.Text = "K";
             buttonK.UseVisualStyleBackColor = false;
@@ -292,9 +293,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum4
             // 
             buttonNum4.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum4.Location = new Point(373, 416);
+            buttonNum4.Location = new Point(486, 446);
             buttonNum4.Name = "buttonNum4";
-            buttonNum4.Size = new Size(90, 80);
+            buttonNum4.Size = new Size(120, 90);
             buttonNum4.TabIndex = 30;
             buttonNum4.Text = "4";
             buttonNum4.UseVisualStyleBackColor = false;
@@ -303,9 +304,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum3
             // 
             buttonNum3.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum3.Location = new Point(280, 416);
+            buttonNum3.Location = new Point(367, 446);
             buttonNum3.Name = "buttonNum3";
-            buttonNum3.Size = new Size(90, 80);
+            buttonNum3.Size = new Size(120, 90);
             buttonNum3.TabIndex = 29;
             buttonNum3.Text = "3";
             buttonNum3.UseVisualStyleBackColor = false;
@@ -314,9 +315,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum2
             // 
             buttonNum2.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum2.Location = new Point(187, 416);
+            buttonNum2.Location = new Point(248, 446);
             buttonNum2.Name = "buttonNum2";
-            buttonNum2.Size = new Size(90, 80);
+            buttonNum2.Size = new Size(120, 90);
             buttonNum2.TabIndex = 28;
             buttonNum2.Text = "2";
             buttonNum2.UseVisualStyleBackColor = false;
@@ -325,9 +326,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum1
             // 
             buttonNum1.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum1.Location = new Point(94, 416);
+            buttonNum1.Location = new Point(128, 446);
             buttonNum1.Name = "buttonNum1";
-            buttonNum1.Size = new Size(90, 80);
+            buttonNum1.Size = new Size(120, 90);
             buttonNum1.TabIndex = 27;
             buttonNum1.Text = "1";
             buttonNum1.UseVisualStyleBackColor = false;
@@ -336,9 +337,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonZ
             // 
             buttonZ.BackColor = Color.FromArgb(192, 255, 255);
-            buttonZ.Location = new Point(373, 333);
+            buttonZ.Location = new Point(486, 354);
             buttonZ.Name = "buttonZ";
-            buttonZ.Size = new Size(90, 80);
+            buttonZ.Size = new Size(120, 90);
             buttonZ.TabIndex = 26;
             buttonZ.Text = "Z";
             buttonZ.UseVisualStyleBackColor = false;
@@ -347,9 +348,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonY
             // 
             buttonY.BackColor = Color.FromArgb(192, 255, 255);
-            buttonY.Location = new Point(280, 333);
+            buttonY.Location = new Point(367, 354);
             buttonY.Name = "buttonY";
-            buttonY.Size = new Size(90, 80);
+            buttonY.Size = new Size(120, 90);
             buttonY.TabIndex = 25;
             buttonY.Text = "Y";
             buttonY.UseVisualStyleBackColor = false;
@@ -358,9 +359,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonX
             // 
             buttonX.BackColor = Color.FromArgb(192, 255, 255);
-            buttonX.Location = new Point(187, 333);
+            buttonX.Location = new Point(248, 354);
             buttonX.Name = "buttonX";
-            buttonX.Size = new Size(90, 80);
+            buttonX.Size = new Size(120, 90);
             buttonX.TabIndex = 24;
             buttonX.Text = "X";
             buttonX.UseVisualStyleBackColor = false;
@@ -369,9 +370,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonW
             // 
             buttonW.BackColor = Color.FromArgb(192, 255, 255);
-            buttonW.Location = new Point(94, 333);
+            buttonW.Location = new Point(128, 354);
             buttonW.Name = "buttonW";
-            buttonW.Size = new Size(90, 80);
+            buttonW.Size = new Size(120, 90);
             buttonW.TabIndex = 23;
             buttonW.Text = "W";
             buttonW.UseVisualStyleBackColor = false;
@@ -380,9 +381,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonV
             // 
             buttonV.BackColor = Color.FromArgb(192, 255, 255);
-            buttonV.Location = new Point(1, 333);
+            buttonV.Location = new Point(7, 354);
             buttonV.Name = "buttonV";
-            buttonV.Size = new Size(90, 80);
+            buttonV.Size = new Size(120, 90);
             buttonV.TabIndex = 22;
             buttonV.Text = "V";
             buttonV.UseVisualStyleBackColor = false;
@@ -391,9 +392,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonU
             // 
             buttonU.BackColor = Color.FromArgb(192, 255, 255);
-            buttonU.Location = new Point(559, 250);
+            buttonU.Location = new Point(725, 264);
             buttonU.Name = "buttonU";
-            buttonU.Size = new Size(90, 80);
+            buttonU.Size = new Size(120, 90);
             buttonU.TabIndex = 21;
             buttonU.Text = "U";
             buttonU.UseVisualStyleBackColor = false;
@@ -402,9 +403,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum5
             // 
             buttonNum5.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum5.Location = new Point(466, 416);
+            buttonNum5.Location = new Point(605, 446);
             buttonNum5.Name = "buttonNum5";
-            buttonNum5.Size = new Size(90, 80);
+            buttonNum5.Size = new Size(120, 90);
             buttonNum5.TabIndex = 31;
             buttonNum5.Text = "5";
             buttonNum5.UseVisualStyleBackColor = false;
@@ -413,9 +414,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum0
             // 
             buttonNum0.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum0.Location = new Point(466, 499);
+            buttonNum0.Location = new Point(605, 537);
             buttonNum0.Name = "buttonNum0";
-            buttonNum0.Size = new Size(90, 80);
+            buttonNum0.Size = new Size(120, 90);
             buttonNum0.TabIndex = 36;
             buttonNum0.Text = "0";
             buttonNum0.UseVisualStyleBackColor = false;
@@ -424,9 +425,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum9
             // 
             buttonNum9.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum9.Location = new Point(373, 499);
+            buttonNum9.Location = new Point(486, 537);
             buttonNum9.Name = "buttonNum9";
-            buttonNum9.Size = new Size(90, 80);
+            buttonNum9.Size = new Size(120, 90);
             buttonNum9.TabIndex = 35;
             buttonNum9.Text = "9";
             buttonNum9.UseVisualStyleBackColor = false;
@@ -435,9 +436,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum8
             // 
             buttonNum8.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum8.Location = new Point(280, 499);
+            buttonNum8.Location = new Point(367, 537);
             buttonNum8.Name = "buttonNum8";
-            buttonNum8.Size = new Size(90, 80);
+            buttonNum8.Size = new Size(120, 90);
             buttonNum8.TabIndex = 34;
             buttonNum8.Text = "8";
             buttonNum8.UseVisualStyleBackColor = false;
@@ -446,9 +447,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum7
             // 
             buttonNum7.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum7.Location = new Point(187, 499);
+            buttonNum7.Location = new Point(248, 537);
             buttonNum7.Name = "buttonNum7";
-            buttonNum7.Size = new Size(90, 80);
+            buttonNum7.Size = new Size(120, 90);
             buttonNum7.TabIndex = 33;
             buttonNum7.Text = "7";
             buttonNum7.UseVisualStyleBackColor = false;
@@ -457,9 +458,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonNum6
             // 
             buttonNum6.BackColor = Color.FromArgb(255, 224, 192);
-            buttonNum6.Location = new Point(94, 499);
+            buttonNum6.Location = new Point(128, 537);
             buttonNum6.Name = "buttonNum6";
-            buttonNum6.Size = new Size(90, 80);
+            buttonNum6.Size = new Size(120, 90);
             buttonNum6.TabIndex = 32;
             buttonNum6.Text = "6";
             buttonNum6.UseVisualStyleBackColor = false;
@@ -467,10 +468,10 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // 
             // buttonClear
             // 
-            buttonClear.BackColor = Color.Silver;
-            buttonClear.Location = new Point(150, 582);
+            buttonClear.BackColor = Color.LightBlue;
+            buttonClear.Location = new Point(200, 633);
             buttonClear.Name = "buttonClear";
-            buttonClear.Size = new Size(170, 80);
+            buttonClear.Size = new Size(149, 90);
             buttonClear.TabIndex = 37;
             buttonClear.Text = "Clear";
             buttonClear.UseVisualStyleBackColor = false;
@@ -479,9 +480,9 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonOK
             // 
             buttonOK.BackColor = Color.FromArgb(192, 255, 192);
-            buttonOK.Location = new Point(327, 582);
+            buttonOK.Location = new Point(504, 633);
             buttonOK.Name = "buttonOK";
-            buttonOK.Size = new Size(170, 80);
+            buttonOK.Size = new Size(149, 90);
             buttonOK.TabIndex = 38;
             buttonOK.Text = "OK";
             buttonOK.UseVisualStyleBackColor = false;
@@ -490,10 +491,10 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonRLG
             // 
             buttonRLG.BackColor = Color.FromArgb(192, 192, 255);
-            buttonRLG.Font = new Font("Segoe UI", 22F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonRLG.Location = new Point(325, 4);
+            buttonRLG.Font = new Font("Segoe UI", 22F);
+            buttonRLG.Location = new Point(386, 4);
             buttonRLG.Name = "buttonRLG";
-            buttonRLG.Size = new Size(106, 80);
+            buttonRLG.Size = new Size(149, 80);
             buttonRLG.TabIndex = 39;
             buttonRLG.Text = "RLG";
             buttonRLG.UseVisualStyleBackColor = false;
@@ -502,10 +503,10 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonTMP
             // 
             buttonTMP.BackColor = Color.FromArgb(192, 192, 255);
-            buttonTMP.Font = new Font("Segoe UI", 22F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonTMP.Location = new Point(434, 4);
+            buttonTMP.Font = new Font("Segoe UI", 22F);
+            buttonTMP.Location = new Point(541, 4);
             buttonTMP.Name = "buttonTMP";
-            buttonTMP.Size = new Size(106, 80);
+            buttonTMP.Size = new Size(149, 80);
             buttonTMP.TabIndex = 40;
             buttonTMP.Text = "TMP";
             buttonTMP.UseVisualStyleBackColor = false;
@@ -514,10 +515,10 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonSlash
             // 
             buttonSlash.BackColor = Color.FromArgb(128, 128, 255);
-            buttonSlash.Font = new Font("Segoe UI", 20F, FontStyle.Bold, GraphicsUnit.Point);
-            buttonSlash.Location = new Point(466, 333);
+            buttonSlash.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            buttonSlash.Location = new Point(605, 354);
             buttonSlash.Name = "buttonSlash";
-            buttonSlash.Size = new Size(90, 80);
+            buttonSlash.Size = new Size(120, 90);
             buttonSlash.TabIndex = 41;
             buttonSlash.Text = "-";
             buttonSlash.UseVisualStyleBackColor = false;
@@ -526,10 +527,10 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonHSE
             // 
             buttonHSE.BackColor = Color.FromArgb(192, 192, 255);
-            buttonHSE.Font = new Font("Segoe UI", 22F, FontStyle.Regular, GraphicsUnit.Point);
-            buttonHSE.Location = new Point(543, 4);
+            buttonHSE.Font = new Font("Segoe UI", 22F);
+            buttonHSE.Location = new Point(696, 4);
             buttonHSE.Name = "buttonHSE";
-            buttonHSE.Size = new Size(106, 80);
+            buttonHSE.Size = new Size(149, 80);
             buttonHSE.TabIndex = 42;
             buttonHSE.Text = "HSE";
             buttonHSE.UseVisualStyleBackColor = false;
@@ -538,19 +539,35 @@ namespace PMS.Terminal.OnScreenKeyboards {
             // buttonO
             // 
             buttonO.BackColor = Color.FromArgb(192, 255, 255);
-            buttonO.Location = new Point(1, 250);
+            buttonO.Location = new Point(7, 264);
             buttonO.Name = "buttonO";
-            buttonO.Size = new Size(90, 80);
+            buttonO.Size = new Size(120, 90);
             buttonO.TabIndex = 43;
             buttonO.Text = "O";
             buttonO.UseVisualStyleBackColor = false;
             buttonO.Click += Buttons_Click;
             // 
+            // buttonBackSpace
+            // 
+            buttonBackSpace.BackColor = Color.Khaki;
+            buttonBackSpace.Font = new Font("Segoe UI", 12F);
+            buttonBackSpace.IconChar = FontAwesome.Sharp.IconChar.ArrowLeft;
+            buttonBackSpace.IconColor = Color.Black;
+            buttonBackSpace.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            buttonBackSpace.Location = new Point(351, 633);
+            buttonBackSpace.Name = "buttonBackSpace";
+            buttonBackSpace.Size = new Size(149, 90);
+            buttonBackSpace.TabIndex = 45;
+            buttonBackSpace.TextImageRelation = TextImageRelation.ImageBeforeText;
+            buttonBackSpace.UseVisualStyleBackColor = false;
+            buttonBackSpace.Click += buttonBackSpace_Click;
+            // 
             // LicensePlateKeyboard
             // 
             AutoScaleDimensions = new SizeF(120F, 120F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(652, 668);
+            ClientSize = new Size(853, 730);
+            Controls.Add(buttonBackSpace);
             Controls.Add(buttonO);
             Controls.Add(buttonHSE);
             Controls.Add(buttonSlash);
@@ -594,7 +611,7 @@ namespace PMS.Terminal.OnScreenKeyboards {
             Controls.Add(buttonB);
             Controls.Add(buttonA);
             Controls.Add(textBoxNumberPlate);
-            Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Point);
+            Font = new Font("Segoe UI", 24F);
             Margin = new Padding(5, 6, 5, 6);
             MaximizeBox = false;
             MinimizeBox = false;
@@ -654,5 +671,8 @@ namespace PMS.Terminal.OnScreenKeyboards {
         private Button buttonSlash;
         private Button buttonHSE;
         private Button buttonO;
+        private Button button1;
+        private FontAwesome.Sharp.IconButton iconButtonExit;
+        private FontAwesome.Sharp.IconButton buttonBackSpace;
     }
 }
