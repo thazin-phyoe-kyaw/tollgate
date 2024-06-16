@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "5P6uWRl2+m4BA4hdJR53Ey3Og/jf0CzPfwPCwl61wkwwi5IW+hDuplnnxCk1mscCJqBZ68iplMgTNQ0fm4q67A==",
+  "success": true,
+  "projectFilePath": "D:\\Working\\tgms\\apps\\ygn_mdy_expressway\\IV.TGMSDataContext\\IV.TGMSDataContext.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ASUS\\.nuget\\packages\\couchdb.net\\3.6.1\\couchdb.net.3.6.1.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\flurl\\3.0.6\\flurl.3.0.6.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\flurl.http\\3.2.4\\flurl.http.3.2.4.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\microsoft.netcore.platforms\\2.1.2\\microsoft.netcore.platforms.2.1.2.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\newtonsoft.json\\12.0.2\\newtonsoft.json.12.0.2.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\4.5.2\\system.runtime.compilerservices.unsafe.4.5.2.nupkg.sha512",
+    "C:\\Users\\ASUS\\.nuget\\packages\\system.text.encoding.codepages\\4.5.1\\system.text.encoding.codepages.4.5.1.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -31,15 +31,30 @@ namespace NetworkMonitor {
             _checkTime = checkTime;
             _status = status;
 
-            if(status == "Dead") {
+            if(_checkTime > new TimeSpan(0,2,0)) {
+                _status = "Dead";
+            }
+
+            if (this.InvokeRequired) {
+                this.Invoke(new Action(() => {
+                    UpdateUI(_status);
+                }));
+            }
+            else {
+                UpdateUI(_status);
+            }
+        }
+
+        private void UpdateUI(string status) {
+            if (status == "Dead") {
                 circularLabel1.BackColor = Color.Red;
             }
             else {
-               circularLabel1.BackColor = Color.Green;
+                circularLabel1.BackColor = Color.Green;
             }
 
-            labelStatusTime.Text = _statusTime.ToString("hh:mm:ss");
-            labelCheckTime.Text = _checkTime.ToString("hh:mm:ss");
+            labelStatusTime.Text = _statusTime.ToString(@"d\.hh\:mm\:ss");
+            labelCheckTime.Text = _checkTime.ToString(@"hh\:mm\:ss");
         }
     }
 }

@@ -53,7 +53,7 @@ const TollLaneDetailReport = (props) => {
   const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
   const [currentViewingImage, setCurrentViewingImage] = useState();
 
-  const displayMode = useUIStateStore.getState().displayMode;
+  const displayMode = useUIStateStore((state) => state.displayMode);
 
   const gates = [
     { name: "3Jun", id: 1 },
@@ -73,7 +73,8 @@ const TollLaneDetailReport = (props) => {
   const navigate = useNavigate();
 
   const handleTextChange = (e) => {
-    gridApi.setQuickFilter(e.target.value);
+    //gridApi.setQuickFilter(e.target.value);
+    gridApi.updateGridOptions({ quickFilterText: e.target.value });
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
@@ -90,7 +91,8 @@ const TollLaneDetailReport = (props) => {
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
-    params.api.setQuickFilter("");
+    //params.api.setQuickFilter("");
+    params.api.updateGridOptions({ quickFilterText: "" });
   };
 
   const defaultColDef = useMemo(
@@ -314,7 +316,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Detail Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2 ml-10">
+      <div className="w-full flex flex-wrap p-1 pb-2 pl-10">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mx-2 mt-2 ">
             <DatePicker
@@ -354,7 +356,9 @@ const TollLaneDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setVehicleType(parseInt(e.target.value))}
             >
-              <option value="4">Select Vehicle Type</option>
+              <option value="4" key="select_vt">
+                Select Vehicle Type
+              </option>
               {VehicleType?.map((lane) => (
                 <option value={lane?.value} key={lane.value}>
                   {lane?.label}
@@ -368,7 +372,9 @@ const TollLaneDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setLaneId(e.target.value)}
             >
-              <option value="">Select Lane</option>
+              <option value="" key="select_lane">
+                Select Lane
+              </option>
               {lanes?.map((lane) => (
                 <option value={lane?.Name} key={lane.Id}>
                   {lane?.Name}
@@ -383,7 +389,9 @@ const TollLaneDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setSublaneId(e.target.value)}
             >
-              <option value="">Select Sublane</option>
+              <option value="" key="select_sl">
+                Select Sublane
+              </option>
               {sublanes?.map((dp) => (
                 <option value={dp?.name} key={dp.id}>
                   {dp?.name}
@@ -398,7 +406,9 @@ const TollLaneDetailReport = (props) => {
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               onChange={(e) => setClassId(e.target.value)}
             >
-              <option value="">Select Class</option>
+              <option value="" key="select_class">
+                Select Class
+              </option>
               {classes?.map((dp) => (
                 <option value={dp?.Id} key={dp.Id}>
                   {dp?.Name}
@@ -429,7 +439,9 @@ const TollLaneDetailReport = (props) => {
                 className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
                 onChange={(e) => setGate(e.target.value)}
               >
-                <option value="">Select Gate</option>
+                <option value="" key="select_gate">
+                  Select Gate
+                </option>
                 {gates?.map((dp) => (
                   <option value={dp?.name} key={dp.id}>
                     {dp?.name}
@@ -457,7 +469,7 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)]">
+      <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
         <AgGridReact
           className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"

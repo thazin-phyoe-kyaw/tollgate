@@ -66,7 +66,7 @@ namespace TollLane {
             InitializeTimer();
 
             // Initialize the context in the constructor
-            _context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
+            _context = TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
 
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;

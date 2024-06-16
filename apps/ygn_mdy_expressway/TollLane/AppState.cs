@@ -90,7 +90,7 @@ namespace TollLane.TollLane {
             Settings = settings;
 
             //Enum.TryParse(_settings?.LprCameraType, true, out lprCameraType);
-            await using var context = new TollLaneContext(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
+            await using var context = TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
             var tollLane = context.TollLanes.FirstOrDefault(tl => tl._id == Settings.TollLaneId);
             if (tollLane != null) {
                 TollLane = tollLane;
