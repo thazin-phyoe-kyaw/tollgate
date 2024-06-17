@@ -306,6 +306,7 @@
             // 
             label1.Location = new Point(518, 25);
             label1.Size = new Size(970, 45);
+            label1.Text = "Toll Gate Management System v5.1";
             // 
             // iconButtonClearData
             // 

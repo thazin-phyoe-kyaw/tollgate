@@ -508,7 +508,7 @@ namespace TollLane {
             }
         }
 
-        private void PrintSlip(string vehicleId, string vehicleClass, int amount, string slipnumber, int weight, string section, string from, string to) {
+        private  String PrintSlip(string vehicleId, string vehicleClass, int amount, string slipnumber, int weight, string section, string from, string to) {
             try {
                 var price = Convert.ToInt32(amount);
                 var date = DateTime.Now.ToDateOnlyStr();
@@ -548,11 +548,13 @@ namespace TollLane {
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
-                _barrierController.OpenBarrier();               
-                Clear();
+                return "success";
+            
                 
             }
-            catch (Exception ex) { }
+            catch (Exception ex) {
+                return "error";
+            }
         }
 
         private void PrintSectionSlip() {
@@ -644,7 +646,7 @@ namespace TollLane {
                })
            )
        )
-        .OrderBy(vm => vm.VehicleClassCode)
+        .OrderBy(vm => Convert.ToInt32(vm.VehicleClassCode))
        .ToArray();
 
             return groupedRecords;
@@ -768,11 +770,15 @@ namespace TollLane {
                            var saveRecord = await _context.TollRecords.AddAsync(tollrecord);
                             if (saveRecord != null && !string.IsNullOrEmpty(saveRecord.Id)) {
                                 if (string.IsNullOrEmpty(freepassName) && !qrPay) {
-                                    PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
+                                    var printrecord = PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
+                                if(printrecord != null) {
+                                        BarrierOpen();
+                                    }
                                 }
-                                if (!string.IsNullOrEmpty(freepassName)) {
+                                else{
                                     _barrierController.OpenBarrier();
                                     Clear();
+                               
                                 }
                                 LoadSection();
                                 EnableButtonsUI(false);
@@ -786,6 +792,11 @@ namespace TollLane {
                 _cashprocess = false;
                 //Clear();
             }
+        }
+
+        private async void BarrierOpen() {
+          //  Thread.Sleep(400);
+            _barrierController.OpenBarrier();
         }
 
         private async void Clear() {
@@ -847,7 +858,6 @@ namespace TollLane {
                         _vehicleIdleTimer.Start();
                         DisplayQR( classes[1], from[1], to[1]);
                         DataSave();
-                        _barrierController.OpenBarrier();
                     }
                     else {
                         MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -989,6 +999,7 @@ namespace TollLane {
         private void PrintSlips(int count) {
             for (int i = 0; i < count; i++) {
                 PrintSectionSlip();
+                Thread.Sleep(100);
             }
         }
 
@@ -1053,7 +1064,11 @@ namespace TollLane {
 
         private async void cashButton_Click(object sender, EventArgs e) {
             if (_totalAmount > 0) {
-                DataSave();
+                DataSave();             
+
+                    BarrierOpen();
+                    Clear();
+              
             }
             else {               
                     MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information); 
