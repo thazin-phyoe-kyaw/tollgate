@@ -1,5 +1,5 @@
 ﻿
-namespace PMS.Terminal.OnScreenKeyboards {
+namespace TollLane.OnScreenKeyboards {
     partial class LicensePlateKeyboard {
         /// <summary>
         /// Required designer variable.

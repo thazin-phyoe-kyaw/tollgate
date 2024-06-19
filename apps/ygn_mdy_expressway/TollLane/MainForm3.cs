@@ -1,4 +1,3 @@
-using PMS.Terminal.OnScreenKeyboards;
 using System;
 using System.Reflection;
 using TollLane.TollLane;
@@ -7,7 +6,7 @@ using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
 using TollLane.TollLane.Utils;
-using TGMS.TollCollector.Utils;
+using TollLane.Utils;
 using System.Diagnostics;
 using TollLane.TollLane.ViewModels;
 using System.Windows.Media.Animation;

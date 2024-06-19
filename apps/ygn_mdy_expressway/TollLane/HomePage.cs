@@ -1,4 +1,3 @@
-using PMS.Terminal.OnScreenKeyboards;
 using System.Reflection;
 using TollLane.TollLane;
 using Timer = System.Windows.Forms.Timer;
