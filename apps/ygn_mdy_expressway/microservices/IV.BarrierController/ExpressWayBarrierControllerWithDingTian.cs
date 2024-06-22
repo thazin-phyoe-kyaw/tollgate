@@ -6,12 +6,15 @@ namespace IV.BarrierController {
     public class ExpressWayBarrierControllerWithDingTian : IBarrierController {
         private DingtianController _relay;
 
-        private readonly ILogger<DingtianController> _logger;
-        private string _openRelayNo = "1";
-        private string _closeRelayNo = "2";
+        private readonly ILogger _logger;
+        private int _openRelayNo = 1;
+        private int _closeRelayNo = 2;
         private bool _isVIP = false;
 
-        public ExpressWayBarrierControllerWithDingTian(ILogger<DingtianController> logger, string openRelayNo, string closeRelayNo, string ipaddress, int port = 6001) {
+        public ExpressWayBarrierControllerWithDingTian(ILogger logger, BarrierConfig config) : this(logger, config.OpenRalayNo, config.CloseRelayNo, config.Ip, config.Port) {
+        }
+
+        public ExpressWayBarrierControllerWithDingTian(ILogger logger, int openRelayNo, int closeRelayNo, string ipaddress, int port = 6001) {
             _logger = logger;
             _relay = new(logger, ipaddress, port);
             _openRelayNo = openRelayNo;

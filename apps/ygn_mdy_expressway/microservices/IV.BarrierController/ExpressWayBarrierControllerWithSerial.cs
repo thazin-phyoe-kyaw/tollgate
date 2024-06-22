@@ -1,5 +1,6 @@
 ﻿using IV.Interfaces;
 using IV.Serial;
+using Microsoft.Extensions.Logging;
 
 namespace IV.BarrierController {
     public class ExpressWayBarrierControllerWithSerial : IBarrierController {
@@ -9,14 +10,17 @@ namespace IV.BarrierController {
         string _signalOpenBarrierDown = "55560000000201AE";
         string _signalCloseBarrierDown = "55560000000202AF";
 
+        private readonly ILogger _logger;
+
         private bool _isVIP = false;
 
         private readonly SerialPortWithWinApi _serialPortWithWinApi;
 
         private string ComPortName { get; }
-        public ExpressWayBarrierControllerWithSerial(string comPortName) {
+        public ExpressWayBarrierControllerWithSerial(ILogger logger, string comPortName) {
             _serialPortWithWinApi = new(comPortName);
 
+            _logger = logger;
             ComPortName = comPortName;
         }
 

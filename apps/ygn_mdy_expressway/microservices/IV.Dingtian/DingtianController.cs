@@ -7,23 +7,23 @@ namespace IV.Dingtian {
 
         public const string _relayON = "ON";
         public const string _relayOFF = "OFF";
-        private readonly ILogger<DingtianController> _logger;
+        private readonly ILogger _logger;
 
         public string IPAddress { get;} = "192.168.1.100";
         public int Port { get; } = 60001;
 
-        public DingtianController(ILogger<DingtianController> logger, string ipaddress, int port = 6001) {
+        public DingtianController(ILogger logger, string ipaddress, int port = 6001) {
             _logger = logger;
             IPAddress = ipaddress;
             Port = port;
         }
 
-        public bool SendTcpPacket(string relaynumber, RelayStatus status) {
+        public bool SendTcpPacket(int relaynumber, RelayStatus status) {
             try {
                 
                 using (TcpClient client = new TcpClient(IPAddress, Port))
                 using (NetworkStream stream = client.GetStream()) {
-                    string text = GetCommandText(relaynumber, status);
+                    string text = GetCommandText(relaynumber.ToString(), status);
                     if (text == null) {
                         _logger.LogWarning("Invalid relay number {RelayNumber} or status {Status}.", relaynumber, status);
                         return false;

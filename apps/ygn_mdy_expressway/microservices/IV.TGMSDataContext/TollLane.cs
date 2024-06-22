@@ -55,5 +55,9 @@ namespace IV.TGMSDataContext {
         public string BarrierCOMPort { get; set; }
         public string WeightBridgeCOMPort { get; set; }
         public bool IsWeightLane { get; set; }
+        public string BarrierIp { get; set; }
+        public string BarrierType { get; set; }
+        public int BarrierOpenRalayNo { get; set; }
+        public int BarrierCloseRelayNo { get; set; }
     }
 }
