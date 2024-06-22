@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PMS.Terminal.OnScreenKeyboards {
+namespace TollLane.OnScreenKeyboards {
     public partial class LicensePlateKeyboard : Form {
         public string LicensePlate { get; private set; }
 

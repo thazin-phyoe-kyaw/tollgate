@@ -25,6 +25,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.BarrierController", "..\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TGMSDataContext", "..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj", "{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SerialRelay", "..\microservices\IV.SerialRelay\IV.SerialRelay.csproj", "{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -75,6 +77,10 @@ Global
 		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

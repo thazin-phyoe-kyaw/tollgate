@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace TGMS.TollCollector.Utils {
+namespace TollLane.Utils {
     public static class RxHelper {
         public static IObservable<EventPattern<EventArgs>> ToClickOb(this Button btn) {
             return Observable.FromEventPattern<EventArgs>(btn, "Click");

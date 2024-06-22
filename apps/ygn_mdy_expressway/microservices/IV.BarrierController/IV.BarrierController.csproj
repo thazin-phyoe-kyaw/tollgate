@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\IV.Dingtian\IV.Dingtian.csproj" />
     <ProjectReference Include="..\IV.Interfaces\IV.Interfaces.csproj" />
+    <ProjectReference Include="..\IV.SerialRelay\IV.SerialRelay.csproj" />
     <ProjectReference Include="..\IV.Serial\IV.Serial.csproj" />
   </ItemGroup>
 

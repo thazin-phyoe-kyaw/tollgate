@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +11,7 @@ using System.Windows.Forms;
 
 namespace TollLane {
     public partial class BigScreenPage : HomePage {
-        public BigScreenPage() {
+        public BigScreenPage(ILogger logger) : base(logger) {
             InitializeComponent();
             PerformRuntimeInitialization();
         }

@@ -122,8 +122,8 @@ namespace IV.Serial {
             dcbSerialParams.Parity = 0;   // NOPARITY
 
             if (!SetCommState(_hSerial, ref dcbSerialParams)) {
-                Console.WriteLine("Error setting serial port state");
-                return false;
+                Console.WriteLine("Error setting serial port state. But it is Ok");
+                return true;
             }
 
 
@@ -154,36 +154,43 @@ namespace IV.Serial {
             string incomingBuffer = "";
 
             while (_keepReading) {
-                if (_hSerial != IntPtr.Zero) {
-                    bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
+                try {
+                    if (_hSerial != IntPtr.Zero) {
+                        bool success = ReadFile(_hSerial, buffer, (uint)buffer.Length, out uint bytesRead, IntPtr.Zero);
 
-                    if (success && bytesRead > 0) {
-                        string receivedData = Encoding.Default.GetString(buffer, 0, (int)bytesRead);
-                        //+00000001B\u0003\u0002
-                        incomingBuffer += receivedData;
-                        var messages = incomingBuffer.Split(_startCharacter);
-                        var lastPart = messages[messages.Length - 1];
-                        for (int i = 0; i < messages.Length - 1; i++) {
-                            var part = messages[i];
-                            if (part.Length == _messageLength) {
-                                if (int.TryParse(part.AsSpan(0, _dataLength), out int weight)) {
-                                    WeightData.OnNext(weight);
+                        if (success && bytesRead > 0) {
+                            string receivedData = Encoding.Default.GetString(buffer, 0, (int)bytesRead);
+                            //+00000001B\u0003\u0002
+                            incomingBuffer += receivedData;
+                            var messages = incomingBuffer.Split(_startCharacter);
+                            var lastPart = messages[messages.Length - 1];
+                            for (int i = 0; i < messages.Length - 1; i++) {
+                                var part = messages[i];
+                                if (part.Length == _messageLength) {
+                                    if (int.TryParse(part.AsSpan(0, _dataLength), out int weight)) {
+                                        WeightData.OnNext(weight);
+                                    }
                                 }
                             }
-                        }
-                        if (lastPart.Length == _messageLength) {
-                            if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
-                                WeightData.OnNext(weight);
+                            if (lastPart.Length == _messageLength) {
+                                if (int.TryParse(lastPart.AsSpan(0, _dataLength), out int weight)) {
+                                    WeightData.OnNext(weight);
+                                }
+                                incomingBuffer = "";
                             }
-                            incomingBuffer = "";
-                        }
-                        else {
-                            incomingBuffer = lastPart;
+                            else {
+                                incomingBuffer = lastPart;
+                            }
                         }
                     }
-                }
 
-                Thread.Sleep(20); // Adjust the sleep duration as needed
+                    Thread.Sleep(40); // Adjust the sleep duration as needed
+                }
+                catch(Exception ex) {
+                    this.ClosePort();
+                    Thread.Sleep(300);
+                    this.OpenPort();
+                }
             }
         }
 

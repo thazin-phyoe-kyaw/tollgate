@@ -7,6 +7,7 @@ namespace IV.SerialRelay {
         private string _comPort;
         private uint _baudRate = 2;
         private int _channelCount = 2;
+
         private readonly WinApiSerialPort _winApiSerialPort;
 
         //55560000000101AD
@@ -16,10 +17,9 @@ namespace IV.SerialRelay {
 
         public bool IsOpen => _winApiSerialPort.IsOpen;
 
-        public SerialRelayController(string comPort, int baudRate = 9600, int channelCount = 2) { 
+        public SerialRelayController(string comPort, int baudRate = 9600) { 
             _comPort = comPort;
             _baudRate = (uint)baudRate;
-            _channelCount = channelCount;
             _winApiSerialPort = new(_comPort, _baudRate);
         }
 

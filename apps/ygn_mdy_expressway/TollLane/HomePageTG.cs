@@ -1,4 +1,4 @@
-using PMS.Terminal.OnScreenKeyboards;
+
 using System.Reflection;
 using TollLane.TollLane;
 using Timer = System.Windows.Forms.Timer;
@@ -21,6 +21,7 @@ using System.Globalization;
 using TollLane.Properties;
 using System.Windows.Forms;
 using IV.TGMSDataContext;
+using IV.BarrierController;
 
 namespace TollLane {
     public partial class HomePageTG : Form {
