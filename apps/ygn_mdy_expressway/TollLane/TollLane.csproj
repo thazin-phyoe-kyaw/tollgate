@@ -48,6 +48,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="HomePageTG.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="HomePage.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -72,6 +75,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="HomePageTG.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="HomePage.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

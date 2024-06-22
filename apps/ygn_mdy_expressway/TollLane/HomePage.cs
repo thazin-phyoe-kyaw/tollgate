@@ -548,9 +548,7 @@ namespace TollLane {
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
-                return "success";
-            
-                
+                return "success";                          
             }
             catch (Exception ex) {
                 return "error";
@@ -826,6 +824,7 @@ namespace TollLane {
                 var from = qrArr[3].Split("-");
                 var to = qrArr[4].Split("-");
                 var classes = qrArr[5].Split("-");
+                var fares = qrArr[6].Split("-");
                 var weight = qrArr[7].Split("-");
                 var date = qrArr[8].Split("-");
                 var time = qrArr[9].Split("-");
@@ -847,6 +846,8 @@ namespace TollLane {
                 _fromCode = from[1];
                 _toCode = to[1];
                 _vclass = classes[1];
+                var tollfare = Convert.ToInt32(fares[1]);
+  
 
                 //if (dateOnly == todayDateOnly) {            
 
@@ -857,6 +858,8 @@ namespace TollLane {
                         _idleSec = 0;
                         _vehicleIdleTimer.Start();
                         DisplayQR( classes[1], from[1], to[1]);
+                        _tfiController?.DisplayTollFare(tollfare);
+                        _tfiController?.DisplayClass(_vclass);
                         DataSave();
                     }
                     else {
