@@ -14,7 +14,7 @@ namespace IV.BarrierController {
         public ExpressWayBarrierControllerWithDingTian(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.Ip, config.Port) {
         }
 
-        public ExpressWayBarrierControllerWithDingTian(int openRelayNo, int closeRelayNo, string ipaddress, int port = 6001) {
+        public ExpressWayBarrierControllerWithDingTian(int openRelayNo, int closeRelayNo, string ipaddress, int port = 60001) {
             _relay = new(ipaddress, port);
             _openRelayNo = openRelayNo;
             _closeRelayNo = closeRelayNo;

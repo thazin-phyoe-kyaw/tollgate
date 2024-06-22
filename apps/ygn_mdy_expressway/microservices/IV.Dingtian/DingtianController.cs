@@ -12,7 +12,7 @@ namespace IV.Dingtian {
         public string IPAddress { get;} = "192.168.1.100";
         public int Port { get; } = 60001;
 
-        public DingtianController(string ipaddress, int port = 6001) {
+        public DingtianController(string ipaddress, int port = 60001) {
             //_logger = logger;
             IPAddress = ipaddress;
             Port = port;

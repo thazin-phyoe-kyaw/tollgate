@@ -22,6 +22,7 @@ namespace TollLane.Utils {
             config.ControllerType = controllerType;
             config.ComPortName = AppState.Instance.TollLane.BarrierCOMPort;
             config.Ip = AppState.Instance.TollLane.BarrierIp;
+            config.Port = 60001;
             config.OpenRalayNo = AppState.Instance.TollLane.BarrierOpenRalayNo;
             config.CloseRelayNo = AppState.Instance.TollLane.BarrierCloseRelayNo;
 
