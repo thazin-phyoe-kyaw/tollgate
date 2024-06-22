@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace TollLane {
     public partial class BigScreenPage : HomePage {
-        public BigScreenPage(ILogger logger) : base(logger) {
+        public BigScreenPage() {
             InitializeComponent();
             PerformRuntimeInitialization();
         }

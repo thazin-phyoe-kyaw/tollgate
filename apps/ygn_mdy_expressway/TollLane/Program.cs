@@ -70,17 +70,17 @@ namespace TollLane.TollLane {
                             Log.Information($"Login User : {loginForm.LoginUser.name} ({loginForm.LoginUser._id})");
                             AppState.Instance.SetUser(loginForm.LoginUser);
 
-                            var loggerFactory = LoggerFactory.Create(builder => {
-                                builder.AddSerilog();
-                            });
-                            var mslogger = loggerFactory.CreateLogger<HomePage>();
+                            //var loggerFactory = LoggerFactory.Create(builder => {
+                            //    builder.AddSerilog();
+                            //});
+                            //var mslogger = loggerFactory.CreateLogger<HomePage>();
 
                             if (AppState.Instance.Resolution == "2") {
                                 if (AppState.Instance.APPType == "TGT") {
                                     Application.Run(new MainForm3());
                                 }
                                 else {
-                                    Application.Run(new SmallScreenPage(mslogger));
+                                    Application.Run(new SmallScreenPage());
                                 }
                             }
                             else {
@@ -88,7 +88,7 @@ namespace TollLane.TollLane {
                                     Application.Run(new MainForm3());
                                 }
                                 else {
-                                    Application.Run(new BigScreenPage(mslogger));
+                                    Application.Run(new BigScreenPage());
                                 }
                             }
 

@@ -13,15 +13,13 @@ namespace IV.BarrierController {
         private int _openRelayNo;
         private int _closeRelayNo;
 
-        private ILogger _logger;
         private bool _isOpenAndHold = false;
 
         private int _commandDely = 300; //ms
 
-        public ExpressWayBarrierControllerWithSerial2(ILogger logger, BarrierConfig config) : this(logger, config.OpenRalayNo, config.CloseRelayNo, config.ComPortName) {
+        public ExpressWayBarrierControllerWithSerial2(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.ComPortName) {
         }
-        public ExpressWayBarrierControllerWithSerial2(ILogger logger, int openRelayNo, int closeRelayNo, string comPortName) {
-            _logger = logger;
+        public ExpressWayBarrierControllerWithSerial2(int openRelayNo, int closeRelayNo, string comPortName) {
             _serialRelayController = new(comPortName);
             _openRelayNo = openRelayNo;
             _closeRelayNo = closeRelayNo;

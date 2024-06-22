@@ -7,13 +7,13 @@ namespace IV.Dingtian {
 
         public const string _relayON = "ON";
         public const string _relayOFF = "OFF";
-        private readonly ILogger _logger;
+        //private readonly ILogger _logger;
 
         public string IPAddress { get;} = "192.168.1.100";
         public int Port { get; } = 60001;
 
-        public DingtianController(ILogger logger, string ipaddress, int port = 6001) {
-            _logger = logger;
+        public DingtianController(string ipaddress, int port = 6001) {
+            //_logger = logger;
             IPAddress = ipaddress;
             Port = port;
         }
@@ -25,7 +25,7 @@ namespace IV.Dingtian {
                 using (NetworkStream stream = client.GetStream()) {
                     string text = GetCommandText(relaynumber.ToString(), status);
                     if (text == null) {
-                        _logger.LogWarning("Invalid relay number {RelayNumber} or status {Status}.", relaynumber, status);
+                        //_logger.LogWarning("Invalid relay number {RelayNumber} or status {Status}.", relaynumber, status);
                         return false;
                     }
 
@@ -35,7 +35,7 @@ namespace IV.Dingtian {
                 return true;
             }
             catch (Exception ex) {
-                _logger.LogError(ex, "Failed to connect to relay board at {IPAddress}.", IPAddress);
+                //_logger.LogError(ex, "Failed to connect to relay board at {IPAddress}.", IPAddress);
                 return false;
             }
         }
@@ -77,7 +77,7 @@ namespace IV.Dingtian {
                 }
             }
             catch (Exception ex) {
-                _logger.LogError(ex, "Fail to connect to relay board at {IPAddress}.", IPAddress);
+                //_logger.LogError(ex, "Fail to connect to relay board at {IPAddress}.", IPAddress);
                 return Array.Empty<string>();
             }
 

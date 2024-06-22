@@ -87,9 +87,8 @@ namespace TollLane {
 
         private ILogger _logger;
 
-        public HomePage(ILogger logger = null) {
+        public HomePage() {
             InitializeComponent();
-            _logger = logger;
         }
 
         protected void PerformRuntimeInitialization()
@@ -218,7 +217,7 @@ namespace TollLane {
 
                 var barrierConfig = BarrierHelper.CreateConfig();                                                                                                                                                                                                                                  
                 if (barrierConfig != null) {
-                    _barrierController = BarrierControllerFactory.Create(_logger, barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                    _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
                     _barrierController.Initialize();
                 }
 

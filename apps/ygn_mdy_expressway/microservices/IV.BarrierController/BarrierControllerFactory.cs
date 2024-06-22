@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 
 namespace IV.BarrierController {
     public static class BarrierControllerFactory {
-        public static IBarrierController Create(ILogger logger, BarrierConfig config) {
+        public static IBarrierController Create(BarrierConfig config) {
             if(config == null) throw new ArgumentNullException("config");
 
             if(config.ControllerType == BarrierControllerType.DingTian) {
-                return new ExpressWayBarrierControllerWithDingTian(logger, config);
+                return new ExpressWayBarrierControllerWithDingTian(config);
             }
             else {
-                return new ExpressWayBarrierControllerWithSerial2(logger, config);
+                return new ExpressWayBarrierControllerWithSerial2(config);
             }
         }
     }

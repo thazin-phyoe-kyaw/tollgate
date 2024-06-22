@@ -11,12 +11,11 @@ namespace IV.BarrierController {
         private int _closeRelayNo = 2;
         private bool _isVIP = false;
 
-        public ExpressWayBarrierControllerWithDingTian(ILogger logger, BarrierConfig config) : this(logger, config.OpenRalayNo, config.CloseRelayNo, config.Ip, config.Port) {
+        public ExpressWayBarrierControllerWithDingTian(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.Ip, config.Port) {
         }
 
-        public ExpressWayBarrierControllerWithDingTian(ILogger logger, int openRelayNo, int closeRelayNo, string ipaddress, int port = 6001) {
-            _logger = logger;
-            _relay = new(logger, ipaddress, port);
+        public ExpressWayBarrierControllerWithDingTian(int openRelayNo, int closeRelayNo, string ipaddress, int port = 6001) {
+            _relay = new(ipaddress, port);
             _openRelayNo = openRelayNo;
             _closeRelayNo = closeRelayNo;
 
