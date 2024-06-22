@@ -860,10 +860,11 @@ namespace TollLane {
                                     var printrecord = PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
                                 if(printrecord != null) {
                                         BarrierOpen();
+                                        Clear();
                                     }
                                 }
                                 else{
-                                    _barrierController.Open();
+                                    BarrierOpen();
                                     Clear();
                                
                                 }
@@ -900,7 +901,8 @@ namespace TollLane {
             _weight = 0;
             _fromCode = null;
             _toCode = null;
-       
+            _imagePath = null;
+
            // labelTotalAmount.Text = "0 K";
             labelAllowWeight.Text = "0";
         }
@@ -1018,6 +1020,7 @@ namespace TollLane {
             if (lpKb.ShowDialog() == DialogResult.OK) {
                 // _vehicleId = lpKb.LicensePlate;
                 DisplayUI(lpKb.LicensePlate);
+                CaptureImage(lpKb.LicensePlate);
             }
         }
 
@@ -1161,8 +1164,8 @@ namespace TollLane {
             if (_totalAmount > 0) {
                 DataSave();
 
-                BarrierOpen();
-                Clear();
+               // BarrierOpen();
+               // Clear();
 
             }
             else {
