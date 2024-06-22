@@ -123,7 +123,7 @@
             label1.Name = "label1";
             label1.Size = new Size(965, 45);
             label1.TabIndex = 17;
-            label1.Text = "Toll Gate Management System v5.0";
+            label1.Text = "Toll Gate Management System v5.1";
             label1.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelCashier
