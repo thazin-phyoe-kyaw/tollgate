@@ -87,7 +87,7 @@ namespace TollLane {
 
         private ILogger _logger;
 
-        public HomePage(ILogger logger) {
+        public HomePage(ILogger logger = null) {
             InitializeComponent();
             _logger = logger;
         }
