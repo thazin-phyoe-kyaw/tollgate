@@ -13,6 +13,9 @@ namespace TollLane {
     public partial class BigScreenPage : HomePage {
         public BigScreenPage() {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+
             PerformRuntimeInitialization();
         }
     }

@@ -31,6 +31,10 @@ namespace TollLane.TollLane
 
         public LoginForm() {
             InitializeComponent();
+
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+
             InitializeUsers();
             LoginUser = new Users();
 

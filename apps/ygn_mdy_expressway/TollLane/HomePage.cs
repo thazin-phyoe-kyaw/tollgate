@@ -89,6 +89,8 @@ namespace TollLane {
 
         public HomePage() {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
         }
 
         protected void PerformRuntimeInitialization()
@@ -110,6 +112,8 @@ namespace TollLane {
                 this.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}.{version.Revision}-Cashier");
                 labelCashier.Text = AppState.Instance.User.name;
                 labelGateName.Text = AppState.Instance.TollLane.TollGateName;
+
+                labelAppName.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}");
             }
             linkLabelIntellivale.Links.Add(0, 20, "http://www.intellivale.com");
             PreviousGateLabel.Visible = false;

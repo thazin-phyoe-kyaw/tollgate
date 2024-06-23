@@ -9,6 +9,12 @@
     <ApplicationIcon>tollgate-hicolor.ico</ApplicationIcon>
     <AppDesignerFolder>Propertie</AppDesignerFolder>
 	<PlatformTarget>x86</PlatformTarget>
+	<ApplicationManifest>app.manifest</ApplicationManifest>
+	<Copyright>© Intellivale Ltd. All rights reserved.</Copyright>
+	<Product>TollLane Cash Collector</Product>
+	<Company>Intellivale Ltd.</Company>
+	<FileVersion>5.1.0</FileVersion>
+	<AssemblyVersion>5.1.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>
