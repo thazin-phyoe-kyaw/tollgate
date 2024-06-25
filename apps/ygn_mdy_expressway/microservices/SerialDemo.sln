@@ -19,7 +19,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SerialPortStreamDemo", "Ser
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SerialDemo2", "SerialDemo2\SerialDemo2.csproj", "{38FECEBD-49EA-4398-94DF-440BBBEF7D93}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarrierDemo", "BarrierDemo\BarrierDemo.csproj", "{2529A16A-6760-4C90-904D-DAA0D75E2BD0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BarrierDemo", "BarrierDemo\BarrierDemo.csproj", "{2529A16A-6760-4C90-904D-DAA0D75E2BD0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SerialDemo3", "SerialDemo3\SerialDemo3.csproj", "{FF4067AC-521A-4F24-BA91-9E8B7B008EDB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +65,10 @@ Global
 		{2529A16A-6760-4C90-904D-DAA0D75E2BD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2529A16A-6760-4C90-904D-DAA0D75E2BD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2529A16A-6760-4C90-904D-DAA0D75E2BD0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF4067AC-521A-4F24-BA91-9E8B7B008EDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF4067AC-521A-4F24-BA91-9E8B7B008EDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF4067AC-521A-4F24-BA91-9E8B7B008EDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF4067AC-521A-4F24-BA91-9E8B7B008EDB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
