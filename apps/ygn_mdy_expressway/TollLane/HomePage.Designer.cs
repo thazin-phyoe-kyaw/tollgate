@@ -1066,6 +1066,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "HomePage";
             Text = "  ";
+            WindowState = FormWindowState.Maximized;
             FormClosing += HomePage_FormClosing;
             Click += Button_OnClick;
             panelHeader.ResumeLayout(false);
