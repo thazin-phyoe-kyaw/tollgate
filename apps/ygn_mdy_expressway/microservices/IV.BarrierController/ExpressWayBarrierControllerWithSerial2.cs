@@ -26,7 +26,7 @@ namespace IV.BarrierController {
         }
 
         public bool Close() {
-            try {
+            ActionWithReinitialize(() => {
                 if (_isOpenAndHold) {
                     _isOpenAndHold = false;
                     var status3 = _serialRelayController.CloseChannel(_openRelayNo);
@@ -35,14 +35,12 @@ namespace IV.BarrierController {
                 var status1 = _serialRelayController.OpenChannel(_closeRelayNo);
                 Thread.Sleep(_commandDely);
                 var status2 = _serialRelayController.CloseChannel(_closeRelayNo);
-            }
-            catch (Exception ex) {
-                _serialRelayController.Close();
-                Thread.Sleep(_commandDely);
-                _serialRelayController.Initialize();
-            }
+            });
+
             return true;
         }
+
+
 
         public void Dispose() {
             _serialRelayController.Close();
@@ -53,24 +51,34 @@ namespace IV.BarrierController {
         }
 
         public bool Open() {
-            try {
+            ActionWithReinitialize(() => {
                 var status1 = _serialRelayController.OpenChannel(_openRelayNo);
                 Thread.Sleep(_commandDely);
                 var status2 = _serialRelayController.CloseChannel(_openRelayNo);
+            });
+            return true;
+        }
+
+        public bool OpenAndHold() {
+            ActionWithReinitialize(() => {
+                var status = _serialRelayController.OpenChannel(_openRelayNo);
+                _isOpenAndHold = true;
+            });
+            return true;
+        }
+
+        private void ActionWithReinitialize(Action action) {
+            try {
+                action();
             }
             catch (Exception ex) {
                 _serialRelayController.Close();
                 Thread.Sleep(_commandDely);
                 _serialRelayController.Initialize();
+
+                Thread.Sleep(_commandDely);
+                action();
             }
-
-            return true;
-        }
-
-        public bool OpenAndHold() {
-            var status = _serialRelayController.OpenChannel(_openRelayNo);
-            _isOpenAndHold = true;
-            return true;
         }
     }
 }
