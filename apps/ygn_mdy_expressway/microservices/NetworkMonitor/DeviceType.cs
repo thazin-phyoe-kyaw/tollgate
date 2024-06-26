@@ -8,7 +8,7 @@ namespace NetworkMonitor {
     internal enum DeviceType {
         Server = 0,
         PC,
-        Anor,
+        Anpr,
         Barrier
     }
 }

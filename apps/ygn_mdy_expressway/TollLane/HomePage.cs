@@ -207,6 +207,7 @@ namespace TollLane {
         private void HomePage_Load(object? sender, EventArgs e) {
             hiddenTextBox.Focus();
             LoadSection();
+            //LoadSectionAsync();
             LoadData();
             LoadTables();
 
@@ -215,15 +216,17 @@ namespace TollLane {
 
             try {
                 InitializeANPRController();
+                InitializeBarrierController();
+
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _tfiController.Initialize();
 
 
-                var barrierConfig = BarrierHelper.CreateConfig();                                                                                                                                                                                                                                  
-                if (barrierConfig != null) {
-                    _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
-                    _barrierController.Initialize();
-                }
+                //var barrierConfig = BarrierHelper.CreateConfig();                                                                                                                                                                                                                                  
+                //if (barrierConfig != null) {
+                //    _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                //    _barrierController.Initialize();
+                //}
 
                 if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort != null) {
 
@@ -504,6 +507,32 @@ namespace TollLane {
             });
         }
 
+        private void InitializeBarrierController() {
+            Task.Run(() => {
+                try {
+                    var barrierConfig = BarrierHelper.CreateConfig();
+                    if (barrierConfig != null) {
+                        _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                        _barrierController.Initialize();
+                    }
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
+        }
+
+        private void LoadSectionAsync() {
+            Task.Run(() => {
+                try {
+                    LoadSection();
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
+        }
+
         private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEvent2Args e) {
             try {
                 var numberPlate = e.CarInfo.NumberPlate;
@@ -686,12 +715,11 @@ namespace TollLane {
             catch (Exception ex) { }
         }
 
-        private async void LoadSection() {
+        private void LoadSection() {
             var sections = _context.Sections.ToList();
             var section = sections.FirstOrDefault(s => s.laneId == AppState.Instance.TollLane?._id);
             _section = section;
             if (section != null) {
-                sectionLabel.Text = (section.count).ToString();
                 var startTime = _context.SectionDetail.Take(100000).Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
                 var payCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var freeCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
@@ -711,11 +739,15 @@ namespace TollLane {
                     SectionTotalAmount = totalAmount,
                     SectionStartTime = startTime.Count > 0 ? startTime[0].StartTime : DateTime.Now,
                 };
-                payCarLabel.Text = payCar.ToString();
-                freeCarLabel.Text = freeCar.ToString();
-                qrCarLabel.Text = qrCar.ToString();
-                vipCarLabel.Text = vipCar.ToString();
-                sectionAmountLabel.Text = totalAmount.ToString();
+
+                this.InvokeIfRequired((homePage) => {
+                    sectionLabel.Text = (section.count).ToString();
+                    payCarLabel.Text = payCar.ToString();
+                    freeCarLabel.Text = freeCar.ToString();
+                    qrCarLabel.Text = qrCar.ToString();
+                    vipCarLabel.Text = vipCar.ToString();
+                    sectionAmountLabel.Text = totalAmount.ToString();
+                });
             }
         }
 
