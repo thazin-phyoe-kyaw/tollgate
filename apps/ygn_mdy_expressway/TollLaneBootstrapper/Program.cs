@@ -19,6 +19,8 @@ namespace TollLaneBootstrapper {
             AppState.Instance.ApplyAppSettings(appSettings);
 
             ApplicationConfiguration.Initialize();
+
+            ProcessHelper.RunApplication();
             Application.Run(new MainForm());
         }
     }
