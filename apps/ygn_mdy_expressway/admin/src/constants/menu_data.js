@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, UsersIcon } from "../assets/icons/svg_icons";
+import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, NetworkIcon, UsersIcon } from "../assets/icons/svg_icons";
 import paths from "../routes/paths";
 import { ROLES } from "./index";
 
@@ -54,8 +54,17 @@ const menuData = [
     ],
   },
   {
+    id: "network_monitor",
+    name: "System Status",
+    link: paths.network_monitor,
+    icon: NetworkIcon,
+    roles: [ROLES.all],
+    active: true,
+  },
+  {
     id: "separator2",
   },
+
   {
     id: "logout",
     name: "Logout",

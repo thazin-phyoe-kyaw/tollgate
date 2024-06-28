@@ -52,6 +52,7 @@ const TollLaneDetailReport = (props) => {
   const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
   const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
   const [currentViewingImage, setCurrentViewingImage] = useState();
+  const [selectedRowId, setSelectedRowId] = useState(null);
 
   const displayMode = useUIStateStore((state) => state.displayMode);
 
@@ -234,6 +235,12 @@ const TollLaneDetailReport = (props) => {
     }
   };
 
+  const noPlateCellRenderer = (params) => {
+    const { vehicleId, type } = params.data;
+    const fontSize = "16px"; // Change this value to your desired font size
+    return <span className="size-12 font-bold">{vehicleId}</span>;
+  };
+
   const onCellRendererViewImageClick = useCallback((value) => {
     const imageUrl = `${window._env_.IMAGE_BASE}/${value.imagePath}`;
     var imageInfo = {
@@ -257,11 +264,11 @@ const TollLaneDetailReport = (props) => {
       {
         headerName: "Plate",
         field: "vehicleId",
-        width: 200,
-        cellRenderer: VehicleNumberImageCellRenderer,
-        cellRendererParams: {
-          onButtonClick: onCellRendererViewImageClick,
-        },
+        width: 100,
+        cellRenderer: noPlateCellRenderer,
+        // cellRendererParams: {
+        //   onButtonClick: onCellRendererViewImageClick,
+        // },
       },
       {
         headerName: "Class",
@@ -283,40 +290,63 @@ const TollLaneDetailReport = (props) => {
       { headerName: "Sublane", field: "sublaneName", width: 150 },
       { headerName: "Lane", field: "tollLaneName", width: 150 },
       {
-        headerName: "Gate Id",
-        field: "tollGateId",
-        valueFormatter: stringChangeFormatter,
-        width: 150,
-      },
-      { headerName: "Weight", field: "weight", width: 150 },
-      {
         headerName: "Fare",
         field: "tollFare",
         valueFormatter: aggridformatMoney,
         width: 100,
         cellStyle: { textAlign: "right" },
       },
-      { headerName: "From", field: "fromGateCode", width: 150 },
-      { headerName: "To", field: "toGateCode", width: 150 },
+      { headerName: "Weight", field: "weight", width: 150 },
+
+      { headerName: "From", field: "fromGateCode", width: 100 },
+      { headerName: "To", field: "toGateCode", width: 100 },
+      {
+        headerName: "Gate Id",
+        field: "tollGateId",
+        valueFormatter: stringChangeFormatter,
+        width: 100,
+      },
       { headerName: "Slip No", field: "slipNumber" },
     ],
     [starttime, endtime]
   );
 
   const getRowHeight = (params) => {
-    return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 150; // Default height
+    return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 50; // Default height
   };
 
   const handleImageViewrClose = () => {
     setIsImageViewerOpen(false);
   };
 
+  const rowClassRules = {
+    "selected-row": (params) => params.node.id === selectedRowId,
+  };
+
+  const handleRowClick = (params) => {
+    const { imagePath } = params.data;
+    if (imagePath) {
+      const imageUrl = `${window._env_.IMAGE_BASE}/${imagePath}`;
+      setCurrentViewingImage(imageUrl);
+    } else {
+      setCurrentViewingImage(null);
+    }
+    setSelectedRowId(params.node.id);
+  };
+
   return (
     <div className="relative flex flex-col h-full">
-      <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
+      <style>
+        {`
+          .selected-row {
+            background-color: #d3f4ff !important;
+          }
+        `}
+      </style>
+      <div className="w-full flex flex-row px-6 py-0 justify-center">
+        <span className="text-3xl font-semibold capitalize">Detail Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2 pl-10">
+      <div className="w-full flex flex-wrap p-1 pb-2 pl-20">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mx-2 mt-2 ">
             <DatePicker
@@ -469,25 +499,50 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
-        <AgGridReact
-          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
-          animateRows="true"
-          modules={modules}
-          columnDefs={columnDefs}
-          defaultColDef={defaultColDef}
-          rowSelection="single"
-          suppressRowClickSelection="true"
-          rowData={tollrecords}
-          enableCellTextSelection={true}
-          onGridReady={onGridReady}
-          getRowHeight={getRowHeight}
-        ></AgGridReact>
-      </div>
-      <div>
+      {/* <div className="w-full flex flex-wrap p-1 pb-2 ml-2 pl-10">
+        {currentViewingImage ? <img src={currentViewingImage} alt="Vehicle" style={{ maxWidth: "100%", maxHeight: "300px" }} /> : "ImageView"}
+      </div> */}
+      <div className="flex flex-row ">
+        <div className="p-2 w-3/4 h-[calc(100vh-170px)]">
+          <AgGridReact
+            className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
+            animateRows="true"
+            modules={modules}
+            columnDefs={columnDefs}
+            rowClassRules={rowClassRules}
+            defaultColDef={defaultColDef}
+            rowSelection="single"
+            suppressRowClickSelection="true"
+            rowData={tollrecords}
+            enableCellTextSelection={true}
+            onGridReady={onGridReady}
+            getRowHeight={getRowHeight}
+            onRowClicked={handleRowClick}
+          ></AgGridReact>
+        </div>
+        {/* <div>
         {isImageViewerOpen && currentViewingImage && (
           <VehicleImageViewer data={currentViewingImage} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
         )}
+      </div> */}
+        <div className="w-1/4 flex flex-wrap p-1 pb-2">
+          <div
+            style={{
+              border: "1px solid #ccc",
+              width: "500px",
+              height: "300px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {currentViewingImage ? (
+              <img src={currentViewingImage} alt="Vehicle" style={{ maxWidth: "100%", maxHeight: "100%" }} />
+            ) : (
+              <span>No Image Available</span>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

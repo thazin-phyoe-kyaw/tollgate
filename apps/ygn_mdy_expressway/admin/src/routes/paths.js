@@ -13,6 +13,8 @@ const paths = {
   user_update_password: "update_password/:id",
   getUserUpdatePassword: (id) => `update_password/${id}`,
 
+  network_monitor: "/network_monitor",
+
   // reports
   detail_report: "/detail_report",
   daily_shift_summary: "/daily_shift_summary",
@@ -25,10 +27,7 @@ const paths = {
 };
 
 paths.combine = (...args) => {
-  return args.reduce(
-    (final, current) => `${final}/${current}`,
-    paths.home_base
-  );
+  return args.reduce((final, current) => `${final}/${current}`, paths.home_base);
 };
 
 export default paths;

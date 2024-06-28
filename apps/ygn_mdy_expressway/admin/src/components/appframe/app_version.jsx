@@ -4,7 +4,7 @@ const AppVersion = (props) => {
   return (
     <div className="link link-hover font-mono text-xs text-opacity-50 ">
       <div data-tip="AppVersion" className="link link-hover font-mono text-xs">
-        v1.0.0
+        v5.1.0
       </div>
     </div>
   );

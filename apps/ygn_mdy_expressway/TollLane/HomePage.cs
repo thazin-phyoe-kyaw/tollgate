@@ -972,7 +972,15 @@ namespace TollLane {
                 _fromCode = from[1];
                 _toCode = to[1];
                 _vclass = classes[1];
-                var tollfare = Convert.ToInt32(fares[1]);
+                var tollfare = 0;
+                if (fares.Length > 1) {
+                    tollfare = Convert.ToInt32(fares[1]);
+                }
+                else {
+                    var tf = fares[0].Substring(1);
+                    tollfare= Convert.ToInt32(tf);
+                }
+                
   
 
                 //if (dateOnly == todayDateOnly) {            
