@@ -32,26 +32,27 @@ const checkImageExists = (url) => {
 };
 
 const VehicleNumberImageCellRenderer = (props) => {
-  const [imageExists, setImageExists] = useState(true);
-  const [imageUrl, setImageUrl] = useState(defaultImageUrl);
-  const { value, data } = props; // Assuming value contains the image URL
+  const { value, data } = props;
 
-  useEffect(() => {
-    console.log("VehicleNumberImageCellRenderer:value", value);
-    console.log("VehicleNumberImageCellRenderer:data", data);
-    if (value) {
-      const imgUrl = `${window._env_.IMAGE_BASE}/${data.imagePath}`;
-      console.log("VehicleNumberImageCellRenderer:imgUrl", imgUrl);
-      setImageUrl(imgUrl);
-      // checkImage(imageUrl, (exists) => {
-      //   setImageUrl(exists ? imageUrl : defaultImageUrl);
-      //   setImageExists(exists);
-      // });
-    }
-    //else {
-    //   setImageUrl(defaultImageUrl);
-    // }
-  }, [value]);
+  // const [imageExists, setImageExists] = useState(true);
+  // const [imageUrl, setImageUrl] = useState(data.imagePath);
+
+  // useEffect(() => {
+  //   console.log("VehicleNumberImageCellRenderer:value", value);
+  //   console.log("VehicleNumberImageCellRenderer:data", data);
+  //   if (value) {
+  //     const imgUrl = `${window._env_.IMAGE_BASE}/${data.imagePath}`;
+  //     console.log("VehicleNumberImageCellRenderer:imgUrl", imgUrl);
+  //     setImageUrl(imgUrl);
+  //     // checkImage(imageUrl, (exists) => {
+  //     //   setImageUrl(exists ? imageUrl : defaultImageUrl);
+  //     //   setImageExists(exists);
+  //     // });
+  //   }
+  //   //else {
+  //   //   setImageUrl(defaultImageUrl);
+  //   // }
+  // }, [value]);
 
   const handleImageClick = () => {
     props.onButtonClick(props.data);
@@ -73,14 +74,15 @@ const VehicleNumberImageCellRenderer = (props) => {
   };
 
   const handleImageError = (event) => {
+    event.target.onerror = null;
     event.target.src = defaultImageUrl;
   };
 
   return (
     <div className="flex flex-col" style={imageContainerStyle}>
       <div className="font-semibold text-base">{value}</div>
-      {data.imagePath != "MANUAL" && (
-        <img src={imageUrl} alt="thumbnail" style={imageStyle} loading="lazy" onError={handleImageError} onClick={handleImageClick} />
+      {data?.imagePath != "MANUAL" && (
+        <img src={data?.imagePath} alt="thumbnail" style={imageStyle} loading="lazy" onError={handleImageError} onClick={handleImageClick} />
       )}
     </div>
   );

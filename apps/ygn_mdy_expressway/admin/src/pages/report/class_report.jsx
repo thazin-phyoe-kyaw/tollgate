@@ -138,7 +138,7 @@ const TollLaneDetailReport = (props) => {
       { headerName: "Count", field: "count", width: 150 },
 
       {
-        headerName: "Amount",
+        headerName: "Fare (K)",
         field: "totalTollFare",
         width: 150,
         valueFormatter: aggridformatMoney,
@@ -243,7 +243,7 @@ const TollLaneDetailReport = (props) => {
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
             <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Fare: ${numberWithCommas(totalAmount)} K`}</span>
           </div>
         </div>
       </div>

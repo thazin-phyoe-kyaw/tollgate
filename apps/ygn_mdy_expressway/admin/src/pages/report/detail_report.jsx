@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
+//import { InfiniteRowModelModule } from "@ag-grid-community/infinite-row-model";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
+// import { produce } from "immer";
 import { useAuth } from "../../auth/auth_provider";
 import { dateFormatter, dateOnlyFormatter, stringChangeFormatter, timeFormatterDetail, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
@@ -29,16 +31,17 @@ ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
   const [tollrecords, setTollRecords] = useState([]);
+  const [allTollRecordsFetched, setAllTollRecordsFetched] = useState(false);
   const [lanes, setLanes] = useState([]);
   const [numberplate, setNumberPlate] = useState();
   const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
-  const [totalAmount, setTotalAmount] = useState("");
+  const [totalAmount, setTotalAmount] = useState(0);
   const [gridApi, setGridApi] = useState(null);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
   const [count, setCount] = useState(0);
-  let [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
   const [edate, seteDate] = useState();
   const [classes, setClasses] = useState([]);
@@ -62,6 +65,12 @@ const TollLaneDetailReport = (props) => {
     { name: "MTL", id: 4 },
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
+  ];
+
+  const VehicleType = [
+    { label: "Pay Car", value: 1 },
+    { label: "Free Car", value: 0 },
+    { label: "QR", value: 2 },
   ];
 
   const numberWithCommas = (x) => {
@@ -88,13 +97,6 @@ const TollLaneDetailReport = (props) => {
     return "-";
   };
 
-  const onGridReady = (params) => {
-    setGridApi(params.api);
-    setGridColumnApi(params.columnApi);
-    //params.api.setQuickFilter("");
-    params.api.updateGridOptions({ quickFilterText: "" });
-  };
-
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -112,10 +114,6 @@ const TollLaneDetailReport = (props) => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchLanes().catch(console.error);
-  }, []);
-
   const fetchSublanes = useCallback(async () => {
     const data = await GetSublanes();
     if (data) {
@@ -123,17 +121,9 @@ const TollLaneDetailReport = (props) => {
     }
   }, []);
 
-  useEffect(() => {
-    fetchSublanes().catch(console.error);
-  }, []);
-
   const fetchUsers = useCallback(async () => {
     const data = await GetTollUsers();
     setUsers(data);
-  }, []);
-
-  useEffect(() => {
-    fetchUsers().catch(console.error);
   }, []);
 
   const fetchClasses = useCallback(async () => {
@@ -145,8 +135,17 @@ const TollLaneDetailReport = (props) => {
   }, []);
 
   useEffect(() => {
+    fetchLanes().catch(console.error);
+    fetchSublanes().catch(console.error);
+    fetchUsers().catch(console.error);
     fetchClasses().catch(console.error);
   }, []);
+
+  useEffect(() => {
+    if (gridApi) {
+      gridApi.setRowData(tollrecords);
+    }
+  }, [tollrecords, gridApi]);
 
   const handleNumberPlate = (e) => {
     setNumberPlate(e.target.value);
@@ -156,11 +155,7 @@ const TollLaneDetailReport = (props) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
   };
-  const VehicleType = [
-    { label: "Pay Car", value: 1 },
-    { label: "Free Car", value: 0 },
-    { label: "QR", value: 2 },
-  ];
+
   const parseDate = (date) => {
     if (date instanceof Date) {
       return date;
@@ -185,6 +180,7 @@ const TollLaneDetailReport = (props) => {
 
   let starttime = sd || null;
   let endtime = ed || null;
+
   const handleGet = async () => {
     setTollRecords([]);
     setRowCount(0);
@@ -212,6 +208,83 @@ const TollLaneDetailReport = (props) => {
     console.log("handleGet");
   };
 
+  const handleGet2 = async () => {
+    setLoading(true);
+    const initialChunkSize = 50; // Size of the first chunk
+    const initialRows = await fetchData(0, initialChunkSize);
+    setTollRecords(initialRows);
+
+    // Start fetching the remaining data in the background
+    fetchAllDataInBackground(initialChunkSize);
+    // if (gridApi) {
+    //   gridApi.setDatasource(dataSource);
+    // }
+  };
+
+  const fetchData = async (startRow, endRow) => {
+    let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
+    let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
+
+    const limit = endRow - startRow;
+    const skip = startRow;
+    const rows = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
+    //const rows = response.data.rows.map((row) => row.doc); // Adjust based on your data structure
+    for (let i = 0; i < rows.length; i++) {
+      rows[i].imagePath = `${window._env_.IMAGE_BASE}/${rows[i].imagePath}`;
+    }
+
+    // Update row count and total price incrementally
+    const total = rows.reduce((sum, row) => sum + (row.totalFare || 0), 0);
+
+    if (startRow === 0) {
+      setRowCount(rows.length);
+      setTotalAmount(total);
+    } else {
+      setRowCount((prevCount) => prevCount + rows.length);
+      setTotalAmount((prevTotal) => prevTotal + total);
+    }
+    return rows;
+  };
+
+  const fetchAllDataInBackground = async (startRow) => {
+    const chunkSize = 500; // Adjust the chunk size as needed
+    let moreData = true;
+    try {
+      while (moreData) {
+        const rows = await fetchData(startRow, startRow + chunkSize);
+        // setTollRecords(
+        //   produce((draft) => {
+        //     draft.push(rows);
+        //   })
+        // );
+        setTollRecords((prevData) => [...prevData, ...rows]);
+        if (rows.length < chunkSize) {
+          moreData = false;
+          setAllTollRecordsFetched(true);
+        }
+        startRow += chunkSize;
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const dataSource = {
+    rowCount: null, // Return null if the number of rows is unknown
+    getRows: async (params) => {
+      const startRow = params.startRow;
+      const endRow = params.endRow;
+
+      try {
+        const rows = await fetchData(startRow, endRow);
+        const lastRow = rows.length < endRow - startRow ? startRow + rows.length : -1;
+        params.successCallback(rows, lastRow);
+      } catch (error) {
+        params.failCallback();
+      }
+    },
+  };
+
   const handleTollLane = (e) => {
     setTollLanes(e.target.value);
   };
@@ -234,12 +307,7 @@ const TollLaneDetailReport = (props) => {
   };
 
   const onCellRendererViewImageClick = useCallback((value) => {
-    const imageUrl = `${window._env_.IMAGE_BASE}/${value.imagePath}`;
-    var imageInfo = {
-      url: imageUrl,
-      ...value,
-    };
-    setCurrentViewingImage(imageInfo);
+    setCurrentViewingImage(value);
     setIsImageViewerOpen(true);
     //alert(`Button clicked in row with value: ${value}`);
   }, []);
@@ -313,6 +381,14 @@ const TollLaneDetailReport = (props) => {
 
   const handleImageViewrClose = () => {
     setIsImageViewerOpen(false);
+  };
+
+  const onGridReady = (params) => {
+    setGridApi(params.api);
+    setGridColumnApi(params.columnApi);
+    //params.api.setQuickFilter("");
+    params.api.updateGridOptions({ quickFilterText: "" });
+    //params.api.setDatasource(dataSource);
   };
 
   return (
@@ -458,8 +534,8 @@ const TollLaneDetailReport = (props) => {
           )}
 
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
-              Get
+            <button onClick={handleGet2} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+              Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -469,7 +545,7 @@ const TollLaneDetailReport = (props) => {
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
             <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">Total Fare: {numberWithCommas(totalAmount)} K</span>
           </div>
         </div>
       </div>
@@ -487,6 +563,9 @@ const TollLaneDetailReport = (props) => {
           onGridReady={onGridReady}
           getRowHeight={getRowHeight}
           //onCellClicked={cellClicked}
+          rowModelType="clientSide"
+          paginationPageSize={100}
+          cacheBlockSize={100}
         ></AgGridReact>
       </div>
       <div id="custom-lightbox-container" className="relative">

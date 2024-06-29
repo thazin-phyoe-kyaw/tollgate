@@ -16,7 +16,7 @@ const VehicleImageViewer = (props) => {
       close={() => onClose()}
       slides={[
         {
-          src: data.url,
+          src: data.imagePath,
           description: (
             <div className="card rounded-sm w-auto bg-neutral/[0.4] text-neutral-content">
               <div className="card-body p-1 items-center text-center">

@@ -50,9 +50,22 @@ export const GetSublanesbyDirection = async (direction) => {
   }
 };
 
-export const GetTollRecordByDate = async (gateCode, sdate, edate, lane, cashier, vehicleId, vehicleType, sublaneId, classId, section) => {
+export const GetTollRecordByDate = async (
+  gateCode,
+  sdate,
+  edate,
+  lane,
+  cashier,
+  vehicleId,
+  vehicleType,
+  sublaneId,
+  classId,
+  section,
+  skip = 0,
+  limit = 10000
+) => {
   let arr = [];
-  console.log(vehicleId);
+  //console.log(vehicleId);
 
   if (sdate && edate && gateCode) {
     arr.push({ createdAt: { $gte: sdate, $lte: edate } }, { tollGateId: { $eq: gateCode } });
@@ -89,7 +102,8 @@ export const GetTollRecordByDate = async (gateCode, sdate, edate, lane, cashier,
     selector: {
       $and: arr,
     },
-    limit: 50,
+    skip,
+    limit,
   });
   if (docs.length === 0) {
     return null;

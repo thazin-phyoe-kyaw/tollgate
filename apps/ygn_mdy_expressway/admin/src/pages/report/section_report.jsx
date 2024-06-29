@@ -16,7 +16,7 @@ import {
 } from "../../helpers/ag_grid_helpers";
 import DatePicker, { setDefaultLocale } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
-import { aggridformatMoney } from "../../helpers/number_helper";
+import { aggridformatMoney, numberWithCommas } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import "@ag-grid-community/styles/ag-grid.css";
@@ -94,7 +94,7 @@ const ClassReportPage = (props) => {
       { headerName: "Sublane Name", field: "SublaneName", width: 150, type: "rightAligned" },
       { headerName: "TollFare Type", field: "TollFareType", width: 150, type: "rightAligned" },
       { headerName: "Total Count", field: "Count", width: 150, type: "rightAligned" },
-      { headerName: "Total  Amount ", field: "Amount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
+      { headerName: "Total Fare (K)", field: "Amount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
     ],
     []
   );
@@ -264,7 +264,7 @@ const ClassReportPage = (props) => {
         </div>
         <div className="flex flex-nowrap mx-2 mt-2">
           <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
-          <span className="pt-0 px-2 text-lg font-semibold w-58">Total Cash Amount: {totalAmount}</span>
+          <span className="pt-0 px-2 text-lg font-semibold w-58">Total Fare: {numberWithCommas(totalAmount)} K</span>
         </div>
       </div>
       <div className="p-2 w-full h-[calc(100vh-200px)]">

@@ -17,12 +17,27 @@
   dependencies:
     tslib "^2.3.0"
 
+"@ag-grid-community/core@31.3.2":
+  version "31.3.2"
+  resolved "https://registry.npmjs.org/@ag-grid-community/core/-/core-31.3.2.tgz#0615e93821ae253b72922061b8e8862e1da20aa3"
+  integrity sha512-iab+xIPCvjzGkIBgo12IQNa9/ZGI4BmjsQz65+aipNXISbtGketkN5iO4OFQgafgf0f9JZVFOZ3EzCnMiVWLiQ==
+  dependencies:
+    tslib "^2.3.0"
+
 "@ag-grid-community/csv-export@^31.3.1":
   version "31.3.1"
   resolved "https://registry.npmjs.org/@ag-grid-community/csv-export/-/csv-export-31.3.1.tgz"
   integrity sha512-ltILdmjxtzh+MiuggiwLNxGfa+9jcD8I1DN9E276e67W/3bd2NjvjcI7IL2kbeSStTjrVQuIn1570b9tMKQ4TA==
   dependencies:
     "@ag-grid-community/core" "31.3.1"
+    tslib "^2.3.0"
+
+"@ag-grid-community/infinite-row-model@^31.3.2":
+  version "31.3.2"
+  resolved "https://registry.npmjs.org/@ag-grid-community/infinite-row-model/-/infinite-row-model-31.3.2.tgz#b1a1bd5e902b4bda5cdd836a4018c08bf6910ea4"
+  integrity sha512-b0MVmuMLDwzKXFux7REfp1wkjRi+91xR/bdzeQVKfuL4laJL2mlNCWnphdZTtYAFxMubABBhWgI2uQl3U/Jpew==
+  dependencies:
+    "@ag-grid-community/core" "31.3.2"
     tslib "^2.3.0"
 
 "@ag-grid-community/react@^31.3.1":
@@ -3435,16 +3450,7 @@ ssf@~0.11.2:
   dependencies:
     frac "~1.1.2"
 
-"string-width-cjs@npm:string-width@^4.2.0":
-  version "4.2.3"
-  resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
-  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-  dependencies:
-    emoji-regex "^8.0.0"
-    is-fullwidth-code-point "^3.0.0"
-    strip-ansi "^6.0.1"
-
-string-width@^4.1.0:
+"string-width-cjs@npm:string-width@^4.2.0", string-width@^4.1.0:
   version "4.2.3"
   resolved "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -3522,14 +3528,7 @@ string_decoder@~1.1.1:
   dependencies:
     safe-buffer "~5.1.0"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
-  version "6.0.1"
-  resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
-  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
-  dependencies:
-    ansi-regex "^5.0.1"
-
-strip-ansi@^6.0.0, strip-ansi@^6.0.1:
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
