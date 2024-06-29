@@ -480,13 +480,13 @@ const TollLaneDetailReport = (props) => {
           modules={modules}
           columnDefs={columnDefs}
           defaultColDef={defaultColDef}
-          rowSelection="single"
-          suppressRowClickSelection="true"
+          rowSelection={"single"}
+          //suppressRowClickSelection="true"
           rowData={tollrecords}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
           getRowHeight={getRowHeight}
-          onCellClicked={cellClicked}
+          //onCellClicked={cellClicked}
         ></AgGridReact>
       </div>
       <div id="custom-lightbox-container" className="relative">

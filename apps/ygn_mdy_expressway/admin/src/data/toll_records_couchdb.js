@@ -55,7 +55,7 @@ export const GetTollRecordByDate = async (gateCode, sdate, edate, lane, cashier,
   console.log(vehicleId);
 
   if (sdate && edate && gateCode) {
-    arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } }, { tollGateId: { $eq: gateCode } });
+    arr.push({ createdAt: { $gte: sdate, $lte: edate } }, { tollGateId: { $eq: gateCode } });
   }
   if (lane) {
     arr.push({ tollLaneName: { $eq: lane } });
@@ -89,7 +89,7 @@ export const GetTollRecordByDate = async (gateCode, sdate, edate, lane, cashier,
     selector: {
       $and: arr,
     },
-    limit: 1000000,
+    limit: 50,
   });
   if (docs.length === 0) {
     return null;

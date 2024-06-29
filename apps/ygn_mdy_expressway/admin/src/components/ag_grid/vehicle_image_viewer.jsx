@@ -44,7 +44,7 @@ const VehicleImageViewer = (props) => {
         finite: true,
         preload: 1,
         imageFit: "contain",
-        padding: "8px",
+        padding: "2px",
         spacing: "30%",
       }}
       render={{
