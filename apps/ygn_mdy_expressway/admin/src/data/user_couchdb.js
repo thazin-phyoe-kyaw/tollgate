@@ -19,6 +19,15 @@ export const GetUsers = async () => {
   }
 };
 
+export const GetDevices = async () => {
+  try {
+    const response = await getDocuments("devices");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
 export const GetUserById = async (id) => {
   try {
     const response = await getDocumentById("_users", id);
@@ -54,7 +63,6 @@ export const DeleteUser = async (id) => {
     console.error("Error fetching data", error);
   }
 };
-
 
 export const GetVehicleClasses = async () => {
   try {

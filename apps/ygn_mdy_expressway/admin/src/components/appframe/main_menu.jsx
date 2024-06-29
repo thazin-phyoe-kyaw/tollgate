@@ -235,7 +235,7 @@ const MainMenu = () => {
 
   return (
     <>
-      <ul className="menu menu-sm lg:menu-md px-4 py-0">
+      <ul className="menu menu-sm lg:menu-md px-2 py-0">
         {/* <label ref={labelRef} htmlFor="place-selection" className="hidden" /> */}
         {activeMenu.map((m) => (
           <MainMenuItem key={m.id} menu={m} handleClick={handleMenuClick} />

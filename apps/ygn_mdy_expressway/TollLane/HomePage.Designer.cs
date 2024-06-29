@@ -192,6 +192,7 @@
             pictureBoxBarrierStatus.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBoxBarrierStatus.TabIndex = 77;
             pictureBoxBarrierStatus.TabStop = false;
+            pictureBoxBarrierStatus.Visible = false;
             // 
             // pictureBoxIVLogo
             // 

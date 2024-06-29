@@ -54,13 +54,13 @@ const FullLayout = (props) => {
               </div> */}
             </nav>
           </div>
-          <div className="max-w-[100vw] h-[calc(100vh-86px)] px-6 pb-16 xl:pr-2">
+          <div className="max-w-[100vw] h-[calc(100vh-86px)] px-2 pb-16 xl:pr-2">
             <Outlet />
           </div>
         </div>
-        <div className="drawer-side z-40 h-[calc(100vh-22px)] mr-2" style={{ scrollBehavior: "smooth", scrollPaddingTop: "5rem" }}>
+        <div className="drawer-side z-40 h-[calc(100vh-22px)]" style={{ scrollBehavior: "smooth", scrollPaddingTop: "5rem" }}>
           <label htmlFor="drawer" className="drawer-overlay" aria-label="Close menu"></label>
-          <aside className="bg-base-100 w-72 h-full">
+          <aside className="bg-base-100 w-58 h-full">
             <AppIdBig />
             <div className="bg-base-200 sticky top-0 z-10 grid grid-row-2 gap-y-2 w-full bg-opacity-90 py-3 px-2 backdrop-blur lg:hidden ">
               <div className="flex w-full">

@@ -121,6 +121,8 @@ export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
   return docs;
 };
 
+//export const GetBarrierActionRecordByDate =
+
 export const GetClassRecordByDate = async (sdate, edate, type, direction, sublane) => {
   try {
     const classes = await getDocuments("vehicleclasses");

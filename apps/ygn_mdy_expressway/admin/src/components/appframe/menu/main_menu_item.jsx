@@ -13,11 +13,7 @@ const MainMenuItem = ({ menu, handleClick }) => {
 
     return (
       <li key={id}>
-        <details
-          id="disclosure-components"
-          {...(open && { open: true })}
-          onClick={(e) => handleClick(e, id, "TOGGLE")}
-        >
+        <details id="disclosure-components" {...(open && { open: true })} onClick={(e) => handleClick(e, id, "TOGGLE")}>
           <summary className="group">
             <span>
               <menu.icon />
@@ -26,11 +22,7 @@ const MainMenuItem = ({ menu, handleClick }) => {
           </summary>
           <ul>
             {children.map((child) => (
-              <ChildMenuItem
-                key={child.id}
-                menu={child}
-                handleClick={handleClick}
-              />
+              <ChildMenuItem key={child.id} menu={child} handleClick={handleClick} />
             ))}
           </ul>
         </details>
@@ -39,8 +31,7 @@ const MainMenuItem = ({ menu, handleClick }) => {
   };
 
   const MainMenuItemWithoutChild = ({ menu, handleClick }) => {
-    const { id, name, icon, link, children, status, open, selected, onSelect } =
-      menu;
+    const { id, name, icon, link, children, status, open, selected, onSelect } = menu;
     //console.log("MainMenuItemWithoutChild", menu);
     const handleOnClick = (e) => {
       if (onSelect) {
@@ -50,10 +41,7 @@ const MainMenuItem = ({ menu, handleClick }) => {
     };
     return (
       <li key={id}>
-        <a
-          onClick={handleOnClick}
-          className={twMerge("group", selected && ["active"])}
-        >
+        <a onClick={handleOnClick} className={twMerge("group", selected && ["active"])}>
           <span>
             <menu.icon />
           </span>{" "}
