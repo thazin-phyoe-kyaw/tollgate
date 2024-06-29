@@ -143,7 +143,9 @@ const TollLaneDetailReport = (props) => {
 
   useEffect(() => {
     if (gridApi) {
-      gridApi.setRowData(tollrecords);
+      //gridApi.setRowData(tollrecords); // deprecated
+      //gridApi.setGridOption("rowData", tollrecords);
+      gridApi.updateGridOptions({ rowData: tollrecords });
     }
   }, [tollrecords, gridApi]);
 
@@ -565,7 +567,7 @@ const TollLaneDetailReport = (props) => {
           //onCellClicked={cellClicked}
           rowModelType="clientSide"
           paginationPageSize={100}
-          cacheBlockSize={100}
+          //cacheBlockSize={100}
         ></AgGridReact>
       </div>
       <div id="custom-lightbox-container" className="relative">

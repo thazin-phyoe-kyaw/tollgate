@@ -169,8 +169,10 @@ const ClassReportPage = (props) => {
           setTollRecord(groupedRecordsArray);
         }
       }
-      setLoading(false);
-    } catch {
+    } catch(err) {
+      console.log(err);
+    }
+    finally {
       setLoading(false);
     }
   };
@@ -252,8 +254,8 @@ const ClassReportPage = (props) => {
             ></input>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 h-10 w-20 btn btn-primary btn-sm">
-              Get
+            <button onClick={handleGet} disabled={loading} className="p-2 h-10 w-20 btn btn-primary btn-sm">
+              Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
             </button>
           </div>
           <div className="flex flex-nowrap mt-2">

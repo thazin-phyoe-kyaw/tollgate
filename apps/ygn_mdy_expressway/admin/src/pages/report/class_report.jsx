@@ -97,10 +97,10 @@ const TollLaneDetailReport = (props) => {
   }, [directionType]);
 
   const handleGet = async () => {
+    setLoading(true);
     setTollRecords([]);
     setRowCount(0);
     setTotalAmount(0);
-    setLoading(true);
     console.log("FreeType", freeType);
     let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
     let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
@@ -116,8 +116,9 @@ const TollLaneDetailReport = (props) => {
           setTotalAmount(total);
         }
       }
-      setLoading(false);
-    } catch {
+    } catch (err) {
+      console.log(err);
+    } finally {
       setLoading(false);
     }
   };
@@ -232,8 +233,8 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
-              Get
+            <button onClick={handleGet} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+              Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">

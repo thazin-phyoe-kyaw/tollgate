@@ -11,7 +11,7 @@ const postPutJSON = async (url, data, method) => {
     });
     if (!response.ok) {
       console.error("Error:", response);
-      return null;
+      return response;
     }
     const result = await response.json();
     console.log("Success:", result);
@@ -33,9 +33,11 @@ export const getjSON = async (url) => {
     });
 
     if (!response.ok) {
+      //console.error("ErrorRaw:", response);
       const errorData = await response.json();
       console.error("Error:", errorData);
-      throw new Error(`Request failed: ${errorData.reason}`);
+      return response;
+      //throw new Error(`Request failed: ${errorData.reason}`);
     }
 
     const result = await response.json();

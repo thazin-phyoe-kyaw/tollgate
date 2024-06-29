@@ -27,7 +27,7 @@ const MainMenu = () => {
       const menuItem = menu[index];
       if (menuItem?.id === id) {
         const descriptor = Object.getOwnPropertyDescriptor(menuItem, "onSelect");
-        if (descriptor && descriptor.writable) {
+        if (!descriptor || descriptor.writable || descriptor.configurable) {
           menuItem.onSelect = onSelect;
         } else {
           console.error("Cannot assign onSelect to a read-only property.");
@@ -95,9 +95,9 @@ const MainMenu = () => {
   //   initializeMenu();
   // }, []);
 
-  useEffect(() => {
-    initializeMenu();
-  }, []);
+  // useEffect(() => {
+  //   initializeMenu();
+  // }, []);
 
   const handleClickMenu = (e, m) => {
     console.log(m);
