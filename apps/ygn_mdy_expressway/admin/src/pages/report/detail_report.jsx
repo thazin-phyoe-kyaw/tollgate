@@ -63,7 +63,7 @@ const TollLaneDetailReport = (props) => {
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
   ];
-  console.log(gate);
+
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
@@ -185,7 +185,6 @@ const TollLaneDetailReport = (props) => {
 
   let starttime = sd || null;
   let endtime = ed || null;
-  console.log(sublaneId);
   const handleGet = async () => {
     setTollRecords([]);
     setRowCount(0);
@@ -257,7 +256,7 @@ const TollLaneDetailReport = (props) => {
       {
         headerName: "Plate",
         field: "vehicleId",
-        width: 200,
+        width: 150,
         cellRenderer: VehicleNumberImageCellRenderer,
         cellRendererParams: {
           onButtonClick: onCellRendererViewImageClick,
@@ -273,22 +272,22 @@ const TollLaneDetailReport = (props) => {
         headerName: "Date",
         field: "createdAt",
         valueFormatter: dateFormatter,
-        width: 200,
+        width: 150,
       },
       {
         headerName: "Section",
         field: "section",
-        width: 100,
+        width: 80,
       },
-      { headerName: "Sublane", field: "sublaneName", width: 150 },
-      { headerName: "Lane", field: "tollLaneName", width: 150 },
+      { headerName: "Sublane", field: "sublaneName", width: 120 },
+      { headerName: "Lane", field: "tollLaneName", width: 120 },
       {
         headerName: "Gate Id",
         field: "tollGateId",
         valueFormatter: stringChangeFormatter,
-        width: 150,
+        width: 100,
       },
-      { headerName: "Weight", field: "weight", width: 150 },
+      { headerName: "Weight", field: "weight", width: 100 },
       {
         headerName: "Fare",
         field: "tollFare",
@@ -296,15 +295,20 @@ const TollLaneDetailReport = (props) => {
         width: 100,
         cellStyle: { textAlign: "right" },
       },
-      { headerName: "From", field: "fromGateCode", width: 150 },
-      { headerName: "To", field: "toGateCode", width: 150 },
-      { headerName: "Slip No", field: "slipNumber" },
+      { headerName: "From", field: "fromGateCode", width: 100 },
+      { headerName: "To", field: "toGateCode", width: 100 },
+      { headerName: "Slip No", field: "slipNumber", width: 100 },
     ],
     [starttime, endtime]
   );
 
   const getRowHeight = (params) => {
-    return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 150; // Default height
+    return 100;
+    //return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 150; // Default height
+  };
+
+  const cellClicked = (params) => {
+    params.node.setSelected(true);
   };
 
   const handleImageViewrClose = () => {
@@ -316,7 +320,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Detail Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2 pl-10">
+      <div className="w-full flex flex-wrap p-1 pb-2 pl-4">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mx-2 mt-2 ">
             <DatePicker
@@ -469,7 +473,7 @@ const TollLaneDetailReport = (props) => {
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)] mx-10">
+      <div className="p-2 w-full h-[calc(100vh-160px)] mx-2">
         <AgGridReact
           className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
@@ -482,9 +486,10 @@ const TollLaneDetailReport = (props) => {
           enableCellTextSelection={true}
           onGridReady={onGridReady}
           getRowHeight={getRowHeight}
+          onCellClicked={cellClicked}
         ></AgGridReact>
       </div>
-      <div>
+      <div id="custom-lightbox-container" className="relative">
         {isImageViewerOpen && currentViewingImage && (
           <VehicleImageViewer data={currentViewingImage} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
         )}

@@ -37,15 +37,20 @@ const VehicleNumberImageCellRenderer = (props) => {
   const { value, data } = props; // Assuming value contains the image URL
 
   useEffect(() => {
+    console.log("VehicleNumberImageCellRenderer:value", value);
+    console.log("VehicleNumberImageCellRenderer:data", data);
     if (value) {
-      const imageUrl = `${window._env_.IMAGE_BASE}/${value}.jpg`;
-      checkImage(imageUrl, (exists) => {
-        setImageUrl(exists ? imageUrl : defaultImageUrl);
-        setImageExists(exists);
-      });
-    } else {
-      setImageUrl(defaultImageUrl);
+      const imgUrl = `${window._env_.IMAGE_BASE}/${data.imagePath}`;
+      console.log("VehicleNumberImageCellRenderer:imgUrl", imgUrl);
+      setImageUrl(imgUrl);
+      // checkImage(imageUrl, (exists) => {
+      //   setImageUrl(exists ? imageUrl : defaultImageUrl);
+      //   setImageExists(exists);
+      // });
     }
+    //else {
+    //   setImageUrl(defaultImageUrl);
+    // }
   }, [value]);
 
   const handleImageClick = () => {
@@ -53,8 +58,8 @@ const VehicleNumberImageCellRenderer = (props) => {
   };
 
   const imageContainerStyle = {
-    width: "150px",
-    height: data.imagePath != "MANUAL" && imageExists ? "150px" : "50px",
+    width: "100px",
+    height: "100px", //data.imagePath != "MANUAL" && imageExists ? "150px" : "50px",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
@@ -73,7 +78,7 @@ const VehicleNumberImageCellRenderer = (props) => {
 
   return (
     <div className="flex flex-col" style={imageContainerStyle}>
-      <div className="font-semibold text-lg">{value}</div>
+      <div className="font-semibold text-base">{value}</div>
       {data.imagePath != "MANUAL" && (
         <img src={imageUrl} alt="thumbnail" style={imageStyle} loading="lazy" onError={handleImageError} onClick={handleImageClick} />
       )}

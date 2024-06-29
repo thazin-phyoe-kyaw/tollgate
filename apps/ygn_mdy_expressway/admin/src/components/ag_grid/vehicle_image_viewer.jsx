@@ -6,6 +6,7 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/captions.css";
 import "./vehicle_image_viewer.css";
+import { numberWithCommas } from "../../helpers/number_helper";
 
 const VehicleImageViewer = (props) => {
   const { data, isOpen, onClose } = props;
@@ -17,16 +18,23 @@ const VehicleImageViewer = (props) => {
         {
           src: data.url,
           description: (
-            <div className="card rounded-md w-auto bg-neutral/[0.4] text-neutral-content">
+            <div className="card rounded-sm w-auto bg-neutral/[0.4] text-neutral-content">
               <div className="card-body p-1 items-center text-center">
-                <h2 className="card-title">{data.vehicleId}</h2>
-                <p>Class : {data.vehicleClassCode}</p>
+                <div className="flex flex-row place-items-center">
+                  <h2 className="card-title">{data.vehicleId}</h2>
+                  <h4 className="pl-2">(Class : {data.vehicleClassCode})</h4>
+                </div>
+
                 <p>
-                  {data.tollGateId}, {data.tollLaneName} at {format(data.createdAt, "dd/MM/yyyy HH:mm:ss")}
+                  {data.tollGateName}, {data.tollLaneName}
                 </p>
-                <p>
-                  Route: {data.fromGateCode}-&gt;{data.toGateCode}
-                </p>
+                <p>{format(data.createdAt, "dd/MM/yyyy HH:mm:ss")}</p>
+                <div className="flex flex-row place-items-center">
+                  <div>
+                    Route: {data.fromGateCode}-&gt;{data.toGateCode}
+                  </div>
+                  <div className="pl-3">Toll Fare: {numberWithCommas(data.tollFare)}</div>
+                </div>
               </div>
             </div>
           ),
@@ -44,6 +52,24 @@ const VehicleImageViewer = (props) => {
         buttonNext: () => null,
       }}
       plugins={[Captions, Zoom]}
+      styles={{
+        container: {
+          width: "60%",
+          height: "80%",
+          margin: "0 auto",
+          position: "absolute",
+          top: "160px",
+        },
+        // Adjust overlay and background if necessary
+        overlay: {
+          backgroundColor: "rgba(0, 0, 0, 0.8)",
+        },
+        // Adjust content styles as per your requirement
+        content: {
+          maxWidth: "100%",
+          maxHeight: "100%",
+        },
+      }}
     />
   );
 };
