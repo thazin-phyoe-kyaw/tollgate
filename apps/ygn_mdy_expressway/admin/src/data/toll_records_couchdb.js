@@ -135,6 +135,32 @@ export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
   return docs;
 };
 
+export const GetBarrierActionRecordByDate = async (sdate, edate, lane, section) => {
+  let arr = [];
+
+  if (sdate && edate) {
+    arr.push({ time: { $gte: sdate } }, { time: { $lte: edate } });
+  }
+  if (lane) {
+    arr.push({ laneName: { $eq: lane } });
+  }
+  if (section) {
+    arr.push({ section: { $eq: section } });
+  }
+
+  const docs = await getDocsBySelector("barrier_action", {
+    selector: {
+      $and: arr,
+    },
+    limit: 1000000,
+  });
+
+  if (docs.length === 0) {
+    return null;
+  }
+
+  return docs;
+};
 //export const GetBarrierActionRecordByDate =
 
 export const GetClassRecordByDate = async (sdate, edate, type, direction, sublane) => {

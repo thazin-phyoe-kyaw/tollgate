@@ -154,7 +154,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2">
+      <div className="w-full flex flex-wrap p-1 pb-2 ml-14">
         <div className="flex flex-wrap items-center">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker

@@ -26,9 +26,9 @@ import { useCallback } from "react";
 import { GetLanes } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
 import { GetUsers, GetVehicleClasses } from "../../data";
-import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
+import { GetBarrierActionRecordByDate, GetSectionRecordByDate } from "../../data/toll_records_couchdb";
 import LoadingIndicator from "../../components/loading_indicator";
-import { TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
+import { TollRecordByBarrierActionExcelExport, TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
@@ -90,10 +90,10 @@ const BarrierActionReportPage = (props) => {
 
   const columnDefs = useMemo(
     () => [
-      { headerName: "laneName", field: "VehicleClassName", width: 150, cellStyle: { textAlign: "center" } },
-      { headerName: "section", field: "SublaneName", width: 150, type: "rightAligned" },
-      { headerName: "time", field: "TollFareType", width: 150, type: "rightAligned", valueFormatter: dateFormatter },
-      { headerName: "type", field: "Count", width: 150, type: "rightAligned" },
+      { headerName: "Lane", field: "laneName", width: 150, cellStyle: { textAlign: "center" } },
+      { headerName: "section", field: "section", width: 150, type: "rightAligned" },
+      { headerName: "type", field: "type", width: 150, type: "rightAligned" },
+      { headerName: "time", field: "time", width: 150, type: "rightAligned", valueFormatter: dateFormatter },
     ],
     []
   );
@@ -118,54 +118,9 @@ const BarrierActionReportPage = (props) => {
       if (sdate && edate) {
         let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
         let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
-        const tollrecords = await GetSectionRecordByDate(starttime, endtime, laneId, sectionId);
+        const tollrecords = await GetBarrierActionRecordByDate(starttime, endtime, laneId, sectionId);
         if (tollrecords.length > 0) {
-          const groupedRecords = tollrecords.reduce((acc, r) => {
-            const key = r.vehicleClassCode;
-            const subKey = r.sublaneName;
-            const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
-
-            if (!acc[key]) {
-              acc[key] = {};
-            }
-            if (!acc[key][subKey]) {
-              acc[key][subKey] = {};
-            }
-            if (!acc[key][subKey][fareType]) {
-              acc[key][subKey][fareType] = {
-                Count: 0,
-                Amount: 0,
-              };
-            }
-
-            acc[key][subKey][fareType].Count++;
-            acc[key][subKey][fareType].Amount += r.totalFare;
-
-            return acc;
-          }, {});
-
-          const groupedRecordsArray = Object.entries(groupedRecords)
-            .map(([vehicleClassCode, sublanes]) =>
-              Object.entries(sublanes)
-                .map(([sublaneName, fareTypes]) =>
-                  Object.entries(fareTypes).map(([tollFareType, values]) => ({
-                    VehicleClassCode: vehicleClassCode,
-                    VehicleClassName: `Class (${vehicleClassCode})`,
-                    SublaneName: sublaneName,
-                    TollFareType: tollFareType,
-                    Count: values.Count,
-                    Amount: values.Amount,
-                  }))
-                )
-                .flat()
-            )
-            .flat();
-          groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
-          const totalCount = tollrecords.length;
-          setRowCount(totalCount);
-          let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
-          setTotalAmount(total);
-          setTollRecord(groupedRecordsArray);
+          setTollRecord(tollrecords);
         }
       }
       setLoading(false);
@@ -180,7 +135,7 @@ const BarrierActionReportPage = (props) => {
   };
 
   const handleExport = () => {
-    TollRecordBySectionExcelExport(tollrecord, sdate, edate, laneId, sectionId, rowCount, totalAmount);
+    TollRecordByBarrierActionExcelExport(tollrecord, sdate, edate, laneId, sectionId, rowCount, totalAmount);
   };
 
   const handleSection = (e) => {
@@ -191,9 +146,9 @@ const BarrierActionReportPage = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row py-1 place-content-center">
-        <span className="text-3xl font-semibold capitalize mb-2">Section Report</span>
+        <span className="text-3xl font-semibold capitalize mb-2">Barrier Action Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pl-4 pb-2">
+      <div className="w-full flex flex-wrap p-1 pl-4 ml-14 pb-2">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
@@ -261,10 +216,10 @@ const BarrierActionReportPage = (props) => {
             </button>
           </div>
         </div>
-        <div className="flex flex-nowrap mx-2 mt-2">
+        {/* <div className="flex flex-nowrap mx-2 mt-2">
           <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
           <span className="pt-0 px-2 text-lg font-semibold w-58">Total Cash Amount: {totalAmount}</span>
-        </div>
+        </div> */}
       </div>
       <div className="p-2 w-full h-[calc(100vh-200px)]">
         <AgGridReact

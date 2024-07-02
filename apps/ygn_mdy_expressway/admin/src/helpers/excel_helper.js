@@ -194,6 +194,63 @@ export const TollRecordBySectionExcelExport = async (tollrecord, from, to, lane,
   }
 };
 
+export const TollRecordByBarrierActionExcelExport = async (tollrecord, from, to, lane, section, count, totalprice) => {
+  try {
+    const data = tollrecord;
+    console.log("In excel");
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    console.log(dateStr);
+    const filename = `tollrecord_barrier_action_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("section");
+    sheet.addRow(["From", "To", "Lane", "section"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), lane, section]);
+    sheet.addRow();
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+
+    // const obj = data.reduce(reducer, []);
+    // console.log(obj);
+    // const result = Object.values(obj);
+    // console.log(result);
+    const rowValues = [];
+    rowValues[1] = "Lane";
+    rowValues[2] = " Sublane";
+    rowValues[3] = "Type";
+    rowValues[4] = "Time";
+    console.log(data);
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.laneId;
+      rowValues[2] = pr.section;
+      rowValues[3] = pr.type;
+      rowValues[4] = pr.time;
+
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
 export const TollRecordByCashierExcelExport = async (tollrecord, from, to, vehicleId, count, totalprice) => {
   console.log("in excel");
   try {

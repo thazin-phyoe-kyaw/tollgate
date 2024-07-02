@@ -77,7 +77,7 @@ namespace TollLane.TollLane {
 
                             if (AppState.Instance.Resolution == "2") {
                                 if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
+                                    Application.Run(new SmallScreenPageTG());
                                 }
                                 else {
                                     Application.Run(new SmallScreenPage());
@@ -85,7 +85,7 @@ namespace TollLane.TollLane {
                             }
                             else {
                                 if (AppState.Instance.APPType == "TGT") {
-                                    Application.Run(new MainForm3());
+                                    Application.Run(new BigScreenTGTPage());
                                 }
                                 else {
                                     Application.Run(new BigScreenPage());

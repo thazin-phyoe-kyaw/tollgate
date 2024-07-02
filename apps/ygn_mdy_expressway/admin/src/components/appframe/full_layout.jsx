@@ -60,7 +60,7 @@ const FullLayout = (props) => {
         </div>
         <div className="drawer-side z-40 h-[calc(100vh-22px)]" style={{ scrollBehavior: "smooth", scrollPaddingTop: "5rem" }}>
           <label htmlFor="drawer" className="drawer-overlay" aria-label="Close menu"></label>
-          <aside className="bg-base-100 w-58 h-full">
+          <aside className="bg-base-100 w-60 h-full">
             <AppIdBig />
             <div className="bg-base-200 sticky top-0 z-10 grid grid-row-2 gap-y-2 w-full bg-opacity-90 py-3 px-2 backdrop-blur lg:hidden ">
               <div className="flex w-full">

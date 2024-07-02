@@ -169,10 +169,9 @@ const ClassReportPage = (props) => {
           setTollRecord(groupedRecordsArray);
         }
       }
-    } catch(err) {
+    } catch (err) {
       console.log(err);
-    }
-    finally {
+    } finally {
       setLoading(false);
     }
   };
@@ -196,7 +195,7 @@ const ClassReportPage = (props) => {
       <div className="w-full flex flex-row py-1 place-content-center">
         <span className="text-3xl font-semibold capitalize mb-2">Section Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pl-4 pb-2">
+      <div className="w-full flex flex-wrap p-1 pl-4 pb-2 ml-14">
         <div className="flex flex-wrap">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker

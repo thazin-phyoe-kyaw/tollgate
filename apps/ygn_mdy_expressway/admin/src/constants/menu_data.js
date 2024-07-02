@@ -49,9 +49,19 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
+          {
+            id: "tolllane.barrier_action",
+            name: "Barrier Action",
+            link: paths.barrier_action,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
         ],
       },
     ],
+  },
+  {
+    id: "separator2",
   },
   {
     id: "network_monitor",
@@ -64,7 +74,6 @@ const menuData = [
   {
     id: "separator2",
   },
-
   {
     id: "logout",
     name: "Logout",

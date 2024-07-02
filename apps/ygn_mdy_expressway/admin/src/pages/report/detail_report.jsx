@@ -230,22 +230,25 @@ const TollLaneDetailReport = (props) => {
     const limit = endRow - startRow;
     const skip = startRow;
     const rows = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
-    //const rows = response.data.rows.map((row) => row.doc); // Adjust based on your data structure
-    for (let i = 0; i < rows.length; i++) {
-      rows[i].imagePath = `${window._env_.IMAGE_BASE}/${rows[i].imagePath}`;
-    }
+    if (rows && rows.length > 0) {
+      //const rows = response.data.rows.map((row) => row.doc); // Adjust based on your data structure
+      for (let i = 0; i < rows.length; i++) {
+        rows[i].imagePath = `${window._env_.IMAGE_BASE}/${rows[i].imagePath}`;
+      }
 
-    // Update row count and total price incrementally
-    const total = rows.reduce((sum, row) => sum + (row.totalFare || 0), 0);
+      // Update row count and total price incrementally
+      const total = rows.reduce((sum, row) => sum + (row.totalFare || 0), 0);
 
-    if (startRow === 0) {
-      setRowCount(rows.length);
-      setTotalAmount(total);
-    } else {
-      setRowCount((prevCount) => prevCount + rows.length);
-      setTotalAmount((prevTotal) => prevTotal + total);
+      if (startRow === 0) {
+        setRowCount(rows.length);
+        setTotalAmount(total);
+      } else {
+        setRowCount((prevCount) => prevCount + rows.length);
+        setTotalAmount((prevTotal) => prevTotal + total);
+      }
+      return rows;
     }
-    return rows;
+    return [];
   };
 
   const fetchAllDataInBackground = async (startRow) => {
@@ -395,11 +398,11 @@ const TollLaneDetailReport = (props) => {
 
   return (
     <div className="relative flex flex-col h-full">
-      <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">Detail Report</span>
+      <div className="w-full flex flex-row px-6 py-0 justify-center">
+        <span className="text-3xl font-semibold capitalize">Detail Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2 pl-4">
-        <div className="flex flex-wrap">
+        <div className="flex flex-wrap ml-14">
           <div className="flex flex-nowrap mx-2 mt-2 ">
             <DatePicker
               id="Time"

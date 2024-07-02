@@ -24,6 +24,7 @@ const paths = {
   daily_free_pass_directions: "/daily_free_pass_directions",
   daily_toll_gate_income_summary: "/daily_toll_gate_income_summary",
   daily_toll_lane_income_summary: "/daily_toll_lane_income_summary",
+  barrier_action: "/barrier_action",
 };
 
 paths.combine = (...args) => {

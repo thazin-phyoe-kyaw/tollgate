@@ -362,9 +362,10 @@
             button5.Name = "button5";
             button5.Size = new Size(170, 85);
             button5.TabIndex = 63;
-            button5.Tag = "12";
+            button5.Tag = "16";
             button5.Text = "စက်ဘီး";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += Button_OnClick;
             // 
             // button13
             // 
@@ -375,9 +376,10 @@
             button13.Name = "button13";
             button13.Size = new Size(170, 85);
             button13.TabIndex = 62;
-            button13.Tag = "10";
+            button13.Tag = "14";
             button13.Text = "သုံးဘီးဆိုင်ကယ်";
             button13.UseVisualStyleBackColor = false;
+            button13.Click += Button_OnClick;
             // 
             // button16
             // 
@@ -392,6 +394,7 @@
             button16.Text = "ထော်လာဂျီ";
             button16.UseMnemonic = false;
             button16.UseVisualStyleBackColor = false;
+            button16.Click += Button_OnClick;
             // 
             // button17
             // 
@@ -403,9 +406,10 @@
             button17.Name = "button17";
             button17.Size = new Size(170, 85);
             button17.TabIndex = 60;
-            button17.Tag = "11";
+            button17.Tag = "15";
             button17.Text = "ဆိုင်ကယ်";
             button17.UseVisualStyleBackColor = false;
+            button17.Click += Button_OnClick;
             // 
             // NextGateLabel
             // 
@@ -434,7 +438,7 @@
             button11.Tag = "12";
             button11.Text = "ခါလီ";
             button11.UseVisualStyleBackColor = false;
-            button11.Click += ClassAmountButton_Click;
+            button11.Click += Button_OnClick;
             // 
             // button14
             // 
@@ -1128,6 +1132,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "HomePageTG";
             Text = "  ";
+            WindowState = FormWindowState.Maximized;
             FormClosing += HomePage_FormClosing;
             Click += Button_OnClick;
             panelHeader.ResumeLayout(false);

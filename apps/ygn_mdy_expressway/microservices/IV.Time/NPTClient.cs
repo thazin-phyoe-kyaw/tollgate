@@ -3,6 +3,9 @@ using System.Net;
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 using System.Diagnostics;
+using System.Text.Json.Serialization;
+using System.Net.Http.Json;
+using Newtonsoft.Json;
 
 namespace IV.Time {
     public static class NPTClient {
@@ -25,6 +28,7 @@ namespace IV.Time {
                 socket.ReceiveTimeout = 3000;
 
                 socket.Send(ntpData);
+                Thread.Sleep(1000);
                 socket.Receive(ntpData);
             }
 
@@ -144,24 +148,27 @@ namespace IV.Time {
             }
         }
 
-        public static DateTime GetServerTime(string serverUrl) {
+        public static DateTime? GetServerTime(string serverUrl) {
             // Example of getting server time (implement your actual logic here)
             using (var client = new System.Net.Http.HttpClient()) {
                 var requestUrl = $"{serverUrl}/api/time";
                 var response = client.GetStringAsync(requestUrl).Result;
-                return DateTime.Parse(response);
+                dynamic? responseObj = JsonConvert.DeserializeObject(response);
+                return responseObj?.time;
             }
         }
 
         public static DateTime? CheckAndSyncWithServerTime(string serverUrl) {
             try {
                 var serverTime = GetServerTime(serverUrl);
-                var localTime = DateTime.UtcNow;
-                Debug.WriteLine(serverTime.ToLocalTime().ToString());
-                if (Math.Abs((localTime - serverTime).TotalSeconds) > 1) {
-                    var newLocalTime = serverTime.ToLocalTime();
-                    SetSystemTime(newLocalTime);
-                    return newLocalTime;
+                if (serverTime != null) {
+                    var localTime = DateTime.UtcNow;
+                    Debug.WriteLine(serverTime.Value.ToLocalTime().ToString());
+                    if (Math.Abs((localTime - serverTime.Value).TotalSeconds) > 1) {
+                        var newLocalTime = serverTime.Value.ToLocalTime();
+                        SetSystemTime(newLocalTime);
+                        return newLocalTime;
+                    }
                 }
             }
             catch (Exception ex) {
