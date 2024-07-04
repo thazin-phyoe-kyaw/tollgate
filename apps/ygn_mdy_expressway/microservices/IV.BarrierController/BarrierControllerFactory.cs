@@ -15,7 +15,7 @@ namespace IV.BarrierController {
                 return new ExpressWayBarrierControllerWithDingTian(config);
             }
             else {
-                return new ExpressWayBarrierControllerWithSerial2(config);
+                return new ExpressWayBarrierControllerWithSerial(config);
             }
         }
     }
