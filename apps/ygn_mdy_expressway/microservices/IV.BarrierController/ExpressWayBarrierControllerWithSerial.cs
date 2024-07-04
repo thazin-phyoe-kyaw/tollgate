@@ -18,7 +18,7 @@ namespace IV.BarrierController {
 
         private string ComPortName { get; }
 
-        public ExpressWayBarrierControllerWithSerial(BarrierConfig config) : this (null, config.ComPortName) {
+        public ExpressWayBarrierControllerWithSerial(BarrierConfig config) : this(null, config.ComPortName) {
         }
 
         public ExpressWayBarrierControllerWithSerial(ILogger logger, string comPortName) {

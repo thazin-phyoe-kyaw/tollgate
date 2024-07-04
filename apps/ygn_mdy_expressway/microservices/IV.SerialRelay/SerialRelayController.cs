@@ -70,7 +70,7 @@ namespace IV.SerialRelay {
             Debug.WriteLine(ByteArrayToHexString(command));
             var ret = _winApiSerialPort.Write(command);
             if (ret) {
-                Thread.Sleep(100);
+                Thread.Sleep(400);
                 var replyData = _winApiSerialPort.ReadBytes(8);
                 if (CheckSumUtils.VerifyCheckSum8(replyData)) {
                     Debug.WriteLine(ByteArrayToHexString(replyData));
