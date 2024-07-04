@@ -20,6 +20,7 @@ namespace IV.BarrierController {
 
         public ExpressWayBarrierControllerWithSerial(BarrierConfig config) : this(null, config.ComPortName) {
         }
+
         public ExpressWayBarrierControllerWithSerial(ILogger logger, string comPortName) {
             _serialPortWithWinApi = new(comPortName);
 
