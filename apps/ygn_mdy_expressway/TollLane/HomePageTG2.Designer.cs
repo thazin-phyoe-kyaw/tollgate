@@ -1075,6 +1075,7 @@
             button26.Tag = "5";
             button26.Text = "05";
             button26.UseVisualStyleBackColor = false;
+            button26.Click += Button_OnClick;
             // 
             // button25
             // 

@@ -286,7 +286,7 @@
             // 
             // button4
             // 
-            button4.Location = new Point(490, 60);
+            button4.Location = new Point(490, 59);
             button4.Size = new Size(160, 60);
             // 
             // button10
@@ -311,7 +311,7 @@
             // 
             // button6
             // 
-            button6.Location = new Point(490, 121);
+            button6.Location = new Point(490, 119);
             button6.Size = new Size(160, 60);
             // 
             // button15
@@ -326,7 +326,7 @@
             // 
             // button11
             // 
-            button11.Location = new Point(490, 181);
+            button11.Location = new Point(490, 179);
             button11.Size = new Size(160, 60);
             // 
             // NextGateLabel
@@ -351,27 +351,27 @@
             // 
             // button18
             // 
-            button18.Location = new Point(491, 241);
+            button18.Location = new Point(491, 239);
             button18.Size = new Size(160, 60);
             // 
             // button26
             // 
-            button26.Location = new Point(652, 60);
+            button26.Location = new Point(652, 58);
             button26.Size = new Size(160, 60);
             // 
             // button25
             // 
-            button25.Location = new Point(652, 121);
+            button25.Location = new Point(652, 119);
             button25.Size = new Size(160, 60);
             // 
             // button24
             // 
-            button24.Location = new Point(652, 181);
+            button24.Location = new Point(652, 179);
             button24.Size = new Size(160, 60);
             // 
             // button22
             // 
-            button22.Location = new Point(653, 241);
+            button22.Location = new Point(653, 240);
             button22.Size = new Size(160, 60);
             // 
             // panel3
