@@ -23,10 +23,27 @@
         /// the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new Size(1701, 1175);
-            this.Text = "BigScreenTGT2";
+            panelHeader.SuspendLayout();
+            panelFooter.SuspendLayout();
+            panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).BeginInit();
+            panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).BeginInit();
+            SuspendLayout();
+
+            Name = "BigScreenTGT2";
+            Text = "BigScreenTGT2";
+            panelHeader.ResumeLayout(false);
+            panelHeader.PerformLayout();
+            panelFooter.ResumeLayout(false);
+            panelFooter.PerformLayout();
+            panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)pictureBoxIVLogo).EndInit();
+            panel5.ResumeLayout(false);
+            panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
