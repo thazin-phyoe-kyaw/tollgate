@@ -27,7 +27,6 @@
             panelHeader = new Panel();
             label1 = new Label();
             labelCashier = new Label();
-            labelGateName = new Label();
             labelTollLaneName = new Label();
             panelFooter = new Panel();
             pictureBoxBarrierStatus = new PictureBox();
@@ -112,7 +111,6 @@
             panelHeader.BackColor = Color.Azure;
             panelHeader.Controls.Add(label1);
             panelHeader.Controls.Add(labelCashier);
-            panelHeader.Controls.Add(labelGateName);
             panelHeader.Controls.Add(labelTollLaneName);
             panelHeader.Location = new Point(1, 1);
             panelHeader.Name = "panelHeader";
@@ -142,17 +140,6 @@
             labelCashier.TabIndex = 15;
             labelCashier.Text = "Soe Soe";
             labelCashier.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // labelGateName
-            // 
-            labelGateName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            labelGateName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            labelGateName.Location = new Point(298, 16);
-            labelGateName.Name = "labelGateName";
-            labelGateName.Size = new Size(905, 45);
-            labelGateName.TabIndex = 14;
-            labelGateName.Text = "Toll Gate Management System v5.0";
-            labelGateName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelTollLaneName
             // 
@@ -362,7 +349,7 @@
             button5.Name = "button5";
             button5.Size = new Size(170, 85);
             button5.TabIndex = 63;
-            button5.Tag = "16";
+            button5.Tag = "21";
             button5.Text = "စက်ဘီး";
             button5.UseVisualStyleBackColor = false;
             button5.Click += Button_OnClick;
@@ -376,7 +363,7 @@
             button13.Name = "button13";
             button13.Size = new Size(170, 85);
             button13.TabIndex = 62;
-            button13.Tag = "14";
+            button13.Tag = "22";
             button13.Text = "သုံးဘီးဆိုင်ကယ်";
             button13.UseVisualStyleBackColor = false;
             button13.Click += Button_OnClick;
@@ -390,7 +377,7 @@
             button16.Name = "button16";
             button16.Size = new Size(170, 85);
             button16.TabIndex = 61;
-            button16.Tag = "13";
+            button16.Tag = "23";
             button16.Text = "ထော်လာဂျီ";
             button16.UseMnemonic = false;
             button16.UseVisualStyleBackColor = false;
@@ -406,7 +393,7 @@
             button17.Name = "button17";
             button17.Size = new Size(170, 85);
             button17.TabIndex = 60;
-            button17.Tag = "15";
+            button17.Tag = "21";
             button17.Text = "ဆိုင်ကယ်";
             button17.UseVisualStyleBackColor = false;
             button17.Click += Button_OnClick;
@@ -1151,7 +1138,6 @@
         #endregion
         private Label label7;
         protected internal Panel panelHeader;
-        protected internal Label labelGateName;
         protected internal Label labelTollLaneName;
         protected internal Panel panelFooter;
         protected internal Label labelCashier;

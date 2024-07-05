@@ -108,7 +108,7 @@ namespace TollLane {
                 labelTollLaneName.Text = String.Format($"{AppState.Instance.TollLane.Name}-{AppState.Instance.TollLane.Direction}");
                 this.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}.{version.Revision}-Cashier");
                 labelCashier.Text = AppState.Instance.User.name;
-                labelGateName.Text = AppState.Instance.TollLane.TollGateName;
+                //labelGateName.Text = AppState.Instance.TollLane.TollGateName;
 
                 //labelAppName.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}");
             }
