@@ -59,5 +59,7 @@ namespace IV.TGMSDataContext {
         public string BarrierType { get; set; }
         public int BarrierOpenRalayNo { get; set; }
         public int BarrierCloseRelayNo { get; set; }
+        public string BarrierHidProductName { get; set; }
+        public string BarrierUsbRelayId { get; set; }
     }
 }

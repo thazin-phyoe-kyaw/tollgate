@@ -25,6 +25,8 @@ namespace TollLane.Utils {
             config.Port = 60001;
             config.OpenRalayNo = AppState.Instance.TollLane.BarrierOpenRalayNo;
             config.CloseRelayNo = AppState.Instance.TollLane.BarrierCloseRelayNo;
+            config.HidProductName = AppState.Instance.TollLane.BarrierHidProductName;
+            config.UsbRelayId = AppState.Instance.TollLane.BarrierUsbRelayId;
 
             return config;
         }
