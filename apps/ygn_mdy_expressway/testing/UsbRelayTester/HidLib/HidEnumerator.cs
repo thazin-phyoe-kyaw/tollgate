@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using UsbRelayNet.Win32;
+using UsbRelayNet.WinApi;
 
 namespace UsbRelayNet.HidLib {
     internal class HidEnumerator {

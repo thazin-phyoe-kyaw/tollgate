@@ -1,4 +1,4 @@
-﻿using IV.USBRelay.Win32;
+﻿using IV.USBRelay.WinApi;
 using System;
 using System.Runtime.InteropServices;
 

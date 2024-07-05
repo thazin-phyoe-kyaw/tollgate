@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
-using UsbRelayNet.Win32;
+using UsbRelayNet.WinApi;
 
 namespace UsbRelayNet.HidLib {
     internal sealed class HidDevice : IDisposable {
