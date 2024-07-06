@@ -22,7 +22,7 @@ namespace IV.BarrierController {
 
         private int _commandDely = 300; //ms
 
-        public ExpressWayBarrierControllerWithUSB(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.UsbRelayId, config.HidProductName) {
+        public ExpressWayBarrierControllerWithUSB(BarrierConfig config) : this(config.OpenRelayNo, config.CloseRelayNo, config.UsbRelayId, config.HidProductName) {
         }
 
         public ExpressWayBarrierControllerWithUSB(int openRelayNo, int closeRelayNo, string usbRelayId, string hidProductName) {

@@ -17,7 +17,7 @@ namespace IV.BarrierController {
 
         private int _commandDely = 300; //ms
 
-        public ExpressWayBarrierControllerWithSerial2(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.ComPortName) {
+        public ExpressWayBarrierControllerWithSerial2(BarrierConfig config) : this(config.OpenRelayNo, config.CloseRelayNo, config.ComPortName) {
         }
         public ExpressWayBarrierControllerWithSerial2(int openRelayNo, int closeRelayNo, string comPortName) {
             _serialRelayController = new(comPortName);
