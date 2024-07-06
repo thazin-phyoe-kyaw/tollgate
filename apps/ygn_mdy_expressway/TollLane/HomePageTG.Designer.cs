@@ -25,7 +25,7 @@
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePageTG));
             panelHeader = new Panel();
-            label1 = new Label();
+            labelAppName = new Label();
             labelCashier = new Label();
             labelTollLaneName = new Label();
             panelFooter = new Panel();
@@ -109,7 +109,7 @@
             // 
             panelHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panelHeader.BackColor = Color.Azure;
-            panelHeader.Controls.Add(label1);
+            panelHeader.Controls.Add(labelAppName);
             panelHeader.Controls.Add(labelCashier);
             panelHeader.Controls.Add(labelTollLaneName);
             panelHeader.Location = new Point(1, 1);
@@ -117,16 +117,16 @@
             panelHeader.Size = new Size(1701, 92);
             panelHeader.TabIndex = 0;
             // 
-            // label1
+            // labelAppName
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            label1.Location = new Point(453, 19);
-            label1.Name = "label1";
-            label1.Size = new Size(965, 45);
-            label1.TabIndex = 17;
-            label1.Text = "Toll Gate Management System v5.0";
-            label1.TextAlign = ContentAlignment.TopCenter;
+            labelAppName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            labelAppName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            labelAppName.Location = new Point(453, 19);
+            labelAppName.Name = "labelAppName";
+            labelAppName.Size = new Size(965, 45);
+            labelAppName.TabIndex = 17;
+            labelAppName.Text = "Toll Gate Management System v5.0";
+            labelAppName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelCashier
             // 
@@ -1186,7 +1186,7 @@
         protected internal Button button11;
         protected internal Button NextGateLabel;
         protected internal TextBox hiddenTextBox;
-        protected internal Label label1;
+        protected internal Label labelAppName;
         protected internal FontAwesome.Sharp.IconButton iconButtonClearData;
         protected internal FontAwesome.Sharp.IconButton logoutButton;
         protected internal PictureBox pictureBoxIVLogo;

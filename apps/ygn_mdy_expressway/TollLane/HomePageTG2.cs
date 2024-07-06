@@ -110,7 +110,7 @@ namespace TollLane {
                 labelCashier.Text = AppState.Instance.User.name;
                 //labelGateName.Text = AppState.Instance.TollLane.TollGateName;
 
-                //labelAppName.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}");
+                labelAppName.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}");
             }
             linkLabelIntellivale.Links.Add(0, 20, "http://www.intellivale.com");
             PreviousGateLabel.Visible = false;

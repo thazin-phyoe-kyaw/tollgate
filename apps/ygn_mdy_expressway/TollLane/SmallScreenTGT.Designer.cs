@@ -166,10 +166,10 @@
             qrButton.Location = new Point(777, 527);
             qrButton.Size = new Size(141, 80);
             // 
-            // label1
+            // labelAppName
             // 
-            label1.Location = new Point(367, 9);
-            label1.Size = new Size(656, 45);
+            labelAppName.Location = new Point(367, 9);
+            labelAppName.Size = new Size(656, 45);
             // 
             // iconButtonClearData
             // 

@@ -297,11 +297,11 @@
             NextGateLabel.Margin = new Padding(3, 4, 3, 4);
             NextGateLabel.Size = new Size(170, 71);
             // 
-            // label1
+            // labelAppName
             // 
-            label1.Location = new Point(431, 11);
-            label1.Size = new Size(659, 45);
-            label1.Text = "Toll Gate Management System v5.1";
+            labelAppName.Location = new Point(431, 11);
+            labelAppName.Size = new Size(659, 45);
+            labelAppName.Text = "Toll Gate Management System v5.1";
             // 
             // iconButtonClearData
             // 
