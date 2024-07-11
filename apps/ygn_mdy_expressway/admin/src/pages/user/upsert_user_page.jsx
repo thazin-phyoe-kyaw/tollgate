@@ -12,9 +12,10 @@ import LoadingIndicator from "../../components/loading_indicator";
 
 const initialData = {
   name: "",
-  password: "",
-  role: "",
-  active: "",
+  // password: "",
+  // role: "",
+  status: [],
+  tollGateName:[]
 };
 
 const UpsertUserPage = (props) => {
@@ -43,12 +44,17 @@ const UpsertUserPage = (props) => {
   }, []);
 
   const handleSave = async (data) => {
+    console.log(data.status[0])
+  console.log(Boolean(data.status),"SAVEDATA")
     setProcessing(true);
     const user = {
+      _id:`org.couchdb.user:${data.name}`,
       name: data.name,
-      password: data.password,
-      role: data.role,
-      active: data.active ? data.active : true,
+      type:"user",
+      // password: data.password,
+      roles: [],
+      status:data.status[0]==="true"?true:false,
+      tollGateName:data?.tollGateName?.join(',')
     };
 
     if (userId) {
@@ -57,12 +63,12 @@ const UpsertUserPage = (props) => {
       const ret = await CreateUser(user);
     }
     // navigate(-1);
-    navigate(paths.user);
+    navigate(paths.mobile_user);
   };
 
   const handleBack = () => {
     // navigate(-1);
-    navigate(paths.user);
+    navigate(paths.mobile_user);
   };
 
   return (

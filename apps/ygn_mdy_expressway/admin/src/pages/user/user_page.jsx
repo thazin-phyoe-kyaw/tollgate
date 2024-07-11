@@ -28,7 +28,7 @@ const UserPage = (props) => {
     const data = await GetUsers();
     setUsers(data);
   }, []);
-
+console.log(users)
   useEffect(() => {
     fetchData().catch(console.error);
   }, []);
@@ -101,10 +101,14 @@ const UserPage = (props) => {
       },
       { headerName: "Name", field: "name" },
       {
-        headerName: "Role",
-        field: "roles",
-        valueFormatter: dateOnlyFormatter,
+        headerName: "Status",
+        field: "status",
         width: 150,
+      },
+      {
+        headerName: "Gate Name",
+        field: "tollGateName",
+        width: 250,
       },
       {
         headerName: "Actions",
@@ -133,7 +137,7 @@ const UserPage = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0 lg:hidden place-content-center">
-        <span className="text-3xl font-semibold capitalize ">Toll Fare</span>
+        <span className="text-3xl font-semibold capitalize ">Users</span>
       </div>
       <div className="w-full grid lg:grid-cols-3 md:grid-cols-2  grid-cols-1 justify-between">
         <div className="flex flex-row">
@@ -146,7 +150,7 @@ const UserPage = (props) => {
           </div>
         </div>
         <div className=" py-2 hidden lg:flex place-content-center">
-          <span className="px-2 text-3xl font-semibold capitalize ">Toll Fare</span>
+          <span className="px-2 text-3xl font-semibold capitalize ">Users</span>
         </div>
         <div className="w-full flex flex-row py-1 lg:place-content-center place-content-end">
           <span className="pt-2 pr-2 text-lg">Count :</span>
@@ -162,7 +166,7 @@ const UserPage = (props) => {
           defaultColDef={defaultColDef}
           rowSelection="single"
           suppressRowClickSelection="true"
-          // rowData={users}
+          rowData={users}
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>

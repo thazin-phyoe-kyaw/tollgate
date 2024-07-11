@@ -75,6 +75,17 @@ const menuData = [
     id: "separator2",
   },
   {
+    id: "mobile user",
+    name: "Mobile User",
+    link: paths.mobile_user,
+    icon: UsersIcon,
+    roles: [ROLES.all],
+    active: true,
+  },
+  {
+    id: "separator2",
+  },
+  {
     id: "logout",
     name: "Logout",
     icon: LogoutIcon,

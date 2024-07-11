@@ -13,6 +13,7 @@ export const logOut = async () => {
 export const GetUsers = async () => {
   try {
     const response = await getDocuments("_users");
+    console.log(response,'User REsponse')
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
@@ -56,8 +57,9 @@ export const UpdateUser = async (user) => {
 };
 
 export const DeleteUser = async (id) => {
+  console.log(id,"ID IN USWE")
   try {
-    const response = await removeDocument(id, null, "_users");
+    const response = await removeDocument(id._id, null, "_users");
     return response;
   } catch (error) {
     console.error("Error fetching data", error);

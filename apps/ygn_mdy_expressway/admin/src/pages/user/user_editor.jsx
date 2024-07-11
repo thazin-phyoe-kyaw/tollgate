@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { useAuth } from "../../auth/auth_provider";
 import { userRoles } from "../../constants";
 import { GetGates, GetTollFares, GetVehicleClasses } from "../../data";
-
+import Select from "react-select";
 const UserEditor = (props) => {
   const { isCreateForm, initialData, formSchema, handleSave, handleBack } =
     props;
+    console.log(initialData.tollGateName.split(','))
   const [vehicleClasses, setVehicleClasses] = useState([]);
   const [gates, setGates] = useState([]);
   const [tollfares, setTollFares] = useState([]);
@@ -18,8 +19,10 @@ const UserEditor = (props) => {
   const [fare, setFare] = useState("");
   const [user, setUser] = useState({
     name: initialData.name,
-    password: initialData.password,
-    role: initialData.role,
+    status:initialData.status,
+    tollGateName:initialData?.tollGateNames?.split(',')
+    // password: initialData.password,
+    // role: initialData.role,
   });
   const auth = useAuth();
   console.log(vehicleClasses);
@@ -35,13 +38,16 @@ const UserEditor = (props) => {
   } = useForm({
     defaultValues: {
       name: initialData.name,
-      password: initialData.password,
-      role: initialData.role,
+      // password: initialData.password,
+      // role: initialData.role,
+      tollGateName:initialData.tollGateName,
+    status: initialData?.status, 
     },
   });
+  
 
   const onSubmit = (data) => {
-    console.log(data);
+    console.log(data,"cd");
     handleSave(data, initialData);
   };
 
@@ -87,8 +93,9 @@ const UserEditor = (props) => {
   useEffect(() => {
     // Set the form values based on the passed-in initialValues prop
     setValue("name", initialData.name);
-    setValue("role", initialData.role);
-    setValue("password", initialData.password);
+    setValue("status",initialData.status)
+    // setValue("role", initialData.role);
+    // setValue("password", initialData.password);
   }, [initialData, setValue]);
 
   // const getAuthorizedRoles = (role) => {
@@ -96,8 +103,20 @@ const UserEditor = (props) => {
   //   if (currentRole) {
   //     return currentRole.creatable;
   //   }
-  // };
 
+  const tollGatesOptions = [
+    { value: "3Jun", label: "3Jun" },
+    { value: "PHYU", label: "PHYU" },
+    { value: "CJun", label: "CJun" },
+    { value: "MTL", label: "MTL" },
+    { value: "SKI", label: "SKI" },
+    { value: "TGT", label: "TGT" },
+  ];
+  const statusOptions = [
+    { value: true, label: "Active" },
+    { value: "false", label: "Inactive" },
+  ];
+  
   const filteredRoles = () => {
     let user_roles = [...userRoles];
     // try {
@@ -128,7 +147,7 @@ const UserEditor = (props) => {
         <div className="form-control">
           <div className="flex flex-nowrap">
             <div className="w-48 p-2 m-2 label">Name</div>
-            <div className="p-2 m-2 flex flex-col">
+            <div className="p-2 m-2 mx-4 flex flex-col">
               <input
                 type="text"
                 name="name"
@@ -139,7 +158,40 @@ const UserEditor = (props) => {
               <ErrorMessage field={errors.name} />
             </div>
           </div>
-          <div className="flex flex-nowrap">
+          <div className="flex flex-nowrap w-full">
+              <div className="w-48 p-2 m-2 label">Toll Gates</div>
+              <div className="p-2 m-2 flex flex flex-wrap">
+                {tollGatesOptions.map((option) => (
+                  <label key={option.value} className="flex items-center space-x-2 mx-4">
+                    <input
+                      type="checkbox"
+                      value={option.value}
+                      {...register("tollGateName", { required: true })}
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+                {errors.tollGates && <span className="text-red-500">Please select at least one toll gate</span>}
+              </div>
+          </div>
+          
+          <div className="flex flex-nowrap w-full">
+              <div className="w-48 p-2 m-2 label">Status</div>
+              <div className="p-2 m-2 flex flex flex-wrap">
+                {statusOptions.map((option) => (
+                  <label key={option.value} className="flex items-center space-x-2 mx-4">
+                    <input
+                      type="checkbox"
+                      value={option.value}
+                      {...register("status", { required: true })}
+                    />
+                    <span>{option.label}</span>
+                  </label>
+                ))}
+                {errors.status && <span className="text-red-500">Please select at least one toll gate</span>}
+              </div>
+            </div>
+          {/* <div className="flex flex-nowrap">
             <div className="w-24 md:w-48 p-2 m-2 label">Role</div>
             <div className="p-2 mx-4 m-2 md:mx-2 flex flex-col">
               <select
@@ -157,8 +209,8 @@ const UserEditor = (props) => {
               </select>
               <ErrorMessage field={errors.role} />
             </div>
-          </div>
-          <div className="flex flex-nowrap">
+          </div> */}
+          {/* <div className="flex flex-nowrap">
             <div className="w-16 md:w-48 p-2 m-2 label">Password</div>
             <div className="p-2 m-2 flex flex-col">
               <input
@@ -170,7 +222,7 @@ const UserEditor = (props) => {
               />
               <ErrorMessage field={errors.password} />
             </div>
-          </div>
+          </div> */}
           <div className="flex flex-nowrap p-3">
             <button
               aria-label="back"
