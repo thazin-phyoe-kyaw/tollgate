@@ -982,7 +982,7 @@ namespace TollLane {
 
                 //if (dateOnly == todayDateOnly) {            
 
-                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate) {
+                if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate|| to[1].ToString() == AppState.Instance.PreviousGate) {
                     if (dateTime >= DateTime.Now && _fromCode != AppState.Instance.GateCode) {
 
                         CaptureImage(_vehicleId);
