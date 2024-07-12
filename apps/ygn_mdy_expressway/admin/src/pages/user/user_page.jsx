@@ -28,7 +28,7 @@ const UserPage = (props) => {
     const data = await GetUsers();
     setUsers(data);
   }, []);
-console.log(users)
+
   useEffect(() => {
     fetchData().catch(console.error);
   }, []);
@@ -77,7 +77,6 @@ console.log(users)
   };
 
   const rowActionsRenderer = (props) => {
-    console.log("Row render", props.data);
     return (
       <div className="flex flex-row">
         <div className="grid-btn-primary my-1 cursor-default" onClick={() => handleEdit(props.value)}>

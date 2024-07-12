@@ -201,22 +201,24 @@ export const addDocument = async (doc, database) => {
   }
 };
 
-export const updateDocument = async (database, doc, id) => {
+
+export const updateDocument = async (database, doc) => {
+  
   try {
-    if (!id) {
-      return null;
-    }
-    console.log(doc)
-    console.log(`${couchdb_server}/${database}/${id}`)
-    const url = `${couchdb_server}/${database}/${id}`;
-    const response = await putJSON(url, doc);
-    console.log(response);
-    return response;
+    const existingDoc = await getDocumentById(database, doc._id);
+    doc._rev = existingDoc._rev; 
+
+    const url = `${couchdb_server}/${database}/${doc._id}`;
+    const response = await putJSON(url,doc)
+
+    return response.data;
   } catch (error) {
-    console.error("Error adding document:", error);
+    console.error("Error updating document:", error);
     throw error;
   }
 };
+
+
 
 export const removeDocument = async (id, rev, database) => {
   try {

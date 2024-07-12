@@ -61,7 +61,7 @@ const menuData = [
     ],
   },
   {
-    id: "separator2",
+    id: "separator1",
   },
   {
     id: "network_monitor",
@@ -83,7 +83,7 @@ const menuData = [
     active: true,
   },
   {
-    id: "separator2",
+    id: "separator3",
   },
   {
     id: "logout",

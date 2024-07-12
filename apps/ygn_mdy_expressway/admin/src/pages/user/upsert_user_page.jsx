@@ -9,6 +9,7 @@ import { cloneDeep } from "lodash";
 import { useAuth } from "../../auth/auth_provider";
 import { CreateUser, GetUserById, UpdateUser } from "../../data";
 import LoadingIndicator from "../../components/loading_indicator";
+import cuid from "cuid";
 
 const initialData = {
   name: "",
@@ -44,16 +45,19 @@ const UpsertUserPage = (props) => {
   }, []);
 
   const handleSave = async (data) => {
+    console.log(data.status)
     console.log(data.status[0])
   console.log(Boolean(data.status),"SAVEDATA")
     setProcessing(true);
     const user = {
+      Id:cuid(),
       _id:`org.couchdb.user:${data.name}`,
       name: data.name,
       type:"user",
+      
       // password: data.password,
-      roles: [],
-      status:data.status[0]==="true"?true:false,
+      roles: ["portal"],
+      status:data?.status,
       tollGateName:data?.tollGateName?.join(',')
     };
 
