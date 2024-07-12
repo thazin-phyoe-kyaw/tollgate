@@ -27,6 +27,7 @@ const UserPage = (props) => {
   const fetchData = useCallback(async () => {
     const data = await GetUsers();
     setUsers(data);
+    setRowCount(data.length)
   }, []);
 
   useEffect(() => {
