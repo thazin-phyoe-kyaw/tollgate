@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, NetworkIcon, UsersIcon } from "../assets/icons/svg_icons";
+import { BankIcon, DataIcon, GameItemIcon, HomeIcon, LogoutIcon, NetworkIcon, UsersIcon } from "../assets/icons/svg_icons";
 import paths from "../routes/paths";
 import { ROLES } from "./index";
 
@@ -92,6 +92,17 @@ const menuData = [
   },
   {
     id: "separator3",
+  },
+  {
+    id: "Data Entry",
+    name: "Data Entry",
+    link: paths.data_entry,
+    icon: DataIcon,
+    roles: [ROLES.all],
+    active: true,
+  },
+  {
+    id: "separator4",
   },
   {
     id: "logout",
