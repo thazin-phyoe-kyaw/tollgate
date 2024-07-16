@@ -43,6 +43,13 @@ const menuData = [
             active: true,
           },
           {
+            id: "tolllane.lane_report",
+            name: "Daily Lane Report",
+            link: paths.daily_lane_report,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
+          {
             id: "tolllane.class",
             name: "Class Report",
             link: paths.class_report,
@@ -56,6 +63,7 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
+       
         ],
       },
     ],
