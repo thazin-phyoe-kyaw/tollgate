@@ -6,6 +6,7 @@ import Layout from "../layout";
 import TollLaneDetailReport from "../../../pages/report/detail_report";
 import DailyTollLaneSummary from "../../../pages/report/class_report";
 import SectionReport from "../../../pages/report/section_report";
+import DailyLaneReport from "../../../pages/report/daily_lane_report";
 
 const ReportRoute = (
   <Route element={<Layout />}>
@@ -16,6 +17,7 @@ const ReportRoute = (
     ></Route> */}
     <Route path={paths.class_report} element={<ProtectedPage page={DailyTollLaneSummary} />}></Route>
     <Route path={paths.section_report} element={<ProtectedPage page={SectionReport} />}></Route>
+    <Route path={paths.daily_lane_report} element={<ProtectedPage page={DailyLaneReport} />}></Route>
     {/* <Route
       path={paths.daily_free_pass}
       element={<ProtectedPage page={DailyFreePassReport} />}

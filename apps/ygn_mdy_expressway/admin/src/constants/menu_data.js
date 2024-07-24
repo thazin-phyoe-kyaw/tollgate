@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { BankIcon, GameItemIcon, HomeIcon, LogoutIcon, NetworkIcon, UsersIcon } from "../assets/icons/svg_icons";
+import { BankIcon, DataIcon, GameItemIcon, HomeIcon, LogoutIcon, NetworkIcon, UsersIcon } from "../assets/icons/svg_icons";
 import paths from "../routes/paths";
 import { ROLES } from "./index";
 
@@ -43,6 +43,13 @@ const menuData = [
             active: true,
           },
           {
+            id: "tolllane.lane_report",
+            name: "Daily Lane Report",
+            link: paths.daily_lane_report,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
+          {
             id: "tolllane.class",
             name: "Class Report",
             link: paths.class_report,
@@ -56,6 +63,7 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
+       
         ],
       },
     ],
@@ -84,6 +92,17 @@ const menuData = [
   },
   {
     id: "separator3",
+  },
+  {
+    id: "Data Entry",
+    name: "Data Entry",
+    link: paths.data_entry,
+    icon: DataIcon,
+    roles: [ROLES.all],
+    active: true,
+  },
+  {
+    id: "separator4",
   },
   {
     id: "logout",
