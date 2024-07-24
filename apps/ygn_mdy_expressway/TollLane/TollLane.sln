@@ -27,7 +27,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TGMSDataContext", "..\mi
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SerialRelay", "..\microservices\IV.SerialRelay\IV.SerialRelay.csproj", "{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.USBRelay", "..\microservices\IV.USBRelay\IV.USBRelay.csproj", "{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.USBRelay", "..\microservices\IV.USBRelay\IV.USBRelay.csproj", "{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
