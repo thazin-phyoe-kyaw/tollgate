@@ -38,9 +38,9 @@ const DailyLaneReport = (props) => {
     let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
     let endtime = new Date(starttime.getTime() + 24 * 60 * 60 * 1000);
     try {
-      if (starttime && endtime) {
+      if (starttime && endtime && gate != "PORTAL") {
         const tollrecords = await GetLaneRecordByDate(gate, starttime, endtime);
-        console.log(tollrecords,"FEKSLDJ")
+        console.log(tollrecords, "FEKSLDJ");
         if (tollrecords.length > 0) {
           setTollRecords(tollrecords);
           setRowCount(tollrecords.length);
@@ -54,14 +54,21 @@ const DailyLaneReport = (props) => {
     }
   };
 
-  const handleExport = () => {
-
-  };
+  const handleExport = () => {};
 
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
   };
+
+  const gates = [
+    { name: "3Jun", id: 1 },
+    { name: "PHYU", id: 2 },
+    { name: "CJun", id: 3 },
+    { name: "MTL", id: 4 },
+    { name: "SKI", id: 5 },
+    { name: "TGT", id: 6 },
+  ];
 
   const columnDefs = useMemo(
     () => [
@@ -75,13 +82,11 @@ const DailyLaneReport = (props) => {
         headerName: "Name",
         field: "laneName",
         width: 150,
-        
       },
       {
         headerName: "Count",
         field: "count",
         width: 150,
-        
       },
       {
         headerName: "Amount",
@@ -99,9 +104,7 @@ const DailyLaneReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0 justify-center">
-        <span className="text-3xl font-semibold capitalize">
-          Daily Lane Report
-        </span>
+        <span className="text-3xl font-semibold capitalize">Daily Lane Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2 pl-4">
         <div className="flex flex-wrap ml-14">
@@ -120,44 +123,46 @@ const DailyLaneReport = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2"
             />
           </div>
-        
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
+            <div className="mt-2">
+              <select
+                id="gates"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setGate(e.target.value)}
+              >
+                <option value="" key="select_gate">
+                  Select Gate
+                </option>
+                {gates?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            ""
+          )}
         </div>
         <div className="flex flex-nowrap mx-2 mt-2">
-          <button
-            onClick={handleGet}
-            disabled={loading}
-            className="p-2 w-20 h-10 btn btn-accent btn-sm"
-          >
-            Get{" "}
-            <span
-              className="loading loading-spinner text-info"
-              style={{ display: loading ? "flex" : "none" }}
-            ></span>
+          <button onClick={handleGet} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+            Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
           </button>
         </div>
         <div className="flex flex-nowrap mx-2 mt-2">
-          <button
-            onClick={handleExport}
-            className="p-2 w-20 h-10 btn btn-accent btn-sm"
-          >
+          <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
             Export
           </button>
         </div>
         <div className="flex flex-nowrap mx-2 mt-2">
-          <span className="pt-0 px-2 text-lg font-semibold w-38">
-            Count: {rowCount}
-          </span>
-         
+          <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+
           <span className="pt-0 px-2 text-lg font-semibold w-58">Total Fare: {totalAmount} K</span>
         </div>
       </div>
       <div className="p-2 w-full h-[calc(100vh-160px)] mx-14">
         <AgGridReact
-          className={
-            displayMode === "dark"
-              ? "ag-theme-alpine-auto-dark"
-              : "ag-theme-alpine"
-          }
+          className={displayMode === "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           modules={[ClientSideRowModelModule]}
           columnDefs={columnDefs}
           defaultColDef={{ resizable: true, sortable: true }}

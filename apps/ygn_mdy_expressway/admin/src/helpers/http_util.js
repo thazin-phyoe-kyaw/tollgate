@@ -14,7 +14,7 @@ const postPutJSON = async (url, data, method) => {
       return response;
     }
     const result = await response.json();
-    console.log("Success:", result);
+    //console.log("Success:", result);
     return result;
   } catch (error) {
     console.error("Error:", error);
@@ -41,7 +41,7 @@ export const getjSON = async (url) => {
     }
 
     const result = await response.json();
-    console.log("Success:", result);
+    // console.log("Success:", result);
     return result;
   } catch (error) {
     console.error("Error:", error);

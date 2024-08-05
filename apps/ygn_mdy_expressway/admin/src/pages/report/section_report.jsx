@@ -42,7 +42,7 @@ const ClassReportPage = (props) => {
   const [userId, setUserId] = useState();
   const [lane, setLane] = useState([]);
   const [vehicleid, setVehicleId] = useState();
-
+  const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
   const [sectionId, setSectionId] = useState(null);
 
   const [gridColumnApi, setGridColumnApi] = useState(null);
@@ -51,6 +51,15 @@ const ClassReportPage = (props) => {
   let [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   let auth = useAuth();
+
+  const gates = [
+    { name: "3Jun", id: 1 },
+    { name: "PHYU", id: 2 },
+    { name: "CJun", id: 3 },
+    { name: "MTL", id: 4 },
+    { name: "SKI", id: 5 },
+    { name: "TGT", id: 6 },
+  ];
   //console.log(auth.user);
 
   const displayMode = useUIStateStore((state) => state.displayMode);
@@ -119,54 +128,56 @@ const ClassReportPage = (props) => {
       if (sdate && edate) {
         let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
         let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
-        const tollrecords = await GetSectionRecordByDate(starttime, endtime, laneId, sectionId);
-        if (tollrecords.length > 0) {
-          const groupedRecords = tollrecords.reduce((acc, r) => {
-            const key = r.vehicleClassCode;
-            const subKey = r.sublaneName;
-            const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
+        if (gate != "PORTAL") {
+          const tollrecords = await GetSectionRecordByDate(gate, starttime, endtime, laneId, sectionId);
+          if (tollrecords.length > 0) {
+            const groupedRecords = tollrecords.reduce((acc, r) => {
+              const key = r.vehicleClassCode;
+              const subKey = r.sublaneName;
+              const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
 
-            if (!acc[key]) {
-              acc[key] = {};
-            }
-            if (!acc[key][subKey]) {
-              acc[key][subKey] = {};
-            }
-            if (!acc[key][subKey][fareType]) {
-              acc[key][subKey][fareType] = {
-                Count: 0,
-                Amount: 0,
-              };
-            }
+              if (!acc[key]) {
+                acc[key] = {};
+              }
+              if (!acc[key][subKey]) {
+                acc[key][subKey] = {};
+              }
+              if (!acc[key][subKey][fareType]) {
+                acc[key][subKey][fareType] = {
+                  Count: 0,
+                  Amount: 0,
+                };
+              }
 
-            acc[key][subKey][fareType].Count++;
-            acc[key][subKey][fareType].Amount += r.totalFare;
+              acc[key][subKey][fareType].Count++;
+              acc[key][subKey][fareType].Amount += r.totalFare;
 
-            return acc;
-          }, {});
+              return acc;
+            }, {});
 
-          const groupedRecordsArray = Object.entries(groupedRecords)
-            .map(([vehicleClassCode, sublanes]) =>
-              Object.entries(sublanes)
-                .map(([sublaneName, fareTypes]) =>
-                  Object.entries(fareTypes).map(([tollFareType, values]) => ({
-                    VehicleClassCode: vehicleClassCode,
-                    VehicleClassName: `Class (${vehicleClassCode})`,
-                    SublaneName: sublaneName,
-                    TollFareType: tollFareType,
-                    Count: values.Count,
-                    Amount: values.Amount,
-                  }))
-                )
-                .flat()
-            )
-            .flat();
-          groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
-          const totalCount = tollrecords.length;
-          setRowCount(totalCount);
-          let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
-          setTotalAmount(total);
-          setTollRecord(groupedRecordsArray);
+            const groupedRecordsArray = Object.entries(groupedRecords)
+              .map(([vehicleClassCode, sublanes]) =>
+                Object.entries(sublanes)
+                  .map(([sublaneName, fareTypes]) =>
+                    Object.entries(fareTypes).map(([tollFareType, values]) => ({
+                      VehicleClassCode: vehicleClassCode,
+                      VehicleClassName: `Class (${vehicleClassCode})`,
+                      SublaneName: sublaneName,
+                      TollFareType: tollFareType,
+                      Count: values.Count,
+                      Amount: values.Amount,
+                    }))
+                  )
+                  .flat()
+              )
+              .flat();
+            groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
+            const totalCount = tollrecords.length;
+            setRowCount(totalCount);
+            let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+            setTotalAmount(total);
+            setTollRecord(groupedRecordsArray);
+          }
         }
       }
     } catch (err) {
@@ -229,6 +240,26 @@ const ClassReportPage = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
+            <div className="mt-2">
+              <select
+                id="gates"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setGate(e.target.value)}
+              >
+                <option value="" key="select_gate">
+                  Select Gate
+                </option>
+                {gates?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            ""
+          )}
           <div className="flex flex-nowrap mx-2 mt-2 ">
             <select
               id="lane"

@@ -193,13 +193,25 @@ const TollLaneDetailReport = (props) => {
     let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
 
     try {
-      if (starttime && endtime) {
-        const tollrecords = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
-        if (tollrecords.length > 0) {
-          setTollRecords(tollrecords);
-          setRowCount(tollrecords.length);
-          let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
-          setTotalAmount(total);
+      if (import.meta.env.VITE_GATE_CODE === "PORTAL") {
+        if (starttime && endtime && gate != "PORTAL") {
+          const tollrecords = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
+          if (tollrecords.length > 0) {
+            setTollRecords(tollrecords);
+            setRowCount(tollrecords.length);
+            let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+            setTotalAmount(total);
+          }
+        }
+      } else {
+        if (starttime && endtime) {
+          const tollrecords = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId);
+          if (tollrecords.length > 0) {
+            setTollRecords(tollrecords);
+            setRowCount(tollrecords.length);
+            let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+            setTotalAmount(total);
+          }
         }
       }
       setLoading(false);
@@ -435,6 +447,26 @@ const TollLaneDetailReport = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 "
             />
           </div>
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
+            <div className="mt-2">
+              <select
+                id="gates"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setGate(e.target.value)}
+              >
+                <option value="" key="select_gate">
+                  Select Gate
+                </option>
+                {gates?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            ""
+          )}
           <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="lane"
@@ -517,26 +549,6 @@ const TollLaneDetailReport = (props) => {
               onChange={handleSection}
             ></input>
           </div>
-          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
-            <div>
-              <select
-                id="gates"
-                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-                onChange={(e) => setGate(e.target.value)}
-              >
-                <option value="" key="select_gate">
-                  Select Gate
-                </option>
-                {gates?.map((dp) => (
-                  <option value={dp?.name} key={dp.id}>
-                    {dp?.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : (
-            ""
-          )}
 
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet2} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">

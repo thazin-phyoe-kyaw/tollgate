@@ -514,10 +514,12 @@ namespace TollLane {
                     if (barrierConfig != null) {
                         _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
                         _barrierController.Initialize();
+                        MessageBox.Show("Controller Initialized");
                     }
                 }
                 catch (Exception ex) {
                     Console.WriteLine(ex.ToString());
+                    MessageBox.Show(ex.ToString());
                 }
             });
         }

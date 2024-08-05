@@ -63,22 +63,21 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
-       
         ],
       },
     ],
   },
-  {
-    id: "separator1",
-  },
-  {
-    id: "network_monitor",
-    name: "System Status",
-    link: paths.network_monitor,
-    icon: NetworkIcon,
-    roles: [ROLES.all],
-    active: true,
-  },
+  // {
+  //   id: "separator1",
+  // },
+  // {
+  //   id: "network_monitor",
+  //   name: "System Status",
+  //   link: paths.network_monitor,
+  //   icon: NetworkIcon,
+  //   roles: [ROLES.all],
+  //   active: true,
+  // },
   {
     id: "separator2",
   },
@@ -90,17 +89,17 @@ const menuData = [
     roles: [ROLES.all],
     active: true,
   },
-  {
-    id: "separator3",
-  },
-  {
-    id: "Data Entry",
-    name: "Data Entry",
-    link: paths.data_entry,
-    icon: DataIcon,
-    roles: [ROLES.all],
-    active: true,
-  },
+  // {
+  //   id: "separator3",
+  // },
+  // {
+  //   id: "Data Entry",
+  //   name: "Data Entry",
+  //   link: paths.data_entry,
+  //   icon: DataIcon,
+  //   roles: [ROLES.all],
+  //   active: true,
+  // },
   {
     id: "separator4",
   },
