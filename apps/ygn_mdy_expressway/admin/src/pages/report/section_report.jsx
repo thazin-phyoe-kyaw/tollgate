@@ -44,7 +44,7 @@ const ClassReportPage = (props) => {
   const [vehicleid, setVehicleId] = useState();
   const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
   const [sectionId, setSectionId] = useState(null);
-
+  const [lanesByGate, setLanesByGate] = useState([]);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
@@ -129,7 +129,13 @@ const ClassReportPage = (props) => {
         let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
         let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
         if (gate != "PORTAL") {
-          const tollrecords = await GetSectionRecordByDate(gate, starttime, endtime, laneId, sectionId);
+          let code = "";
+          if (gate) {
+            let gatecode = gates.find((g) => g.name == gate);
+            code = gatecode.id.toString();
+            console.log(code);
+          }
+          const tollrecords = await GetSectionRecordByDate(code, starttime, endtime, laneId, sectionId);
           if (tollrecords.length > 0) {
             const groupedRecords = tollrecords.reduce((acc, r) => {
               const key = r.vehicleClassCode;
@@ -200,6 +206,11 @@ const ClassReportPage = (props) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
   };
+  const handleSelectGate = async (id) => {
+    setGate(id);
+    let lanes = lane.filter((l) => l.CurrentGateCode === id);
+    setLanesByGate(lanes);
+  };
 
   return (
     <div className="relative flex flex-col h-full">
@@ -245,7 +256,7 @@ const ClassReportPage = (props) => {
               <select
                 id="gates"
                 className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-                onChange={(e) => setGate(e.target.value)}
+                onChange={(e) => handleSelectGate(e.target.value)}
               >
                 <option value="" key="select_gate">
                   Select Gate
@@ -267,8 +278,8 @@ const ClassReportPage = (props) => {
               onChange={(e) => setLaneId(e.target.value)}
             >
               <option value="">Select Lane</option>
-              {lane &&
-                lane?.map((lane) => (
+              {lanesByGate &&
+                lanesByGate?.map((lane) => (
                   <option value={lane?.Name} key={lane.Id}>
                     {lane?.Name}
                   </option>

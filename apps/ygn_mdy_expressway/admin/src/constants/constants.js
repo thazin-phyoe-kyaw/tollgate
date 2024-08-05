@@ -5,8 +5,8 @@ const constants = {
     GATE_CODE: "PORTAL",
   },
   production: {
-    DATA_API: "http://localhost:5984",
-    IMAGE_BASE: "http://localhost:8080",
+    DATA_API: "http://localhost:5003",
+    IMAGE_BASE: "http://localhost:5002",
     GATE_CODE: "PORTAL",
   },
 };

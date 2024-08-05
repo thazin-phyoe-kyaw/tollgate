@@ -55,9 +55,9 @@ const TollLaneDetailReport = (props) => {
   const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
   const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
   const [currentViewingImage, setCurrentViewingImage] = useState();
-const [lanesByGate,setLanesByGate] = useState([])
+  const [lanesByGate, setLanesByGate] = useState([]);
   const displayMode = useUIStateStore((state) => state.displayMode);
-console.log(gate)
+  console.log(gate);
   const gates = [
     { name: "3Jun", id: 1 },
     { name: "PHYU", id: 2 },
@@ -122,7 +122,7 @@ console.log(gate)
   }, []);
 
   const fetchUsers = useCallback(async () => {
-    console.log('hihih')
+    console.log("hihih");
     const data = await GetTollUsers();
     setUsers(data);
   }, []);
@@ -135,10 +135,8 @@ console.log(gate)
     }
   }, []);
   const fetchLanesByGate = useCallback(async () => {
-   
     try {
-  
-      const data = await GetLanesByGateCode(gate)
+      const data = await GetLanesByGateCode(gate);
       console.log("Fetched lanes:", data);
       if (data) {
         const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
@@ -154,14 +152,13 @@ console.log(gate)
     fetchSublanes().catch(console.error);
     fetchUsers().catch(console.error);
     fetchClasses().catch(console.error);
-    fetchLanesByGate().catch(console.error)
+    fetchLanesByGate().catch(console.error);
   }, []);
 
   useEffect(() => {
-    
-    fetchLanesByGate().catch(console.error)
+    fetchLanesByGate().catch(console.error);
   }, [gate]);
-  console.log(lanesByGate)
+  console.log(lanesByGate);
   useEffect(() => {
     if (gridApi) {
       //gridApi.setRowData(tollrecords); // deprecated
@@ -244,16 +241,18 @@ console.log(gate)
   };
 
   const handleGet2 = async () => {
-    setLoading(true);
-    const initialChunkSize = 50; // Size of the first chunk
-    const initialRows = await fetchData(0, initialChunkSize);
-    setTollRecords(initialRows);
+    if (gate != "PORTAL") {
+      setLoading(true);
+      const initialChunkSize = 50; // Size of the first chunk
+      const initialRows = await fetchData(0, initialChunkSize);
+      setTollRecords(initialRows);
 
-    // Start fetching the remaining data in the background
-    fetchAllDataInBackground(initialChunkSize);
-    // if (gridApi) {
-    //   gridApi.setDatasource(dataSource);
-    // }
+      // Start fetching the remaining data in the background
+      fetchAllDataInBackground(initialChunkSize);
+      // if (gridApi) {
+      //   gridApi.setDatasource(dataSource);
+      // }
+    }
   };
 
   const fetchData = async (startRow, endRow) => {
@@ -262,7 +261,14 @@ console.log(gate)
 
     const limit = endRow - startRow;
     const skip = startRow;
-    const rows = await GetTollRecordByDate(gate, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
+    console.log("gate", gate);
+    let code = "";
+    if (gate) {
+      let gatecode = gates.find((g) => g.name == gate);
+      code = gatecode.id.toString();
+      console.log(code);
+    }
+    const rows = await GetTollRecordByDate(code, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
     if (rows && rows.length > 0) {
       //const rows = response.data.rows.map((row) => row.doc); // Adjust based on your data structure
       for (let i = 0; i < rows.length; i++) {
@@ -469,10 +475,10 @@ console.log(gate)
             />
           </div>
           {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
-            <div className="mt-2">
+            <div>
               <select
                 id="gates"
-                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                className=" p-2 my-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
                 onChange={(e) => setGate(e.target.value)}
               >
                 <option value="" key="select_gate">
@@ -505,63 +511,59 @@ console.log(gate)
             </select>
           </div>
           {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
-  <div className="flex flex-nowrap mx-2 mt-2">
-    <select
-      id="lane"
-      className="p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-      onChange={(e) => setLaneId(e.target.value)}
-    >
-      <option value="" key="select_lane">
-        Select Lane
-      </option>
-      {lanesByGate?.map((lane) => (
-        <option value={lane?.Name} key={lane.Id}>
-          {lane?.Name}
-        </option>
-      ))}
-    </select>
-  </div>
-) : (
-  <div className="flex flex-nowrap mx-2 mt-2">
-    <select
-      id="lane"
-      className="p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-      onChange={(e) => setLaneId(e.target.value)}
-    >
-      <option value="" key="select_lane">
-        Select Lane
-      </option>
-      {lanes?.map((lane) => (
-        <option value={lane?.Name} key={lane.Id}>
-          {lane?.Name}
-        </option>
-      ))}
-    </select>
-  </div>
-)}
-
-      
-
-          {
-            import.meta.env.VITE_GATE_CODE ==="PORTAL"?null:  <div className="flex flex-nowrap mx-2 mt-2">
-            <select
-              id="sublanes"
-              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setSublaneId(e.target.value)}
-            >
-              <option value="" key="select_sl">
-                Select Sublane
-              </option>
-              {sublanes?.map((dp) => (
-                <option value={dp?.name} key={dp.id}>
-                  {dp?.name}
+            <div className="flex flex-nowrap mx-2 mt-2">
+              <select
+                id="lane"
+                className="p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setLaneId(e.target.value)}
+              >
+                <option value="" key="select_lane">
+                  Select Lane
                 </option>
-              ))}
-            </select>
-          </div>
-          }
+                {lanesByGate?.map((lane) => (
+                  <option value={lane?.Name} key={lane.Id}>
+                    {lane?.Name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <div className="flex flex-nowrap mx-2 mt-2">
+              <select
+                id="lane"
+                className="p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setLaneId(e.target.value)}
+              >
+                <option value="" key="select_lane">
+                  Select Lane
+                </option>
+                {lanes?.map((lane) => (
+                  <option value={lane?.Name} key={lane.Id}>
+                    {lane?.Name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
-        
+          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? null : (
+            <div className="flex flex-nowrap mx-2 mt-2">
+              <select
+                id="sublanes"
+                className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
+                onChange={(e) => setSublaneId(e.target.value)}
+              >
+                <option value="" key="select_sl">
+                  Select Sublane
+                </option>
+                {sublanes?.map((dp) => (
+                  <option value={dp?.name} key={dp.id}>
+                    {dp?.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <div className="flex flex-nowrap mx-2 mt-2">
             <select
@@ -595,27 +597,6 @@ console.log(gate)
               onChange={handleSection}
             ></input>
           </div>
-          {import.meta.env.VITE_GATE_CODE === "PORTAL" ? (
-            <div>
-              <select
-                id="gates"
-                className=" p-2 my-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-                onChange={(e) => setGate(e.target.value)}
-              >
-                <option value="" key="select_gate">
-                  Select Gate
-                </option>
-                {gates?.map((dp) => (
-                  <option value={dp?.name} key={dp.id}>
-                    {dp?.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          ) : (
-            ""
-          )}
-
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet2} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
