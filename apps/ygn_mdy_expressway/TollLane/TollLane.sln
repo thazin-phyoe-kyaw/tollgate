@@ -15,7 +15,19 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Utils", "..\microservice
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SlipPrinter", "..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj", "{2AC864EA-2812-4C47-85AE-16A95B383667}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.Serial", "..\microservices\IV.Serial\IV.Serial.csproj", "{FD12345C-D08B-4467-9256-2DC88A88BF54}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Serial", "..\microservices\IV.Serial\IV.Serial.csproj", "{FD12345C-D08B-4467-9256-2DC88A88BF54}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Dingtian", "..\microservices\IV.Dingtian\IV.Dingtian.csproj", "{2C19AB78-51CA-4B64-A597-1C67FB173835}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.Interfaces", "..\microservices\IV.Interfaces\IV.Interfaces.csproj", "{295C353A-DF58-471A-A3CC-4D02544C8317}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.BarrierController", "..\microservices\IV.BarrierController\IV.BarrierController.csproj", "{7929E5AF-D00F-4218-B234-26332523168C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TGMSDataContext", "..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj", "{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SerialRelay", "..\microservices\IV.SerialRelay\IV.SerialRelay.csproj", "{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.USBRelay", "..\microservices\IV.USBRelay\IV.USBRelay.csproj", "{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -51,6 +63,30 @@ Global
 		{FD12345C-D08B-4467-9256-2DC88A88BF54}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FD12345C-D08B-4467-9256-2DC88A88BF54}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FD12345C-D08B-4467-9256-2DC88A88BF54}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C19AB78-51CA-4B64-A597-1C67FB173835}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C19AB78-51CA-4B64-A597-1C67FB173835}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C19AB78-51CA-4B64-A597-1C67FB173835}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C19AB78-51CA-4B64-A597-1C67FB173835}.Release|Any CPU.Build.0 = Release|Any CPU
+		{295C353A-DF58-471A-A3CC-4D02544C8317}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{295C353A-DF58-471A-A3CC-4D02544C8317}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{295C353A-DF58-471A-A3CC-4D02544C8317}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{295C353A-DF58-471A-A3CC-4D02544C8317}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7929E5AF-D00F-4218-B234-26332523168C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7929E5AF-D00F-4218-B234-26332523168C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7929E5AF-D00F-4218-B234-26332523168C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7929E5AF-D00F-4218-B234-26332523168C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39D5D3D1-3A26-49A4-97B8-FCFB94301FD3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

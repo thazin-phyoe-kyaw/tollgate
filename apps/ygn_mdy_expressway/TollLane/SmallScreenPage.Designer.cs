@@ -33,309 +33,375 @@
             // 
             // panelHeader
             // 
-            panelHeader.Size = new Size(1494, 56);
+            panelHeader.Margin = new Padding(3, 4, 3, 4);
+            panelHeader.Size = new Size(1394, 75);
             // 
             // labelGateName
             // 
-            labelGateName.Size = new Size(798, 34);
+            labelGateName.Location = new Point(229, 14);
+            labelGateName.Size = new Size(599, 45);
+            labelGateName.Text = "";
+            // 
+            // labelTollLaneName
+            // 
+            labelTollLaneName.Location = new Point(3, 9);
+            labelTollLaneName.Margin = new Padding(6, 0, 6, 0);
+            labelTollLaneName.Size = new Size(405, 59);
             // 
             // panelFooter
             // 
-            panelFooter.Location = new Point(0, 643);
-            panelFooter.Size = new Size(1494, 92);
+            panelFooter.Location = new Point(-1, 587);
+            panelFooter.Margin = new Padding(3, 4, 3, 4);
+            panelFooter.Size = new Size(1395, 110);
             // 
             // labelCashier
             // 
-            labelCashier.Location = new Point(1407, 12);
+            labelCashier.Location = new Point(1237, 21);
+            labelCashier.Margin = new Padding(6, 0, 6, 0);
+            // 
+            // linkLabelIntellivale
+            // 
+            linkLabelIntellivale.Location = new Point(81, 63);
+            // 
+            // labelPowerBy
+            // 
+            labelPowerBy.Location = new Point(81, 40);
+            // 
+            // labelTime
+            // 
+            labelTime.Location = new Point(113, 12);
+            // 
+            // labelDate
+            // 
+            labelDate.Location = new Point(9, 12);
             // 
             // panel3
             // 
-            panel3.Location = new Point(848, 61);
-            panel3.Size = new Size(624, 261);
+            panel3.Location = new Point(681, 82);
+            panel3.Margin = new Padding(3, 4, 3, 4);
+            panel3.Size = new Size(713, 270);
             // 
             // button4
             // 
-            button4.Location = new Point(464, 76);
-            button4.Size = new Size(149, 57);
+            button4.Location = new Point(530, 81);
+            button4.Margin = new Padding(3, 4, 3, 4);
+            button4.Size = new Size(170, 60);
             // 
             // button3
             // 
-            button3.Size = new Size(149, 57);
+            button3.Location = new Point(357, 81);
+            button3.Margin = new Padding(3, 4, 3, 4);
+            button3.Size = new Size(170, 60);
             // 
             // button2
             // 
-            button2.Size = new Size(149, 57);
+            button2.Location = new Point(185, 81);
+            button2.Margin = new Padding(3, 4, 3, 4);
+            button2.Size = new Size(170, 60);
             // 
             // button1
             // 
-            button1.Size = new Size(149, 57);
+            button1.Location = new Point(9, 81);
+            button1.Margin = new Padding(3, 4, 3, 4);
+            button1.Size = new Size(170, 60);
             // 
             // button14
             // 
-            button14.Location = new Point(160, 194);
-            button14.Size = new Size(149, 57);
+            button14.Location = new Point(183, 201);
+            button14.Margin = new Padding(3, 4, 3, 4);
+            button14.Size = new Size(170, 60);
             // 
             // button15
             // 
-            button15.Location = new Point(8, 194);
-            button15.Size = new Size(149, 57);
+            button15.Location = new Point(9, 201);
+            button15.Margin = new Padding(3, 4, 3, 4);
+            button15.Size = new Size(170, 60);
             // 
             // button6
             // 
-            button6.Location = new Point(464, 135);
-            button6.Size = new Size(149, 57);
+            button6.Location = new Point(530, 141);
+            button6.Margin = new Padding(3, 4, 3, 4);
+            button6.Size = new Size(170, 60);
             // 
             // button7
             // 
-            button7.Location = new Point(312, 135);
-            button7.Size = new Size(149, 57);
+            button7.Location = new Point(357, 141);
+            button7.Margin = new Padding(3, 4, 3, 4);
+            button7.Size = new Size(170, 60);
             // 
             // button8
             // 
-            button8.Location = new Point(312, 194);
-            button8.Size = new Size(149, 57);
+            button8.Location = new Point(357, 201);
+            button8.Margin = new Padding(3, 4, 3, 4);
+            button8.Size = new Size(170, 60);
             // 
             // button9
             // 
-            button9.Location = new Point(159, 135);
-            button9.Size = new Size(149, 57);
+            button9.Location = new Point(182, 141);
+            button9.Margin = new Padding(3, 4, 3, 4);
+            button9.Size = new Size(170, 60);
             // 
             // button10
             // 
-            button10.Location = new Point(8, 135);
-            button10.Size = new Size(149, 57);
+            button10.Location = new Point(9, 141);
+            button10.Margin = new Padding(3, 4, 3, 4);
+            button10.Size = new Size(170, 60);
             // 
             // barrierOpenButton
             // 
-            barrierOpenButton.Location = new Point(739, 14);
-            barrierOpenButton.Size = new Size(149, 65);
+            barrierOpenButton.Location = new Point(528, 17);
+            barrierOpenButton.Margin = new Padding(3, 4, 3, 4);
+            barrierOpenButton.Size = new Size(170, 73);
             // 
             // barrierCloseButton
             // 
-            barrierCloseButton.Location = new Point(936, 13);
-            barrierCloseButton.Size = new Size(149, 67);
+            barrierCloseButton.Location = new Point(732, 17);
+            barrierCloseButton.Margin = new Padding(3, 4, 3, 4);
+            barrierCloseButton.Size = new Size(170, 73);
             // 
             // vipButton
             // 
-            vipButton.Location = new Point(542, 21);
-            vipButton.Size = new Size(149, 58);
+            vipButton.Location = new Point(327, 13);
+            vipButton.Margin = new Padding(3, 4, 3, 4);
+            vipButton.Size = new Size(170, 77);
             // 
             // labelVideoContainer
             // 
-            labelVideoContainer.Location = new Point(10, 64);
-            labelVideoContainer.Size = new Size(750, 300);
+            labelVideoContainer.Location = new Point(3, 79);
+            labelVideoContainer.Size = new Size(642, 232);
             // 
             // label8
             // 
-            label8.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label8.Location = new Point(775, 345);
+            label8.Location = new Point(717, 388);
             // 
             // label9
             // 
-            label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label9.Location = new Point(1151, 345);
+            label9.Location = new Point(1141, 378);
             // 
             // label10
             // 
-            label10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label10.Location = new Point(775, 392);
+            label10.Location = new Point(758, 423);
             // 
             // label11
             // 
-            label11.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label11.Location = new Point(775, 437);
+            label11.Location = new Point(780, 461);
             // 
             // labelTotalAmount
             // 
-            labelTotalAmount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelTotalAmount.Location = new Point(1095, 477);
+            labelTotalAmount.Location = new Point(597, 518);
             // 
             // cashButton
             // 
-            cashButton.Location = new Point(1140, 556);
-            cashButton.Size = new Size(133, 69);
-            // 
-            // voucherButton
-            // 
-            voucherButton.Location = new Point(953, 556);
-            voucherButton.Size = new Size(133, 69);
+            cashButton.Location = new Point(972, 507);
+            cashButton.Margin = new Padding(3, 4, 3, 4);
+            cashButton.Size = new Size(170, 75);
             // 
             // freeButton
             // 
-            freeButton.Location = new Point(1316, 556);
-            freeButton.Size = new Size(133, 69);
+            freeButton.Location = new Point(1191, 503);
+            freeButton.Margin = new Padding(3, 4, 3, 4);
+            freeButton.Size = new Size(180, 79);
             // 
             // labelNumberPlate
             // 
-            labelNumberPlate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             labelNumberPlate.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            labelNumberPlate.Location = new Point(889, 330);
-            labelNumberPlate.Size = new Size(157, 38);
+            labelNumberPlate.Location = new Point(823, 378);
+            labelNumberPlate.Margin = new Padding(6, 0, 6, 0);
+            labelNumberPlate.Size = new Size(179, 40);
             // 
             // label14
             // 
-            label14.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label14.Location = new Point(1151, 437);
+            label14.Location = new Point(1070, 461);
             // 
             // label15
             // 
-            label15.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label15.Location = new Point(1151, 392);
+            label15.Location = new Point(1116, 417);
             // 
             // CurrentGateLabel
             // 
-            CurrentGateLabel.Location = new Point(160, 6);
-            CurrentGateLabel.Size = new Size(149, 67);
+            CurrentGateLabel.Location = new Point(183, 8);
+            CurrentGateLabel.Margin = new Padding(3, 4, 3, 4);
+            CurrentGateLabel.Size = new Size(170, 72);
             // 
             // NextGateOneLabel
             // 
-            NextGateOneLabel.Location = new Point(312, 6);
-            NextGateOneLabel.Size = new Size(149, 67);
+            NextGateOneLabel.Location = new Point(357, 8);
+            NextGateOneLabel.Margin = new Padding(3, 4, 3, 4);
+            NextGateOneLabel.Size = new Size(170, 72);
             // 
             // PreviousGateLabel
             // 
-            PreviousGateLabel.Location = new Point(8, 6);
-            PreviousGateLabel.Size = new Size(149, 67);
+            PreviousGateLabel.Location = new Point(9, 8);
+            PreviousGateLabel.Margin = new Padding(3, 4, 3, 4);
+            PreviousGateLabel.Size = new Size(170, 72);
             // 
             // labelClass
             // 
-            labelClass.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelClass.Location = new Point(1267, 330);
-            labelClass.Size = new Size(204, 38);
+            labelClass.Location = new Point(1202, 376);
+            labelClass.Margin = new Padding(6, 0, 6, 0);
+            labelClass.Size = new Size(179, 40);
             // 
             // labelFromGate
             // 
-            labelFromGate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelFromGate.Location = new Point(889, 376);
-            labelFromGate.Size = new Size(204, 38);
+            labelFromGate.Location = new Point(823, 419);
+            labelFromGate.Margin = new Padding(6, 0, 6, 0);
+            labelFromGate.Size = new Size(179, 40);
             // 
             // labelAllowWeight
             // 
-            labelAllowWeight.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelAllowWeight.Location = new Point(1267, 424);
-            labelAllowWeight.Size = new Size(204, 38);
+            labelAllowWeight.Location = new Point(1202, 458);
+            labelAllowWeight.Margin = new Padding(6, 0, 6, 0);
+            labelAllowWeight.Size = new Size(179, 40);
             // 
             // labelWeight
             // 
-            labelWeight.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelWeight.Location = new Point(1267, 377);
-            labelWeight.Size = new Size(204, 38);
+            labelWeight.Location = new Point(1202, 417);
+            labelWeight.Margin = new Padding(6, 0, 6, 0);
+            labelWeight.Size = new Size(179, 40);
             // 
             // labelToGate
             // 
-            labelToGate.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            labelToGate.Location = new Point(889, 422);
-            labelToGate.Size = new Size(204, 38);
+            labelToGate.Location = new Point(823, 460);
+            labelToGate.Margin = new Padding(6, 0, 6, 0);
+            labelToGate.Size = new Size(179, 40);
             // 
             // NumberPateButton
             // 
-            NumberPateButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            NumberPateButton.Location = new Point(1053, 326);
-            NumberPateButton.Size = new Size(62, 47);
+            NumberPateButton.Location = new Point(1011, 374);
+            NumberPateButton.Margin = new Padding(3, 4, 3, 4);
+            NumberPateButton.Size = new Size(68, 52);
             // 
             // qrButton
             // 
-            qrButton.Location = new Point(773, 556);
-            qrButton.Size = new Size(123, 69);
+            qrButton.Location = new Point(764, 507);
+            qrButton.Margin = new Padding(3, 4, 3, 4);
+            qrButton.Size = new Size(164, 75);
             // 
             // button11
             // 
-            button11.Location = new Point(464, 194);
-            button11.Size = new Size(149, 57);
+            button11.Location = new Point(530, 201);
+            button11.Margin = new Padding(3, 4, 3, 4);
+            button11.Size = new Size(170, 60);
             // 
             // NextGateLabel
             // 
-            NextGateLabel.Location = new Point(464, 6);
-            NextGateLabel.Size = new Size(149, 67);
+            NextGateLabel.Location = new Point(530, 8);
+            NextGateLabel.Margin = new Padding(3, 4, 3, 4);
+            NextGateLabel.Size = new Size(170, 72);
             // 
-            // label1
+            // labelAppName
             // 
-            label1.Size = new Size(850, 34);
+            labelAppName.Location = new Point(443, 14);
+            labelAppName.Size = new Size(571, 45);
+            labelAppName.Text = "Toll Gate Management System v5.1";
             // 
             // iconButtonClearData
             // 
-            iconButtonClearData.Location = new Point(1133, 21);
-            iconButtonClearData.Margin = new Padding(4, 2, 4, 2);
-            iconButtonClearData.Size = new Size(149, 58);
+            iconButtonClearData.Location = new Point(946, 21);
+            iconButtonClearData.Margin = new Padding(5, 3, 5, 3);
+            iconButtonClearData.Size = new Size(170, 69);
             // 
             // logoutButton
             // 
-            logoutButton.Location = new Point(1330, 20);
-            logoutButton.Margin = new Padding(4, 2, 4, 2);
-            logoutButton.Size = new Size(149, 58);
+            logoutButton.Location = new Point(1165, 21);
+            logoutButton.Margin = new Padding(5, 3, 5, 3);
+            logoutButton.Size = new Size(170, 69);
+            // 
+            // pictureBoxIVLogo
+            // 
+            pictureBoxIVLogo.Location = new Point(12, 40);
+            pictureBoxIVLogo.Margin = new Padding(3, 5, 3, 5);
+            pictureBoxIVLogo.Size = new Size(48, 45);
             // 
             // button12
             // 
-            button12.Location = new Point(24, 191);
+            button12.Location = new Point(16, 192);
+            button12.Margin = new Padding(3, 4, 3, 4);
+            button12.Size = new Size(204, 68);
             // 
             // sectionAmountLabel
             // 
-            sectionAmountLabel.Location = new Point(316, 148);
+            sectionAmountLabel.Location = new Point(361, 157);
+            sectionAmountLabel.Margin = new Padding(6, 0, 6, 0);
+            sectionAmountLabel.Size = new Size(123, 29);
             // 
             // vipCarLabel
             // 
-            vipCarLabel.Location = new Point(316, 122);
+            vipCarLabel.Location = new Point(361, 127);
+            vipCarLabel.Margin = new Padding(6, 0, 6, 0);
+            vipCarLabel.Size = new Size(123, 29);
             // 
             // qrCarLabel
             // 
-            qrCarLabel.Location = new Point(316, 95);
+            qrCarLabel.Location = new Point(361, 97);
+            qrCarLabel.Margin = new Padding(6, 0, 6, 0);
+            qrCarLabel.Size = new Size(123, 29);
             // 
             // freeCarLabel
             // 
-            freeCarLabel.Location = new Point(316, 68);
+            freeCarLabel.Location = new Point(361, 67);
+            freeCarLabel.Margin = new Padding(6, 0, 6, 0);
+            freeCarLabel.Size = new Size(123, 29);
             // 
             // payCarLabel
             // 
-            payCarLabel.Location = new Point(316, 40);
+            payCarLabel.Location = new Point(361, 37);
+            payCarLabel.Margin = new Padding(6, 0, 6, 0);
+            payCarLabel.Size = new Size(123, 29);
             // 
             // sectionLabel
             // 
-            sectionLabel.Location = new Point(316, 14);
+            sectionLabel.Location = new Point(361, 7);
+            sectionLabel.Margin = new Padding(6, 0, 6, 0);
+            sectionLabel.Size = new Size(123, 29);
             // 
             // label27
             // 
-            label27.Location = new Point(24, 154);
+            label27.Location = new Point(27, 156);
             // 
             // label26
             // 
-            label26.Location = new Point(24, 124);
+            label26.Location = new Point(27, 130);
             // 
             // label25
             // 
-            label25.Location = new Point(24, 95);
+            label25.Location = new Point(27, 103);
             // 
             // label23
             // 
-            label23.Location = new Point(24, 38);
+            label23.Location = new Point(27, 36);
             // 
             // label22
             // 
-            label22.Location = new Point(24, 10);
+            label22.Location = new Point(27, 3);
             // 
             // panel5
             // 
-            panel5.Location = new Point(25, 365);
-            panel5.Size = new Size(449, 273);
+            panel5.Location = new Point(3, 321);
+            panel5.Margin = new Padding(3, 4, 3, 4);
+            panel5.Size = new Size(503, 264);
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(236, 230);
+            textBox2.Location = new Point(248, 302);
+            textBox2.Margin = new Padding(3, 4, 3, 4);
+            textBox2.Size = new Size(205, 34);
             // 
             // label2
             // 
-            label2.Location = new Point(26, 64);
+            label2.Location = new Point(27, 70);
             // 
             // pictureBoxBarrierStatus
             // 
-            pictureBoxBarrierStatus.Location = new Point(432, 2);
-            pictureBoxBarrierStatus.Margin = new Padding(3, 2, 3, 2);
-            pictureBoxBarrierStatus.Size = new Size(80, 84);
+            pictureBoxBarrierStatus.Location = new Point(230, 13);
+            pictureBoxBarrierStatus.Size = new Size(91, 78);
             // 
             // SmallScreenPage
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1494, 736);
+            ClientSize = new Size(1396, 710);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "SmallScreenPage";
             Text = "SmallScreenPage";
             panelHeader.ResumeLayout(false);

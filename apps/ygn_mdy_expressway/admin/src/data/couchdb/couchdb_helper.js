@@ -13,9 +13,7 @@ export const login_old = async (username, password) => {
         Accept: "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
       },
-      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(
-        password
-      )}`,
+      body: `name=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
       credentials: "include",
     });
     if (!response.ok) throw new Error("Login failed");
@@ -58,7 +56,7 @@ export const login = async (username, password) => {
     localStorage.setItem(couchdb_session, JSON.stringify(sessionData));
 
     // Extract and store the AuthSession cookie manually if necessary
-    const authSession = response.headers.get('set-cookie')?.match(/AuthSession=([^;]+)/)?.[1];
+    const authSession = response.headers.get("set-cookie")?.match(/AuthSession=([^;]+)/)?.[1];
     if (authSession) {
       document.cookie = `AuthSession=${authSession}; path=/;`;
     }
@@ -69,7 +67,6 @@ export const login = async (username, password) => {
     throw error;
   }
 };
-
 
 export const logout = async () => {
   try {
@@ -107,11 +104,7 @@ export const getSessionFromStorage = () => {
   return sessionData ? JSON.parse(sessionData) : null;
 };
 
-export const getDocsBySingleSelector = async (
-  database,
-  selectorName,
-  selectorValue
-) => {
+export const getDocsBySingleSelector = async (database, selectorName, selectorValue) => {
   const data = await getDocsBySelector(database, {
     selector: { [selectorName]: selectorValue },
   });
@@ -124,7 +117,7 @@ export const getDocsBySelector = async (database, selector) => {
   console.log(couchdb_server);
   const url = `${couchdb_server}/${database}/_find`;
   const response = await postJSON(url, selector);
-  console.log(response);
+  //console.log(response);
   return response.docs;
 };
 
@@ -145,9 +138,7 @@ export const getDocuments = async (database) => {
       return [];
     }
 
-    const documents = response.rows
-      .filter(row => !row.id.startsWith("_design/"))
-      .map(row => row.doc);
+    const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
 
     console.log("Documents fetched successfully:", documents);
     return documents;
@@ -184,9 +175,7 @@ export const getViewDocuments = async (designDoc, viewName, order, limit) => {
     return [];
   }
 
-  const documents = response.rows
-    .filter((row) => !row.id.startsWith("_design/"))
-    .map((row) => row.doc);
+  const documents = response.rows.filter((row) => !row.id.startsWith("_design/")).map((row) => row.doc);
   return documents;
 };
 
@@ -201,17 +190,17 @@ export const addDocument = async (doc, database) => {
   }
 };
 
-export const updateDocument = async (database, doc, id) => {
+export const updateDocument = async (database, doc) => {
   try {
-    if (!id) {
-      return null;
-    }
-    const url = `${couchdb_server}/${database}/${id}`;
+    const existingDoc = await getDocumentById(database, doc._id);
+    doc._rev = existingDoc._rev;
+
+    const url = `${couchdb_server}/${database}/${doc._id}`;
     const response = await putJSON(url, doc);
-    console.log(response);
-    return response;
+
+    return response.data;
   } catch (error) {
-    console.error("Error adding document:", error);
+    console.error("Error updating document:", error);
     throw error;
   }
 };

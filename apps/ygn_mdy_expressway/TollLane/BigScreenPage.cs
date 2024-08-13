@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Extensions.Logging;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,6 +13,9 @@ namespace TollLane {
     public partial class BigScreenPage : HomePage {
         public BigScreenPage() {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
+
             PerformRuntimeInitialization();
         }
     }

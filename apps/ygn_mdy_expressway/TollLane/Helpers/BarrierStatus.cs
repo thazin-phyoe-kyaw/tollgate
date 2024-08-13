@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace TollLane.Helpers
 {
-    internal enum BarrierStatus
-    {
-        CLOSE = 0,
-        OPEN = 1,
-        VIP_OPEN = 2,
-    }
+    //internal enum BarrierStatus
+    //{
+    //    CLOSE = 0,
+    //    OPEN = 1,
+    //    VIP_OPEN = 2,
+    //}
 }

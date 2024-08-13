@@ -9,7 +9,19 @@
     <ApplicationIcon>tollgate-hicolor.ico</ApplicationIcon>
     <AppDesignerFolder>Propertie</AppDesignerFolder>
 	<PlatformTarget>x86</PlatformTarget>
+	<ApplicationManifest>app.manifest</ApplicationManifest>
+	<Copyright>© Intellivale Ltd. All rights reserved.</Copyright>
+	<Product>TollLane Cash Collector</Product>
+	<Company>Intellivale Ltd.</Company>
+	<FileVersion>5.1.0</FileVersion>
+	<AssemblyVersion>5.1.0</AssemblyVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="DataContext\**" />
+    <EmbeddedResource Remove="DataContext\**" />
+    <None Remove="DataContext\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <Content Include="tollgate-hicolor.ico" />
@@ -31,15 +43,24 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\microservices\IV.BarrierController\IV.BarrierController.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
     <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
     <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
     <ProjectReference Include="..\microservices\IV.Serial\IV.Serial.csproj" />
     <ProjectReference Include="..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
     <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
     <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="HomePageTG2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HomePageTG.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="HomePage.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -64,6 +85,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="HomePageTG2.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="HomePageTG.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="HomePage.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

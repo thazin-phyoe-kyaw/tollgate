@@ -1,13 +1,11 @@
-using PMS.Terminal.OnScreenKeyboards;
 using System;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
 using TollLane.TollLane.Utils;
-using TGMS.TollCollector.Utils;
+using TollLane.Utils;
 using System.Diagnostics;
 using TollLane.TollLane.ViewModels;
 using System.Windows.Media.Animation;
@@ -23,7 +21,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using CouchDB.Driver.Extensions;
 using System.Drawing.Imaging;
-using TollLane.DataContext;
+using IV.TGMSDataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
 using IV.Serial;
@@ -79,7 +77,7 @@ namespace TollLane {
             InitializeTimer();
 
             // Initialize the context in the constructor
-            _context = new TollLaneContext();
+            _context = TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd);
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;
             if (version != null) {

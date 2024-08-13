@@ -6,11 +6,7 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
-import {
-  dateFormatter,
-  dateOnlyFormatter,
-  timeOnlyFormatter,
-} from "../../helpers/ag_grid_helpers";
+import { dateFormatter, dateOnlyFormatter, timeOnlyFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { formatMoney } from "../../helpers/number_helper";
@@ -46,7 +42,8 @@ const DailyShiftSummaryReport = (props) => {
 
   const handleTextChange = (e) => {
     console.log(e.target.value);
-    gridApi.setQuickFilter(e.target.value);
+    //gridApi.setQuickFilter(e.target.value);
+    gridApi.updateGridOptions({ quickFilterText: e.target.value });
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
@@ -120,9 +117,7 @@ const DailyShiftSummaryReport = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0">
-        <span className="text-3xl font-semibold capitalize ">
-          Daily Shift Summary Report
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Daily Shift Summary Report</span>
       </div>
       <div className="w-full flex flex-wrap p-1 pb-2">
         <div className="flex flex-wrap">
@@ -186,28 +181,18 @@ const DailyShiftSummaryReport = (props) => {
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleGet}
-              className="p-2 w-20 btn btn-accent btn-sm"
-            >
+            <button onClick={handleGet} className="p-2 w-20 btn btn-accent btn-sm">
               Get
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 btn btn-accent btn-sm">
               Export
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">
-              Car Count: {count}
-            </span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">
-              Total Amount: {totalprice}
-            </span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Car Count: {count}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">Total Amount: {totalprice}</span>
           </div>
         </div>
       </div>

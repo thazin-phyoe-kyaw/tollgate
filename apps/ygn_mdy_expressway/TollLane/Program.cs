@@ -4,7 +4,9 @@ using Serilog;
 using System.Diagnostics;
 using System.Threading;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
+using IV.TGMSDataContext;
+using Microsoft.Extensions.Logging;
+using Serilog.Core;
 
 namespace TollLane.TollLane {
     internal static class Program {
@@ -32,25 +34,25 @@ namespace TollLane.TollLane {
             AppState.Instance.ApplyAppSettings(appSettings);
 
             if (AppState.Instance.TollLane == null) {
-                MessageBox.Show("Invalid TollLane Id");
+                MessageBox.Show("Invalid TollLane Id", "Error in TGMS", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             var logger = new LoggerConfiguration()
              .ReadFrom.Configuration(config)
              .CreateLogger();
-                    Log.Logger = logger;
+            Log.Logger = logger;
 
-                    var tollLaneId = appSettings.TollLaneId;
-                    var mutexString = $"TGMS_TollCollector-{tollLaneId}-a55e55ed-e15e-ba1e-fee1-c01a51a550e5";
-                    _mutex = new Mutex(true, mutexString, out var createdNew);
+            var tollLaneId = appSettings.TollLaneId;
+            var mutexString = $"TGMS_TollCollector-{tollLaneId}-a55e55ed-e15e-ba1e-fee1-c01a51a550e5";
+            _mutex = new Mutex(true, mutexString, out var createdNew);
 
-                    Log.Information("PMS Terminal starts.");
+            Log.Information("PMS Terminal starts.");
 
-                    var currentDir = AppDomain.CurrentDomain.BaseDirectory;
-                    Directory.SetCurrentDirectory(currentDir);
+            var currentDir = AppDomain.CurrentDomain.BaseDirectory;
+            Directory.SetCurrentDirectory(currentDir);
 
-                    Log.Information(currentDir);
-                    Log.Information($"Mutex ownership status : {createdNew}");
+            Log.Information(currentDir);
+            Log.Information($"Mutex ownership status : {createdNew}");
 
             //Application.Run(new MainForm());
 
@@ -68,31 +70,36 @@ namespace TollLane.TollLane {
                             Log.Information($"Login User : {loginForm.LoginUser.name} ({loginForm.LoginUser._id})");
                             AppState.Instance.SetUser(loginForm.LoginUser);
 
-                                if (AppState.Instance.Resolution == "2") {
-                                    if (AppState.Instance.APPType == "TGT") {
-                                        Application.Run(new MainForm3());
-                                    }
-                                    else {
-                                        Application.Run(new SmallScreenPage());
-                                    }
+                            //var loggerFactory = LoggerFactory.Create(builder => {
+                            //    builder.AddSerilog();
+                            //});
+                            //var mslogger = loggerFactory.CreateLogger<HomePage>();
+
+                            if (AppState.Instance.Resolution == "2") {
+                                if (AppState.Instance.APPType == "TGT") {
+                                    Application.Run(new SmallScreenTGT());
                                 }
                                 else {
-                                    if (AppState.Instance.APPType == "TGT") {
-                                        Application.Run(new MainForm3());
-                                    }
-                                    else {
-                                        Application.Run(new BigScreenPage());
-                                    }
+                                    Application.Run(new SmallScreenPage());
                                 }
+                            }
+                            else {
+                                if (AppState.Instance.APPType == "TGT") {
+                                    Application.Run(new BigScreenTGT2());
+                                }
+                                else {
+                                    Application.Run(new BigScreenPage());
+                                }
+                            }
 
-                            
+
                             //else {
-                                //if (AppState.Instance.APPType == "TGT") {
-                                //    Application.Run(new MainForm3());
-                                //}
-                                //else {
-                                //    Application.Run(new MainForm2());
-                                //}
+                            //if (AppState.Instance.APPType == "TGT") {
+                            //    Application.Run(new MainForm3());
+                            //}
+                            //else {
+                            //    Application.Run(new MainForm2());
+                            //}
                             //}
                         }
                         catch (Exception ex) {

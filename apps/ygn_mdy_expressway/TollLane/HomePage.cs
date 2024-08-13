@@ -1,7 +1,5 @@
-using PMS.Terminal.OnScreenKeyboards;
 using System.Reflection;
 using TollLane.TollLane;
-using TollLane.TollLane.DataContext;
 using Timer = System.Windows.Forms.Timer;
 using IV.SlipPrinter;
 using IV.Utils;
@@ -13,7 +11,6 @@ using TollLane.OnScreenKeyboards;
 using IV.ZKAnpr;
 using CouchDB.Driver.Extensions;
 using System.Drawing.Imaging;
-using TollLane.DataContext;
 using IV.FileMover;
 using TollLane.ViewModels;
 using IV.Serial;
@@ -22,6 +19,12 @@ using TollLane.Helpers;
 using System.Globalization;
 using TollLane.Properties;
 using System.Windows.Forms;
+using IV.TGMSDataContext;
+using IV.Interfaces;
+using IV.BarrierController;
+using TollLane.Utils;
+using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
 
 namespace TollLane {
     public partial class HomePage : Form {
@@ -30,7 +33,8 @@ namespace TollLane {
         private AnprController3 _anprController;
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
-        private BarrierController _barrierController;
+        //private BarrierController _barrierController;
+        private IBarrierController _barrierController;
         private string _imagePath;
         private string _vehicleId;
         private string _previousVehicleId;
@@ -41,7 +45,7 @@ namespace TollLane {
         private string _selectedGate;
         private List<TollFare> _tollFareList;
         private List<FreePassType> _freePassList;
-        private List<SubLane> _subLaneList;
+        private List<IV.TGMSDataContext.SubLane> _subLaneList;
         private string _freepassId;
         // Dictionary<string, string> _freePassDictionary = new Dictionary<string, string>();
         Dictionary<string, string> _subLaneDictionary = new Dictionary<string, string>();
@@ -68,6 +72,8 @@ namespace TollLane {
 
         private Image[] _barrierStatusImages;
 
+        private readonly ConcurrentQueue<string> _capturingImagePathQueue = new();
+
         private BarrierStatus _barrierStatus = BarrierStatus.CLOSE;
         private BarrierStatus BarrierStatus {
             get {
@@ -79,8 +85,12 @@ namespace TollLane {
             }
         }
 
+        private ILogger _logger;
+
         public HomePage() {
             InitializeComponent();
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.FormBorderStyle = FormBorderStyle.FixedDialog;
         }
 
         protected void PerformRuntimeInitialization()
@@ -91,7 +101,7 @@ namespace TollLane {
             }
 
             // Initialize the context in the constructor
-            _lazyContext = new Lazy<TollLaneContext>(() => new TollLaneContext());
+            _lazyContext = new Lazy<TollLaneContext>(() => TollLaneContext.Create(AppState.Instance.Settings.DBUrl, AppState.Instance.Settings.DBUserName, AppState.Instance.Settings.DBPwd));
 
             InitializeTimer();
 
@@ -102,6 +112,8 @@ namespace TollLane {
                 this.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}.{version.Revision}-Cashier");
                 labelCashier.Text = AppState.Instance.User.name;
                 labelGateName.Text = AppState.Instance.TollLane.TollGateName;
+
+                labelAppName.Text = String.Format($"Tollgate Management System v{version.Major}.{version.Minor}");
             }
             linkLabelIntellivale.Links.Add(0, 20, "http://www.intellivale.com");
             PreviousGateLabel.Visible = false;
@@ -128,6 +140,7 @@ namespace TollLane {
                 Resource.barrier_up,
                 Resource.barrier_up_vip
             };
+          
 
             pictureBoxBarrierStatus.BackColor = Color.Transparent;
         }
@@ -194,18 +207,26 @@ namespace TollLane {
         private void HomePage_Load(object? sender, EventArgs e) {
             hiddenTextBox.Focus();
             LoadSection();
+            //LoadSectionAsync();
             LoadData();
             LoadTables();
 
             UpdateBarrierStatusBoxImage();
+            EnableButtonsUI(false);
 
             try {
                 InitializeANPRController();
+                InitializeBarrierController();
+
                 _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
                 _tfiController.Initialize();
 
-                _barrierController = new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
-                _barrierController.Initialize();
+
+                //var barrierConfig = BarrierHelper.CreateConfig();                                                                                                                                                                                                                                  
+                //if (barrierConfig != null) {
+                //    _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                //    _barrierController.Initialize();
+                //}
 
                 if (AppState.Instance.TollLane.IsWeightLane && AppState.Instance.TollLane.WeightBridgeCOMPort != null) {
 
@@ -231,53 +252,88 @@ namespace TollLane {
         private void DisplayUI(string vehicleId) {
             if (vehicleId != _vehicleId) {
                 Clear();
-                Action displayAction = () => {
+
+                this.InvokeIfRequired((HomePage) => {
                     labelNumberPlate.Text = vehicleId ?? "";
                     _vehicleId = vehicleId;
-                };
+                });
 
-                if (this.InvokeRequired) {
-                    this.Invoke(displayAction);
-                }
-                else {
-                    this.Invoke(displayAction);
-                }
+                //Action displayAction = () => {
+                //    labelNumberPlate.Text = vehicleId ?? "";
+                //    _vehicleId = vehicleId;
+                //};
+
+                //if (this.InvokeRequired) {
+                //    this.Invoke(displayAction);
+                //}
+                //else {
+                //    this.Invoke(displayAction);
+                //}
             }
 
         }
 
-        private void DisplayVClass(string vclass) {
-            Action displayAction = () => {
-                labelClass.Text = vclass ?? "";
-            };
+        private void EnableButtonsUI(bool btnStatus) {
+            this.InvokeIfRequired((HomePage) => {
+                cashButton.Enabled = btnStatus;
+                freeButton.Enabled = btnStatus;
+            });
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //Action displayAction = () => {
+            //    cashButton.Enabled = btnStatus;
+            //    freeButton.Enabled = btnStatus;
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
+        }
+        private void DisplayVClass(string vclass) {
+            this.InvokeIfRequired((HomePage) => {
+                labelClass.Text = vclass ?? "";
+            });
+            
+            //Action displayAction = () => {
+            //    labelClass.Text = vclass ?? "";
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
         
 
         private void DisplayQR( string vclass, string from, string to) {
-            Action displayAction = () => {
+            this.InvokeIfRequired((HomePage) => {
                 labelClass.Text = vclass ?? "";
                 labelFromGate.Text = from ?? "";
                 labelToGate.Text = to ?? "";
+            });
 
-            };
+            //Action displayAction = () => {
+            //    labelClass.Text = vclass ?? "";
+            //    labelFromGate.Text = from ?? "";
+            //    labelToGate.Text = to ?? "";
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
 
         private void DisplayClassUI(string vclass, string amount) {
-            Action displayAction = () => {
+            EnableButtonsUI(true);
+            this.InvokeIfRequired((homePage) => {
                 if (_vehicleId != null) {
                     if (vclass != null) {
                         labelClass.Text = vclass ?? "";
@@ -288,94 +344,142 @@ namespace TollLane {
                         labelToGate.Text = _toCode.ToString() ?? "";
                     }
                 }
-            };
+            });
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //Action displayAction = () => {
+            //    if (_vehicleId != null) {
+            //        if (vclass != null) {
+            //            labelClass.Text = vclass ?? "";
+            //            labelTotalAmount.Text = $"{amount} K" ?? "0";
+            //        }
+            //        if (_fromCode != null && _toCode != null) {
+            //            labelFromGate.Text = _fromCode.ToString() ?? "";
+            //            labelToGate.Text = _toCode.ToString() ?? "";
+            //        }
+            //    }
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
 
         private void DisplayAllowWeightUI(string vclass) {
             if (_vClassDictionary.ContainsKey(vclass)) {
                 var allowWeight = _vClassDictionary[vclass];
-                Action displayAction = () => {
+                this.InvokeIfRequired((homePage) => {
                     if (_vehicleId != null && vclass != null) {
                         labelAllowWeight.Text = allowWeight.ToString();
                     }
-                };
+                });
 
-                if (this.InvokeRequired) {
-                    this.Invoke(displayAction);
-                }
-                else {
-                    this.Invoke(displayAction);
-                }
+                //Action displayAction = () => {
+                //    if (_vehicleId != null && vclass != null) {
+                //        labelAllowWeight.Text = allowWeight.ToString();
+                //    }
+                //};
+
+                //if (this.InvokeRequired) {
+                //    this.Invoke(displayAction);
+                //}
+                //else {
+                //    this.Invoke(displayAction);
+                //}
+                EnableButtonsUI(true);
             }
+
         }
 
         private void DisplayWeightUI(int weight) {
-            Action displayAction = () => {
+            this.InvokeIfRequired((homePage) => {
                 if (_vehicleId != null && _vclass != null) {
                     labelWeight.Text = weight.ToString();
                 }
-            };
+            });
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //Action displayAction = () => {
+            //    if (_vehicleId != null && _vclass != null) {
+            //        labelWeight.Text = weight.ToString();
+            //    }
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
 
         private void DisplayGateUI() {
-            Action displayAction = () => {
+            this.InvokeIfRequired((homePage) => {
                 if (_vehicleId != null) {
                     if (_fromCode != null && _toCode != null) {
                         labelFromGate.Text = _fromCode.ToString() ?? "";
                         labelToGate.Text = _toCode.ToString() ?? "";
                     }
                 }
-            };
+            });
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //Action displayAction = () => {
+            //    if (_vehicleId != null) {
+            //        if (_fromCode != null && _toCode != null) {
+            //            labelFromGate.Text = _fromCode.ToString() ?? "";
+            //            labelToGate.Text = _toCode.ToString() ?? "";
+            //        }
+            //    }
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
 
         private void NumberPlateClear() {
-            Action displayAction = () => {
+            this.InvokeIfRequired((homePage) => {
                 labelNumberPlate.Text = string.Empty;
                 labelFromGate.Text = string.Empty;
                 labelToGate.Text = string.Empty;
-            };
+                labelTotalAmount.Text = "0 K";
+            });
+            
+            //Action displayAction = () => {
+            //    labelNumberPlate.Text = string.Empty;
+            //    labelFromGate.Text = string.Empty;
+            //    labelToGate.Text = string.Empty;
+            //    labelTotalAmount.Text = "0 K";
+            //};
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
         
 
     private void LabelClassClear() {
-            Action displayAction = () => {
+            this.InvokeIfRequired((homePage) => {
                 labelClass.Text = string.Empty;
-            };
+            });
 
-            if (this.InvokeRequired) {
-                this.Invoke(displayAction);
-            }
-            else {
-                this.Invoke(displayAction);
-            }
+            //Action displayAction = () => {
+            //    labelClass.Text = string.Empty;
+            //};
+
+            //if (this.InvokeRequired) {
+            //    this.Invoke(displayAction);
+            //}
+            //else {
+            //    this.Invoke(displayAction);
+            //}
         }
 
         #endregion
@@ -395,6 +499,35 @@ namespace TollLane {
 
                     _anprController.Initialize(handle);
                     _anprController.RecogizedNumberPlateEvent += AnprController_RecogizedNumberPlateEvent;
+                    _anprController.LPRCCaptureJpgEvent += AnprController_LPRCCaptureJpgEvent;
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                }
+            });
+        }
+
+        private void InitializeBarrierController() {
+            Task.Run(() => {
+                try {
+                    var barrierConfig = BarrierHelper.CreateConfig();
+                    if (barrierConfig != null) {
+                        _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
+                        _barrierController.Initialize();
+                        MessageBox.Show("Controller Initialized");
+                    }
+                }
+                catch (Exception ex) {
+                    Console.WriteLine(ex.ToString());
+                    MessageBox.Show(ex.ToString());
+                }
+            });
+        }
+
+        private void LoadSectionAsync() {
+            Task.Run(() => {
+                try {
+                    LoadSection();
                 }
                 catch (Exception ex) {
                     Console.WriteLine(ex.ToString());
@@ -420,6 +553,14 @@ namespace TollLane {
                 _imagePath = Path.Combine(dateFolder, fileName);
             }
             catch (Exception ex) { }
+        }
+
+        private void AnprController_LPRCCaptureJpgEvent(object sender, LPRCCaptureJpgEventArgs e) {
+            if (_capturingImagePathQueue.TryDequeue(out var fullPath)) {
+                //var plate = e.LicensePlate;
+                var resizedImage = ImageUtil.ResizeImage2(e.Image, 1024, 1024);
+                resizedImage.Save(fullPath, ImageFormat.Jpeg);
+            }
         }
 
         private void LoadTables() {
@@ -490,7 +631,7 @@ namespace TollLane {
             }
         }
 
-        private void PrintSlip(string vehicleId, string vehicleClass, int amount, string slipnumber, int weight, string section, string from, string to) {
+        private  String PrintSlip(string vehicleId, string vehicleClass, int amount, string slipnumber, int weight, string section, string from, string to) {
             try {
                 var price = Convert.ToInt32(amount);
                 var date = DateTime.Now.ToDateOnlyStr();
@@ -530,11 +671,11 @@ namespace TollLane {
                 printlines.Add(new PrintLine("_QR_", $"V-{slipnumber},S-{section},L-{vehicleId},F-{from},T-{to},C-{vehicleClass},F{amount},W-{weight},D-{date},T-{time},G-{AppState.Instance.GateId},N-{AppState.Instance.TollLaneId}"));
                 var slipPrinter = new SlipPrinter(printlines, 0);
                 slipPrinter.PrintAsync();
-                _barrierController.OpenBarrier();               
-                Clear();
-                
+                return "success";                          
             }
-            catch (Exception ex) { }
+            catch (Exception ex) {
+                return "error";
+            }
         }
 
         private void PrintSectionSlip() {
@@ -576,12 +717,11 @@ namespace TollLane {
             catch (Exception ex) { }
         }
 
-        private async void LoadSection() {
+        private void LoadSection() {
             var sections = _context.Sections.ToList();
             var section = sections.FirstOrDefault(s => s.laneId == AppState.Instance.TollLane?._id);
             _section = section;
             if (section != null) {
-                sectionLabel.Text = (section.count).ToString();
                 var startTime = _context.SectionDetail.Take(100000).Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
                 var payCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var freeCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
@@ -601,11 +741,15 @@ namespace TollLane {
                     SectionTotalAmount = totalAmount,
                     SectionStartTime = startTime.Count > 0 ? startTime[0].StartTime : DateTime.Now,
                 };
-                payCarLabel.Text = payCar.ToString();
-                freeCarLabel.Text = freeCar.ToString();
-                qrCarLabel.Text = qrCar.ToString();
-                vipCarLabel.Text = vipCar.ToString();
-                sectionAmountLabel.Text = totalAmount.ToString();
+
+                this.InvokeIfRequired((homePage) => {
+                    sectionLabel.Text = (section.count).ToString();
+                    payCarLabel.Text = payCar.ToString();
+                    freeCarLabel.Text = freeCar.ToString();
+                    qrCarLabel.Text = qrCar.ToString();
+                    vipCarLabel.Text = vipCar.ToString();
+                    sectionAmountLabel.Text = totalAmount.ToString();
+                });
             }
         }
 
@@ -626,7 +770,7 @@ namespace TollLane {
                })
            )
        )
-        .OrderBy(vm => vm.VehicleClassCode)
+        .OrderBy(vm => Convert.ToInt32(vm.VehicleClassCode))
        .ToArray();
 
             return groupedRecords;
@@ -677,6 +821,7 @@ namespace TollLane {
                 var allowedWeight = 0;
                 var isLoadedVehicle = false;
                 var isFreePass = false;
+                var qrPay = _isQRPay;
                 if (!String.IsNullOrEmpty(vehicleId) && !String.IsNullOrEmpty(vehicleClass) && vehicleId != _previousVehicleId && _cashprocess == false) {
                     _cashprocess = true;
                     var slipnumber = "";
@@ -744,16 +889,26 @@ namespace TollLane {
                                 directionName = AppState.Instance.DirecitonName,
                                 sublaneName = subLane,
                                 sublaneId = subLaneId,
-                                isQR = _isQRPay,
+                                isQR = qrPay,
                             };
-                            await _context.TollRecords.AddAsync(tollrecord);
+                           var saveRecord = await _context.TollRecords.AddAsync(tollrecord);
+                            if (saveRecord != null && !string.IsNullOrEmpty(saveRecord.Id)) {
+                                if (string.IsNullOrEmpty(freepassName) && !qrPay) {
+                                    var printrecord = PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
+                                if(printrecord != null) {
+                                        BarrierOpen();
+                                        Clear();
+                                    }
+                                }
+                                else{
+                                    BarrierOpen();
+                                    Clear();
+                               
+                                }
+                                LoadSection();
+                                EnableButtonsUI(false);
+                            }
                         }
-                        if (string.IsNullOrEmpty(freepassName) && !_isQRPay) {
-                            PrintSlip(vehicleId, vehicleClass, totalfare, slipnumber, weight, section, _fromCode, _toCode);
-                        }
-                        LoadSection();
-                       
-
                     }
                     _cashprocess = false;
                 }
@@ -764,6 +919,11 @@ namespace TollLane {
             }
         }
 
+        private async void BarrierOpen() {
+          //  Thread.Sleep(400);
+            _barrierController.Open();
+        }
+
         private async void Clear() {
             _freepassId = null;
             _vclass = null;
@@ -772,13 +932,15 @@ namespace TollLane {
             _isQRPay = false;
             NumberPlateClear();
             LabelClassClear();
+        
             _vehicleId = null;
             _imagePath = "Manual";
             _weight = 0;
             _fromCode = null;
             _toCode = null;
-       
-            labelTotalAmount.Text = "0 K";
+            _imagePath = null;
+
+           // labelTotalAmount.Text = "0 K";
             labelAllowWeight.Text = "0";
         }
 
@@ -790,6 +952,7 @@ namespace TollLane {
                 var from = qrArr[3].Split("-");
                 var to = qrArr[4].Split("-");
                 var classes = qrArr[5].Split("-");
+                var fares = qrArr[6].Split("-");
                 var weight = qrArr[7].Split("-");
                 var date = qrArr[8].Split("-");
                 var time = qrArr[9].Split("-");
@@ -811,18 +974,32 @@ namespace TollLane {
                 _fromCode = from[1];
                 _toCode = to[1];
                 _vclass = classes[1];
+                var tollfare = 0;
+                if (fares.Length > 1) {
+                    tollfare = Convert.ToInt32(fares[1]);
+                }
+                else {
+                    var tf = fares[0].Substring(1);
+                    tollfare= Convert.ToInt32(tf);
+                }
+                
+  
 
                 //if (dateOnly == todayDateOnly) {            
 
                 if (to[1].ToString() == AppState.Instance.GateCode || to[1].ToString() == AppState.Instance.NextFirstGate ) {
                     if (dateTime >= DateTime.Now && _fromCode != AppState.Instance.GateCode) {
+
+                        CaptureImage(_vehicleId);
+
                         _isQRPay = true;
                         _totalAmount = 0;
                         _idleSec = 0;
                         _vehicleIdleTimer.Start();
                         DisplayQR( classes[1], from[1], to[1]);
+                        _tfiController?.DisplayTollFare(tollfare);
+                        _tfiController?.DisplayClass(_vclass);
                         DataSave();
-                        _barrierController.OpenBarrier();
                     }
                     else {
                         MessageBox.Show("QR Expired!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -888,6 +1065,7 @@ namespace TollLane {
             if (lpKb.ShowDialog() == DialogResult.OK) {
                 // _vehicleId = lpKb.LicensePlate;
                 DisplayUI(lpKb.LicensePlate);
+                CaptureImage(lpKb.LicensePlate);
             }
         }
 
@@ -946,16 +1124,26 @@ namespace TollLane {
 
                 if (result == DialogResult.OK) {
                     var labelSc = scForm.labelSc;
-                    if (labelSc == "print") {
-                        LoadSection();
-                        PrintSectionSlip();
-                    }
                     if (labelSc == "new") {
                         newSection();
                     }
+                    else {
+                        var printCount = Convert.ToInt32(labelSc);
+                        LoadSection();
+                        PrintSlips(printCount);
+                        
+                    }
+                   
                 }
             }
 
+        }
+
+        private void PrintSlips(int count) {
+            for (int i = 0; i < count; i++) {
+                PrintSectionSlip();
+                Thread.Sleep(100);
+            }
         }
 
         private void Button_OnClick(object sender, EventArgs e) {
@@ -1006,8 +1194,8 @@ namespace TollLane {
                 _totalAmount = Convert.ToInt32(pwdKb.Password);
                 _vclass = "12";
                 if (_fromCode == null && _toCode == null) {
-                    _fromCode = AppState.Instance.GateCode;
-                    _toCode = AppState.Instance.NextFirstGate != null ? AppState.Instance.NextFirstGate : AppState.Instance.PreviousGate;
+                    _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
+                    _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                 }
                 DisplayGateUI();
                 DisplayVClass(_vclass);
@@ -1020,9 +1208,13 @@ namespace TollLane {
         private async void cashButton_Click(object sender, EventArgs e) {
             if (_totalAmount > 0) {
                 DataSave();
+
+               // BarrierOpen();
+               // Clear();
+
             }
-            else {               
-                    MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information); 
+            else {
+                MessageBox.Show("Amount 0!.", "Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
         }
@@ -1030,9 +1222,8 @@ namespace TollLane {
         private void freePassButton_Click(object sender, EventArgs e) {
             _freepassId = "General";
             DataSave();
-
-            NumberPlateClear();
-            _barrierController.OpenBarrier();
+         //   NumberPlateClear();
+           
         }
 
         private void qrButton_Click(object sender, EventArgs e) {
@@ -1056,13 +1247,15 @@ namespace TollLane {
             _anprController?.Dispose();
             _fileMoverWithFtp?.Dispose();
             _weightBridgeReader?.Dispose();
+            _barrierController?.Dispose();
             // _context.Dispose(); // Dispose the context when the form is closing
         }
 
         private void iconButtonLogout_Click(object sender, EventArgs e) {
-            _anprController?.Dispose();
-            _fileMoverWithFtp?.Dispose();
-            _weightBridgeReader?.Dispose();
+            //_anprController?.Dispose();
+            //_fileMoverWithFtp?.Dispose();
+            //_weightBridgeReader?.Dispose();
+            //_barrierController?.Dispose();
             this.Close();
         }
 
@@ -1072,9 +1265,10 @@ namespace TollLane {
         }
 
         private void logoutButton_Click(object sender, EventArgs e) {
-            _anprController?.Dispose();
-            _fileMoverWithFtp?.Dispose();
-            _weightBridgeReader?.Dispose();
+            //_anprController?.Dispose();
+            //_fileMoverWithFtp?.Dispose();
+            //_weightBridgeReader?.Dispose();
+            //_barrierController?.Dispose();
             this.Close();
         }
 
@@ -1083,7 +1277,7 @@ namespace TollLane {
         }
 
         private void vipButton_Click(object sender, EventArgs e) {
-            _barrierController.VIPOpenBarrier();
+            _barrierController.OpenAndHold();
             processBarrierAction("VIP");
             LoadSection();
 
@@ -1092,23 +1286,41 @@ namespace TollLane {
         }
         private void barrierOpenButton_Click(object sender, EventArgs e) {
 
-            _barrierController.OpenBarrier();
+            _barrierController.Open();
             processBarrierAction("OPEN");
 
             BarrierStatus = BarrierStatus.OPEN;
         }
         private void barrierCloseButton_Click(object sender, EventArgs e) {
             if (BarrierStatus == BarrierStatus.VIP_OPEN) {
-                _barrierController.VIPCloseBarrier();
+                _barrierController.Close();
                 processBarrierAction("VIPCLOSE");
             }
             else {
-                _barrierController?.CloseBarrier();
+                _barrierController?.Close();
                 processBarrierAction("CLOSE");
             }
 
             BarrierStatus = BarrierStatus.CLOSE;
         }
         #endregion
+
+        private void CaptureImage(string numberPlate) {
+            var dateFolder = DateTime.Now.ToString("yyyyMMdd");
+            var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
+            var fileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
+
+            if (!Directory.Exists(folderName))
+                Directory.CreateDirectory(folderName);
+
+            var fullPath = Path.Combine(folderName, fileName);
+            //var resizedImage = ImageUtil.ResizeImage2(e.CarInfo.Image, 1024, 1024);
+            //resizedImage.Save(fullPath, ImageFormat.Jpeg);
+
+            //_imagePath
+            _imagePath = Path.Combine(dateFolder, fileName);
+            _capturingImagePathQueue.Enqueue(fullPath);
+            _anprController.CaptureImage();
+        }
     }
 }

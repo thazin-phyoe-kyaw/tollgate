@@ -78,13 +78,14 @@
             // 
             // label3
             // 
-            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             label3.ForeColor = SystemColors.ActiveCaptionText;
-            label3.Location = new Point(58, 27);
+            label3.Location = new Point(12, 9);
             label3.Name = "label3";
-            label3.Size = new Size(265, 25);
+            label3.Size = new Size(428, 43);
             label3.TabIndex = 7;
             label3.Text = "Toll Gate Management System";
+            label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // labelErrorMessage
             // 

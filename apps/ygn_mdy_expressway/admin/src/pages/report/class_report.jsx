@@ -9,15 +9,14 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { GetClassRecordByDate, GetSublanesbyDirection } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
-import { ExcelExportModule } from "@ag-grid-enterprise/excel-export";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
-import { MenuModule } from "@ag-grid-enterprise/menu";
 import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
-ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule, ExcelExportModule, MenuModule]);
+import useUIStateStore from "../../store/ui_state_store";
+ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const TollLaneDetailReport = (props) => {
   let auth = useAuth();
@@ -33,10 +32,13 @@ const TollLaneDetailReport = (props) => {
   const [totalprice, setTotalPrice] = useState(0);
   let [loading, setLoading] = useState(false);
 
+  const displayMode = useUIStateStore((state) => state.displayMode);
+
   const navigate = useNavigate();
   const [directionType, setDirectionType] = useState("");
   const handleTextChange = (e) => {
-    gridApi.setQuickFilter(e.target.value);
+    //gridApi.setQuickFilter(e.target.value);
+    gridApi.updateGridOptions({ quickFilterText: e.target.value });
     const rowCount = gridApi.getModel().getRowCount();
     setRowCount(rowCount);
   };
@@ -60,7 +62,8 @@ const TollLaneDetailReport = (props) => {
   const onGridReady = (params) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
-    params.api.setQuickFilter("");
+    //params.api.setQuickFilter("");
+    params.api.updateGridOptions({ quickFilterText: "" });
   };
 
   const optionsType = [
@@ -94,10 +97,10 @@ const TollLaneDetailReport = (props) => {
   }, [directionType]);
 
   const handleGet = async () => {
+    setLoading(true);
     setTollRecords([]);
     setRowCount(0);
     setTotalAmount(0);
-    setLoading(true);
     console.log("FreeType", freeType);
     let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
     let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
@@ -113,8 +116,9 @@ const TollLaneDetailReport = (props) => {
           setTotalAmount(total);
         }
       }
-      setLoading(false);
-    } catch {
+    } catch (err) {
+      console.log(err);
+    } finally {
       setLoading(false);
     }
   };
@@ -135,7 +139,7 @@ const TollLaneDetailReport = (props) => {
       { headerName: "Count", field: "count", width: 150 },
 
       {
-        headerName: "Amount",
+        headerName: "Fare (K)",
         field: "totalTollFare",
         width: 150,
         valueFormatter: aggridformatMoney,
@@ -150,7 +154,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2 ml-6">
+      <div className="w-full flex flex-wrap p-1 pb-2 ml-14">
         <div className="flex flex-wrap items-center">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker
@@ -229,8 +233,8 @@ const TollLaneDetailReport = (props) => {
             </select>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button onClick={handleGet} className="p-2 w-20 h-10 btn btn-accent btn-sm">
-              Get
+            <button onClick={handleGet} disabled={loading} className="p-2 w-20 h-10 btn btn-accent btn-sm">
+              Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
@@ -240,13 +244,13 @@ const TollLaneDetailReport = (props) => {
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
             <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Amount: ${numberWithCommas(totalAmount)}`}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">{`Total Fare: ${numberWithCommas(totalAmount)} K`}</span>
           </div>
         </div>
       </div>
-      <div className="p-2 w-full h-[calc(100vh-170px)] mx-5">
+      <div className="p-2 w-full h-[calc(100vh-170px)] px-5">
         <AgGridReact
-          className="ag-theme-alpine"
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}

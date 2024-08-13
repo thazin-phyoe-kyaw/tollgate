@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace TGMS.TollCollector.Utils {
+namespace TollLane.Utils {
     public static class FormUtility
     {
         public static void InvokeAction(this Control ctrl, Action action)

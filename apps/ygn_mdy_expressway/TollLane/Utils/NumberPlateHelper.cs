@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace TGMS.TollCollector.Utils {
+namespace TollLane.Utils {
     public static class NumberPlateHelper {
         public static string CleanupLPRC100PlateNumber(string numberPlate) {
             var np = numberPlate.Trim('\0').Trim();
