@@ -1,6 +1,10 @@
 import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
 const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
+console.log("Username:", window._env_.USERNAME);
+console.log("Password:", window._env_.USERNAME);
+console.log("Password:", window._env_.DATA_API);
+
 // const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
 
@@ -21,6 +25,11 @@ export const login_old = async (username, password) => {
     const responseData = await response.json();
     const data = { name: responseData.name, roles: responseData.roles };
     console.log(data);
+    const authSession = response.headers.get("set-cookie")?.match(/AuthSession=([^;]+)/)?.[1];
+    if (authSession) {
+      // Store the AuthSession token or use it directly in requests
+      document.cookie = `AuthSession=${authSession}; path=/;`;
+    }
     // Assuming 'data' contains session details, e.g., a token
     localStorage.setItem(couchdb_session, JSON.stringify(data));
 
@@ -113,7 +122,7 @@ export const getDocsBySingleSelector = async (database, selectorName, selectorVa
 };
 
 export const getDocsBySelector = async (database, selector) => {
-  console.log(selector);
+  console.log("Selector", selector);
   console.log(couchdb_server);
   const url = `${couchdb_server}/${database}/_find`;
   const response = await postJSON(url, selector);

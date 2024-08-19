@@ -12,6 +12,7 @@ namespace IV.ZKAnpr {
         public bool IsBold { get; set; }
 
         public int FontSize { get; set; }
+        public int Effect { get; set; }
 
         public LedLine(string text) {
             Text = text;
@@ -19,6 +20,7 @@ namespace IV.ZKAnpr {
             Alignment = LedTextAlignment.Center;
             IsBold = false;
             FontSize = 18;
+            Effect = 0;
         }
     }
 

@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "IV.FileMover/1.0.0": {
+        "dependencies": {
+          "FluentFTP": "48.0.3"
+        },
+        "runtime": {
+          "IV.FileMover.dll": {}
+        }
+      },
+      "FluentFTP/48.0.3": {
+        "runtime": {
+          "lib/net6.0/FluentFTP.dll": {
+            "assemblyVersion": "48.0.3.0",
+            "fileVersion": "48.0.3.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "IV.FileMover/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "FluentFTP/48.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Fk2G/AvdiPwJscFKizRS0d79D9LoXE3HCGBleKi7PC1mYZGLjVInBYmIm7BmOEfbe2VTQd4dVsDZhvlZ3SSi4w==",
+      "path": "fluentftp/48.0.3",
+      "hashPath": "fluentftp.48.0.3.nupkg.sha512"
+    }
+  }
+}

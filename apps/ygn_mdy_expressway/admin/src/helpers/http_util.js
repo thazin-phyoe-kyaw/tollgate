@@ -1,11 +1,20 @@
+console.log("Username:", window._env_.USERNAME);
+console.log("Password:", window._env_.PASSWORD);
+const _base64Credentials = btoa(`${window._env_.USERNAME}:${window._env_.PASSWORD}`);
+console.log("Base64 Credentials:", _base64Credentials);
+const _headers = {
+  Accept: "application/json",
+  "Content-Type": "application/json",
+  Authorization: "Basic " + _base64Credentials,
+  // credentials: "include"
+};
+
 const postPutJSON = async (url, data, method) => {
   const methodType = method === "PUT" ? "PUT" : "POST";
   try {
     const response = await fetch(url, {
       method: methodType,
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: _headers,
       credentials: "include",
       body: JSON.stringify(data),
     });
@@ -25,10 +34,7 @@ export const getjSON = async (url) => {
   try {
     const response = await fetch(url, {
       method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
+      headers: _headers,
       credentials: "include",
     });
 

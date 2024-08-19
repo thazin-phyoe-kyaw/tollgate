@@ -9,7 +9,8 @@ import "./vehicle_image_viewer.css";
 import { numberWithCommas } from "../../helpers/number_helper";
 
 const VehicleImageViewer = (props) => {
-  const { data, isOpen, onClose } = props;
+  const { data, gate, isOpen, onClose } = props;
+
   return (
     <Lightbox
       open={isOpen}

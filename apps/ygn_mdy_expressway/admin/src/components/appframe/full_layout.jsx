@@ -14,10 +14,15 @@ import useUserStore from "../../store/user_store";
 import AppName from "./app_name";
 import AppVersion from "./app_version";
 import AppLogo from "./app_logo";
+import { AndroidIcon } from "../../assets/icons/svg_icons";
 
 const FullLayout = (props) => {
   console.log("full layout props", props);
   const auth = useAuth();
+
+  const handleClick = () => {
+    window.open(`${window._env_.IMAGE_BASE}/tgms.apk`, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <>
@@ -29,29 +34,20 @@ const FullLayout = (props) => {
               <div className="flex flex-1 md:gap-1 lg:gap-2">
                 <MainMenuButton />
               </div>
-              {/* <div className="flex items-center gap-2 lg:hidden">
-                <AppName />
-                <AppVersion />
-              </div> */}
               <div className="grow text-xs md:text-2xl font-semibold">
                 <AppLogo className="mr-1" />
                 <AppTitle fullname={true} />
               </div>
-              <div></div>
-              <div></div>
               <div className="flex-0">
                 <DarkModeToggle />
                 <MonochromeModeToggle />
               </div>
-              <div className="flex-0">
+              <div className="flex-0 flex flex-row">
+                <div className="mx-2 btn btn-ghost" onClick={handleClick}>
+                  <AndroidIcon />
+                </div>
                 <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
               </div>
-
-              {/* <div className="flex-0 mx-2">
-                <label htmlFor="gate-selection" className="btn btn-xs md:btn-sm btn-outline btn-accent">
-                  Select Gate
-                </label>
-              </div> */}
             </nav>
           </div>
           <div className="max-w-[100vw] h-[calc(100vh-86px)] px-2 pb-16 xl:pr-2">

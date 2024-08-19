@@ -272,7 +272,7 @@ const TollLaneDetailReport = (props) => {
     if (rows && rows.length > 0) {
       //const rows = response.data.rows.map((row) => row.doc); // Adjust based on your data structure
       for (let i = 0; i < rows.length; i++) {
-        rows[i].imagePath = `${window._env_.IMAGE_BASE}/${rows[i].imagePath}`;
+        rows[i].imagePath = `${window._env_.IMAGE_BASE}/${gate}/${rows[i].imagePath}`;
       }
 
       // Update row count and total price incrementally
@@ -351,6 +351,7 @@ const TollLaneDetailReport = (props) => {
   };
 
   const onCellRendererViewImageClick = useCallback((value) => {
+    console.log(value);
     setCurrentViewingImage(value);
     setIsImageViewerOpen(true);
     //alert(`Button clicked in row with value: ${value}`);
@@ -634,7 +635,7 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div id="custom-lightbox-container" className="relative">
         {isImageViewerOpen && currentViewingImage && (
-          <VehicleImageViewer data={currentViewingImage} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
+          <VehicleImageViewer data={currentViewingImage} gate={gate} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
         )}
       </div>
     </div>

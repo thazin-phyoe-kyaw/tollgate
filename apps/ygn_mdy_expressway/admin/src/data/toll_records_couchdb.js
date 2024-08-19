@@ -102,6 +102,7 @@ export const GetTollRecordByDate = async (
   if (vehicleType == 2) {
     arr.push({ isQR: { $eq: true } });
   }
+  console.log("arr", arr);
   const docs = await getDocsBySelector("tollrecords", {
     selector: {
       $and: arr,
@@ -109,6 +110,7 @@ export const GetTollRecordByDate = async (
     skip,
     limit,
   });
+  console.log("docs", docs);
   if (docs.length === 0) {
     return null;
   }

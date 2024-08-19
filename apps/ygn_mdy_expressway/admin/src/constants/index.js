@@ -6,11 +6,15 @@ import allConsts from "./constants.js";
 export const loadEnvVariables = () => {
   const dataApiUrl = import.meta.env.VITE_DATA_API;
   const imageBase = import.meta.env.VITE_IMAGE_BASE;
+  const username = import.meta.env.VITE_DB_USERNAME;
+  const password = import.meta.env.VITE_DB_PASSWORD;
 
   if (dataApiUrl && imageBase) {
     const constants = {
       DATA_API: dataApiUrl,
       IMAGE_BASE: imageBase,
+      USERNAME: username,
+      PASSWORD: password,
     };
     window._env_ = constants;
   } else {

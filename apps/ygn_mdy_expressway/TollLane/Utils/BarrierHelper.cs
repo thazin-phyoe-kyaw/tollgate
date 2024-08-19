@@ -1,4 +1,5 @@
-﻿using IV.BarrierController;
+﻿
+using IV.BarrierController;
 using System;
 using System.Collections.Generic;
 using System.Linq;

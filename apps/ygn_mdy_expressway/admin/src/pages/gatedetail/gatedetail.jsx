@@ -75,7 +75,7 @@ const GateDetail = () => {
           };
         }
         vehicleClassMap[vehicleclass].count += d.totalFare > 0 ? 1 : 0;
-        vehicleClassMap[vehicleclass].freecount += d.totalFare <= 0 ? 1 : 0;
+        vehicleClassMap[vehicleclass].freecount += d.isFreePass ? 1 : 0;
         vehicleClassMap[vehicleclass].qrcount += d.isQR ? 1 : 0;
         vehicleClassMap[vehicleclass].amount += d.totalFare > 0 ? d.totalFare : 0;
       });
@@ -100,7 +100,7 @@ const GateDetail = () => {
 
       const totalCarCount = tollrecords.length;
       const totalAmount = tollrecords.reduce((a, b) => a + (b.tollFare > 0 ? parseInt(b.tollFare) : 0), 0);
-      const freeCount = tollrecords.filter((t) => t.tollFare <= 0).length;
+      const freeCount = tollrecords.filter((t) => t.isFreePass).length;
       const qrCount = tollrecords.filter((t) => t.isQR).length;
 
       setFreeCount(freeCount);
