@@ -6,6 +6,7 @@ import NetworkMonitorPage from "../../../pages/networkmonitor/network_monitor_pa
 import Layout from "../layout";
 
 const NeworkMonitorRoutes = (
+
   <Route path={paths.network_monitor} element={<Layout />}>
     <Route index element={<ProtectedPage page={NetworkMonitorPage} />} />
   </Route>

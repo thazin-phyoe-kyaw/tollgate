@@ -25,6 +25,7 @@ import { getDisplayMode } from "../../helpers/display_mode_helpers";
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
 import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
+import { ClimbingBoxLoader } from "react-spinners";
 
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
@@ -122,7 +123,7 @@ const TollLaneDetailReport = (props) => {
   }, []);
 
   const fetchUsers = useCallback(async () => {
-    console.log("hihih");
+   
     const data = await GetTollUsers();
     setUsers(data);
   }, []);
@@ -261,12 +262,17 @@ const TollLaneDetailReport = (props) => {
 
     const limit = endRow - startRow;
     const skip = startRow;
-    console.log("gate", gate);
+    console.log("gate", typeof(gate));
+    // PORTAL,3Jun,CJun from select box
+    // 1 from env file
     let code = "";
-    if (gate) {
+    if (gate !== "1" && gate !== "2" && gate !== "3" && gate !== "4" && gate !== "5" && gate !== "6") {
       let gatecode = gates.find((g) => g.name == gate);
+      console.log(gatecode);
       code = gatecode.id.toString();
-      console.log(code);
+      console.log(typeof(code));
+    } else {
+      code = gate;
     }
     const rows = await GetTollRecordByDate(code, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
     if (rows && rows.length > 0) {
