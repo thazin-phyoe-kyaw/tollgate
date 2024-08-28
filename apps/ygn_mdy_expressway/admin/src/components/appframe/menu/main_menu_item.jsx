@@ -41,9 +41,9 @@ const MainMenuItem = ({ menu, handleClick }) => {
       }
       handleClick(e, id, "SELECT");
     };
-    if (gateCode === "PORTAL" && name === "System Status") {
-      return null; 
-    }
+    // if (gateCode === "PORTAL" && name === "System Status") {
+    //   return null; 
+    // }
  
     return (
       <li key={id}>
