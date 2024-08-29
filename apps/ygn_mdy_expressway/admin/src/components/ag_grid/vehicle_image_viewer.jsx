@@ -9,7 +9,8 @@ import "./vehicle_image_viewer.css";
 import { numberWithCommas } from "../../helpers/number_helper";
 
 const VehicleImageViewer = (props) => {
-  const { data, isOpen, onClose } = props;
+  const { data, gate, isOpen, onClose } = props;
+
   return (
     <Lightbox
       open={isOpen}
@@ -18,7 +19,7 @@ const VehicleImageViewer = (props) => {
         {
           src: data.imagePath,
           description: (
-            <div className="card rounded-sm w-auto bg-neutral/[0.4] text-neutral-content">
+            <div className="card rounded-sm w-auto bg-neutral/[0.8] text-neutral-content">
               <div className="card-body p-1 items-center text-center">
                 <div className="flex flex-row place-items-center">
                   <h2 className="card-title">{data.vehicleId}</h2>
@@ -62,7 +63,7 @@ const VehicleImageViewer = (props) => {
         },
         // Adjust overlay and background if necessary
         overlay: {
-          backgroundColor: "rgba(0, 0, 0, 0.8)",
+          backgroundColor: "rgba(0, 0, 0)",
         },
         // Adjust content styles as per your requirement
         content: {

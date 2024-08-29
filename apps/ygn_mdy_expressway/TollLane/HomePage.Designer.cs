@@ -123,7 +123,6 @@
             labelAppName.Name = "labelAppName";
             labelAppName.Size = new Size(965, 45);
             labelAppName.TabIndex = 17;
-            labelAppName.Text = "Toll Gate Management System";
             labelAppName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelCashier

@@ -25,6 +25,7 @@ using IV.BarrierController;
 using TollLane.Utils;
 using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
+using IV.HuiduGen6;
 
 namespace TollLane {
     public partial class HomePage : Form {
@@ -33,6 +34,7 @@ namespace TollLane {
         private AnprController3 _anprController;
         private TFIController _tfiController;
         private WeightBridgeReader _weightBridgeReader;
+        private LedController _ledController;
         //private BarrierController _barrierController;
         private IBarrierController _barrierController;
         private string _imagePath;
@@ -218,10 +220,12 @@ namespace TollLane {
                 InitializeANPRController();
                 InitializeBarrierController();
 
-                _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
-                _tfiController.Initialize();
+                if (AppState.Instance.TFIType == "Serial") {
+                    _tfiController = new TFIController(AppState.Instance.TollLane.TFICOMPort, AppState.Instance.TollLane.IsWeightLane);
+                    _tfiController.Initialize();
+                }
 
-
+                _ledController = new LedController(AppState.Instance.LedIp, AppState.Instance.Size, AppState.Instance.LineHeight, AppState.Instance.ScreenColor);
                 //var barrierConfig = BarrierHelper.CreateConfig();                                                                                                                                                                                                                                  
                 //if (barrierConfig != null) {
                 //    _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
@@ -234,7 +238,13 @@ namespace TollLane {
                     _weightBridgeReader.WeightData.DistinctUntilChanged().Subscribe(w => {
                         //display to screen
                         labelWeight.InvokeIfRequired(c => c.Text = w.ToString());
-                        _tfiController?.DisplyWeight(w);
+                       
+                        if (AppState.Instance.TFIType == "Serial") {
+                            _tfiController?.DisplyWeight(w);
+                        }
+                        else {
+                            _weight = w;
+                        }
                     });
                     _weightBridgeReader.OpenPort();
                     _weightBridgeReader.StartReading(64);
@@ -243,7 +253,7 @@ namespace TollLane {
                 _fileMoverWithFtp = new FileMoverWithFtp(AppState.Instance.ImageBaseDir, AppState.Instance.FTPServerIP, "/", AppState.Instance.FTPServerUserName, AppState.Instance.FTPServerPassword);
             }
             catch (Exception ex) {
-                MessageBox.Show(ex.ToString());
+               // MessageBox.Show(ex.ToString());
             }
         }
 
@@ -269,6 +279,9 @@ namespace TollLane {
                 //else {
                 //    this.Invoke(displayAction);
                 //}
+            }
+            if (AppState.Instance.TFIType == "Network") {
+                DisplayLEDAsync(vehicleId, "", "", "");
             }
 
         }
@@ -463,9 +476,54 @@ namespace TollLane {
             //    this.Invoke(displayAction);
             //}
         }
-        
 
-    private void LabelClassClear() {
+        private void DisplayLED(string vehicleId, string vehicleClass, string amount, string FreePassName) {
+            var ledMessage = "";
+
+            string weightPart = _weight > 0 ? $"W-{_weight}" : string.Empty;
+            if (!String.IsNullOrWhiteSpace(vehicleClass)){
+                 ledMessage = $"{vehicleId}{AppState.Instance.PriceLEDFormat}|Class {vehicleClass}{AppState.Instance.PriceLEDFormat}|{weightPart}{AppState.Instance.PriceLEDFormat}|{amount}{AppState.Instance.PriceLEDFormat}";
+                if (!string.IsNullOrEmpty(FreePassName)) {
+                    if(FreePassName == "QR") {
+                        ledMessage = $"{vehicleId}{AppState.Instance.PriceLEDFormat}|Class {vehicleClass}{AppState.Instance.PriceLEDFormat}|{weightPart}{AppState.Instance.PriceLEDFormat}|QR{AppState.Instance.PriceLEDFormat}";
+                    }
+                    else {
+                        ledMessage = $"{vehicleId}{AppState.Instance.PriceLEDFormat}|Class {vehicleClass}{AppState.Instance.PriceLEDFormat}|{weightPart}{AppState.Instance.PriceLEDFormat}|FREE{AppState.Instance.PriceLEDFormat}";
+                    }
+                    
+                } }
+            else {
+                ledMessage = $"{vehicleId}{AppState.Instance.PriceLEDFormat}|{vehicleClass}{AppState.Instance.PriceLEDFormat}|{weightPart}{AppState.Instance.PriceLEDFormat}|{amount}{AppState.Instance.PriceLEDFormat}";
+            }
+
+            var ledMesFormat = new LedMessage(ledMessage);
+            if (ledMesFormat.LedLines.Count > 0) {
+                _ledController.DisplayText(ledMesFormat.LedLines);
+            }
+            
+        }
+
+        private void DisplayLEDEachLine(string text ,int linenumber) {
+            var ledMessage = LEDFormatAndLineNo(text, linenumber);
+            var ledMesFormat = new LedMessage(ledMessage);
+            if (ledMesFormat.LedLines.Count > 0) {
+                _ledController.DisplayText(ledMesFormat.LedLines);
+            }
+        }
+
+        private async void DisplayLEDLine(string text,int linenumber) {
+            await Task.Run(() => {
+                DisplayLEDEachLine(text,linenumber);
+            });
+        }
+    
+        private async Task DisplayLEDAsync(string vehicleId, string vehicleClass, string amount, string FreePassName) {
+            await Task.Run(() => {
+                DisplayLED(vehicleId, vehicleClass, amount, FreePassName);
+            });
+        }
+
+        private void LabelClassClear() {
             this.InvokeIfRequired((homePage) => {
                 labelClass.Text = string.Empty;
             });
@@ -514,10 +572,12 @@ namespace TollLane {
                     if (barrierConfig != null) {
                         _barrierController = BarrierControllerFactory.Create(barrierConfig); // new BarrierController(AppState.Instance.TollLane.BarrierCOMPort);
                         _barrierController.Initialize();
+                      //  MessageBox.Show("Controller Initialized");
                     }
                 }
                 catch (Exception ex) {
                     Console.WriteLine(ex.ToString());
+                    MessageBox.Show(ex.ToString());
                 }
             });
         }
@@ -536,7 +596,7 @@ namespace TollLane {
         private void AnprController_RecogizedNumberPlateEvent(object sender, RecogizedNumberPlateEvent2Args e) {
             try {
                 var numberPlate = e.CarInfo.NumberPlate;
-                DisplayUI(numberPlate);
+                DisplayUI(numberPlate);             
                 var dateFolder = DateTime.Now.ToString("yyyyMMdd");
                 var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
                 var fileName = $"{numberPlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
@@ -549,6 +609,9 @@ namespace TollLane {
                 resizedImage.Save(fullPath, ImageFormat.Jpeg);
 
                 _imagePath = Path.Combine(dateFolder, fileName);
+                if (AppState.Instance.TFIType == "Network") {
+                    DisplayLEDLine(_vehicleId, 1);
+                }
             }
             catch (Exception ex) { }
         }
@@ -619,13 +682,18 @@ namespace TollLane {
             NumberPlateClear();
         }
 
-        private void getTollFare(string vclass) {
+        private async void getTollFare(string vclass) {
             var tollfare = _tollFareList.Find(t => t.FromCode == _fromCode && t.ToCode == _toCode && t.VehicleClass == vclass);
-            _totalAmount = tollfare?.Fare ?? 0;
-            _tfiController?.DisplayTollFare(_totalAmount);
+            _totalAmount = tollfare?.Fare ?? 0;         
             DisplayClassUI(vclass, (tollfare?.Fare).ToString() ?? "");
             if (Convert.ToInt32(vclass) > 4) {
                 DisplayAllowWeightUI(vclass);
+            }
+            if (AppState.Instance.TFIType == "Network") {
+                await DisplayLEDAsync(_vehicleId, vclass, $"{_totalAmount} K", "");
+            }
+            else {
+                _tfiController?.DisplayTollFare(_totalAmount);
             }
         }
 
@@ -995,8 +1063,13 @@ namespace TollLane {
                         _idleSec = 0;
                         _vehicleIdleTimer.Start();
                         DisplayQR( classes[1], from[1], to[1]);
-                        _tfiController?.DisplayTollFare(tollfare);
-                        _tfiController?.DisplayClass(_vclass);
+                        if (AppState.Instance.TFIType == "Serial") {
+                            _tfiController?.DisplayTollFare(tollfare);
+                            _tfiController?.DisplayClass(_vclass);
+                        }
+                        else {
+                            await DisplayLEDAsync(_vehicleId, _vclass, $"0 K", "QR");
+                        }
                         DataSave();
                     }
                     else {
@@ -1148,6 +1221,7 @@ namespace TollLane {
             if (sender is Button button) {
                 var data = button?.Tag?.ToString();
                 _vclass = data;
+                var className = $"Class {_vclass}";
                 if (_fromCode != null & _toCode != null) {
                     getTollFare(data);
                 }
@@ -1156,7 +1230,10 @@ namespace TollLane {
                     _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                     getTollFare(data);
                 }
-                _tfiController?.DisplayClass(_vclass);
+                if (AppState.Instance.TFIType == "Serial") {
+                    _tfiController?.DisplayClass(_vclass);
+                }
+               
             }
         }
 
@@ -1191,14 +1268,21 @@ namespace TollLane {
                 labelTotalAmount.Text = $"{pwdKb.Password} K";
                 _totalAmount = Convert.ToInt32(pwdKb.Password);
                 _vclass = "12";
+
                 if (_fromCode == null && _toCode == null) {
                     _fromCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.PreviousGate : AppState.Instance.GateCode;
                     _toCode = String.IsNullOrEmpty(AppState.Instance.NextFirstGate) || AppState.Instance.NextFirstGate == "" ? AppState.Instance.GateCode : AppState.Instance.NextFirstGate;
                 }
                 DisplayGateUI();
                 DisplayVClass(_vclass);
-                _tfiController.DisplayClass(_vclass);
-                _tfiController.DisplayTollFare(_totalAmount);
+                if (AppState.Instance.TFIType == "Serial") {
+                    _tfiController.DisplayClass(_vclass);
+                    _tfiController.DisplayTollFare(_totalAmount);
+                }
+                else {
+                   // DisplayLEDLine(className,2);
+                  DisplayLEDAsync(_vehicleId, _vclass, $"{_totalAmount}","");
+                }
                 DisplayAllowWeightUI(_vclass);
             }
         }
@@ -1219,9 +1303,13 @@ namespace TollLane {
 
         private void freePassButton_Click(object sender, EventArgs e) {
             _freepassId = "General";
-            DataSave();
+            var className = $"Class {_vclass}";
+            if (AppState.Instance.TFIType == "Network") {
+                DisplayLEDAsync(_vehicleId, className, "", "FREE");
+            }
+            DataSave();            
          //   NumberPlateClear();
-           
+
         }
 
         private void qrButton_Click(object sender, EventArgs e) {
@@ -1319,6 +1407,11 @@ namespace TollLane {
             _imagePath = Path.Combine(dateFolder, fileName);
             _capturingImagePathQueue.Enqueue(fullPath);
             _anprController.CaptureImage();
+        }
+
+        private String LEDFormatAndLineNo(string text,int number) {
+            var format = $"{text}{AppState.Instance.PriceLEDFormat}~{number}";
+            return format;
         }
     }
 }

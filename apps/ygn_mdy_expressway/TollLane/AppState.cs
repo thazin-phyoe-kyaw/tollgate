@@ -64,6 +64,7 @@ namespace TollLane.TollLane {
         public string FTPServerIP => TollLane.FTPServerIP;
         public string FTPServerUserName => TollLane.FTPServerUserName;
         public string FTPServerPassword => TollLane.FTPServerPassword;
+        public string TFIType =>Settings.TFIType;
         public Size Size => new(Width, Height);
         public int ScreenColor { get; set; } = 1;
 

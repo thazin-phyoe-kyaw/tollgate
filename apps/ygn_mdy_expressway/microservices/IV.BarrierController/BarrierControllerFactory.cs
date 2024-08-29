@@ -14,8 +14,11 @@ namespace IV.BarrierController {
             if(config.ControllerType == BarrierControllerType.DingTian) {
                 return new ExpressWayBarrierControllerWithDingTian(config);
             }
+            else if (config.ControllerType == BarrierControllerType.USB) {
+                return new ExpressWayBarrierControllerWithUSB(config);
+            }
             else {
-                return new ExpressWayBarrierControllerWithSerial2(config);
+                return new ExpressWayBarrierControllerWithSerial(config);
             }
         }
     }

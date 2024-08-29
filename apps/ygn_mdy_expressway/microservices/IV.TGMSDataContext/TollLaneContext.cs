@@ -56,6 +56,9 @@ namespace IV.TGMSDataContext {
         [JsonProperty("devices")]
         public CouchDatabase<Device> Device { get; set; }
 
+        [JsonProperty("vehicles")]
+        public CouchDatabase<Vehicle>Vehicle{ get; set; }
+
         private TollLaneContext() : base() {
         }
 

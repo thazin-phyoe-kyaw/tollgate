@@ -11,6 +11,7 @@
     <ProjectReference Include="..\IV.Interfaces\IV.Interfaces.csproj" />
     <ProjectReference Include="..\IV.SerialRelay\IV.SerialRelay.csproj" />
     <ProjectReference Include="..\IV.Serial\IV.Serial.csproj" />
+    <ProjectReference Include="..\IV.USBRelay\IV.USBRelay.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,7 +1,10 @@
-import { arrayBufferToBase64, base64ToArrayBuffer, decryptData, encryptData, exportKey, generateKey, importKey } from "../../helpers/crypto_helper";
 import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
 const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
+console.log("Username:", window._env_.USERNAME);
+console.log("Password:", window._env_.USERNAME);
+console.log("Password:", window._env_.DATA_API);
+
 // const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
 
@@ -22,6 +25,11 @@ export const login_old = async (username, password) => {
     const responseData = await response.json();
     const data = { name: responseData.name, roles: responseData.roles };
     console.log(data);
+    const authSession = response.headers.get("set-cookie")?.match(/AuthSession=([^;]+)/)?.[1];
+    if (authSession) {
+      // Store the AuthSession token or use it directly in requests
+      document.cookie = `AuthSession=${authSession}; path=/;`;
+    }
     // Assuming 'data' contains session details, e.g., a token
     localStorage.setItem(couchdb_session, JSON.stringify(data));
 
@@ -34,8 +42,6 @@ export const login_old = async (username, password) => {
 
 export const login = async (username, password) => {
   try {
-    const key = await generateKey();
-
     const url = `${couchdb_server}/_session`;
     const response = await fetch(url, {
       method: "POST",
@@ -49,19 +55,11 @@ export const login = async (username, password) => {
 
     if (!response.ok) {
       const errorData = await response.json();
-      console.error("Error:", errorData);
-      //throw new Error(`Login failed: ${errorData.reason}`);
-      return response;
+      throw new Error(`Login failed: ${errorData.reason}`);
     }
 
     const responseData = await response.json();
-
-    const { iv, encryptedData } = await encryptData(key, JSON.stringify({ username, password }));
-
-    const exportedKey = await exportKey(key);
-    const enc = { e: arrayBufferToBase64(encryptedData), i: arrayBufferToBase64(iv), k: exportedKey };
-    console.log(enc);
-    const sessionData = { Status: response.Status, name: responseData.name, roles: responseData.roles, e: enc };
+    const sessionData = { name: responseData.name, roles: responseData.roles };
 
     // Store session data securely in localStorage
     localStorage.setItem(couchdb_session, JSON.stringify(sessionData));
@@ -79,33 +77,13 @@ export const login = async (username, password) => {
   }
 };
 
-export const relogin = async () => {
-  const sessionData = getSessionFromStorage();
-  console.log(sessionData);
-  const enc = sessionData.e;
-
-  console.log(enc);
-  const iv = base64ToArrayBuffer(enc.i);
-  const encryptedData = base64ToArrayBuffer(enc.e);
-  const importedKey = await importKey(enc.k);
-
-  console.log(importedKey);
-  const decryptedData = await decryptData(importedKey, encryptedData, iv);
-  console.log(decryptedData);
-  const data = JSON.parse(decryptedData)
-  await login(data.username, data.password);
-};
-
 export const logout = async () => {
   try {
     const response = await fetch(`${couchdb_server}/_session`, {
       method: "DELETE",
       credentials: "include",
     });
-    if (!response.ok) {
-      return response;
-      //throw new Error("Logout failed");
-    }
+    if (!response.ok) throw new Error("Logout failed");
     const data = await response.json();
 
     localStorage.removeItem(couchdb_session); // Clear session from localStorage
@@ -143,37 +121,24 @@ export const getDocsBySingleSelector = async (database, selectorName, selectorVa
   return data;
 };
 
-export const getDocsBySelector = async (database, selector, retries = 1) => {
-  console.log(selector);
+export const getDocsBySelector = async (database, selector) => {
+  console.log("Selector", selector);
   console.log(couchdb_server);
   const url = `${couchdb_server}/${database}/_find`;
   const response = await postJSON(url, selector);
-  console.log(response);
-  if (response.status === 401 && retries > 0) {
-    console.log("Session expired. Attempting to re-login...");
-    await relogin();
-    return getDocsBySelector(database, selector, retries - 1);
-  }
+  //console.log(response);
   return response.docs;
 };
 
-export const getDocuments = async (database, retries = 1) => {
+export const getDocuments = async (database) => {
   try {
     const url = `${couchdb_server}/${database}/_all_docs?include_docs=true`;
     console.log(`Fetching documents from: ${url}`);
 
     const response = await getjSON(url);
 
-    if (!response || !response.ok === false) {
-      if (response.status === 401 && retries > 0) {
-        console.log("Session expired. Attempting to re-login...");
-        await relogin();
-        return getDocuments(database, retries - 1);
-      }
-      if (response.error) {
-        console.error("Failed to fetch documents:", response);
-      }
-
+    if (!response || response.error) {
+      console.error("Failed to fetch documents:", response);
       return [];
     }
 
@@ -192,37 +157,25 @@ export const getDocuments = async (database, retries = 1) => {
   }
 };
 
-export const getDocumentById = async (database, id, retries = 1) => {
+export const getDocumentById = async (database, id) => {
   const url = `${couchdb_server}/${database}/${id}`;
   const response = await getjSON(url);
-  if (response.status === 401 && retries > 0) {
-    await relogin();
-    return getDocumentById(database, id, retries - 1);
-  }
   console.log(response);
   return response;
 };
 
-export const getDocumentRevById = async (database, id, retries = 1) => {
+export const getDocumentRevById = async (database, id) => {
   const url = `${couchdb_server}/${database}/${id}`;
   const response = await getjSON(url);
-  if (response.status === 401 && retries > 0) {
-    await relogin();
-    return getDocumentRevById(database, id, retries - 1);
-  }
   console.log(response);
   return response._rev;
 };
 
-export const getViewDocuments = async (designDoc, viewName, order, limit, retries = 1) => {
+export const getViewDocuments = async (designDoc, viewName, order, limit) => {
   const orderStr = order === "desc" ? `&descending=${order}` : "";
   const url = `${couchdb_server}/database/toll_records/_design/${designDoc}/_view/${viewName}?${orderStr}&limit=${limit}`;
   const response = await getjSON(url);
   console.log(response);
-  if (response.status === 401 && retries > 0) {
-    await relogin();
-    return getViewDocuments(designDoc, viewName, order, limit, retries - 1);
-  }
   if (response.error) {
     return [];
   }
@@ -235,14 +188,10 @@ export const getViewDocuments = async (designDoc, viewName, order, limit, retrie
   return documents;
 };
 
-export const addDocument = async (doc, database, retries = 1) => {
+export const addDocument = async (doc, database) => {
   try {
     const url = `${couchdb_server}/${database}`;
     const response = await postJSON(url, doc);
-    if (response.status === 401 && retries > 0) {
-      await relogin();
-      return addDocument(doc, database, retries - 1);
-    }
     return response;
   } catch (error) {
     console.error("Error adding document:", error);
@@ -250,26 +199,22 @@ export const addDocument = async (doc, database, retries = 1) => {
   }
 };
 
-export const updateDocument = async (database, doc, id, retries = 1) => {
+export const updateDocument = async (database, doc) => {
   try {
-    if (!id) {
-      return null;
-    }
-    const url = `${couchdb_server}/${database}/${id}`;
+    const existingDoc = await getDocumentById(database, doc._id);
+    doc._rev = existingDoc._rev;
+
+    const url = `${couchdb_server}/${database}/${doc._id}`;
     const response = await putJSON(url, doc);
-    if (response.status === 401 && retries > 0) {
-      await relogin();
-      return updateDocument(database, doc, id, retries - 1);
-    }
-    console.log(response);
-    return response;
+
+    return response.data;
   } catch (error) {
-    console.error("Error adding document:", error);
+    console.error("Error updating document:", error);
     throw error;
   }
 };
 
-export const removeDocument = async (id, rev, database, retries = 1) => {
+export const removeDocument = async (id, rev, database) => {
   try {
     if (!rev) {
       rev = await getDocumentRevById(database, id);
@@ -282,10 +227,6 @@ export const removeDocument = async (id, rev, database, retries = 1) => {
       },
       credentials: "include",
     });
-    if (response.status === 401 && retries > 0) {
-      await relogin();
-      return removeDocument(id, rev, database, retries - 1);
-    }
     if (!response.ok) throw new Error("Failed to delete document");
     const data = await response.json();
     return data;

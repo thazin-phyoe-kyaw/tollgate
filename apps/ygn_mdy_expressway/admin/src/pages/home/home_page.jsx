@@ -39,89 +39,60 @@ const HomePage = () => {
     starttime.setHours(6, 30, 0, 0);
     let etime = new Date();
     let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    // let starttime = new Date("2024-05-15T06:30:00");
-    // let endtime = new Date("2024-05-28T18:30:00");
+    console.log("Before get tollrecord");
     const tollrecords = await GetTollRecordByDate(gateCode, starttime, endtime, laneId);
-    console.log(starttime);
-    console.log(endtime);
-    console.log(tollrecords, "TOLLRECOREDA");
+    console.log("After get tollrecord");
+
     if (tollrecords?.length > 0) {
-      for (let i = 23; i >= 1; i--) {
-        if (tollrecords.length > 0) {
-          let i = 0;
-          const reducer = (map, d) => {
-            let vehicleclass = d.vehicleClassCode;
-            if (map[vehicleclass]) {
-              let a = map[vehicleclass];
-              a.vclass = vehicleclass;
-              a.count += d.totalFare > 0 ? 1 : 0;
-              a.freecount += d.totalFare <= 0 ? 1 : 0;
-              a.qrcount += d.isQR ? 1 : 0;
-              // a.freecount += d.totalFare === 0 ? 1 : 0;
-              a.amount += d.totalFare > 0 ? d.totalFare : 0;
-              // a[i] = d;
-              i++;
-            } else {
-              map[vehicleclass] = {
-                vclass: vehicleclass,
-                count: d.totalFare > 0 ? 1 : 0,
-                freecount: d.totalFare <= 0 ? 1 : 0,
-                qrcount: d.isQR ? 1 : 0,
-                amount: d.totalFare > 0 ? d.totalFare : 0,
-                // 9000001: d,
-              };
-            }
-            return map;
+      const vehicleClassMap = {};
+      tollrecords.forEach((d) => {
+        const vehicleclass = d.vehicleClassCode;
+        if (!vehicleClassMap[vehicleclass]) {
+          vehicleClassMap[vehicleclass] = {
+            vclass: vehicleclass,
+            count: 0,
+            freecount: 0,
+            qrcount: 0,
+            amount: 0,
           };
-
-          const obj = tollrecords.reduce(reducer, []);
-          const result = Object.values(obj);
-          let label = [];
-          let amounts = [];
-          let counts = [];
-          let freecounts = [];
-          let qrcounts = [];
-          let fcount = 0;
-          let qcount = 0;
-          let classes = AllClassId;
-          for (var j = 0; j < classes.length; j++) {
-            let record = result.find((r) => r.vclass === classes[j]);
-            if (record) {
-              amounts.push(record.amount);
-              counts.push(record.count);
-              freecounts.push(record.freecount);
-              qrcounts.push(record.qrcount);
-            } else {
-              amounts.push(0);
-              counts.push(0);
-              freecounts.push(0);
-              qrcounts.push(0);
-            }
-          }
-          let totalCarCount = tollrecords.length;
-          let totalAmount = tollrecords.reduce((a, b) => a + parseInt(b.tollFare), 0);
-          let freeCount = tollrecords.filter((t) => t.tollFare <= 0);
-          if (freeCount.length > 0) {
-            fcount = freeCount.length;
-            setFreeCount(freeCount.length);
-          }
-
-          let qrCount = tollrecords.filter((t) => t.isQR === true);
-          if (qrCount.length > 0) {
-            qcount = qrCount.length;
-            setQRCount(qrCount.length);
-          }
-
-          if (counts.length > 0) setClassDataCount(counts);
-          if (freecounts.length > 0) setDateDataCount(freecounts);
-          if (qrcounts.length > 0) setQRDataCount(qrcounts);
-          if (amounts.length > 0) {
-            setClassDataAmount(amounts);
-            setTotalCount(totalCarCount - fcount);
-            setTotalAmount(totalAmount);
-          }
         }
-      }
+        vehicleClassMap[vehicleclass].count += d.totalFare > 0 ? 1 : 0;
+        vehicleClassMap[vehicleclass].freecount += d.isFreePass ? 1 : 0;
+        vehicleClassMap[vehicleclass].qrcount += d.isQR ? 1 : 0;
+        vehicleClassMap[vehicleclass].amount += d.totalFare > 0 ? d.totalFare : 0;
+      });
+
+      const result = Object.values(vehicleClassMap);
+      const classes = AllClassId;
+
+      let amounts = new Array(classes.length).fill(0);
+      let counts = new Array(classes.length).fill(0);
+      let freecounts = new Array(classes.length).fill(0);
+      let qrcounts = new Array(classes.length).fill(0);
+
+      result.forEach((record) => {
+        const index = classes.indexOf(record.vclass);
+        if (index !== -1) {
+          amounts[index] = record.amount;
+          counts[index] = record.count;
+          freecounts[index] = record.freecount;
+          qrcounts[index] = record.qrcount;
+        }
+      });
+
+      const totalCarCount = tollrecords.length;
+      const totalAmount = tollrecords.reduce((a, b) => a + (b.tollFare > 0 ? parseInt(b.tollFare) : 0), 0);
+      const freeCount = tollrecords.filter((t) => t.isFreePass).length;
+      const qrCount = tollrecords.filter((t) => t.isQR).length;
+
+      setFreeCount(freeCount);
+      setQRCount(qrCount);
+      setClassDataCount(counts);
+      setDateDataCount(freecounts);
+      setQRDataCount(qrcounts);
+      setClassDataAmount(amounts);
+      setTotalCount(totalCarCount - freeCount);
+      setTotalAmount(totalAmount);
     }
   };
 
@@ -327,7 +298,7 @@ const HomePage = () => {
 
   useEffect(() => {
     RefetchForTimer();
-    const intervalId = setInterval(RefetchForTimer, 20000);
+    const intervalId = setInterval(RefetchForTimer, 100000);
 
     // cleanup function to clear interval
     return () => clearInterval(intervalId);

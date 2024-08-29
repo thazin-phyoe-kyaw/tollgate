@@ -43,6 +43,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\..\parking2\microservices\IV.HuiduGen6\IV.HuiduGen6.csproj" />
     <ProjectReference Include="..\microservices\IV.BarrierController\IV.BarrierController.csproj" />
     <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
     <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
@@ -55,6 +56,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="HomePageTG2.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="HomePageTG.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -82,6 +86,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Update="HomePageTG2.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Update="HomePageTG.resx">
       <SubType>Designer</SubType>
     </EmbeddedResource>

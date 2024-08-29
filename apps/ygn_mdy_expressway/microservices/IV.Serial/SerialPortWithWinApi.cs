@@ -116,7 +116,7 @@ namespace IV.Serial {
 
             if (!SetCommState(_hSerial, ref dcbSerialParams)) {
                 Console.WriteLine("Error setting serial port state");
-                return false;
+                return true;
             }
 
             return true;
@@ -168,10 +168,10 @@ namespace IV.Serial {
                 Thread.Sleep(500);
             }
             catch {
-
+                ClosePort();
             }
             finally {
-                ClosePort();
+                
             }
         }
 

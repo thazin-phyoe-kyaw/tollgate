@@ -16,6 +16,7 @@ import { useCallback } from "react";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { TollRecordByClassExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
+import { ClimbingBoxLoader } from "react-spinners";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 
 const TollLaneDetailReport = (props) => {
@@ -31,7 +32,7 @@ const TollLaneDetailReport = (props) => {
   const [count, setCount] = useState(0);
   const [totalprice, setTotalPrice] = useState(0);
   let [loading, setLoading] = useState(false);
-
+console.log(sublane)
   const displayMode = useUIStateStore((state) => state.displayMode);
 
   const navigate = useNavigate();
@@ -154,7 +155,7 @@ const TollLaneDetailReport = (props) => {
       <div className="w-full flex flex-row px-6 py-0">
         <span className="text-3xl font-semibold capitalize ">Class Report</span>
       </div>
-      <div className="w-full flex flex-wrap p-1 pb-2">
+      <div className="w-full flex flex-wrap p-1 pb-2 ml-14">
         <div className="flex flex-wrap items-center">
           <div className="flex flex-nowrap mt-2 mx-2">
             <DatePicker

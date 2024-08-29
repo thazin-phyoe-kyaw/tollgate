@@ -8,6 +8,7 @@ namespace IV.BarrierController {
     public enum BarrierControllerType {
         Serial = 0,
         DingTian,
-        HikIsapi
+        HikIsapi,
+        USB
     }
 }

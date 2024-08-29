@@ -17,6 +17,10 @@ namespace IV.BarrierController {
         private readonly SerialPortWithWinApi _serialPortWithWinApi;
 
         private string ComPortName { get; }
+
+        public ExpressWayBarrierControllerWithSerial(BarrierConfig config) : this(null, config.ComPortName) {
+        }
+
         public ExpressWayBarrierControllerWithSerial(ILogger logger, string comPortName) {
             _serialPortWithWinApi = new(comPortName);
 

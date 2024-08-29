@@ -15,5 +15,6 @@ namespace TollLane {
         public string GateCode { get; set; }
         public string Resolution { get; set; }
         public int DisplayIdelSec { get; set; }
+        public string TFIType { get; set; } 
     }
 }

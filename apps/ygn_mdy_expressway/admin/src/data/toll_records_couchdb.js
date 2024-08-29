@@ -62,13 +62,17 @@ export const GetTollRecordByDate = async (
   classId,
   section,
   skip = 0,
-  limit = 10000
+  limit = 100000
 ) => {
   let arr = [];
   //console.log(vehicleId);
 
-  if (sdate && edate && gateCode) {
-    arr.push({ createdAt: { $gte: sdate, $lte: edate } }, { tollGateId: { $eq: gateCode } });
+  if (sdate && edate) {
+    if (gateCode == "PORTAL") {
+      arr.push({ createdAt: { $gte: sdate, $lte: edate } });
+    } else {
+      arr.push({ createdAt: { $gte: sdate, $lte: edate } }, { tollGateId: { $eq: gateCode } });
+    }
   }
   if (lane) {
     arr.push({ tollLaneName: { $eq: lane } });
@@ -98,6 +102,7 @@ export const GetTollRecordByDate = async (
   if (vehicleType == 2) {
     arr.push({ isQR: { $eq: true } });
   }
+  console.log("arr", arr);
   const docs = await getDocsBySelector("tollrecords", {
     selector: {
       $and: arr,
@@ -105,17 +110,18 @@ export const GetTollRecordByDate = async (
     skip,
     limit,
   });
+  console.log("docs", docs);
   if (docs.length === 0) {
     return null;
   }
   return docs;
 };
 
-export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
+export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, section) => {
   let arr = [];
 
   if (sdate && edate) {
-    arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } });
+    arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } }, { tollGateId: { $eq: gateCode } });
   }
   if (lane) {
     arr.push({ tollLaneName: { $eq: lane } });
@@ -135,7 +141,32 @@ export const GetSectionRecordByDate = async (sdate, edate, lane, section) => {
   return docs;
 };
 
-//export const GetBarrierActionRecordByDate =
+export const GetBarrierActionRecordByDate = async (sdate, edate, lane, section) => {
+  let arr = [];
+
+  if (sdate && edate) {
+    arr.push({ time: { $gte: sdate } }, { time: { $lte: edate } });
+  }
+  if (lane) {
+    arr.push({ laneName: { $eq: lane } });
+  }
+  if (section) {
+    arr.push({ section: { $eq: section } });
+  }
+
+  const docs = await getDocsBySelector("barrier_action", {
+    selector: {
+      $and: arr,
+    },
+    limit: 1000000,
+  });
+
+  if (docs.length === 0) {
+    return null;
+  }
+
+  return docs;
+};
 
 export const GetClassRecordByDate = async (sdate, edate, type, direction, sublane) => {
   try {
@@ -220,3 +251,66 @@ export const GetClassRecordByDate = async (sdate, edate, type, direction, sublan
     return null;
   }
 };
+
+export const GetLaneRecordByDate = async (
+  gateCode,
+  sdate,
+  edate,
+
+  skip = 0,
+  limit = 10000
+) => {
+  let arr = [];
+
+  if (sdate && edate && gateCode) {
+    arr.push({ createdAt: { $gte: sdate, $lte: edate } });
+  }
+
+  const docs = await getDocsBySelector("tollrecords", {
+    selector: {
+      $and: arr,
+    },
+  });
+
+  if (docs.length === 0) {
+    return null;
+  }
+
+  const laneNames = ["Lane 1", "Lane 2", "Lane 3", "Lane 6", "Lane 7", "Lane 8"];
+
+  const laneStats = docs.reduce((acc, doc) => {
+    const laneName = doc.tollLaneName;
+    if (!acc[laneName]) {
+      acc[laneName] = {
+        laneName: laneName,
+        count: 0,
+        totalAmount: 0,
+      };
+    }
+    acc[laneName].count += 1;
+    acc[laneName].totalAmount += doc.tollFare;
+    return acc;
+  }, {});
+
+  const result = laneNames.map((laneName) => ({
+    laneName: laneName,
+    count: laneStats[laneName] ? laneStats[laneName].count : 0,
+    totalAmount: laneStats[laneName] ? laneStats[laneName].totalAmount : 0,
+  }));
+
+  console.log(result);
+  return result;
+};
+
+// Example usage
+const gateCode = "someGate";
+const sdate = new Date("2024-07-06T00:00:00.000Z").toISOString();
+const edate = new Date("2024-07-07T00:00:00.000Z").toISOString();
+
+GetLaneRecordByDate(gateCode, sdate, edate).then((laneStats) => {
+  if (laneStats) {
+    console.log(laneStats);
+  } else {
+    console.log("No records found for the specified date range.");
+  }
+});

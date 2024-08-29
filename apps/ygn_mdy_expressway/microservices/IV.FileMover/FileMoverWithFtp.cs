@@ -26,7 +26,7 @@ public class FileMoverWithFtp : IDisposable
             Filter = "*.*"
         };
 
-        _fileWatcher.Created += OnCreated2;
+        _fileWatcher.Created += OnCreated;
         _fileWatcher.IncludeSubdirectories = true;
         _fileWatcher.EnableRaisingEvents = true;
    
@@ -60,14 +60,16 @@ public class FileMoverWithFtp : IDisposable
                 if (!await client.DirectoryExists(lastDirName)) {
                     await client.CreateDirectory(lastDirName);
                 }
-           
-              var uploadFilePath = Path.Combine(lastDirName, fileInfo.Name);
+                Console.WriteLine(fileInfo.Name);
+                Console.WriteLine(lastDirName);
 
+                var uploadFilePath = Path.Combine(lastDirName, fileInfo.Name);
+                Console.WriteLine(uploadFilePath);
                 // Upload the file
                 await client.UploadFile(e.FullPath, uploadFilePath);
 
                 // Optionally delete the file after successful transfer
-                File.Delete(e.FullPath);
+               // File.Delete(e.FullPath);
 
                 await client.Disconnect();
             }
@@ -104,7 +106,7 @@ public class FileMoverWithFtp : IDisposable
                     await client.UploadFile(file, uploadFilePath, FtpRemoteExists.Overwrite);
 
                     // Optionally delete the file after successful transfer
-                    File.Delete(file);
+                  //  File.Delete(file);
                 }
 
                 foreach (var subDir in Directory.GetDirectories(directoryPath)) {

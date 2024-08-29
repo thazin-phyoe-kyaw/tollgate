@@ -9,12 +9,14 @@ import { cloneDeep } from "lodash";
 import { useAuth } from "../../auth/auth_provider";
 import { CreateUser, GetUserById, UpdateUser } from "../../data";
 import LoadingIndicator from "../../components/loading_indicator";
+import cuid from "cuid";
 
 const initialData = {
   name: "",
-  password: "",
-  role: "",
-  active: "",
+  // password: "",
+  // role: "",
+  status: [],
+  tollGateName:[]
 };
 
 const UpsertUserPage = (props) => {
@@ -43,12 +45,20 @@ const UpsertUserPage = (props) => {
   }, []);
 
   const handleSave = async (data) => {
+    console.log(data.status)
+    console.log(data.status[0])
+  console.log(Boolean(data.status),"SAVEDATA")
     setProcessing(true);
     const user = {
+      Id:cuid(),
+      _id:`org.couchdb.user:${data.name}`,
       name: data.name,
-      password: data.password,
-      role: data.role,
-      active: data.active ? data.active : true,
+      type:"user",
+      
+      // password: data.password,
+      roles: ["portal"],
+      status:data?.status,
+      tollGateName:data?.tollGateName?.join(',')
     };
 
     if (userId) {
@@ -57,12 +67,12 @@ const UpsertUserPage = (props) => {
       const ret = await CreateUser(user);
     }
     // navigate(-1);
-    navigate(paths.user);
+    navigate(paths.mobile_user);
   };
 
   const handleBack = () => {
     // navigate(-1);
-    navigate(paths.user);
+    navigate(paths.mobile_user);
   };
 
   return (

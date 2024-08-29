@@ -27,6 +27,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.TGMSDataContext", "..\mi
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SerialRelay", "..\microservices\IV.SerialRelay\IV.SerialRelay.csproj", "{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.USBRelay", "..\microservices\IV.USBRelay\IV.USBRelay.csproj", "{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.HuiduGen6", "..\..\..\..\parking2\microservices\IV.HuiduGen6\IV.HuiduGen6.csproj", "{8B3B7CF8-6E01-4828-85D4-E055DE4FDC7D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -81,6 +85,14 @@ Global
 		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{46FAE77E-9CB6-4BF7-8804-9FC3D440AB2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29E8FF0F-9C2B-4A5C-9879-12509CBB60CB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B3B7CF8-6E01-4828-85D4-E055DE4FDC7D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B3B7CF8-6E01-4828-85D4-E055DE4FDC7D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B3B7CF8-6E01-4828-85D4-E055DE4FDC7D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B3B7CF8-6E01-4828-85D4-E055DE4FDC7D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

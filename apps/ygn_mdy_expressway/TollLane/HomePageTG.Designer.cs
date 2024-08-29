@@ -25,9 +25,8 @@
         private void InitializeComponent() {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePageTG));
             panelHeader = new Panel();
-            label1 = new Label();
+            labelAppName = new Label();
             labelCashier = new Label();
-            labelGateName = new Label();
             labelTollLaneName = new Label();
             panelFooter = new Panel();
             pictureBoxBarrierStatus = new PictureBox();
@@ -110,25 +109,24 @@
             // 
             panelHeader.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panelHeader.BackColor = Color.Azure;
-            panelHeader.Controls.Add(label1);
+            panelHeader.Controls.Add(labelAppName);
             panelHeader.Controls.Add(labelCashier);
-            panelHeader.Controls.Add(labelGateName);
             panelHeader.Controls.Add(labelTollLaneName);
             panelHeader.Location = new Point(1, 1);
             panelHeader.Name = "panelHeader";
             panelHeader.Size = new Size(1701, 92);
             panelHeader.TabIndex = 0;
             // 
-            // label1
+            // labelAppName
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            label1.Location = new Point(453, 19);
-            label1.Name = "label1";
-            label1.Size = new Size(965, 45);
-            label1.TabIndex = 17;
-            label1.Text = "Toll Gate Management System v5.0";
-            label1.TextAlign = ContentAlignment.TopCenter;
+            labelAppName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            labelAppName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            labelAppName.Location = new Point(453, 19);
+            labelAppName.Name = "labelAppName";
+            labelAppName.Size = new Size(965, 45);
+            labelAppName.TabIndex = 17;
+            labelAppName.Text = "Toll Gate Management System v5.0";
+            labelAppName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelCashier
             // 
@@ -142,17 +140,6 @@
             labelCashier.TabIndex = 15;
             labelCashier.Text = "Soe Soe";
             labelCashier.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // labelGateName
-            // 
-            labelGateName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            labelGateName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
-            labelGateName.Location = new Point(298, 16);
-            labelGateName.Name = "labelGateName";
-            labelGateName.Size = new Size(905, 45);
-            labelGateName.TabIndex = 14;
-            labelGateName.Text = "Toll Gate Management System v5.0";
-            labelGateName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelTollLaneName
             // 
@@ -362,9 +349,10 @@
             button5.Name = "button5";
             button5.Size = new Size(170, 85);
             button5.TabIndex = 63;
-            button5.Tag = "12";
+            button5.Tag = "21";
             button5.Text = "စက်ဘီး";
             button5.UseVisualStyleBackColor = false;
+            button5.Click += Button_OnClick;
             // 
             // button13
             // 
@@ -375,9 +363,10 @@
             button13.Name = "button13";
             button13.Size = new Size(170, 85);
             button13.TabIndex = 62;
-            button13.Tag = "10";
+            button13.Tag = "22";
             button13.Text = "သုံးဘီးဆိုင်ကယ်";
             button13.UseVisualStyleBackColor = false;
+            button13.Click += Button_OnClick;
             // 
             // button16
             // 
@@ -388,10 +377,11 @@
             button16.Name = "button16";
             button16.Size = new Size(170, 85);
             button16.TabIndex = 61;
-            button16.Tag = "13";
+            button16.Tag = "23";
             button16.Text = "ထော်လာဂျီ";
             button16.UseMnemonic = false;
             button16.UseVisualStyleBackColor = false;
+            button16.Click += Button_OnClick;
             // 
             // button17
             // 
@@ -403,9 +393,10 @@
             button17.Name = "button17";
             button17.Size = new Size(170, 85);
             button17.TabIndex = 60;
-            button17.Tag = "11";
+            button17.Tag = "21";
             button17.Text = "ဆိုင်ကယ်";
             button17.UseVisualStyleBackColor = false;
+            button17.Click += Button_OnClick;
             // 
             // NextGateLabel
             // 
@@ -434,7 +425,7 @@
             button11.Tag = "12";
             button11.Text = "ခါလီ";
             button11.UseVisualStyleBackColor = false;
-            button11.Click += ClassAmountButton_Click;
+            button11.Click += Button_OnClick;
             // 
             // button14
             // 
@@ -1128,6 +1119,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "HomePageTG";
             Text = "  ";
+            WindowState = FormWindowState.Maximized;
             FormClosing += HomePage_FormClosing;
             Click += Button_OnClick;
             panelHeader.ResumeLayout(false);
@@ -1146,7 +1138,6 @@
         #endregion
         private Label label7;
         protected internal Panel panelHeader;
-        protected internal Label labelGateName;
         protected internal Label labelTollLaneName;
         protected internal Panel panelFooter;
         protected internal Label labelCashier;
@@ -1195,7 +1186,7 @@
         protected internal Button button11;
         protected internal Button NextGateLabel;
         protected internal TextBox hiddenTextBox;
-        protected internal Label label1;
+        protected internal Label labelAppName;
         protected internal FontAwesome.Sharp.IconButton iconButtonClearData;
         protected internal FontAwesome.Sharp.IconButton logoutButton;
         protected internal PictureBox pictureBoxIVLogo;

@@ -8,6 +8,8 @@ import UserRoutes from "./sub_routes/user/routes";
 import ReportRoute from "./sub_routes/report/routes";
 import GateRoute from "./sub_routes/gatedetail/routes";
 import NeworkMonitorRoutes from "./sub_routes/networkmonitor/routes";
+import BarrierActionRoute from "./sub_routes/barrieraction/routes";
+import DataEntryRoutes from "./sub_routes/dataentry/routes";
 
 export const AppRoutes = (props) => {
   const auth = useAuth();
@@ -25,6 +27,8 @@ export const AppRoutes = (props) => {
       {ReportRoute}
       {GateRoute}
       {NeworkMonitorRoutes}
+      {BarrierActionRoute}
+      {DataEntryRoutes}
     </Routes>
   );
 };

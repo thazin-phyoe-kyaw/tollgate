@@ -1,5 +1,5 @@
 import React from "react";
-import logo from "../../assets/images/tgms_logo32.png";
+import logo from "../../assets/images/tgms.png";
 import { twMerge } from "tailwind-merge";
 
 const AppLogo = (props) => {

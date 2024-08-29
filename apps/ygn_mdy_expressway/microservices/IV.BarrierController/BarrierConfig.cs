@@ -10,7 +10,10 @@ namespace IV.BarrierController {
         public string ComPortName { get; set; }
         public string Ip { get; set; }
         public int Port { get; set; }
-        public int OpenRalayNo { get; set; }
+        public int OpenRelayNo { get; set; }
         public int CloseRelayNo { get; set; }
+
+        public string HidProductName { get; set; }
+        public string UsbRelayId { get; set; }
     }
 }

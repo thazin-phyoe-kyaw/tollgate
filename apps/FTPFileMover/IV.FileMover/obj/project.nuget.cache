@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "6VHI5mb9tf+R7qB6cN7RnGYwn6AiNcnd3TZlxzxVf5qVdI8DJDgdtwf9A3mR+cYlZLgyaxSsrUsD17WxgQXDsA==",
+  "success": true,
+  "projectFilePath": "C:\\working\\tgms\\apps\\FTPFileMover\\IV.FileMover\\IV.FileMover.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Admin\\.nuget\\packages\\fluentftp\\48.0.3\\fluentftp.48.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

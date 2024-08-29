@@ -11,7 +11,7 @@ namespace IV.BarrierController {
         private int _closeRelayNo = 2;
         private bool _isVIP = false;
 
-        public ExpressWayBarrierControllerWithDingTian(BarrierConfig config) : this(config.OpenRalayNo, config.CloseRelayNo, config.Ip, config.Port) {
+        public ExpressWayBarrierControllerWithDingTian(BarrierConfig config) : this(config.OpenRelayNo, config.CloseRelayNo, config.Ip, config.Port) {
         }
 
         public ExpressWayBarrierControllerWithDingTian(int openRelayNo, int closeRelayNo, string ipaddress, int port = 60001) {
