@@ -1,4 +1,13 @@
-import { addDocument, getDocumentById, getDocuments, login, logout, removeDocument, updateDocument } from "./couchdb/couchdb_helper";
+import {
+  addDocument,
+  getDocsBySelector,
+  getDocumentById,
+  getDocuments,
+  login,
+  logout,
+  removeDocument,
+  updateDocument,
+} from "./couchdb/couchdb_helper";
 
 export const logIn = async (user) => {
   const response = await login(user.name, user.pwd);
@@ -13,7 +22,7 @@ export const logOut = async () => {
 export const GetUsers = async () => {
   try {
     const response = await getDocuments("_users");
-    console.log(response,'User REsponse')
+    console.log(response, "User REsponse");
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
@@ -27,6 +36,23 @@ export const GetDevices = async () => {
   } catch (error) {
     console.error("Error fetching data", error);
   }
+};
+
+export const GetDevicesByGateName = async (gate) => {
+  let arr = [];
+  if (gate) {
+    arr.push({ tollGateCode: { $eq: gate } });
+  }
+  const docs = await getDocsBySelector("devices", {
+    selector: {
+      $and: arr,
+    },
+  });
+  if (docs.length === 0) {
+    return null;
+  }
+  console.log(docs,"DOC in get Devices")
+  return docs;
 };
 
 export const GetUserById = async (id) => {
@@ -48,7 +74,7 @@ export const CreateUser = async (user) => {
 };
 
 export const UpdateUser = async (user) => {
-  console.log(user)
+  console.log(user);
   try {
     const response = await updateDocument("_users", user);
     return response;
@@ -57,10 +83,7 @@ export const UpdateUser = async (user) => {
   }
 };
 
-
-
 export const DeleteUser = async (id) => {
- 
   try {
     const response = await removeDocument(id._id, null, "_users");
     return response;

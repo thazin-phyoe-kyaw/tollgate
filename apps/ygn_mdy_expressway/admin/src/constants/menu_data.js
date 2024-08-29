@@ -70,14 +70,14 @@ const menuData = [
   // {
   //   id: "separator1",
   // },
-  // {
-  //   id: "network_monitor",
-  //   name: "System Status",
-  //   link: paths.network_monitor,
-  //   icon: NetworkIcon,
-  //   roles: [ROLES.all],
-  //   active: true,
-  // },
+  {
+    id: "network_monitor",
+    name: "System Status",
+    link: paths.network_monitor,
+    icon: NetworkIcon,
+    roles: [ROLES.all],
+    active: true,
+  },
   {
     id: "separator2",
   },

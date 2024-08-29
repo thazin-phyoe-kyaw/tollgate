@@ -1,0 +1,36 @@
+-- channel priority and initial load order
+sync.channels=high_priority,low_priority
+
+sync.channel.high_priority.priority=1
+sync.channel.low_priority.priority=2
+
+sync.triggers=critical_table,non_critical_table
+
+sync.triggers.critical_table.channel=high_priority
+sync.triggers.critical_table.sync_on_insert=true
+sync.triggers.critical_table.sync_on_update=true
+sync.triggers.critical_table.sync_on_delete=true
+sync.triggers.critical_table.initial_load_order=1
+
+sync.triggers.non_critical_table.channel=low_priority
+sync.triggers.non_critical_table.sync_on_insert=true
+sync.triggers.non_critical_table.sync_on_update=true
+sync.triggers.non_critical_table.sync_on_delete=true
+sync.triggers.non_critical_table.initial_load_order=1
+
+
+--Trigger Channel
+sync.triggers.person.channel=default
+
+
+--LOB Handling
+sync.triggers.person.use_capture_lobs=true
+
+
+--Initial Load
+sync.triggers.person.initial_load_order=1
+
+
+--Exclude Tables from Initial Load
+sync.triggers.person.initial.load.enabled=false
+

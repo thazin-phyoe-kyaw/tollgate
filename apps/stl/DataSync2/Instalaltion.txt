@@ -1,0 +1,8 @@
+1. Copy SymmetricDS in C:\symmetric-server
+2. Copy remote-office.properties into C:\symmetric-server\engines
+3. Configure properties file
+    a. configure registration.url=http://ServerIp:31415/sync/hq-office
+    b. configure triggers
+4. Run - C:\symmetric-server\bin\symadmin.bat -e hq-office open-registration remote remote-001
+4. Test run sym_service.bat start
+4. Install run sym_service.bat install
