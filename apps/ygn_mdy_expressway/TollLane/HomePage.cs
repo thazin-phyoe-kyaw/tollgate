@@ -1071,8 +1071,8 @@ namespace TollLane {
                     if (dateTime >= DateTime.Now && _fromCode != AppState.Instance.GateCode) {
                         var record = _context.TollRecords.FirstOrDefault(s => s.slipNumber == _qrslip);
                         if (record == null) {
-                            CaptureImage(_vehicleId);
-
+                            // CaptureImage(_vehicleId);
+                            CapturePng(_vehicleId);
                             _isQRPay = true;
                             _totalAmount = 0;
                             _idleSec = 0;
@@ -1156,9 +1156,15 @@ namespace TollLane {
             if (lpKb.ShowDialog() == DialogResult.OK) {
                 // _vehicleId = lpKb.LicensePlate;
                 DisplayUI(lpKb.LicensePlate);
-                CaptureImage(lpKb.LicensePlate);
+                if (lpKb.LicensePlate != null) {
+                    Thread.Sleep(300);
+                    CapturePng(lpKb.LicensePlate);
+                }
+                //CaptureImage(lpKb.LicensePlate);
+              
             }
         }
+
 
         private void PreviousGateLabel_Click(object sender, EventArgs e) {
             if (sender is Button button) {
@@ -1453,6 +1459,48 @@ namespace TollLane {
         private String LEDFormatAndLineNo(string text,int number) {
             var format = $"{text}{AppState.Instance.PriceLEDFormat}~{number}";
             return format;
+        }
+
+        private void CapturePng(string licensePlate) {
+            try {
+                // Bitmap screenshot = new Bitmap(Screen.PrimaryScreen.Bounds.Width, Screen.PrimaryScreen.Bounds.Height);
+                // Graphics g = Graphics.FromImage(screenshot);
+
+                // Take the screenshot
+                // g.CopyFromScreen(0, 0, 0, 0, screenshot.Size);
+
+                // Save the screenshot to a file
+                //  string savePath = @"C:\images\screen_capture.png"; // Update the path as needed
+                //  screenshot.Save(savePath, ImageFormat.Png);
+                var dateFolder = DateTime.Now.ToString("yyyyMMdd");
+                var folderName = Path.Combine(AppState.Instance.ImageBaseDir, dateFolder);
+                var fileName = $"{licensePlate}_{DateTime.Now:yyyyMMddHHmmss}.jpg";
+                if (!Directory.Exists(folderName)) {
+                    Directory.CreateDirectory(folderName); // Create the folder if it doesn't exist
+                }
+
+                Rectangle captureRect = labelVideoContainer.RectangleToScreen(labelVideoContainer.ClientRectangle);
+
+                // Create a bitmap with the same size as the labelVideoContainer
+                Bitmap screenshot = new Bitmap(captureRect.Width, captureRect.Height);
+                Graphics g = Graphics.FromImage(screenshot);
+
+                // Capture only the area of labelVideoContainer
+                g.CopyFromScreen(captureRect.Left, captureRect.Top, 0, 0, captureRect.Size);
+
+
+                // Save the screenshot to a file
+                string savePath = Path.Combine(folderName, fileName);   // @"C:\images\label_capture.png"; // Update the path as needed
+                screenshot.Save(savePath, ImageFormat.Jpeg);
+                _imagePath = Path.Combine(dateFolder, fileName); ;
+                // Optionally, show a message that screenshot was saved
+                // MessageBox.Show("Screenshot of labelVideoContainer saved at " + savePath);
+
+            }
+            catch {
+
+
+            }
         }
     }
 }

@@ -3,6 +3,18 @@
 3. Configure properties file
     a. configure registration.url=http://ServerIp:31415/sync/hq-office
     b. configure triggers
-4. Run - C:\symmetric-server\bin\symadmin.bat -e hq-office open-registration remote remote-001
-4. Test run sym_service.bat start
-4. Install run sym_service.bat install
+4.Add trigger for tables to sync
+INSERT INTO sym_trigger 
+(trigger_id, source_table_name, channel_id, sync_on_insert, sync_on_update, sync_on_delete, create_time, last_update_time)
+VALUES 
+('SubLanes_trigger', 'SubLanes', 'default', 1, 1, 1, GETDATE(), GETDATE());
+
+
+INSERT INTO sym_trigger_router 
+(trigger_id, router_id, initial_load_order, create_time, last_update_time)
+VALUES 
+('SubLanes_trigger', 'remote to hq-iv', 1, GETDATE(), GETDATE());
+
+5. Run - C:\symmetric-server\bin\symadmin.bat -e hq-iv-office open-registration remote remote-001
+6. Test run sym_service.bat start
+7. Install run sym_service.bat install
