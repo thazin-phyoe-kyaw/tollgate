@@ -43,6 +43,13 @@ const menuData = [
             active: true,
           },
           // {
+          //   id: "tolllane.section_detail",
+          //   name: "Section Detail",
+          //   link: paths.section_detail,
+          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+          //   active: true,
+          // },
+          // {
           //   id: "tolllane.lane_report",
           //   name: "Daily Lane Report",
           //   link: paths.daily_lane_report,
@@ -100,9 +107,9 @@ const menuData = [
   //   roles: [ROLES.all],
   //   active: true,
   // },
-  {
-    id: "separator4",
-  },
+  // {
+  //   id: "separator4",
+  // },
   {
     id: "logout",
     name: "Logout",
