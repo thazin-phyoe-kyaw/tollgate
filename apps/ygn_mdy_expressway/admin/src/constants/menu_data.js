@@ -42,13 +42,13 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
-          // {
-          //   id: "tolllane.section_detail",
-          //   name: "Section Detail",
-          //   link: paths.section_detail,
-          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-          //   active: true,
-          // },
+          {
+            id: "tolllane.section_detail",
+            name: "Section Detail",
+            link: paths.section_detail,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
           // {
           //   id: "tolllane.lane_report",
           //   name: "Daily Lane Report",

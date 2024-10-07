@@ -7,12 +7,7 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
 import {
-  dateFormatter,
-  dateOnlyFormatter,
-  stringChangeFormatter,
   thousandsSeparator,
-  timeFormatterDetail,
-  vehicleClassFormatter,
 } from "../../helpers/ag_grid_helpers";
 import DatePicker, { setDefaultLocale } from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -26,7 +21,7 @@ import { useCallback } from "react";
 import { GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
 import { GetUsers, GetVehicleClasses } from "../../data";
-import { GetSectionRecordByDate, GetTollRecords } from "../../data/toll_records_couchdb";
+import { GetSectionRecordByDate, GetSectionRecordByLane, GetTollRecords } from "../../data/toll_records_couchdb";
 import LoadingIndicator from "../../components/loading_indicator";
 import { TollRecordBySectionExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
@@ -52,7 +47,6 @@ const SectionDetailPage = (props) => {
   const gateFromEnv = import.meta.env.VITE_GATE_CODE;
   const navigate = useNavigate();
   let auth = useAuth();
- 
   const gates = [
     { name: "3Jun", id: 1 },
     { name: "PHYU", id: 2 },
@@ -61,18 +55,7 @@ const SectionDetailPage = (props) => {
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
   ];
-  //console.log(auth.user);
-
   const displayMode = useUIStateStore((state) => state.displayMode);
-
-  // const loadLane = async () => {
-  //   const allLanes = await GetLanes();
-  //   console.log(allLanes);
-  //   if (allLanes) {
-  //     const sortedData = allLanes.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
-  //     setLane(sortedData);
-  //   }
-  // };
 
   const loadLane = async () => {
     try {
@@ -95,7 +78,6 @@ const SectionDetailPage = (props) => {
     }
   };
 
-
   const loadUser = async () => {
     const allusers = await GetUsers();
     let cashierUser = allusers.filter((u) => u.role === "CASHIER");
@@ -103,13 +85,9 @@ const SectionDetailPage = (props) => {
     setUsers(cashierUser);
   };
 
-
-
-
   useEffect(() => {
     const loadLanesTemp = async () => loadLane();
     const loadUserTemp = async () => loadUser();
-  
     loadLanesTemp();
     loadUserTemp();
     setLoading(false);
@@ -117,18 +95,12 @@ const SectionDetailPage = (props) => {
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
-  const placeNamesFormatter = (params) => {
-    if (params && params.value && params.value.length > 0) {
-      return params.value.map((p) => p.name).join(", ");
-    }
-    return "-";
-  };
-
   const columnDefs = useMemo(
     () => [
       { headerName: "Vehicle Class", field: "VehicleClassName", width: 150, cellStyle: { textAlign: "center" } },
-      { headerName: "Sublane Name", field: "SublaneName", width: 150, type: "rightAligned" },
-      { headerName: "TollFare Type", field: "TollFareType", width: 150, type: "rightAligned" },
+      { headerName: "Lane Name", field: "SublaneName", width: 150, type: "rightAligned" },
+      { headerName: "Free Pass Count", field: "TollFareType", width: 150, type: "rightAligned" },
+      { headerName: "Pay Count", field: "Count", width: 150, type: "rightAligned" },
       { headerName: "Total Count", field: "Count", width: 150, type: "rightAligned" },
       { headerName: "Total Fare (K)", field: "Amount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
     ],
@@ -147,83 +119,97 @@ const SectionDetailPage = (props) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
   };
+  console.log(tollrecord)
 
   const handleGet = async () => {
-    setLoading(true);
-    setTollRecord([]);
+    setLoading(true)
+    setTollRecord([])
     try {
-      if (sdate && edate) {
-        let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
-        let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
-        if (gate != "PORTAL") {
-          let code = "";
-          if (gate) {
-            let gatecode = gates.find((g) => g.name == gate);
-            code = gatecode.id.toString();
-            console.log(code);
-          }
-          const tollrecords = await GetSectionRecordByDate(code, starttime, endtime, laneId, sectionId);
-          if (tollrecords.length > 0) {
-            const groupedRecords = tollrecords.reduce((acc, r) => {
-              const key = r.vehicleClassCode;
-              const subKey = r.sublaneName;
-              const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
+      const tollrecord = await GetSectionRecordByLane(gateFromEnv, laneId, sectionId);
+      setTollRecord(tollrecord)
 
-              if (!acc[key]) {
-                acc[key] = {};
-              }
-              if (!acc[key][subKey]) {
-                acc[key][subKey] = {};
-              }
-              if (!acc[key][subKey][fareType]) {
-                acc[key][subKey][fareType] = {
-                  Count: 0,
-                  Amount: 0,
-                };
-              }
-
-              acc[key][subKey][fareType].Count++;
-              acc[key][subKey][fareType].Amount += r.totalFare;
-
-              return acc;
-            }, {});
-
-            const groupedRecordsArray = Object.entries(groupedRecords)
-              .map(([vehicleClassCode, sublanes]) =>
-                Object.entries(sublanes)
-                  .map(([sublaneName, fareTypes]) =>
-                    Object.entries(fareTypes).map(([tollFareType, values]) => ({
-                      VehicleClassCode: vehicleClassCode,
-                      VehicleClassName: `Class (${vehicleClassCode})`,
-                      SublaneName: sublaneName,
-                      TollFareType: tollFareType,
-                      Count: values.Count,
-                      Amount: values.Amount,
-                    }))
-                  )
-                  .flat()
-              )
-              .flat();
-            groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
-            const totalCount = tollrecords.length;
-            setRowCount(totalCount);
-            let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
-            setTotalAmount(total);
-            setTollRecord(groupedRecordsArray);
-          }
-        }
-      }
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
     }
-  };
+    catch (err) {
+      console.log(err)
+    }
+    finally {
+      setLoading(false)
+    }
+  }
+  // const handleGet = async () => {
 
-  const handleVehicleId = (e) => {
-    let vId = e.target.value.toUpperCase();
-    setVehicleId(vId);
-  };
+  //   setLoading(true);
+  //   setTollRecord([]);
+  //   try {
+  //     if (sdate && edate) {
+  //       let starttime = new Date(sdate.getTime() + (6 * 60 + 30) * 60000);
+  //       let endtime = new Date(edate.getTime() + (6 * 60 + 30) * 60000);
+  //       if (gate != "PORTAL") {
+  //         let code = "";
+  //         if (gate) {
+  //           let gatecode = gates.find((g) => g.name == gate);
+  //           code = gatecode.id.toString();
+  //           console.log(code);
+  //         }
+  //         const tollrecords = await GetSectionRecordByDate(code, starttime, endtime, laneId, sectionId);
+  //         if (tollrecords.length > 0) {
+  //           const groupedRecords = tollrecords.reduce((acc, r) => {
+  //             const key = r.vehicleClassCode;
+  //             const subKey = r.sublaneName;
+  //             const fareType = r.isQR === true ? "QR" : r.isFreePass === true ? "Free" : "Cash";
+
+  //             if (!acc[key]) {
+  //               acc[key] = {};
+  //             }
+  //             if (!acc[key][subKey]) {
+  //               acc[key][subKey] = {};
+  //             }
+  //             if (!acc[key][subKey][fareType]) {
+  //               acc[key][subKey][fareType] = {
+  //                 Count: 0,
+  //                 Amount: 0,
+  //               };
+  //             }
+
+  //             acc[key][subKey][fareType].Count++;
+  //             acc[key][subKey][fareType].Amount += r.totalFare;
+
+  //             return acc;
+  //           }, {});
+
+  //           const groupedRecordsArray = Object.entries(groupedRecords)
+  //             .map(([vehicleClassCode, sublanes]) =>
+  //               Object.entries(sublanes)
+  //                 .map(([sublaneName, fareTypes]) =>
+  //                   Object.entries(fareTypes).map(([tollFareType, values]) => ({
+  //                     VehicleClassCode: vehicleClassCode,
+  //                     VehicleClassName: `Class (${vehicleClassCode})`,
+  //                     SublaneName: sublaneName,
+  //                     TollFareType: tollFareType,
+  //                     Count: values.Count,
+  //                     Amount: values.Amount,
+  //                   }))
+  //                 )
+  //                 .flat()
+  //             )
+  //             .flat();
+  //           groupedRecordsArray.sort((a, b) => parseInt(a.VehicleClassCode, 10) - parseInt(b.VehicleClassCode, 10));
+  //           const totalCount = tollrecords.length;
+  //           setRowCount(totalCount);
+  //           let total = tollrecords.reduce((a, c) => a + c.totalFare, 0);
+  //           setTotalAmount(total);
+  //           setTollRecord(groupedRecordsArray);
+  //         }
+  //       }
+  //     }
+  //   } catch (err) {
+  //     console.log(err);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+
+
 
   const handleExport = () => {
     TollRecordBySectionExcelExport(tollrecord, sdate, edate, laneId, sectionId, rowCount, totalAmount);
@@ -233,15 +219,9 @@ const SectionDetailPage = (props) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
   };
-  // const handleSelectGate = async (id) => {
-  //   setGate(id);
-  //   let lanes = lane.filter((l) => l.CurrentGateCode === id);
-  //   setLanesByGate(lanes);
-  // };
+ 
   const handleSelectGate = async (selectedGate) => {
-    console.log('Selected Gate:', selectedGate);
-
-    setGate(selectedGate); // Ensure gate state is still set
+    setGate(selectedGate);
     if (selectedGate) {
       try {
 
@@ -309,7 +289,7 @@ const SectionDetailPage = (props) => {
               className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
               placeholder="Section"
               onChange={handleSection}
-            ></input>   
+            ></input>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
             <button onClick={handleGet} disabled={loading} className="p-2 h-10 w-20 btn btn-primary btn-sm">

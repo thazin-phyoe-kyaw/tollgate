@@ -151,6 +151,33 @@ export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, secti
   console.log(arr)
   return docs;
 };
+export const GetSectionRecordByLane = async (gateCode, lane, section) => {
+  
+  let arr = [];
+
+  if (gateCode !== "") {
+    arr.push({ tollGateId: { $eq: gateCode } });
+  }
+
+  if (lane) {
+    arr.push({ tollLaneName: { $eq: lane } });
+  }
+  if (section) {
+    arr.push({ section: { $eq: section } });
+  }
+  const docs = await getDocsBySelector("tollrecords", {
+    selector: {
+      $and: arr,
+    },
+    limit: 20000,
+  });
+  if (docs.length === 0) {
+    return null;
+  }
+  console.log(arr)
+  return docs;
+};
+
 
 export const GetBarrierActionRecordByDate = async (sdate, edate, lane, section) => {
   let arr = [];
