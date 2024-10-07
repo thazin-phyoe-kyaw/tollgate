@@ -9,7 +9,6 @@ export const GetLanes = async () => {
   }
 };
 
-
 export const GetLanesByGateCode = async (gateCode) => {
   if (!gateCode) {
     throw new Error("Gate code is required");

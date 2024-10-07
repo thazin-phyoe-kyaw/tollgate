@@ -23,7 +23,7 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
-import { GetLanes } from "../../data/lanes_couchdb";
+import { GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
 import LinkCellRenderer from "../../components/ag_grid/link_cell_renderer";
 import { GetUsers, GetVehicleClasses } from "../../data";
 import { GetSectionRecordByDate } from "../../data/toll_records_couchdb";
@@ -42,20 +42,22 @@ const ClassReportPage = (props) => {
   const [userId, setUserId] = useState();
   const [lane, setLane] = useState([]);
   const [vehicleid, setVehicleId] = useState();
-  const [gate, setGate] = useState(import.meta.env.VITE_GATE_CODE);
   const [sectionId, setSectionId] = useState(null);
   const [lanesByGate, setLanesByGate] = useState([]);
   const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
   let [loading, setLoading] = useState(false);
+  const [gate, setGate] = useState("")
+  const gateFromEnv = import.meta.env.VITE_GATE_CODE;
   const navigate = useNavigate();
   let auth = useAuth();
-
+  console.log(gateFromEnv)
+  console.log(gate)
   const gates = [
     { name: "3Jun", id: 1 },
     { name: "PHYU", id: 2 },
-    { name: "CJun", id: 3 },
+    { name: "cJun", id: 3 },
     { name: "MTL", id: 4 },
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
@@ -64,14 +66,36 @@ const ClassReportPage = (props) => {
 
   const displayMode = useUIStateStore((state) => state.displayMode);
 
+  // const loadLane = async () => {
+  //   const allLanes = await GetLanes();
+  //   console.log(allLanes);
+  //   if (allLanes) {
+  //     const sortedData = allLanes.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
+  //     setLane(sortedData);
+  //   }
+  // };
+
   const loadLane = async () => {
-    const allLanes = await GetLanes();
-    console.log(allLanes);
-    if (allLanes) {
-      const sortedData = allLanes.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
-      setLane(sortedData);
+    try {
+      if (gateFromEnv !== "PORTAL") {
+        const allLanes = await GetLanes();
+        console.log(allLanes)
+        if (allLanes) {
+          const sortedData = allLanes.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
+          setLane(sortedData);
+        }
+      } else {
+
+        if (gate) {
+          const lanesByGate = await GetLanesByGateCode(gate);
+          setLane(lanesByGate);
+        }
+      }
+    } catch (error) {
+      console.error("Error loading lanes:", error);
     }
   };
+
 
   const loadUser = async () => {
     const allusers = await GetUsers();
@@ -86,7 +110,7 @@ const ClassReportPage = (props) => {
     loadLanesTemp();
     loadUserTemp();
     setLoading(false);
-  }, []);
+  }, [gate]);
 
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
@@ -206,10 +230,32 @@ const ClassReportPage = (props) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
   };
-  const handleSelectGate = async (id) => {
-    setGate(id);
-    let lanes = lane.filter((l) => l.CurrentGateCode === id);
-    setLanesByGate(lanes);
+  // const handleSelectGate = async (id) => {
+  //   setGate(id);
+  //   let lanes = lane.filter((l) => l.CurrentGateCode === id);
+  //   setLanesByGate(lanes);
+  // };
+  const handleSelectGate = async (selectedGate) => {
+    console.log('Selected Gate:', selectedGate);
+
+    setGate(selectedGate); // Ensure gate state is still set
+    if (selectedGate) {
+      try {
+
+        const lanes = await GetLanesByGateCode(selectedGate);
+        console.log('Lanes for selected gate:', lanes);
+
+        if (lanes && lanes.length > 0) {
+          setLane(lanes); // Only set the lanes related to the selected gate
+        } else {
+          console.log('No lanes found for the selected gate');
+          setLane([]); // Update with empty array if no lanes found
+        }
+      } catch (error) {
+        console.error('Error fetching lanes for gate:', error);
+        setLane([]); // Handle error by resetting lanes to an empty array
+      }
+    }
   };
 
   return (
@@ -278,8 +324,8 @@ const ClassReportPage = (props) => {
               onChange={(e) => setLaneId(e.target.value)}
             >
               <option value="">Select Lane</option>
-              {lanesByGate &&
-                lanesByGate?.map((lane) => (
+              {
+                lane?.map((lane) => (
                   <option value={lane?.Name} key={lane.Id}>
                     {lane?.Name}
                   </option>

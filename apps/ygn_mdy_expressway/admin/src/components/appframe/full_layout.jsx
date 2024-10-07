@@ -19,7 +19,7 @@ import { AndroidIcon } from "../../assets/icons/svg_icons";
 const FullLayout = (props) => {
   console.log("full layout props", props);
   const auth = useAuth();
-
+  const gateFromEnv = import.meta.env.VITE_GATE_CODE;
   const handleClick = () => {
     window.open(`${window._env_.IMAGE_BASE}/tgms.apk`, "_blank", "noopener,noreferrer");
   };
@@ -43,9 +43,14 @@ const FullLayout = (props) => {
                 <MonochromeModeToggle />
               </div>
               <div className="flex-0 flex flex-row">
-                <div className="mx-2 btn btn-ghost" onClick={handleClick}>
+                {
+                  gateFromEnv !== "PORTAL" ? null : <div className="mx-2 btn btn-ghost" onClick={handleClick}>
+                    <AndroidIcon />
+                  </div>
+                }
+                {/* <div className="mx-2 btn btn-ghost" onClick={handleClick}>
                   <AndroidIcon />
-                </div>
+                </div> */}
                 <div className="items-center lg:block text-xs md:text-base">Welcome {auth.user?.name}!</div>
               </div>
             </nav>
@@ -64,6 +69,7 @@ const FullLayout = (props) => {
               </div>
             </div>
             <div className="h-4"></div>
+          
             <MainMenu />
             <ul className="menu menu-sm px-4 py-0"> </ul>
             <div className="bg-base-100 pointer-events-none sticky bottom-0 flex h-40 [mask-image:linear-gradient(transparent,#000000)]"></div>

@@ -14,6 +14,7 @@ const MainMenu = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const labelRef = useRef();
+  const gateFromEnv = import.meta.env.VITE_GATE_CODE;
 
   const getActiveMenu = (menu) => {
     //console.log(location);
@@ -73,31 +74,44 @@ const MainMenu = () => {
     navigate(paths.home, { replace: true });
   };
 
-  const initializeMenu = () => {
-    const menuToShow = getMenu(auth?.user?.roles);
-    const currentMenu = getActiveMenu(menuToShow);
+  // const initializeMenu = () => {
+  //   const menuToShow = getMenu(auth?.user?.roles);
+  //   const currentMenu = getActiveMenu(menuToShow);
 
+  //   if (currentMenu) {
+  //     currentMenu.active = true;
+  //   } else {
+  //     menuToShow[0].active = true;
+  //   }
+
+  //   assignOnSelectFunction(menuToShow, "logout", handleLogout);
+  //   setActiveMenu(menuToShow);
+  // };
+  const initializeMenu = () => {
+    let menuToShow = getMenu(auth?.user?.roles);
+  
+    if (gateFromEnv !== "PORTAL") {
+      menuToShow = menuToShow.filter((item) => item.name !== "Mobile User");
+    }
+  
+    const currentMenu = getActiveMenu(menuToShow);
+    
     if (currentMenu) {
       currentMenu.active = true;
     } else {
       menuToShow[0].active = true;
     }
-
+  
     assignOnSelectFunction(menuToShow, "logout", handleLogout);
     setActiveMenu(menuToShow);
   };
+  
 
   useEffect(() => {
     initializeMenu();
   }, []);
 
-  // useEffect(() => {
-  //   initializeMenu();
-  // }, []);
-
-  // useEffect(() => {
-  //   initializeMenu();
-  // }, []);
+ 
 
   const handleClickMenu = (e, m) => {
     console.log(m);

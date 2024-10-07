@@ -712,8 +712,7 @@ const TollLaneDetailReport = (props) => {
   const [currentViewingImage, setCurrentViewingImage] = useState();
   const [lanesByGate, setLanesByGate] = useState([]);
   const displayMode = useUIStateStore((state) => state.displayMode);
-  console.log(gate,"Gate");
-  console.log(gateFromEnv,"Gate From ENV")
+
 
   const gates = [
     { name: "3Jun", id: 1 },

@@ -120,9 +120,19 @@ export const GetTollRecordByDate = async (
 export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, section) => {
   let arr = [];
 
+  // if (sdate && edate) {
+  //   arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } }});
+  // }
   if (sdate && edate) {
-    arr.push({ createdAt: { $gte: sdate } }, { createdAt: { $lte: edate } }, { tollGateId: { $eq: gateCode } });
+    arr.push({ createdAt: { $gte: sdate } });
+    arr.push({ createdAt: { $lte: edate } });
   }
+  if (gateCode !== "") {
+    arr.push({ tollGateId: { $eq: gateCode } });
+  }
+  // if(code !== ""){
+  //   arr.push({ tollGateId: { $eq: gateCode } )
+  // }
   if (lane) {
     arr.push({ tollLaneName: { $eq: lane } });
   }
@@ -138,6 +148,7 @@ export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, secti
   if (docs.length === 0) {
     return null;
   }
+  console.log(arr)
   return docs;
 };
 
@@ -302,6 +313,50 @@ export const GetLaneRecordByDate = async (
   return result;
 };
 
+export const getSectionDetailRecord = async (
+  gateCode,
+  laneId,
+  sectionNo,
+  skip = 0,
+  limit = 10000
+) => {
+  let arr = [];
+  
+  const docs = await getDocsBySelector("tollrecords", {
+    selector: {
+      $and: arr,
+    },
+  });
+
+  if (docs.length === 0) {
+    return null;
+  }
+
+  const laneNames = ["Lane 1", "Lane 2", "Lane 3", "Lane 6", "Lane 7", "Lane 8"];
+
+  const laneStats = docs.reduce((acc, doc) => {
+    const laneName = doc.tollLaneName;
+    if (!acc[laneName]) {
+      acc[laneName] = {
+        laneName: laneName,
+        count: 0,
+        totalAmount: 0,
+      };
+    }
+    acc[laneName].count += 1;
+    acc[laneName].totalAmount += doc.tollFare;
+    return acc;
+  }, {});
+
+  const result = laneNames.map((laneName) => ({
+    laneName: laneName,
+    count: laneStats[laneName] ? laneStats[laneName].count : 0,
+    totalAmount: laneStats[laneName] ? laneStats[laneName].totalAmount : 0,
+  }));
+
+  console.log(result);
+  return result;
+};
 // Example usage
 const gateCode = "someGate";
 const sdate = new Date("2024-07-06T00:00:00.000Z").toISOString();

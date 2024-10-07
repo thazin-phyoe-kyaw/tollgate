@@ -34,7 +34,7 @@ const MainMenuItem = ({ menu, handleClick }) => {
 
   const MainMenuItemWithoutChild = ({ menu, handleClick }) => {
     const { id, name, icon, link, children, status, open, selected, onSelect } = menu;
-    //console.log("MainMenuItemWithoutChild", menu);
+    console.log("MainMenuItemWithoutChild", menu);
     const handleOnClick = (e) => {
       if (onSelect) {
         onSelect(e);
