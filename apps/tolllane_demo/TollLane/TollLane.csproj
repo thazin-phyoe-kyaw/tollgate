@@ -1,0 +1,120 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>tollgate-hicolor.ico</ApplicationIcon>
+    <AppDesignerFolder>Propertie</AppDesignerFolder>
+	<PlatformTarget>x86</PlatformTarget>
+	<ApplicationManifest>app.manifest</ApplicationManifest>
+	<Copyright>© Intellivale Ltd. All rights reserved.</Copyright>
+	<Product>TollLane Cash Collector</Product>
+	<Company>Intellivale Ltd.</Company>
+	<FileVersion>5.1.0</FileVersion>
+	<AssemblyVersion>5.1.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="DataContext\**" />
+    <EmbeddedResource Remove="DataContext\**" />
+    <None Remove="DataContext\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="tollgate-hicolor.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CouchDB.NET" Version="3.6.1" />
+    <PackageReference Include="FontAwesome.Sharp" Version="6.3.0" />
+    <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.6" />
+    <PackageReference Include="LibVLCSharp" Version="3.8.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Serilog" Version="3.1.1" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="8.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="5.0.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\parking2\microservices\IV.HuiduGen6\IV.HuiduGen6.csproj" />
+    <ProjectReference Include="..\microservices\IV.BarrierController\IV.BarrierController.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
+    <ProjectReference Include="..\microservices\IV.FileMover\IV.FileMover.csproj" />
+    <ProjectReference Include="..\microservices\IV.LocalFont\IV.LocalFont.csproj" />
+    <ProjectReference Include="..\microservices\IV.Serial\IV.Serial.csproj" />
+    <ProjectReference Include="..\microservices\IV.SlipPrinter\IV.SlipPrinter.csproj" />
+    <ProjectReference Include="..\microservices\IV.TGMSDataContext\IV.TGMSDataContext.csproj" />
+    <ProjectReference Include="..\microservices\IV.Utils\IV.Utils.csproj" />
+    <ProjectReference Include="..\microservices\IV.ZKAnpr\IV.ZKAnpr.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="HomePageTG2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HomePageTG.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="HomePage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainForm2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="OnScreenKeyboards\FreePassKeyboard.cs" />
+    <Compile Update="OnScreenKeyboards\AmountKeyboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Properties\Resource.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="HomePageTG2.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="HomePageTG.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="HomePage.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="MainForm4.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="MainForm3.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="MainForm2.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Resource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
