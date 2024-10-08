@@ -55,6 +55,30 @@ const SectionDetailPage = (props) => {
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
   ];
+
+  let gateId;
+  switch (gate) {
+    case "3Jun":
+      gateId = "1";
+      break;
+    case "PHYU":
+      gateId = "2";
+      break;
+    case "cJun":
+      gateId = "3";
+      break;
+    case "MTL":
+      gateId = "4";
+      break;
+    case "SKI":
+      gateId = "5";
+      break;
+    case "TGT":
+      gateId = "6";
+      break;
+    default:
+      gateId = "";
+  }
   const displayMode = useUIStateStore((state) => state.displayMode);
 
   const loadLane = async () => {
@@ -97,12 +121,13 @@ const SectionDetailPage = (props) => {
 
   const columnDefs = useMemo(
     () => [
-      { headerName: "Vehicle Class", field: "VehicleClassName", width: 150, cellStyle: { textAlign: "center" } },
-      { headerName: "Lane Name", field: "SublaneName", width: 150, type: "rightAligned" },
-      { headerName: "Free Pass Count", field: "TollFareType", width: 150, type: "rightAligned" },
-      { headerName: "Pay Count", field: "Count", width: 150, type: "rightAligned" },
-      { headerName: "Total Count", field: "Count", width: 150, type: "rightAligned" },
-      { headerName: "Total Fare (K)", field: "Amount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
+
+
+      { headerName: "Vehicle Class", field: "className", width: 150, cellStyle: { textAlign: "center" } },
+      { headerName: "Lane Name", field: "tollLaneName", width: 150, type: "rightAligned" },
+      { headerName: "Free Pass Count", field: "freePassCount", width: 150, type: "rightAligned" },
+      { headerName: "Pay Count", field: "tollFareCount", width: 150, type: "rightAligned" },
+      { headerName: "Total Fare (K)", field: "totalFareAmount", width: 200, valueFormatter: thousandsSeparator, type: "rightAligned" },
     ],
     []
   );
@@ -119,23 +144,67 @@ const SectionDetailPage = (props) => {
     setGridApi(params.api);
     setGridColumnApi(params.columnApi);
   };
+
   console.log(tollrecord)
 
   const handleGet = async () => {
-    setLoading(true)
-    setTollRecord([])
-    try {
-      const tollrecord = await GetSectionRecordByLane(gateFromEnv, laneId, sectionId);
-      setTollRecord(tollrecord)
+    setLoading(true);
+    setTollRecord([]);  // Reset the state before fetching new data
 
+    try {
+
+      const tollRecords = await GetSectionRecordByLane(gateId, laneId, sectionId);
+      const groupByClassWithLaneName = (data) => {
+        return data.reduce((acc, record) => {
+          const className = `Class ${record.vehicleClassCode}`;
+
+          if (!acc[className]) {
+            acc[className] = {
+              className,
+              totalCount: 0,
+              freePassCount: 0,
+              tollFareCount: 0,
+              totalFareAmount: 0,
+              tollLaneName: record.tollLaneName
+            };
+          }
+
+
+          acc[className].totalCount += 1;
+
+
+          if (record.isFreePass) {
+            acc[className].freePassCount += 1;
+          }
+
+
+          if (record.tollFare > 0) {
+            acc[className].tollFareCount += 1;
+            acc[className].totalFareAmount += record.totalFare;
+          }
+
+          return acc;
+        }, {});
+      };
+
+      const groupedData = groupByClassWithLaneName(tollRecords);
+      const formattedDataArray = Object.values(groupedData);
+      const sortedData = formattedDataArray.sort((a, b) => {
+        const classA = parseInt(a.className.split(' ')[1], 10);
+        const classB = parseInt(b.className.split(' ')[1], 10);
+        return classA - classB; 
+      });
+
+      console.log(sortedData)
+      setTollRecord(formattedDataArray);
+    } catch (err) {
+      console.error("Error fetching toll records:", err);
+    } finally {
+      setLoading(false);
     }
-    catch (err) {
-      console.log(err)
-    }
-    finally {
-      setLoading(false)
-    }
-  }
+  };
+
+
   // const handleGet = async () => {
 
   //   setLoading(true);
@@ -219,7 +288,7 @@ const SectionDetailPage = (props) => {
     const value = parseInt(e.target.value, 10);
     setSectionId(value);
   };
- 
+
   const handleSelectGate = async (selectedGate) => {
     setGate(selectedGate);
     if (selectedGate) {

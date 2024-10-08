@@ -152,7 +152,8 @@ export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, secti
   return docs;
 };
 export const GetSectionRecordByLane = async (gateCode, lane, section) => {
-  
+  console.log(typeof(gateCode))
+  console.log(gateCode)
   let arr = [];
 
   if (gateCode !== "") {
