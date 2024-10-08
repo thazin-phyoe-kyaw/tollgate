@@ -214,7 +214,16 @@ export const updateDocument = async (database, doc) => {
   }
 };
 
+
 export const removeDocument = async (id, rev, database) => {
+  const username = import.meta.env. VITE_DB_USERNAME;
+  const password = import.meta.env.VITE_DB_PASSWORD;
+  const base64Credentials = btoa(`${username}:${password}`);  
+
+  console.log(rev);
+  console.log(database);
+  console.log(`${couchdb_server}/${database}/${id}?rev=${rev}`);
+
   try {
     if (!rev) {
       rev = await getDocumentRevById(database, id);
@@ -224,8 +233,9 @@ export const removeDocument = async (id, rev, database) => {
       method: "DELETE",
       headers: {
         Accept: "application/json",
+        Authorization: `Basic ${base64Credentials}`, 
       },
-      credentials: "include",
+      credentials: "include",  
     });
     if (!response.ok) throw new Error("Failed to delete document");
     const data = await response.json();
@@ -235,3 +245,28 @@ export const removeDocument = async (id, rev, database) => {
     throw error;
   }
 };
+
+// export const removeDocument = async (id, rev, database) => {
+//   console.log(rev)
+//   console.log(database)
+//   console.log(`${couchdb_server}/${database}/${id}?rev=${rev}`)
+//   try {
+//     if (!rev) {
+//       rev = await getDocumentRevById(database, id);
+//     }
+//     const url = `${couchdb_server}/${database}/${id}?rev=${rev}`;
+//     const response = await fetch(url, {
+//       method: "DELETE",
+//       headers: {
+//         Accept: "application/json",
+//       },
+//       credentials: "include",
+//     });
+//     if (!response.ok) throw new Error("Failed to delete document");
+//     const data = await response.json();
+//     return data;
+//   } catch (error) {
+//     console.error("Error deleting document:", error);
+//     throw error;
+//   }
+// };

@@ -168,15 +168,11 @@ const SectionDetailPage = (props) => {
               tollLaneName: record.tollLaneName
             };
           }
-
-
           acc[className].totalCount += 1;
-
 
           if (record.isFreePass) {
             acc[className].freePassCount += 1;
           }
-
 
           if (record.tollFare > 0) {
             acc[className].tollFareCount += 1;
