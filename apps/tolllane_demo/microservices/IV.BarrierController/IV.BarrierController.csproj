@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IV.Dingtian\IV.Dingtian.csproj" />
+    <ProjectReference Include="..\IV.Interfaces\IV.Interfaces.csproj" />
+    <ProjectReference Include="..\IV.SerialRelay\IV.SerialRelay.csproj" />
+    <ProjectReference Include="..\IV.Serial\IV.Serial.csproj" />
+    <ProjectReference Include="..\IV.USBRelay\IV.USBRelay.csproj" />
+  </ItemGroup>
+
+</Project>

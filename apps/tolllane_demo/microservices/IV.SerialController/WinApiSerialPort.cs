@@ -1,0 +1,148 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace IV.SerialController {
+    public class WinApiSerialPort : IDisposable {
+        private const string Kernel32 = "kernel32.dll";
+
+        [DllImport(Kernel32, SetLastError = true)]
+        private static extern IntPtr CreateFile(
+            string lpFileName,
+            uint dwDesiredAccess,
+            uint dwShareMode,
+            IntPtr lpSecurityAttributes,
+            uint dwCreationDisposition,
+            uint dwFlagsAndAttributes,
+            IntPtr hTemplateFile);
+
+        [DllImport(Kernel32)]
+        private static extern bool CloseHandle(IntPtr hObject);
+
+        [DllImport(Kernel32, SetLastError = true)]
+        private static extern bool GetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        [DllImport(Kernel32, SetLastError = true)]
+        private static extern bool SetCommState(IntPtr hFile, ref DCB lpDCB);
+
+        [DllImport(Kernel32, SetLastError = true)]
+        private static extern bool ReadFile(IntPtr hFile, byte[] lpBuffer, uint nNumberOfBytesToRead, out uint lpNumberOfBytesRead, IntPtr lpOverlapped);
+
+        [DllImport(Kernel32, SetLastError = true)]
+        private static extern bool WriteFile(IntPtr hFile, byte[] lpBuffer, uint nNumberOfBytesToWrite, out uint lpNumberOfBytesWritten, IntPtr lpOverlapped);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct DCB {
+            public uint DCBlength;
+            public uint BaudRate;
+            public uint Flags;
+            public ushort wReserved;
+            public ushort XonLim;
+            public ushort XoffLim;
+            public byte ByteSize;
+            public byte Parity;
+            public byte StopBits;
+            public byte XonChar;
+            public byte XoffChar;
+            public byte ErrorChar;
+            public byte EofChar;
+            public byte EvtChar;
+            public ushort wReserved1;
+        }
+
+        private IntPtr _hSerialPort;
+
+        public bool Open(string portName, uint baudRate) {
+            _hSerialPort = CreateFile(
+                $"\\\\.\\{portName}",
+                0xC0000000, // GENERIC_READ | GENERIC_WRITE
+                0,
+                IntPtr.Zero,
+                3, // OPEN_EXISTING
+                0,
+                IntPtr.Zero);
+
+            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+                return false;
+            }
+
+            DCB dcb = new DCB();
+            dcb.DCBlength = (uint)Marshal.SizeOf(dcb);
+
+            if (!GetCommState(_hSerialPort, ref dcb)) {
+                Close();
+                return false;
+            }
+
+            dcb.BaudRate = baudRate;
+            dcb.ByteSize = 8;
+            dcb.Parity = 0;
+            dcb.StopBits = 0;
+
+            if (!SetCommState(_hSerialPort, ref dcb)) {
+                Close();
+                return false;
+            }
+
+            return true;
+        }
+
+        public void Close() {
+            if (_hSerialPort != IntPtr.Zero && _hSerialPort != (IntPtr)(-1)) {
+                CloseHandle(_hSerialPort);
+                _hSerialPort = IntPtr.Zero;
+            }
+        }
+
+        public bool Write(string data) {
+            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+                return false;
+            }
+
+            byte[] buffer = Encoding.ASCII.GetBytes(data);
+            return WriteFile(_hSerialPort, buffer, (uint)buffer.Length, out _, IntPtr.Zero);
+        }
+
+        public bool Write(byte[] data) {
+            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+                return false;
+            }
+
+            return WriteFile(_hSerialPort, data, (uint)data.Length, out _, IntPtr.Zero);
+        }
+
+        public string Read(uint numBytes) {
+            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+                return null;
+            }
+
+            byte[] buffer = new byte[numBytes];
+            if (ReadFile(_hSerialPort, buffer, numBytes, out uint bytesRead, IntPtr.Zero)) {
+                return Encoding.ASCII.GetString(buffer, 0, (int)bytesRead);
+            }
+            return null;
+        }
+
+        public byte[] ReadBytes(uint numBytes) {
+            if (_hSerialPort == IntPtr.Zero || _hSerialPort == (IntPtr)(-1)) {
+                return null;
+            }
+
+            byte[] buffer = new byte[numBytes];
+            if (ReadFile(_hSerialPort, buffer, numBytes, out uint bytesRead, IntPtr.Zero)) {
+                byte[] result = new byte[bytesRead];
+                Array.Copy(buffer, result, bytesRead);
+                return result;
+            }
+            return null;
+        }
+
+        public bool IsOpen() {
+            return _hSerialPort != IntPtr.Zero && _hSerialPort != (IntPtr)(-1);
+        }
+
+        public void Dispose() {
+            Close();
+        }
+    }
+}

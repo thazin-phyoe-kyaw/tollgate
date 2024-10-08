@@ -1,0 +1,11 @@
+﻿https://community.toradex.com/t/setcommstate-fails-on-pc-when-connected-to-usb-in-cdc-mode-for-imx6/21115
+
+
+https://forums.ghielectronics.com/t/cdc-and-net-framework-serial-ports/4848
+
+https://stackoverflow.com/questions/1169804/serial-port-communication-in-c-sharp-with-usb-to-serial-converter
+
+
+https://github.com/jcurl/RJCP.DLL.SerialPortStream/blob/master/test/SerialPortStreamTest/ReadWriteBytesTest.cs
+
+https://www.nuget.org/packages/SerialPortStream
