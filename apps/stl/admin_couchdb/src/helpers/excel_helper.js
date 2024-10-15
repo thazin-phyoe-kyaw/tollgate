@@ -4,7 +4,7 @@ import { durationCalculator, dateFormatterExcel, dateOnlyFormatterExcel } from "
 import { format } from "date-fns";
 
 export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleId, lane, sublane, classId, numberplate, sectionId, count, totalprice) => {
-  console.log(vehicleId);
+ 
   try {
     const data = tollrecord;
     const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
@@ -34,33 +34,35 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
     const rowValues = [];
     rowValues[1] = "Plate No";
     rowValues[2] = "Date";
-    rowValues[3] = "Section";
+    // rowValues[3] = "Section";
     rowValues[4] = "Class";
-    rowValues[5] = "Sublane";
+    // rowValues[5] = "Sublane";
     rowValues[6] = "Lane";
-    rowValues[7] = "Gate ID";
+    rowValues[7] = "Gate Name";
     rowValues[8] = "Weight";
     rowValues[9] = "Fare";
-    rowValues[10] = "From";
-    rowValues[11] = "To";
-    rowValues[12] = "Slip No";
+    rowValues[10] = "Operator Name";
+    // rowValues[10] = "From";
+    // rowValues[11] = "To";
+    // rowValues[12] = "Slip No";
 
     sheet.addRow(rowValues);
     console.log(rowValues);
     data.forEach((pr) => {
       const rowValues = [];
-      rowValues[1] = pr.vehicleId;
-      rowValues[2] = dateFormatterExcel(pr.createdAt);
-      rowValues[3] = pr.section;
-      rowValues[4] = `Class ${pr.vehicleClassCode}`;
-      rowValues[5] = pr.sublaneName;
-      rowValues[6] = pr.tollLaneName;
-      rowValues[7] = pr.tollGateId;
-      rowValues[8] = pr.weight;
-      rowValues[9] = pr.totalFare;
-      rowValues[10] = pr.fromGateName;
-      rowValues[11] = pr.toGateName;
-      rowValues[12] = pr.slipNumber;
+      rowValues[1] = pr.NumberPlate;
+      rowValues[2] = dateFormatterExcel(pr.Time);
+      // rowValues[3] = pr.section;
+      rowValues[4] = `Class ${pr.VehicleClassCode}`;
+      // rowValues[5] = pr.sublaneName;
+      rowValues[6] = pr.TollLaneName;
+      rowValues[7] = pr.TollgateName;
+      rowValues[8] = pr.Weight;
+      rowValues[9] = pr.TollFare;
+      rowValues[10] = pr.LaneOperatorName;
+      // rowValues[10] = pr.fromGateName;
+      // rowValues[11] = pr.toGateName;
+      // rowValues[12] = pr.slipNumber;
       sheet.addRow(rowValues);
     });
 

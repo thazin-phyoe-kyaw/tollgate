@@ -14,9 +14,7 @@ export const GetLanesByGateCode = async (gateCode) => {
   if (!gateCode) {
     throw new Error("Gate code is required");
   }
-  if (gateCode === "PORTAL") {
-    return [];
-  }
+
 
   try {
     const selector = {
