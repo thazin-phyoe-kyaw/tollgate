@@ -15,10 +15,10 @@ export const GetLanesByGateCode = async (gateCode) => {
     throw new Error("Gate code is required");
   }
 
-
+console.log(gateCode)
   try {
     const selector = {
-      $and: [{ CurrentGateCode: { $eq: gateCode } }],
+      $and: [{ TollgateId: { $eq: gateCode } }],
     };
     const docs = await getDocsBySelector("tolllanes", {
       selector,
