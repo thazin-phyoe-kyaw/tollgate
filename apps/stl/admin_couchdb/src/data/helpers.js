@@ -1,4 +1,3 @@
-
 export const AllClasses = [
   "Class 1",
   "Class 2",
@@ -36,6 +35,16 @@ export const AllClassId = [
   "10",
   "11",
   "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
 ];
 
 export const classes = [
@@ -61,7 +70,7 @@ export const classes = [
   { Name: "Class 20", Id: "20" },
   { Name: "Class 21", Id: "21" },
   { Name: "Class 22", Id: "22" },
-]
+];
 export const VehicleType = [
   { label: "Pay Car", value: 1 },
   { label: "Free Car", value: 0 },
@@ -90,11 +99,10 @@ export function getIdFromGateCode(gate) {
       gateId = "6";
       break;
     default:
-      gateId = ""; 
+      gateId = "";
   }
   return gateId;
 }
-
 
 export function getDBName(gate) {
   let dbName;
@@ -118,7 +126,7 @@ export function getDBName(gate) {
       dbName = "tolls_kk";
       break;
     default:
-      dbName = ""; 
+      dbName = "";
   }
   return dbName;
 }

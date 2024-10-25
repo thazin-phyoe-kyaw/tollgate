@@ -159,15 +159,13 @@ const TollLaneDetailReport = (props) => {
       skip,
       limit
     );
-
-
-
     if (rows && rows.length > 0) {
       for (let i = 0; i < rows.length; i++) {
         rows[i].imagePath = `${window._env_.IMAGE_BASE}/${gate}/${rows[i].imagePath}`;
       }
     }
-    const total = rows.reduce((sum, row) => sum + (row.totalFare || 0), 0);
+    const total = rows.reduce((sum, row) => sum + (row.TollFare || 0), 0);
+    console.log(total)
     if (startRow === 0) {
       setRowCount(rows.length);
       setTotalAmount(total);
@@ -356,7 +354,7 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          <div className="flex flex-nowrap mx-2 mt-2">
+          {/* <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="sublanes"
               className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
@@ -371,7 +369,7 @@ const TollLaneDetailReport = (props) => {
                 </option>
               ))}
             </select>
-          </div>
+          </div> */}
           <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="lane"
