@@ -1,11 +1,7 @@
 import { format, parseISO } from "date-fns";
-import {
-  getDifferenceInHourAndMin,
-  getDifferenceInHourMinAndSec,
-  getDifferenceInMinAndSec,
-} from "./date_helpers";
+import { getDifferenceInHourMinAndSec } from "./date_helpers";
 import { formatMoney } from "./number_helper";
-import { formatInTimeZone, toZonedTime } from "date-fns-tz";
+import { toZonedTime } from "date-fns-tz";
 
 export const dateFormatter = (params) => {
   if (params && params.value) {
@@ -30,9 +26,6 @@ export const timeFormatterDetail = (params) => {
     const dd = new Date(params.value);
     const formattedTime = format(dd, "h:mm a");
     return formattedTime;
-    // const d = toZonedTime(params.value);
-    // if (isNaN(d)) return "-";
-    // return format(d, "hh:mm a");
   }
   return "-";
 };

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Line, Bar } from "react-chartjs-2";
+import {  Bar } from "react-chartjs-2";
 import "chart.js/auto";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
-import { AllClasses, AllClassId } from "../../data/helpers";
-import { GetTollRecordByDate } from "../../data/toll_records_couchdb";
+import { AllClasses, AllClassId, getDBName } from "../../data/helpers";
+import { GetTollRecordByGate } from "../../data/toll_records_couchdb";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
@@ -13,7 +13,6 @@ const GateDetail = () => {
   const queryParams = new URLSearchParams(location.search);
   const gateCode = queryParams.get("gatecode");
   const navigate = useNavigate();
-
   const [last7Days, setLast7Days] = useState([]);
   const [laneId, setLaneId] = useState();
   const [tollrecord, setTollRecords] = useState([]);
@@ -25,7 +24,7 @@ const GateDetail = () => {
   const [qrdatacount, setQRDataCount] = useState(Array(AllClassId.length).fill(0));
   const [classdataamount, setClassDataAmount] = useState(Array(AllClassId.length).fill(0));
   const [datedatacount, setDateDataCount] = useState(Array(7).fill(0));
-  const [datedataamount, setDateDataAmount] = useState(Array(7).fill(0));
+
 
   const getLast7Days = () => {
     const dates = [];
@@ -37,34 +36,29 @@ const GateDetail = () => {
     return dates;
   };
 
-  const gates = [
-    { name: "3Jun", id: 1 },
-    { name: "PHYU", id: 2 },
-    { name: "CJun", id: 3 },
-    { name: "MTL", id: 4 },
-    { name: "SKI", id: 5 },
-    { name: "TGT", id: 6 },
-  ];
-
   const getTollRecords = async () => {
+    // let starttime = new Date();
+    // starttime.setHours(6, 30, 0, 0);
+    // let etime = new Date();
+    // let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
+
     let starttime = new Date();
-    starttime.setHours(6, 30, 0, 0);
-    let etime = new Date();
-    let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    console.log("Before get tollrecord");
-    let code = "";
+    // 12:00 AM of the current day
+    starttime.setHours(0, 0, 0, 0); 
+    // Set endtime to 11:59:59 PM of the current day
+    let endtime = new Date();
+    endtime.setHours(23, 59, 59, 999);
+    let dbName = "";
     if (gateCode) {
-      let gatecode = gates.find((g) => g.name == gateCode);
-      code = gatecode.id.toString();
-      console.log(code);
+      dbName = getDBName(gateCode)
     }
-    const tollrecords = await GetTollRecordByDate(code, starttime, endtime, laneId);
-    console.log("After get tollrecord");
+    const tollrecords = await GetTollRecordByGate(dbName, starttime, endtime);
+    console.log(tollrecords)
 
     if (tollrecords?.length > 0) {
       const vehicleClassMap = {};
       tollrecords.forEach((d) => {
-        const vehicleclass = d.vehicleClassCode;
+        const vehicleclass = d.VehicleClassCode;
         if (!vehicleClassMap[vehicleclass]) {
           vehicleClassMap[vehicleclass] = {
             vclass: vehicleclass,
@@ -74,15 +68,15 @@ const GateDetail = () => {
             amount: 0,
           };
         }
-        vehicleClassMap[vehicleclass].count += d.totalFare > 0 ? 1 : 0;
-        vehicleClassMap[vehicleclass].freecount += d.isFreePass ? 1 : 0;
+        vehicleClassMap[vehicleclass].count += d.TollFare > 0 ? 1 : 0;
+        vehicleClassMap[vehicleclass].freecount += d.IsFreePass ? 1 : 0;
         vehicleClassMap[vehicleclass].qrcount += d.isQR ? 1 : 0;
-        vehicleClassMap[vehicleclass].amount += d.totalFare > 0 ? d.totalFare : 0;
+        vehicleClassMap[vehicleclass].amount += d.TollFare > 0 ? d.TollFare : 0;
       });
 
       const result = Object.values(vehicleClassMap);
       const classes = AllClassId;
-
+console.log(result)
       let amounts = new Array(classes.length).fill(0);
       let counts = new Array(classes.length).fill(0);
       let freecounts = new Array(classes.length).fill(0);
@@ -99,8 +93,8 @@ const GateDetail = () => {
       });
 
       const totalCarCount = tollrecords.length;
-      const totalAmount = tollrecords.reduce((a, b) => a + (b.tollFare > 0 ? parseInt(b.tollFare) : 0), 0);
-      const freeCount = tollrecords.filter((t) => t.isFreePass).length;
+      const totalAmount = tollrecords.reduce((a, b) => a + (b.TollFare > 0 ? parseInt(b.TollFare) : 0), 0);
+      const freeCount = tollrecords.filter((t) => t.IsFreePass).length
       const qrCount = tollrecords.filter((t) => t.isQR).length;
 
       setFreeCount(freeCount);
@@ -215,36 +209,6 @@ const GateDetail = () => {
     ],
   };
 
-  const options2 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(Free)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-        grid: {
-          drawOnChartArea: false,
-        },
-      },
-    },
-  };
-
   const data2 = {
     labels: AllClasses,
     datasets: [
@@ -313,7 +277,7 @@ const GateDetail = () => {
         </div>
       </div>
 
-      <div className="flex flex-col justify-center items-center">
+      {/* <div className="flex flex-col justify-center items-center">
         <div className="flex flex-wrap items-center justify-between">
           <div className="card w-56 h-40 bg-blue-900 shadow-xl mx-8">
             <div className="card-body">
@@ -326,7 +290,7 @@ const GateDetail = () => {
           </div>
           <div>{classdataamount.length > 0 && <Bar options={option1} data={data3} width={700} height={300} />}</div>
         </div>
-      </div>
+      </div> */}
 
       <div className="flex flex-col justify-center items-center">
         <div className="flex flex-wrap items-center justify-between">
@@ -341,34 +305,12 @@ const GateDetail = () => {
           </div>
           <div>{classdataamount.length > 0 && <Bar options={options} data={data} width={700} height={300} />}</div>
         </div>
-        {gateCode === "PORTAL" ? (
-          <div className="flex justify-between mt-20 gap-5">
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=3Jun")}>
-              3Jun
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=PHYU")}>
-              PHYU
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
-              CJun
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
-              MTL
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
-              SKI
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
-              TGT
-            </button>
-          </div>
-        ) : (
-          <div className="flex justify-start mt-20 text-start w-full item">
-            <button className="btn btn-primary btn-md w-24 " type="submit" onClick={handleClick}>
-              Back
-            </button>
-          </div>
-        )}
+        <div className="flex justify-start mt-20 text-start w-full item">
+          <button className="btn btn-primary btn-md w-24 " type="submit" onClick={handleClick}>
+            Back
+          </button>
+        </div>
+
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ export const logOut = async () => {
 
 export const GetUsers = async () => {
   try {
-    const response = await getDocuments("_users");
+    const response = await getDocuments("mobile_users");
     console.log(response, "User REsponse");
     return response;
   } catch (error) {
@@ -57,7 +57,7 @@ export const GetDevicesByGateName = async (gate) => {
 
 export const GetUserById = async (id) => {
   try {
-    const response = await getDocumentById("_users", id);
+    const response = await getDocumentById("mobile_users", id);
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
@@ -66,7 +66,7 @@ export const GetUserById = async (id) => {
 
 export const CreateUser = async (user) => {
   try {
-    const response = await addDocument(user, "_users");
+    const response = await addDocument(user, "mobile_users");
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
@@ -76,7 +76,7 @@ export const CreateUser = async (user) => {
 export const UpdateUser = async (user) => {
   console.log(user);
   try {
-    const response = await updateDocument("_users", user);
+    const response = await updateDocument("mobile_users", user);
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
@@ -85,7 +85,7 @@ export const UpdateUser = async (user) => {
 
 export const DeleteUser = async (id) => {
   try {
-    const response = await removeDocument(id._id, null, "_users");
+    const response = await removeDocument(id._id, null, "mobile_users");
     return response;
   } catch (error) {
     console.error("Error fetching data", error);
