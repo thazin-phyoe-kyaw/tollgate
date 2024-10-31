@@ -50,6 +50,8 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             panelHeader = new Panel();
             labelAppName = new Label();
             labelCashier = new Label();
@@ -120,6 +122,8 @@
             panel5 = new Panel();
             textBox2 = new TextBox();
             label2 = new Label();
+            voucherButton = new Guna.UI2.WinForms.Guna2Button();
+            VoucherCarLabel = new Label();
             panelHeader.SuspendLayout();
             panelFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).BeginInit();
@@ -172,7 +176,7 @@
             labelGateName.Name = "labelGateName";
             labelGateName.Size = new Size(905, 45);
             labelGateName.TabIndex = 14;
-            labelGateName.Text = "Toll Gate Management System v5.0";
+            labelGateName.Text = "Toll Gate Management System v5.3";
             labelGateName.TextAlign = ContentAlignment.TopCenter;
             // 
             // labelTollLaneName
@@ -693,7 +697,7 @@
             cashButton.FillColor = Color.Gold;
             cashButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             cashButton.ForeColor = Color.FromArgb(0, 0, 192);
-            cashButton.Location = new Point(1288, 912);
+            cashButton.Location = new Point(1158, 912);
             cashButton.Name = "cashButton";
             cashButton.ShadowDecoration.CustomizableEdges = customizableEdges20;
             cashButton.Size = new Size(152, 115);
@@ -710,7 +714,7 @@
             freeButton.FillColor = Color.FromArgb(0, 192, 0);
             freeButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             freeButton.ForeColor = Color.White;
-            freeButton.Location = new Point(1497, 912);
+            freeButton.Location = new Point(1341, 912);
             freeButton.Name = "freeButton";
             freeButton.ShadowDecoration.CustomizableEdges = customizableEdges22;
             freeButton.Size = new Size(152, 115);
@@ -860,7 +864,7 @@
             qrButton.ForeColor = Color.White;
             qrButton.Image = (Image)resources.GetObject("qrButton.Image");
             qrButton.ImageSize = new Size(60, 60);
-            qrButton.Location = new Point(1092, 912);
+            qrButton.Location = new Point(984, 912);
             qrButton.Name = "qrButton";
             qrButton.ShadowDecoration.CustomizableEdges = customizableEdges24;
             qrButton.Size = new Size(141, 115);
@@ -969,7 +973,7 @@
             freeCarLabel.Location = new Point(361, 89);
             freeCarLabel.Margin = new Padding(5, 0, 5, 0);
             freeCarLabel.Name = "freeCarLabel";
-            freeCarLabel.Size = new Size(108, 30);
+            freeCarLabel.Size = new Size(54, 30);
             freeCarLabel.TabIndex = 83;
             freeCarLabel.TextAlign = ContentAlignment.MiddleRight;
             freeCarLabel.UseMnemonic = false;
@@ -1060,6 +1064,7 @@
             // panel5
             // 
             panel5.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            panel5.Controls.Add(VoucherCarLabel);
             panel5.Controls.Add(sectionAmountLabel);
             panel5.Controls.Add(button12);
             panel5.Controls.Add(vipCarLabel);
@@ -1097,9 +1102,40 @@
             label2.Font = new Font("Segoe UI", 12F);
             label2.Location = new Point(30, 84);
             label2.Name = "label2";
-            label2.Size = new Size(105, 28);
+            label2.Size = new Size(160, 28);
             label2.TabIndex = 16;
-            label2.Text = "FREE CAR :";
+            label2.Text = "FREE/VOUCHER :";
+            // 
+            // voucherButton
+            // 
+            voucherButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            voucherButton.BackColor = SystemColors.Control;
+            voucherButton.BorderRadius = 10;
+            voucherButton.CustomizableEdges = customizableEdges27;
+            voucherButton.FillColor = Color.DarkOrange;
+            voucherButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
+            voucherButton.ForeColor = Color.White;
+            voucherButton.Location = new Point(1523, 912);
+            voucherButton.Name = "voucherButton";
+            voucherButton.ShadowDecoration.CustomizableEdges = customizableEdges28;
+            voucherButton.Size = new Size(152, 115);
+            voucherButton.TabIndex = 76;
+            voucherButton.Text = "VOUCHER";
+            voucherButton.Click += voucherButton_Click_1;
+            // 
+            // VoucherCarLabel
+            // 
+            VoucherCarLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            VoucherCarLabel.BackColor = SystemColors.Menu;
+            VoucherCarLabel.BorderStyle = BorderStyle.FixedSingle;
+            VoucherCarLabel.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            VoucherCarLabel.Location = new Point(416, 89);
+            VoucherCarLabel.Margin = new Padding(5, 0, 5, 0);
+            VoucherCarLabel.Name = "VoucherCarLabel";
+            VoucherCarLabel.Size = new Size(53, 30);
+            VoucherCarLabel.TabIndex = 84;
+            VoucherCarLabel.TextAlign = ContentAlignment.MiddleRight;
+            VoucherCarLabel.UseMnemonic = false;
             // 
             // HomePage
             // 
@@ -1107,6 +1143,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(1701, 1175);
+            Controls.Add(voucherButton);
             Controls.Add(labelVideoContainer);
             Controls.Add(qrButton);
             Controls.Add(NumberPateButton);
@@ -1220,5 +1257,7 @@
         protected internal TextBox textBox2;
         protected internal Label label2;
         protected internal PictureBox pictureBoxBarrierStatus;
+        protected Guna.UI2.WinForms.Guna2Button voucherButton;
+        protected internal Label VoucherCarLabel;
     }
 }
