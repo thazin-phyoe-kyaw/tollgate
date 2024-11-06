@@ -650,7 +650,6 @@
 
 // export default TollLaneDetailReport;
 
-
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
@@ -713,7 +712,6 @@ const TollLaneDetailReport = (props) => {
   const [lanesByGate, setLanesByGate] = useState([]);
   const displayMode = useUIStateStore((state) => state.displayMode);
 
-
   const gates = [
     { name: "3Jun", id: 1 },
     { name: "PHYU", id: 2 },
@@ -722,38 +720,37 @@ const TollLaneDetailReport = (props) => {
     { name: "SKI", id: 5 },
     { name: "TGT", id: 6 },
   ];
-const classes =[
-  {Name:"Class 1",Id:"1"},
-  {Name:"Class 2",Id:"2"},
-  {Name:"Class 3",Id:"3"},
-  {Name:"Class 4",Id:"4"},
-  {Name:"Class 5",Id:"5"},
-  {Name:"Class 6",Id:"6"},
-  {Name:"Class 7",Id:"7"},
-  {Name:"Class 8",Id:"8"},
-  {Name:"Class 9",Id:"9"},
-  {Name:"Class 10",Id:"10"},
-  {Name:"Class 11",Id:"11"},
-  {Name:"Class 12",Id:"12"},
-  {Name:"Class 13",Id:"13"},
-  {Name:"Class 14",Id:"14"},
-  {Name:"Class 15",Id:"15"},
-  {Name:"Class 16",Id:"16"},
-  {Name:"Class 17",Id:"17"},
-  {Name:"Class 18",Id:"18"},
-  {Name:"Class 19",Id:"19"},
-  {Name:"Class 20",Id:"20"},
-  {Name:"Class 21",Id:"21"},
-   {Name:"Class 22",Id:"22"},
 
+  const classes = [
+    { Name: "Class 1", Id: "1" },
+    { Name: "Class 2", Id: "2" },
+    { Name: "Class 3", Id: "3" },
+    { Name: "Class 4", Id: "4" },
+    { Name: "Class 5", Id: "5" },
+    { Name: "Class 6", Id: "6" },
+    { Name: "Class 7", Id: "7" },
+    { Name: "Class 8", Id: "8" },
+    { Name: "Class 9", Id: "9" },
+    { Name: "Class 10", Id: "10" },
+    { Name: "Class 11", Id: "11" },
+    { Name: "Class 12", Id: "12" },
+    { Name: "Class 13", Id: "13" },
+    { Name: "Class 14", Id: "14" },
+    { Name: "Class 15", Id: "15" },
+    { Name: "Class 16", Id: "16" },
+    { Name: "Class 17", Id: "17" },
+    { Name: "Class 18", Id: "18" },
+    { Name: "Class 19", Id: "19" },
+    { Name: "Class 20", Id: "20" },
+    { Name: "Class 21", Id: "21" },
+    { Name: "Class 22", Id: "22" },
+  ];
 
-
-
-]
   const VehicleType = [
     { label: "Pay Car", value: 1 },
     { label: "Free Car", value: 0 },
     { label: "QR", value: 2 },
+    { label: "Handwriting", value: 0 },
   ];
 
   const numberWithCommas = (x) => {
@@ -805,11 +802,10 @@ const classes =[
   }, []);
 
   const fetchUsers = useCallback(async () => {
-
     const data = await GetTollUsers();
     setUsers(data);
   }, []);
-console.log(classes)
+  console.log(classes);
   // const fetchClasses = useCallback(async () => {
   //   const data = await GetVehicleClasses();
   //   if (data) {
@@ -979,38 +975,34 @@ console.log(classes)
   // };
 
   const fetchData = async (startRow, endRow) => {
-  
-  
     let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
     let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
-  
+
     const limit = endRow - startRow;
     const skip = startRow;
- 
+
     let code = "";
     if (gateFromEnv !== "1" && gateFromEnv !== "2" && gateFromEnv !== "3" && gateFromEnv !== "4" && gateFromEnv !== "5" && gateFromEnv !== "6") {
       let gatecode = gates.find((g) => g.name == gate);
       code = gatecode?.id.toString();
-      console.log(code)
+      console.log(code);
     } else {
       code = gateFromEnv;
     }
-    
+
     const rows = await GetTollRecordByDate(code, starttime, endtime, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
-    
+
     if (rows && rows.length > 0) {
       for (let i = 0; i < rows.length; i++) {
-        if (import.meta.env.VITE_GATE_CODE == 'PORTAL') {
-       
+        if (import.meta.env.VITE_GATE_CODE == "PORTAL") {
           rows[i].imagePath = `${window._env_.IMAGE_BASE}/${gate}/${rows[i].imagePath}`;
         } else {
           rows[i].imagePath = `${window._env_.IMAGE_BASE}/${rows[i].imagePath}`;
-        
         }
       }
-  
+
       const total = rows.reduce((sum, row) => sum + (row.totalFare || 0), 0);
-  
+
       if (startRow === 0) {
         setRowCount(rows.length);
         setTotalAmount(total);
@@ -1018,13 +1010,12 @@ console.log(classes)
         setRowCount((prevCount) => prevCount + rows.length);
         setTotalAmount((prevTotal) => prevTotal + total);
       }
-  
+
       return rows;
     }
-  
+
     return [];
   };
-  
 
   const fetchAllDataInBackground = async (startRow) => {
     const chunkSize = 500; // Adjust the chunk size as needed
@@ -1366,7 +1357,7 @@ console.log(classes)
           //onCellClicked={cellClicked}
           rowModelType="clientSide"
           paginationPageSize={100}
-        //cacheBlockSize={100}
+          //cacheBlockSize={100}
         ></AgGridReact>
       </div>
       <div id="custom-lightbox-container" className="relative">
