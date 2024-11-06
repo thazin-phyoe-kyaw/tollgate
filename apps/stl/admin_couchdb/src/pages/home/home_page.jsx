@@ -50,15 +50,23 @@ const HomePage = () => {
   },[])
 
 
-
+console.log(new Date().getTime())
   const getTollRecords = async () => {
+    // let starttime = new Date();
+    // starttime.setHours(6, 30, 0, 0);
+    // let etime = new Date();
+    // let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
     let starttime = new Date();
-    starttime.setHours(6, 30, 0, 0);
-    let etime = new Date();
-    let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    console.log("Before get tollrecord");
+starttime.setHours(0, 0, 0, 0); 
+
+let endtime = new Date();
+endtime.setHours(23, 59, 59, 999);
+console.log(starttime)
+console.log(endtime)
+
+
     const tollrecords = await GetTollRecordByDate(gateCode, starttime, endtime, laneId);
-    console.log("After get tollrecord");
+   
 
     if (tollrecords?.length > 0) {
       const vehicleClassMap = {};
