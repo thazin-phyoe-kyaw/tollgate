@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {  Bar } from "react-chartjs-2";
 import "chart.js/auto";
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
-import { AllClasses, AllClassId, getDBName } from "../../data/helpers";
+import { AllClasses, AllClassId } from "../../data/helpers";
 import { GetTollRecordByGate } from "../../data/toll_records_couchdb";
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
@@ -17,31 +17,13 @@ const GateDetail = () => {
   const [totalCount, setTotalCount] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
   const [freecount, setFreeCount] = useState(0);
-  const [qrcount, setQRCount] = useState(0);
   const [classdatacount, setClassDataCount] = useState(Array(AllClassId.length).fill(0));
-  const [qrdatacount, setQRDataCount] = useState(Array(AllClassId.length).fill(0));
   const [classdataamount, setClassDataAmount] = useState(Array(AllClassId.length).fill(0));
   const [datedatacount, setDateDataCount] = useState(Array(7).fill(0));
-  const getLast7Days = () => {
-    const dates = [];
-    for (let i = 7; i >= 1; i--) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      dates.push(date.toLocaleDateString());
-    }
-    return dates;
-  };
 
   const getTollRecords = async () => {
-    // let starttime = new Date();
-    // starttime.setHours(6, 30, 0, 0);
-    // let etime = new Date();
-    // let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-
     let starttime = new Date();
-    // 12:00 AM of the current day
-    starttime.setHours(0, 0, 0, 0); 
-    // Set endtime to 11:59:59 PM of the current day
+    starttime.setHours(0, 0, 0, 0);
     let endtime = new Date();
     endtime.setHours(23, 59, 59, 999);
   
@@ -56,13 +38,11 @@ const GateDetail = () => {
             vclass: vehicleclass,
             count: 0,
             freecount: 0,
-            qrcount: 0,
             amount: 0,
           };
         }
         vehicleClassMap[vehicleclass].count += d.TollFare > 0 ? 1 : 0;
         vehicleClassMap[vehicleclass].freecount += d.IsFreePass ? 1 : 0;
-        vehicleClassMap[vehicleclass].qrcount += d.isQR ? 1 : 0;
         vehicleClassMap[vehicleclass].amount += d.TollFare > 0 ? d.TollFare : 0;
       });
 
@@ -72,7 +52,7 @@ const GateDetail = () => {
       let amounts = new Array(classes.length).fill(0);
       let counts = new Array(classes.length).fill(0);
       let freecounts = new Array(classes.length).fill(0);
-      let qrcounts = new Array(classes.length).fill(0);
+
 
       result.forEach((record) => {
         const index = classes.indexOf(record.vclass);
@@ -80,20 +60,18 @@ const GateDetail = () => {
           amounts[index] = record.amount;
           counts[index] = record.count;
           freecounts[index] = record.freecount;
-          qrcounts[index] = record.qrcount;
+    
         }
       });
 
       const totalCarCount = tollrecords.length;
       const totalAmount = tollrecords.reduce((a, b) => a + (b.TollFare > 0 ? parseInt(b.TollFare) : 0), 0);
       const freeCount = tollrecords.filter((t) => t.IsFreePass).length
-      const qrCount = tollrecords.filter((t) => t.isQR).length;
+  
 
       setFreeCount(freeCount);
-      setQRCount(qrCount);
       setClassDataCount(counts);
       setDateDataCount(freecounts);
-      // setQRDataCount(qrcounts);
       setClassDataAmount(amounts);
       setTotalCount(totalCarCount - freeCount);
       setTotalAmount(totalAmount);
@@ -129,35 +107,7 @@ const GateDetail = () => {
       },
     },
   };
-  const option1 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(QR)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-        grid: {
-          drawOnChartArea: false,
-        },
-      },
-    },
-  };
+
   const options3 = {
     responsive: true,
     interaction: {
@@ -223,19 +173,6 @@ const GateDetail = () => {
     ],
   };
 
-  const data3 = {
-    labels: AllClasses,
-    datasets: [
-      {
-        label: "Free Car Count",
-        data: classdatacount,
-        fill: false,
-        borderColor: "rgb(228, 208, 10)",
-        backgroundColor: "rgb(228, 208, 10)",
-        yAxisID: "y1",
-      },
-    ],
-  };
 
   useEffect(() => {
     
