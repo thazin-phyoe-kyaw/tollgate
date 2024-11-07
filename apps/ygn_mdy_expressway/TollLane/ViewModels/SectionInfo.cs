@@ -11,6 +11,7 @@ namespace TollLane.TollLane.ViewModels {
         public int freeCar { get; set; }
         public int vipCar { get; set; }
         public int qrCar { get; set; }
+        public int voucherCar { get; set; }
         public int manualCar { get; set; }
         public int sectionTotalCount {  get; set; }
         public int SectionTotalAmount { get; set; }
