@@ -145,6 +145,7 @@ export const GetTollRecordByDate = async (
     skip,
     limit,
   });
+  console.log(docs)
   console.log("docs", docs);
   if (docs.length === 0) {
     return null;
@@ -166,6 +167,7 @@ export const GetTollRecordByGate = async (
   limit = 100000
 ) => {
   let arr = [];
+  console.log(dbName)
 
   const formatDate = (date) => format(new Date(date), 'yyyy-MM-dd HH:mm:ss.SSS');
   if (sdate && edate) {

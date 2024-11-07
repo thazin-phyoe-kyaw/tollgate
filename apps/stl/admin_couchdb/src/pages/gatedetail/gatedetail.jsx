@@ -13,9 +13,7 @@ const GateDetail = () => {
   const queryParams = new URLSearchParams(location.search);
   const gateCode = queryParams.get("gatecode");
   const navigate = useNavigate();
-  const [last7Days, setLast7Days] = useState([]);
-  const [laneId, setLaneId] = useState();
-  const [tollrecord, setTollRecords] = useState([]);
+
   const [totalCount, setTotalCount] = useState(0);
   const [totalAmount, setTotalAmount] = useState(0);
   const [freecount, setFreeCount] = useState(0);
@@ -24,8 +22,6 @@ const GateDetail = () => {
   const [qrdatacount, setQRDataCount] = useState(Array(AllClassId.length).fill(0));
   const [classdataamount, setClassDataAmount] = useState(Array(AllClassId.length).fill(0));
   const [datedatacount, setDateDataCount] = useState(Array(7).fill(0));
-
-
   const getLast7Days = () => {
     const dates = [];
     for (let i = 7; i >= 1; i--) {
@@ -48,12 +44,8 @@ const GateDetail = () => {
     // Set endtime to 11:59:59 PM of the current day
     let endtime = new Date();
     endtime.setHours(23, 59, 59, 999);
-    let dbName = "";
-    if (gateCode) {
-      dbName = getDBName(gateCode)
-    }
-    const tollrecords = await GetTollRecordByGate(dbName, starttime, endtime);
-    console.log(tollrecords)
+  
+    const tollrecords = await GetTollRecordByGate(gateCode, starttime, endtime);
 
     if (tollrecords?.length > 0) {
       const vehicleClassMap = {};
@@ -76,7 +68,7 @@ const GateDetail = () => {
 
       const result = Object.values(vehicleClassMap);
       const classes = AllClassId;
-console.log(result)
+
       let amounts = new Array(classes.length).fill(0);
       let counts = new Array(classes.length).fill(0);
       let freecounts = new Array(classes.length).fill(0);
@@ -101,7 +93,7 @@ console.log(result)
       setQRCount(qrCount);
       setClassDataCount(counts);
       setDateDataCount(freecounts);
-      setQRDataCount(qrcounts);
+      // setQRDataCount(qrcounts);
       setClassDataAmount(amounts);
       setTotalCount(totalCarCount - freeCount);
       setTotalAmount(totalAmount);
@@ -246,7 +238,7 @@ console.log(result)
   };
 
   useEffect(() => {
-    setLast7Days(getLast7Days());
+    
     getTollRecords();
   }, []);
 
@@ -276,21 +268,6 @@ console.log(result)
           </div>
         </div>
       </div>
-
-      {/* <div className="flex flex-col justify-center items-center">
-        <div className="flex flex-wrap items-center justify-between">
-          <div className="card w-56 h-40 bg-blue-900 shadow-xl mx-8">
-            <div className="card-body">
-              <h2 className="card-title text-white">Today QR</h2>
-              <div className="flex flex-wrap">
-                <label className="text-white font-semibold">Total Car Count:</label>
-                <label className="pl-5 text-white text-right">{qrcount}</label>
-              </div>
-            </div>
-          </div>
-          <div>{classdataamount.length > 0 && <Bar options={option1} data={data3} width={700} height={300} />}</div>
-        </div>
-      </div> */}
 
       <div className="flex flex-col justify-center items-center">
         <div className="flex flex-wrap items-center justify-between">
