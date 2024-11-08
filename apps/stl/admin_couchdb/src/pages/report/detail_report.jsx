@@ -17,7 +17,6 @@ import { useCallback } from "react";
 import { GetLanesByGateCode } from "../../data/lanes_couchdb";
 import { GetGates } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
-
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
 import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
@@ -50,6 +49,7 @@ const TollLaneDetailReport = (props) => {
   const displayMode = useUIStateStore((state) => state.displayMode);
   const [gates, setGates] = useState([]);
   const modules = useMemo(() => [ClientSideRowModelModule], []);
+  const isButtonDisabled = !sdate || !edate || !gate || loading;
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -77,7 +77,7 @@ const TollLaneDetailReport = (props) => {
   const dbName = getDBName(gate);
 
   const fetchLanesByGate = useCallback(
-    
+
     async (gate) => {
       try {
         const gateId = getIdFromGateCode(gate)
@@ -110,7 +110,7 @@ const TollLaneDetailReport = (props) => {
     setNumberPlate(e.target.value);
   };
 
-  
+
   const parseDate = (date) => {
     if (date instanceof Date) {
       return date;
@@ -357,22 +357,6 @@ const TollLaneDetailReport = (props) => {
               ))}
             </select>
           </div>
-          {/* <div className="flex flex-nowrap mx-2 mt-2">
-            <select
-              id="sublanes"
-              className=" p-2 w-40 h-10 select select-primary select-sm rounded-lg border border-slate-300 bg-transparent  hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              onChange={(e) => setSublaneId(e.target.value)}
-            >
-              <option value="" key="select_sl">
-                Select Sublane
-              </option>
-              {sublanes?.map((dp) => (
-                <option value={dp?.name} key={dp.id}>
-                  {dp?.name}
-                </option>
-              ))}
-            </select>
-          </div> */}
           <div className="flex flex-nowrap mx-2 mt-2">
             <select
               id="lane"
@@ -413,18 +397,12 @@ const TollLaneDetailReport = (props) => {
               onChange={handleNumberPlate}
             ></input>
           </div>
-          {/* <div className="flex flex-nowrap mx-2 mt-2">
-            <input
-              type="number"
-              className="form-input w-40 peer rounded-lg border border-slate-300 bg-transparent p-2 placeholder:text-slate-400/70 hover:z-10 hover:border-slate-400 focus:z-10 focus:border-primary dark:border-navy-450 dark:hover:border-navy-400 dark:focus:border-accent text-left"
-              placeholder="Section"
-              onChange={handleSection}
-            ></input>
-          </div> */}
+
           <div className="flex flex-nowrap mx-2 mt-2">
             <button
               onClick={handleGet2}
-              disabled={loading}
+              // disabled={loading}
+              disabled={isButtonDisabled}
               className="p-2 w-20 h-10 btn btn-accent btn-sm"
             >
               Get{" "}
