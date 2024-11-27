@@ -54,13 +54,14 @@ namespace IV.SqlServer2CouchDbSync {
         private async Task DoDataSyncAsync(Dictionary<string, string> primaryKeys, CancellationToken cancellationToken) {
             _logger.LogInformation("Sync started at: {time}", DateTimeOffset.Now);
 
-            var lastSyncVersion = await _sqlServerChangeTrackingHelper.GetCurrentChangeTrackingVersionAsync(cancellationToken);
-            //ApplicationState.Instance.Set("LastSyncVersion", lastSyncVersion);
+            var lastSyncVersion = ApplicationState.Instance.Get<long>("LastSyncVersion");
 
             var changeRecords = await _sqlServerChangeTrackingHelper.GetChangesAsync(primaryKeys, lastSyncVersion, cancellationToken);
             if (changeRecords.Count > 0) {
                 _logger.LogInformation("There are {count} records to sync.", changeRecords.Count);
                 await _couchDBSyncHelper.SyncDataAsync(changeRecords, cancellationToken);
+                var currentSyncVersion = await _sqlServerChangeTrackingHelper.GetCurrentChangeTrackingVersionAsync(cancellationToken);
+                ApplicationState.Instance.Set("LastSyncVersion", currentSyncVersion);
             }
             else {
                 _logger.LogInformation("There is no records to sync.");

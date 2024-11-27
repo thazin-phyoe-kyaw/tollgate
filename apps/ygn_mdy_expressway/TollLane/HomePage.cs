@@ -113,6 +113,12 @@ namespace TollLane {
                // {barrierCloseButton, barrierCloseButton_Click }
             };
             ButtonUtil.AttachButtonHandlers(buttonHandlers);
+
+            _deviceMonitorTimer = new System.Timers.Timer {
+                Interval = 10 * 1000 // Convert seconds to milliseconds
+            };
+            _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
+            _deviceMonitorTimer.Start();
             //buttonTimer = new Timer();
             //buttonTimer.Interval = 1000; // Set the interval to 2 seconds (2000 ms)
             //buttonTimer.Tick += ButtonTimer_Tick;

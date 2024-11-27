@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.10.35027.167
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SqlServer2CouchDbSync", "Z:\projs5\parking2\microservices\IV.SqlServer2CouchDbSync\IV.SqlServer2CouchDbSync\IV.SqlServer2CouchDbSync.csproj", "{516FE6AC-A6C6-4248-BBF3-8B53E9E01941}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "IV.SqlServer2CouchDbSync", "C:\working\tgms\apps\SqlServer2CouchDbSync\IV.SqlServer2CouchDbSync\IV.SqlServer2CouchDbSync.csproj", "{516FE6AC-A6C6-4248-BBF3-8B53E9E01941}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
