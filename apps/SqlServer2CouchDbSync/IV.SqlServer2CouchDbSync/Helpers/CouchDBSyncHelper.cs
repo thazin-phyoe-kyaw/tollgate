@@ -13,8 +13,10 @@ namespace IV.SqlServer2CouchDbSync {
         }
 
         public async Task SyncDataAsync(List<ChangeRecord> changes, CancellationToken cancellationToken = default(CancellationToken)) {
+
             foreach (var change in changes) {
-                var database = await _couchClient.GetOrCreateDatabaseAsync<CouchDocument>(_databaseNamePrefix + change.TableName, null, null, null, null, cancellationToken);
+                var databaseName =( _databaseNamePrefix + change.TableName).ToLower();
+                var database = await _couchClient.GetOrCreateDatabaseAsync<CouchDocument>(databaseName, null, null, null, null, cancellationToken);
 
                 switch (change.ChangeOperation) {
                     case "D": // Delete operation
@@ -59,7 +61,6 @@ namespace IV.SqlServer2CouchDbSync {
             }
 
             string id = rowData["Id"].ToString()!;
-
             try {
                 var existingDoc = await database.FindAsync(id, false, cancellationToken);
                 var newDoc = CreateDocument(id, rowData);

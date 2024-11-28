@@ -30,6 +30,7 @@ using System.Net.NetworkInformation;
 using System.Runtime;
 using Guna.UI2.WinForms;
 using GunaTest;
+using System.Timers;
 
 namespace TollLane {
     public partial class HomePage : Form {
@@ -93,7 +94,12 @@ namespace TollLane {
             }
         }
 
-        private ILogger _logger;
+
+        private readonly AppSettings _settings;
+        private System.Timers.Timer? _deviceMonitorTimer;
+        private List<Device> _devices;
+
+ 
 
         public HomePage() {
             InitializeComponent();
@@ -107,6 +113,12 @@ namespace TollLane {
                // {barrierCloseButton, barrierCloseButton_Click }
             };
             ButtonUtil.AttachButtonHandlers(buttonHandlers);
+
+            _deviceMonitorTimer = new System.Timers.Timer {
+                Interval = 10 * 1000 // Convert seconds to milliseconds
+            };
+            _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
+            _deviceMonitorTimer.Start();
             //buttonTimer = new Timer();
             //buttonTimer.Interval = 1000; // Set the interval to 2 seconds (2000 ms)
             //buttonTimer.Tick += ButtonTimer_Tick;
@@ -311,7 +323,7 @@ namespace TollLane {
             this.InvokeIfRequired((HomePage) => {
                 cashButton.Enabled = btnStatus;
                 freeButton.Enabled = btnStatus;
-                voucherButton.Enabled = btnStatus;  
+                voucherButton.Enabled = btnStatus;
             });
 
             //Action displayAction = () => {
@@ -820,7 +832,7 @@ namespace TollLane {
             if (section != null) {
                 var startTime = _context.SectionDetail.Take(10000).Where(t => t.section == section.count && t.laneId == AppState.Instance.TollLane._id).ToList();
                 var payCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.totalFare > 0 && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
-                var freeCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.freePass == "General" &&  t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
+                var freeCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.freePass == "General" && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var voucherCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isFreePass == true && t.freePass == "Handwriting" && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var qrCar = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.isQR == true && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
                 var TotalCount = _context.TollRecords.Take(100000).Where(t => t.section == section.count && t.tollLaneId == AppState.Instance.TollLane._id).ToList().Count();
@@ -847,7 +859,7 @@ namespace TollLane {
                     qrCarLabel.Text = qrCar.ToString();
                     vipCarLabel.Text = vipCar.ToString();
                     sectionAmountLabel.Text = totalAmount.ToString();
-                    VoucherCarLabel.Text= voucherCar.ToString();    
+                    VoucherCarLabel.Text = voucherCar.ToString();
                 });
             }
         }
@@ -1531,6 +1543,58 @@ namespace TollLane {
             }
             DataSave();
 
+        }
+
+        private void testPrintButton_Click(object sender, EventArgs e) {
+            var printlines = PrintHelper.GetSlipHeader();
+            printlines.Add(new PrintLine($"TEST PRINT"));
+            printlines.Add(new PrintLine($"{DateTime.Now.ToStr()}"));
+            printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.TollGateName}"));
+            printlines.Add(new PrintLine($"{AppState.Instance.TollLane?.Name}-{AppState.Instance.TollLane?.Direction}"));
+            var slipPrinter = new SlipPrinter(printlines, 0);
+            slipPrinter.PrintAsync();
+        }
+
+        private async void PingDevices() {
+            //_logger.Log(LogLevel.Information, "Ping Start");
+
+            //int aliveCount = 0;
+            //int deadCount = 0;
+            //var devices = new List<Device>();
+            //foreach (var device in _devices) {
+            //    bool isAlive = PingDevice(device.ip);
+            //    //if (isAlive) aliveCount++; else deadCount++;
+            //    (isAlive ? ref aliveCount : ref deadCount)++;
+            //    string newStatus = isAlive ? "Alive" : "Dead";
+
+            //    _logger.Log(LogLevel.Information, $"Ping {device.ip} : {newStatus}");
+            //    if (device.status != newStatus) {
+            //        device.status = newStatus;
+            //        device.statusStartTime = DateTime.Now;
+            //    }
+            //    device.lastChecked = DateTime.Now;
+            //    devices.Add(device);
+
+            //}
+
+            //if (devices.Count > 0) {S
+            //    await _tollLaneContext.Device.AddOrUpdateRangeAsync(devices);
+            //}
+        }
+
+        private void OnDevicesMonitorElapsed(object? sender, ElapsedEventArgs e) {
+            PingDevices(); 
+        }
+
+        private bool PingDevice(string ip) {
+            try {
+                Ping ping = new Ping();
+                PingReply reply = ping.Send(ip);
+                return reply.Status == IPStatus.Success;
+            }
+            catch {
+                return false;
+            }
         }
     }
 }

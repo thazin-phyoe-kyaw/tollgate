@@ -37,6 +37,7 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             panelHeader.SuspendLayout();
             panelFooter.SuspendLayout();
             panel3.SuspendLayout();
@@ -52,7 +53,7 @@
             // 
             // labelGateName
             // 
-            labelGateName.Location = new Point(229, 14);
+            labelGateName.Location = new Point(443, 14);
             labelGateName.Size = new Size(599, 45);
             labelGateName.Text = "";
             // 
@@ -60,7 +61,7 @@
             // 
             labelTollLaneName.Location = new Point(3, 9);
             labelTollLaneName.Margin = new Padding(6, 0, 6, 0);
-            labelTollLaneName.Size = new Size(405, 59);
+            labelTollLaneName.Size = new Size(144, 59);
             // 
             // panelFooter
             // 
@@ -168,10 +169,10 @@
             barrierOpenButton.DisabledState.CustomBorderColor = Color.DarkGray;
             barrierOpenButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             barrierOpenButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            barrierOpenButton.Location = new Point(528, 17);
+            barrierOpenButton.Location = new Point(665, 12);
             barrierOpenButton.Margin = new Padding(3, 4, 3, 4);
             barrierOpenButton.ShadowDecoration.CustomizableEdges = customizableEdges1;
-            barrierOpenButton.Size = new Size(170, 73);
+            barrierOpenButton.Size = new Size(170, 78);
             // 
             // barrierCloseButton
             // 
@@ -180,10 +181,10 @@
             barrierCloseButton.DisabledState.CustomBorderColor = Color.DarkGray;
             barrierCloseButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             barrierCloseButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            barrierCloseButton.Location = new Point(732, 17);
+            barrierCloseButton.Location = new Point(849, 13);
             barrierCloseButton.Margin = new Padding(3, 4, 3, 4);
             barrierCloseButton.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            barrierCloseButton.Size = new Size(170, 73);
+            barrierCloseButton.Size = new Size(170, 77);
             // 
             // vipButton
             // 
@@ -192,7 +193,7 @@
             vipButton.DisabledState.CustomBorderColor = Color.DarkGray;
             vipButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             vipButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            vipButton.Location = new Point(327, 13);
+            vipButton.Location = new Point(476, 13);
             vipButton.Margin = new Padding(3, 4, 3, 4);
             vipButton.ShadowDecoration.CustomizableEdges = customizableEdges3;
             vipButton.Size = new Size(170, 77);
@@ -376,10 +377,10 @@
             iconButtonClearData.DisabledState.CustomBorderColor = Color.DarkGray;
             iconButtonClearData.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             iconButtonClearData.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            iconButtonClearData.Location = new Point(946, 21);
+            iconButtonClearData.Location = new Point(1032, 12);
             iconButtonClearData.Margin = new Padding(5, 3, 5, 3);
             iconButtonClearData.ShadowDecoration.CustomizableEdges = customizableEdges11;
-            iconButtonClearData.Size = new Size(170, 69);
+            iconButtonClearData.Size = new Size(170, 78);
             // 
             // logoutButton
             // 
@@ -388,10 +389,10 @@
             logoutButton.DisabledState.CustomBorderColor = Color.DarkGray;
             logoutButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
             logoutButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            logoutButton.Location = new Point(1165, 21);
+            logoutButton.Location = new Point(1212, 13);
             logoutButton.Margin = new Padding(5, 3, 5, 3);
             logoutButton.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            logoutButton.Size = new Size(170, 69);
+            logoutButton.Size = new Size(170, 77);
             // 
             // pictureBoxIVLogo
             // 
@@ -486,7 +487,7 @@
             // pictureBoxBarrierStatus
             // 
             pictureBoxBarrierStatus.Location = new Point(230, 13);
-            pictureBoxBarrierStatus.Size = new Size(91, 78);
+            pictureBoxBarrierStatus.Size = new Size(77, 78);
             // 
             // voucherButton
             // 
@@ -503,6 +504,17 @@
             // 
             VoucherCarLabel.Location = new Point(423, 67);
             VoucherCarLabel.Size = new Size(61, 29);
+            // 
+            // testPrintButton
+            // 
+            testPrintButton.DialogResult = DialogResult.None;
+            testPrintButton.DisabledState.BorderColor = Color.DarkGray;
+            testPrintButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            testPrintButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            testPrintButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            testPrintButton.Location = new Point(357, 13);
+            testPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges15;
+            testPrintButton.Size = new Size(100, 77);
             // 
             // SmallScreenPage
             // 

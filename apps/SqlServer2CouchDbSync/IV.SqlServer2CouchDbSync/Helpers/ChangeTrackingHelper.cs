@@ -34,10 +34,13 @@ namespace IV.SqlServer2CouchDbSync {
                 await connection.OpenAsync();
 
                 const string query = @"
-            SELECT TABLE_NAME, COLUMN_NAME 
-            FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE 
-            WHERE OBJECTPROPERTY(OBJECT_ID(CONSTRAINT_SCHEMA + '.' + CONSTRAINT_NAME), 'IsPrimaryKey') = 1
-              AND TABLE_NAME IN (@TableNames);";
+           			SELECT tc.TABLE_NAME, c.COLUMN_NAME
+                    FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS tc
+                    INNER JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE c
+                        ON tc.CONSTRAINT_NAME = c.CONSTRAINT_NAME
+                    WHERE 
+                        tc.TABLE_NAME IN (@TableNames)
+                        AND tc.CONSTRAINT_TYPE = 'PRIMARY KEY';";
 
                 // Build a query for multiple tables
                 var tableNamesList = string.Join(",", tableNames.Select(t => $"'{t}'"));
