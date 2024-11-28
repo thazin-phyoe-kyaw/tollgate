@@ -7,9 +7,8 @@ namespace IV.SqlServer2CouchDbSync {
         private readonly string _databaseNamePrefix;
 
         public CouchDBSyncHelper(string couchDbUri, string username, string password, string databaseNamePrefix) {
-            _couchClient = new CouchClient(new Uri(couchDbUri), c => { 
-            c.UseBasicAuthentication(username, password)); 
-        }
+            _couchClient = new CouchClient(new Uri(couchDbUri), c =>
+                    c.UseBasicAuthentication(username, password));
             _databaseNamePrefix = databaseNamePrefix;
         }
 
