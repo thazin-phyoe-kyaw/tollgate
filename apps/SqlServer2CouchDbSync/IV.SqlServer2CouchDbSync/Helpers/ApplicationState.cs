@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace IV.SqlServer2CouchDbSync {
     public sealed class ApplicationState {
@@ -34,10 +35,10 @@ namespace IV.SqlServer2CouchDbSync {
         private void SaveState() {
             lock (lockObject) {
                 try {
-                    var json = JsonSerializer.Serialize(state, new JsonSerializerOptions {
-                        WriteIndented = true,
-                        IgnoreNullValues = true
-                    });
+                    var json = JsonConvert.SerializeObject(state, Formatting.Indented,
+                        new JsonSerializerSettings {
+                            NullValueHandling = NullValueHandling.Ignore
+                        });
                     File.WriteAllText(filePath, json);
                 }
                 catch (Exception ex) {
@@ -52,7 +53,7 @@ namespace IV.SqlServer2CouchDbSync {
                 try {
                     if (File.Exists(filePath)) {
                         var json = File.ReadAllText(filePath);
-                        var loadedState = JsonSerializer.Deserialize<Dictionary<string, object>>(json);
+                        var loadedState = JsonConvert.DeserializeObject<Dictionary<string, object>>(json);
                         if (loadedState != null) {
                             foreach (var pair in loadedState) {
                                 state[pair.Key] = pair.Value!;

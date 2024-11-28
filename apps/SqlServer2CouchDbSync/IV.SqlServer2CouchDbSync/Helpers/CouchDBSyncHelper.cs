@@ -1,5 +1,8 @@
 ﻿using CouchDB.Driver.Types;
 using CouchDB.Driver;
+using IV.SqlServer2CouchDbSync.Helpers;
+using Newtonsoft.Json;
+using CouchDB.Driver.Extensions;
 
 namespace IV.SqlServer2CouchDbSync {
     public class CouchDBSyncHelper {
@@ -7,8 +10,15 @@ namespace IV.SqlServer2CouchDbSync {
         private readonly string _databaseNamePrefix;
 
         public CouchDBSyncHelper(string couchDbUri, string username, string password, string databaseNamePrefix) {
-            _couchClient = new CouchClient(new Uri(couchDbUri), c =>
-                    c.UseBasicAuthentication(username, password));
+            var customSettings = new JsonSerializerSettings {
+                Converters = { new DynamicCouchDocumentJsonConverter() },
+                Formatting = Formatting.Indented // Optional for pretty printing
+            };
+
+            _couchClient = new CouchClient(new Uri(couchDbUri), c => {
+                c.UseBasicAuthentication(username, password);
+            }
+         );
             _databaseNamePrefix = databaseNamePrefix;
         }
 
@@ -16,16 +26,16 @@ namespace IV.SqlServer2CouchDbSync {
 
             foreach (var change in changes) {
                 var databaseName =( _databaseNamePrefix + change.TableName).ToLower();
-                var database = await _couchClient.GetOrCreateDatabaseAsync<CouchDocument>(databaseName, null, null, null, null, cancellationToken);
+                var database = await _couchClient.GetOrCreateDatabaseAsync<DynamicCouchDocument>(databaseName, null, null, null, null, cancellationToken);
 
                 switch (change.ChangeOperation) {
                     case "D": // Delete operation
-                        await DeleteFromCouchDBAsync(database, change.RowData, cancellationToken);
+                        await DeleteFromCouchDBAsync(database, change.PrimaryKeyColumn, change.RowData, cancellationToken);
                         break;
 
                     case "I": // Insert operation
                     case "U": // Update operation
-                        await InsertOrUpdateCouchDBAsync(database, change.RowData, cancellationToken);
+                        await InsertOrUpdateCouchDBAsync(database, change.PrimaryKeyColumn, change.RowData, cancellationToken);
                         break;
 
                     default:
@@ -35,13 +45,14 @@ namespace IV.SqlServer2CouchDbSync {
             }
         }
 
-        private async Task DeleteFromCouchDBAsync(ICouchDatabase<CouchDocument> database, Dictionary<string, object> rowData, CancellationToken cancellationToken = default(CancellationToken)) {
-            if (!rowData.ContainsKey("Id")) {
+        private async Task DeleteFromCouchDBAsync(ICouchDatabase<DynamicCouchDocument> database, string primaryKeyCol, Dictionary<string, object> rowData, CancellationToken cancellationToken = default(CancellationToken)) {
+            var ctPrimaryKeyCol = "CT_" + primaryKeyCol; // use primary key value from change tracking table because deleted row is not in table
+            if (!rowData.ContainsKey(ctPrimaryKeyCol)) {
                 Console.WriteLine("Cannot delete. Missing Id field.");
                 return;
             }
 
-            string id = rowData["Id"].ToString()!;
+            string id = rowData[ctPrimaryKeyCol].ToString()!;
             try {
                 var existingDoc = await database.FindAsync(id, false, cancellationToken);
                 if (existingDoc != null) {
@@ -54,19 +65,20 @@ namespace IV.SqlServer2CouchDbSync {
             }
         }
 
-        private async Task InsertOrUpdateCouchDBAsync(ICouchDatabase<CouchDocument> database, Dictionary<string, object> rowData, CancellationToken cancellationToken = default(CancellationToken)) {
-            if (!rowData.ContainsKey("Id")) {
+        private async Task InsertOrUpdateCouchDBAsync(ICouchDatabase<DynamicCouchDocument> database, string primaryKeyCol, Dictionary<string, object> rowData, CancellationToken cancellationToken = default(CancellationToken)) {
+            if (!rowData.ContainsKey(primaryKeyCol)) {
                 Console.WriteLine("Cannot insert/update. Missing Id field.");
                 return;
             }
 
-            string id = rowData["Id"].ToString()!;
+            string id = rowData[primaryKeyCol].ToString()!;
             try {
                 var existingDoc = await database.FindAsync(id, false, cancellationToken);
                 var newDoc = CreateDocument(id, rowData);
 
                 if (existingDoc != null) {
                     // Update existing document
+                    newDoc.Rev = existingDoc.Rev;
                     await database.AddOrUpdateAsync(newDoc, false, cancellationToken);
                     Console.WriteLine($"Updated document with Id: {id}");
                 }

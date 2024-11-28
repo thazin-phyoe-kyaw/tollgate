@@ -1,7 +1,9 @@
 ﻿using CouchDB.Driver.Types;
-using System.Text.Json.Serialization;
+using IV.SqlServer2CouchDbSync.Helpers;
+using Newtonsoft.Json;
 
 namespace IV.SqlServer2CouchDbSync {
+    [JsonConverter(typeof(DynamicCouchDocumentJsonConverter))]
     public class DynamicCouchDocument : CouchDocument {
         [JsonExtensionData]
         public Dictionary<string, object> Fields { get; set; } = new Dictionary<string, object>();

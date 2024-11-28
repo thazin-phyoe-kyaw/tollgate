@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Text.RegularExpressions;
 
 namespace IV.SqlServer2CouchDbSync {
     public class ChangeTrackingHelper {
@@ -66,39 +67,47 @@ namespace IV.SqlServer2CouchDbSync {
             return primaryKeys;
         }
 
-
-        public async Task<List<ChangeRecord>> GetChangesAsync(Dictionary<string, string> primaryKeys, long lastSyncVersion, CancellationToken cancellationToken = default(CancellationToken)) {
+        public async Task<List<ChangeRecord>> GetChangesAsync(Dictionary<string, string> primaryKeys, long lastSyncVersion, CancellationToken cancellationToken = default) {
             var changes = new List<ChangeRecord>();
 
             try {
                 using var connection = new SqlConnection(_connectionString);
-                await connection.OpenAsync();
+                await connection.OpenAsync(cancellationToken);
 
                 foreach (var tableEntry in primaryKeys) {
                     var tableName = tableEntry.Key;
                     var primaryKeyColumn = tableEntry.Value;
 
+                    // Query to handle all changes, including deleted rows
                     string changesQuery = $@"
-                SELECT 
-                    ct.SYS_CHANGE_VERSION, 
-                    ct.SYS_CHANGE_OPERATION, 
-                    {tableName}.* 
-                FROM CHANGETABLE(CHANGES {tableName}, @lastSyncVersion) AS ct
-                JOIN {tableName} ON ct.{primaryKeyColumn} = {tableName}.{primaryKeyColumn};";
+                        SELECT 
+                            ct.SYS_CHANGE_VERSION, 
+                            ct.SYS_CHANGE_OPERATION, 
+                            ct.{primaryKeyColumn} AS CT_{primaryKeyColumn}, 
+                            {tableName}.* 
+                        FROM CHANGETABLE(CHANGES {tableName}, @lastSyncVersion) AS ct
+                        LEFT JOIN {tableName} ON ct.{primaryKeyColumn} = {tableName}.{primaryKeyColumn};";
 
-                    using var changesCommand = new SqlCommand(changesQuery, connection);
+                    string cleanedSql = Regex.Replace(changesQuery, @"[ ]{2,}", " "); // Replace multiple spaces with one
+                    cleanedSql = Regex.Replace(cleanedSql, @"[ \t\r\f\v]+", " "); // Convert other whitespaces to a single space
+                    cleanedSql = Regex.Replace(cleanedSql, @"[\r\f\v\t]+", " "); // Ensure special whitespaces reduce to one
+
+                    using var changesCommand = new SqlCommand(cleanedSql, connection);
                     changesCommand.Parameters.AddWithValue("@lastSyncVersion", lastSyncVersion);
 
                     using var reader = await changesCommand.ExecuteReaderAsync(cancellationToken);
-                    while (await reader.ReadAsync()) {
+                    while (await reader.ReadAsync(cancellationToken)) {
                         var operation = reader["SYS_CHANGE_OPERATION"].ToString();
                         var changeVersion = Convert.ToInt64(reader["SYS_CHANGE_VERSION"]);
 
+                        // Collect row data, handling potential null values for deleted rows
                         var rowData = new Dictionary<string, object>();
                         for (int i = 0; i < reader.FieldCount; i++) {
                             var columnName = reader.GetName(i);
+
+                            // Exclude system columns from row data
                             if (columnName != "SYS_CHANGE_VERSION" && columnName != "SYS_CHANGE_OPERATION") {
-                                rowData[columnName] = reader.GetValue(i);
+                                rowData[columnName] = reader.IsDBNull(i) ? null : reader.GetValue(i);
                             }
                         }
 
@@ -106,6 +115,7 @@ namespace IV.SqlServer2CouchDbSync {
                             TableName = tableName,
                             ChangeVersion = changeVersion,
                             ChangeOperation = operation,
+                            PrimaryKeyColumn = primaryKeyColumn,
                             RowData = rowData
                         });
                     }
@@ -113,11 +123,10 @@ namespace IV.SqlServer2CouchDbSync {
             }
             catch (Exception ex) {
                 Console.WriteLine($"Error retrieving changes: {ex.Message}");
-                //throw;
+                // Log the error without re-throwing it to prevent service crashes.
             }
 
             return changes;
         }
-
     }
 }
