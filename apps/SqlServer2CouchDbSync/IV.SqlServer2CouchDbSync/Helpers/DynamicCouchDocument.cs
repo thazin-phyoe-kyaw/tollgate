@@ -1,7 +1,9 @@
 ﻿using CouchDB.Driver.Types;
+using System.Text.Json.Serialization;
 
 namespace IV.SqlServer2CouchDbSync {
     public class DynamicCouchDocument : CouchDocument {
+        [JsonExtensionData]
         public Dictionary<string, object> Fields { get; set; } = new Dictionary<string, object>();
 
         public DynamicCouchDocument() { }
