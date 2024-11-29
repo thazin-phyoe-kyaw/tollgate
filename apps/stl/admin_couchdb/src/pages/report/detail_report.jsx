@@ -3,7 +3,7 @@ import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
-import { dateFormatter, stringChangeFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
+import { dateFormatter, laneNameFormatter, stringChangeFormatter, tollGateNameFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney, numberWithCommas } from "../../helpers/number_helper";
@@ -251,11 +251,11 @@ const TollLaneDetailReport = (props) => {
         valueFormatter: dateFormatter,
         width: 150,
       },
-      { headerName: "Lane", field: "TollLaneName", width: 120 },
+      { headerName: "Lane", field: "TollLaneId",       valueFormatter: laneNameFormatter, width: 120 },
       {
         headerName: "TollGate Name",
-        field: "TollgateName",
-        valueFormatter: stringChangeFormatter,
+        field: "TollgateId",
+        valueFormatter: tollGateNameFormatter,
         width: 150,
       },
       { headerName: "Weight", field: "Weight", width: 100 },
@@ -351,7 +351,7 @@ const TollLaneDetailReport = (props) => {
                 Select Lane
               </option>
               {lanesByGate?.map((lane) => (
-                <option value={lane?.Name} key={lane.Id}>
+                <option value={lane?.Id} key={lane.Id}>
                   {lane?.Name}
                 </option>
               ))}

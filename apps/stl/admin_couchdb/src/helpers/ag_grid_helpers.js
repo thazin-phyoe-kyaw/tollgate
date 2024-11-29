@@ -71,6 +71,38 @@ export const vehicleClassFormatter = (params) => {
 
   return "0";
 };
+export const laneNameFormatter = (params) => {
+  if (params.value) {
+    const d = `Lane ${params.value}`;
+    return d;
+  }
+
+  return "0";
+};
+
+export const tollGateNameFormatter = (params) => {
+  if (params.value) {
+    switch (params.value) {
+      case 1:
+        return "ရွာသစ် တိုးဂိတ်";
+      case 2:
+        return "ဘုရားကြီး တိုးဂိတ်";
+      case 3:
+        return "သပြေကန်  တိုးဂိတ်";
+      case 4:
+        return "သံတံတား  တိုးဂိတ်";
+      case 5:
+        return "ကြာပန်း တိုးဂိတ်";
+      case 6:
+        return "ကွင်းကူး  တိုးဂိတ်";
+      default:
+        return "";
+    }
+  }
+
+  return " "; 
+};
+
 
 export const durationGetter = (params) => {
   console.log("In duration");
