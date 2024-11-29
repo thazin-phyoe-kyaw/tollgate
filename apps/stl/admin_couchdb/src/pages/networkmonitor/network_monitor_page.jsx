@@ -6,16 +6,9 @@ import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-mod
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
 import { useAuth } from "../../auth/auth_provider";
-import {
-  dateFormatter,
-  dateOnlyFormatter,
-} from "../../helpers/ag_grid_helpers";
+import { dateFormatter, dateOnlyFormatter } from "../../helpers/ag_grid_helpers";
 import { DeleteUser, GetDevices, GetDevicesByGateName } from "../../data";
-import {
-  PCIcon,
-  CameraIcon,
-  BarrierIcon,
-} from "../../assets/icons/svg_icons";
+import { PCIcon, CameraIcon, BarrierIcon } from "../../assets/icons/svg_icons";
 import DeleteConfirmationBox from "../../components/delete_confirmation_box";
 import withUser from "../../hocs/with_user";
 
@@ -42,7 +35,7 @@ const NetworkMonitorPage = (props) => {
     try {
       let data;
       if (gateFromEnv === "PORTAL" && gate) {
-        data = await GetDevicesByGateName(gate); 
+        data = await GetDevicesByGateName(gate);
       } else if (gateFromEnv !== "PORTAL") {
         data = await GetDevices();
       }
@@ -59,8 +52,6 @@ const NetworkMonitorPage = (props) => {
     }, 10000);
     return () => clearInterval(intervalId);
   }, [fetchData]);
-
-
 
   const handleDeleteConfirmPopupClose = async (confirm) => {
     try {
@@ -162,9 +153,7 @@ const NetworkMonitorPage = (props) => {
   return (
     <div className="relative flex flex-col h-full">
       <div className="w-full flex flex-row px-6 py-0 lg:hidden place-content-center">
-        <span className="text-3xl font-semibold capitalize ">
-          Network Monitor
-        </span>
+        <span className="text-3xl font-semibold capitalize ">Network Monitor</span>
       </div>
       <div>
         {gateFromEnv === "PORTAL" ? (
@@ -185,7 +174,6 @@ const NetworkMonitorPage = (props) => {
                 ))}
               </select>
             </div>
-        
           </>
         ) : null}
       </div>
@@ -202,10 +190,7 @@ const NetworkMonitorPage = (props) => {
           enableCellTextSelection={true}
           onGridReady={onGridReady}
         ></AgGridReact>
-        <DeleteConfirmationBox
-          id="delete-confirm"
-          onClose={handleDeleteConfirmPopupClose}
-        />
+        <DeleteConfirmationBox id="delete-confirm" onClose={handleDeleteConfirmPopupClose} />
       </div>
     </div>
   );
