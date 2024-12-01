@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "Z:\\projs5\\tgms\\apps\\CouchDbReplicationMonitor\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{63163BD2-ED97-4006-9451-0F677FC20FEC}|CouchDbReplicationMonitor\\CouchDbReplicationMonitor.csproj|z:\\projs5\\tgms\\apps\\couchdbreplicationmonitor\\couchdbreplicationmonitor\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{63163BD2-ED97-4006-9451-0F677FC20FEC}|CouchDbReplicationMonitor\\CouchDbReplicationMonitor.csproj|solutionrelative:couchdbreplicationmonitor\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{8CCC6F11-ACD9-427B-B2BE-C34431B91BA2}|CheckRepliStatus\\CheckRepliStatus.csproj|z:\\projs5\\tgms\\apps\\couchdbreplicationmonitor\\checkreplistatus\\couchdbreplicationstatuschecker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8CCC6F11-ACD9-427B-B2BE-C34431B91BA2}|CheckRepliStatus\\CheckRepliStatus.csproj|solutionrelative:checkreplistatus\\couchdbreplicationstatuschecker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,14 +19,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "Z:\\projs5\\tgms\\apps\\CouchDbReplicationMonitor\\CouchDbReplicationMonitor\\Program.cs",
-              "RelativeDocumentMoniker": "CouchDbReplicationMonitor\\Program.cs",
-              "ToolTip": "Z:\\projs5\\tgms\\apps\\CouchDbReplicationMonitor\\CouchDbReplicationMonitor\\Program.cs",
-              "RelativeToolTip": "CouchDbReplicationMonitor\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Title": "CouchDBReplicationStatusChecker.cs",
+              "DocumentMoniker": "Z:\\projs5\\tgms\\apps\\CouchDbReplicationMonitor\\CheckRepliStatus\\CouchDBReplicationStatusChecker.cs",
+              "RelativeDocumentMoniker": "CheckRepliStatus\\CouchDBReplicationStatusChecker.cs",
+              "ToolTip": "Z:\\projs5\\tgms\\apps\\CouchDbReplicationMonitor\\CheckRepliStatus\\CouchDBReplicationStatusChecker.cs",
+              "RelativeToolTip": "CheckRepliStatus\\CouchDBReplicationStatusChecker.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAwwKYAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2024-11-27T06:17:05.117Z",
+              "WhenOpened": "2024-11-29T08:47:36.877Z",
               "EditorCaption": ""
             }
           ]

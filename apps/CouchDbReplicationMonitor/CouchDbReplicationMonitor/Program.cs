@@ -3,10 +3,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 
-namespace IV.SqlServer2CouchDbSync {
+namespace IV.CouchDbReplicationMonitor {
     public class Program {
         public static void Main(string[] args) {
-            var serviceName = "Couch Db Sync";
+            var serviceName = "Couch Db RepliMon";
             if (args.Length > 0) {
                 serviceName += "-" + args[0];
             }

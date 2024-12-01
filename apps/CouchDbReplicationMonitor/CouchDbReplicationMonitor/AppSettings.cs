@@ -1,4 +1,4 @@
-﻿namespace IV.SqlServer2CouchDbSync {
+﻿namespace IV.CouchDbReplicationMonitor {
     public class AppSettings {
         public string MsSqlServerConnectionString { get; set; }
         public string CouchDbUri { get; set; }
