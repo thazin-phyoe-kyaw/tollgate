@@ -72,8 +72,9 @@ export const classes = [
   { Name: "Class 22", Id: "22" },
 ];
 export const VehicleType = [
-  { label: "Pay Car", value: 1 },
   { label: "Free Car", value: 0 },
+  { label: "Pay Car", value: 1 },
+
   { label: "QR", value: 2 },
 ];
 
@@ -108,22 +109,22 @@ export function getDBName(gate) {
   let dbName;
   switch (gate) {
     case "YT":
-      dbName = "tolls_yt";
+      dbName = "yt_tolls";
       break;
     case "PYG":
-      dbName = "tolls_pyg";
+      dbName = "pyg_tolls";
       break;
     case "TBK":
-      dbName = "tolls_tpk";
+      dbName = "tpk_tolls";
       break;
     case "TTT":
-      dbName = "tolls_ttt";
+      dbName = "ttt_tolls";
       break;
     case "KP":
-      dbName = "tolls_kp";
+      dbName = "kp_tolls";
       break;
     case "KK":
-      dbName = "tolls_kk";
+      dbName = "kk_tolls";
       break;
     default:
       dbName = "";
