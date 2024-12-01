@@ -38,7 +38,7 @@ namespace IV.CouchDbReplicationMonitor {
                     _logger.LogWarning("Previous task is still running. Skipping this iteration at: {time}", DateTimeOffset.Now);
                 }
 
-                await Task.Delay(TimeSpan.FromSeconds(_settings.SyncIntervalInSec), stoppingToken);
+                await Task.Delay(TimeSpan.FromSeconds(_settings.MonitorIntervalInSec), stoppingToken);
             }
 
             _logger.LogInformation("Worker stopping at: {time}", DateTimeOffset.Now);
