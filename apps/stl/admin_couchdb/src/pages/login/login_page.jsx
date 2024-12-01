@@ -3,19 +3,15 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useForm, Controller } from "react-hook-form";
 import { useAuth } from "../../auth/auth_provider";
 import paths from "../../routes/paths";
-import logo from "../../assets/images/logo_login.png";
 import AppTitle from "../../components/appframe/app_title";
+import logo from '../../assets/images/STL-logo2.png'
 
 const LoginPage = () => {
   const [loginError, setLoginError] = useState();
   const [processing, setProcessing] = useState(false);
-
   const navigate = useNavigate();
   const location = useLocation();
   const auth = useAuth();
-
-  //console.log(location);
-
   const {
     control,
     register,
@@ -25,16 +21,20 @@ const LoginPage = () => {
     clearErrors,
     formState: { errors },
   } = useForm();
+  console.log(location)
+
   const onSubmit = async (data) => {
     clearErrors("sigin");
-    console.log(data.name);
     const user = await auth.signIn({ name: data.name, pwd: data.password });
     if (user) {
       console.log("User", user);
       let to = paths.home;
+      console.log(to)
+      console.log(location.state)
       if (location.state && location.state.from) {
         to = location.state.from;
       }
+      console.log(to)
       navigate(to, { replace: true });
     } else {
       setLoginError("Invalid Name or Password!");
@@ -49,13 +49,11 @@ const LoginPage = () => {
     <div className="flex flex-col justify-center items-center pt-10">
       <div className="card lg:w-96 w-80 bg-base-100 shadow-xl border-[1px]">
         <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
-          <figure className="pt-5">
-            <img src={logo} alt="Logo" width="256px" />
+          <figure className="pt-5 ">
+            <img src={logo} alt="Logo" className="rounded-full w-24 h-24" />
           </figure>
           <div className="card-body">
-            <h2 className="card-title gap-0">
-              {/* Login to <span className="text-primary px-1">0xCommunityCard</span>Admin */}
-              {/* Login to <span className="text-[#285680] text-md pl-1">0x</span> <span className="text-[#4482C3] text-md pr-1">CommunityCard</span>Admin */}
+            <h2 className="card-title ">
               Login to <AppTitle className="px-1" />
             </h2>
             <div className="flex flex-col"></div>
@@ -63,16 +61,6 @@ const LoginPage = () => {
               <label htmlFor="name" className="w-32 inline-block pr-2">
                 User Name
               </label>
-              {/* <input
-                name="name"
-                type="text"
-                placeholder="User Name"
-                className="input input-primary input-sm"
-                {...register("name", { required: "Name is required.", maxLength: 20 })}
-                onChange={(e) => {
-                  clearErrors("sigin");
-                }}
-              /> */}
               <Controller
                 name="name"
                 control={control}
@@ -98,17 +86,6 @@ const LoginPage = () => {
               <label htmlFor="password" className="w-24 inline-block pr-2">
                 Password
               </label>
-              {/* <input
-                id="password"
-                name="password"
-                type="password"
-                placeholder="Password"
-                className="input input-primary input-sm"
-                {...register("password", { required: "Password is required.", maxLength: 20 })}
-                onChange={(e) => {
-                  clearErrors("sigin");
-                }}
-              /> */}
               <Controller
                 name="password"
                 control={control}

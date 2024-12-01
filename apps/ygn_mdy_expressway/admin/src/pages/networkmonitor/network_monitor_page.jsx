@@ -109,7 +109,25 @@ const NetworkMonitorPage = (props) => {
       </span>
     );
   };
-
+  const getServerIP = () => {
+    switch (gateFromEnv) {
+      case "1":
+        return "192.168.8.150";
+      case "2":
+        return "192.168.0.200";
+      case "3":
+        return "192.168.100.200";
+      case "4":
+        return "192.168.1.160";
+      case "5":
+        return "192.168.1.160";
+      case "6":
+        return "192.168.1.160";
+      default:
+        return "Invalid gate"; 
+    }
+  };
+  
   const modules = useMemo(() => [ClientSideRowModelModule], []);
 
   const columnDefs = useMemo(
@@ -142,9 +160,21 @@ const NetworkMonitorPage = (props) => {
         valueFormatter: dateFormatter,
         width: 150,
       },
+      {
+        headerName: "Server Ip",
+        field: "",
+        valueFormatter: getServerIP,
+        width: 150,
+      },
+      {
+        headerName: "Lane Ip",
+        field: "ip",
+        width: 150,
+      },
     ],
     []
   );
+  console.log(devices)
 
   const defaultColDef = useMemo(
     () => ({

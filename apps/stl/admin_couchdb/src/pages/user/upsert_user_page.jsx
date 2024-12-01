@@ -1,5 +1,4 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable react-refresh/only-export-components */
+
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import withUser from "../../hocs/with_user";
@@ -13,8 +12,9 @@ import cuid from "cuid";
 
 const initialData = {
   name: "",
-  // password: "",
-  // role: "",
+  password: "",
+  role: "MOBILE",
+  type:"user",
   status: [],
   tollGateName:[]
 };
@@ -45,21 +45,19 @@ const UpsertUserPage = (props) => {
   }, []);
 
   const handleSave = async (data) => {
-    console.log(data.status)
-    console.log(data.status[0])
-  console.log(Boolean(data.status),"SAVEDATA")
+    console.log(data,"DATA")
     setProcessing(true);
     const user = {
-      Id:cuid(),
-      _id:`org.couchdb.user:${data.name}`,
+      // Id:cuid(),
+      _id:userId,
       name: data.name,
       type:"user",
-      
-      // password: data.password,
-      roles: ["portal"],
+      password: data.password,
+      roles: "MOBILE",
       status:data?.status,
       tollGateName:data?.tollGateName?.join(',')
     };
+    console.log(user)
 
     if (userId) {
       const ret = await UpdateUser(user);
@@ -71,7 +69,6 @@ const UpsertUserPage = (props) => {
   };
 
   const handleBack = () => {
-    // navigate(-1);
     navigate(paths.mobile_user);
   };
 

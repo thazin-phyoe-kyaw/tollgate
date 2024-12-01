@@ -13,8 +13,8 @@
 	<Copyright>© Intellivale Ltd. All rights reserved.</Copyright>
 	<Product>TollLane Cash Collector</Product>
 	<Company>Intellivale Ltd.</Company>
-	<FileVersion>5.1.0</FileVersion>
-	<AssemblyVersion>5.1.0</AssemblyVersion>
+	<FileVersion>5.3.0</FileVersion>
+	<AssemblyVersion>5.3.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>

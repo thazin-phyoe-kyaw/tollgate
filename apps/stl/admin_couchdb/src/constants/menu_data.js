@@ -35,13 +35,14 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
-          {
-            id: "tolllane.section",
-            name: "Section Report",
-            link: paths.section_report,
-            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
-            active: true,
-          },
+          // CLOSE TEMP
+          // {
+          //   id: "tolllane.section",
+          //   name: "Section Report",
+          //   link: paths.section_report,
+          //   roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+          //   active: true,
+          // },
           // {
           //   id: "tolllane.lane_report",
           //   name: "Daily Lane Report",
@@ -70,14 +71,15 @@ const menuData = [
   // {
   //   id: "separator1",
   // },
-  {
-    id: "network_monitor",
-    name: "System Status",
-    link: paths.network_monitor,
-    icon: NetworkIcon,
-    roles: [ROLES.all],
-    active: true,
-  },
+    // CLOSE TEMP
+  // {
+  //   id: "network_monitor",
+  //   name: "System Status",
+  //   link: paths.network_monitor,
+  //   icon: NetworkIcon,
+  //   roles: [ROLES.all],
+  //   active: true,
+  // },
   {
     id: "separator2",
   },

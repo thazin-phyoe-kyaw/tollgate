@@ -102,6 +102,9 @@ export const GetTollRecordByDate = async (
   if (vehicleType == 2) {
     arr.push({ isQR: { $eq: true } });
   }
+  if (vehicleType == 3) {
+    arr.push({ freePass: { $eq: "Handwriting" } });
+  }
   console.log("arr", arr);
   const docs = await getDocsBySelector("tollrecords", {
     selector: {
@@ -148,12 +151,12 @@ export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, secti
   if (docs.length === 0) {
     return null;
   }
-  console.log(arr)
+  console.log(arr);
   return docs;
 };
 export const GetSectionRecordByLane = async (gateCode, lane, section) => {
-  console.log(typeof(gateCode))
-  console.log(gateCode)
+  console.log(typeof gateCode);
+  console.log(gateCode);
   let arr = [];
 
   if (gateCode !== "") {
@@ -175,10 +178,9 @@ export const GetSectionRecordByLane = async (gateCode, lane, section) => {
   if (docs.length === 0) {
     return null;
   }
-  console.log(arr)
+  console.log(arr);
   return docs;
 };
-
 
 export const GetBarrierActionRecordByDate = async (sdate, edate, lane, section) => {
   let arr = [];
@@ -341,15 +343,9 @@ export const GetLaneRecordByDate = async (
   return result;
 };
 
-export const getSectionDetailRecord = async (
-  gateCode,
-  laneId,
-  sectionNo,
-  skip = 0,
-  limit = 10000
-) => {
+export const getSectionDetailRecord = async (gateCode, laneId, sectionNo, skip = 0, limit = 10000) => {
   let arr = [];
-  
+
   const docs = await getDocsBySelector("tollrecords", {
     selector: {
       $and: arr,

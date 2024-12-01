@@ -16,14 +16,10 @@ export const setAccessToken = (token) => {
 const AuthProvider = ({ children }) => {
   // get setUser from zustand store
   const userStore = useUserStore();
-
   const setStoreUser = userStore.setUser;
-
   const signIn = async (signInUser) => {
-    console.log("In SignIn");
     try {
       const loginUser = await logIn(signInUser);
-      console.log(loginUser);
       if (loginUser) {
         setStoreUser(loginUser);
         return loginUser;
@@ -35,8 +31,6 @@ const AuthProvider = ({ children }) => {
   };
 
   const signOut = async () => {
-    console.log("In SignOut");
-
     await logOut();
     setStoreUser(null);
   };

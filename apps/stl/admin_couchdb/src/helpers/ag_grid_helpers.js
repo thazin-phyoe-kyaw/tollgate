@@ -1,11 +1,7 @@
 import { format, parseISO } from "date-fns";
-import {
-  getDifferenceInHourAndMin,
-  getDifferenceInHourMinAndSec,
-  getDifferenceInMinAndSec,
-} from "./date_helpers";
+import { getDifferenceInHourMinAndSec } from "./date_helpers";
 import { formatMoney } from "./number_helper";
-import { formatInTimeZone, toZonedTime } from "date-fns-tz";
+import { toZonedTime } from "date-fns-tz";
 
 export const dateFormatter = (params) => {
   if (params && params.value) {
@@ -30,9 +26,6 @@ export const timeFormatterDetail = (params) => {
     const dd = new Date(params.value);
     const formattedTime = format(dd, "h:mm a");
     return formattedTime;
-    // const d = toZonedTime(params.value);
-    // if (isNaN(d)) return "-";
-    // return format(d, "hh:mm a");
   }
   return "-";
 };
@@ -78,6 +71,38 @@ export const vehicleClassFormatter = (params) => {
 
   return "0";
 };
+export const laneNameFormatter = (params) => {
+  if (params.value) {
+    const d = `Lane ${params.value}`;
+    return d;
+  }
+
+  return "0";
+};
+
+export const tollGateNameFormatter = (params) => {
+  if (params.value) {
+    switch (params.value) {
+      case 1:
+        return "ရွာသစ် တိုးဂိတ်";
+      case 2:
+        return "ဘုရားကြီး တိုးဂိတ်";
+      case 3:
+        return "သပြေကန်  တိုးဂိတ်";
+      case 4:
+        return "သံတံတား  တိုးဂိတ်";
+      case 5:
+        return "ကြာပန်း တိုးဂိတ်";
+      case 6:
+        return "ကွင်းကူး  တိုးဂိတ်";
+      default:
+        return "";
+    }
+  }
+
+  return " "; 
+};
+
 
 export const durationGetter = (params) => {
   console.log("In duration");

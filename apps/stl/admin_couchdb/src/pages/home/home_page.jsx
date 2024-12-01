@@ -1,298 +1,79 @@
+
+
 import React, { useEffect, useState } from "react";
-import { Line, Bar } from "react-chartjs-2";
 import "chart.js/auto";
-import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend } from "chart.js";
-import { AllClasses, AllClassId } from "../../data/helpers";
-import { GetTollRecordByDate } from "../../data/toll_records_couchdb";
-import { useNavigate, useNavigation } from "react-router-dom";
-ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
-
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+import { CarIcon, MoneyIcon } from "../../assets/icons/svg_icons";
+import { formatMoney } from "../../helpers/number_helper";
+import { GetGates, GetTollRecordByGate } from "../../data/toll_records_couchdb";
+import { useNavigate } from "react-router-dom";
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Title,
+  Tooltip,
+  Legend
+);
 const HomePage = () => {
-  const navigate = useNavigate();
-  const [last7Days, setLast7Days] = useState([]);
-  const [laneId, setLaneId] = useState();
-  const [tollrecord, setTollRecords] = useState([]);
-  const [totalCount, setTotalCount] = useState(0);
-  const [totalAmount, setTotalAmount] = useState(0);
-  const [freecount, setFreeCount] = useState(0);
-  const [qrcount, setQRCount] = useState(0);
-  const [classdatacount, setClassDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-  const [qrdatacount, setQRDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-  const [classdataamount, setClassDataAmount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-  const [datedatacount, setDateDataCount] = useState([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-  const [datedataamount, setDateDataAmount] = useState([0, 0, 0, 0, 0, 0, 0]);
-
-  const getLast7Days = () => {
-    const dates = [];
-    for (let i = 7; i >= 1; i--) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      dates.push(date.toLocaleDateString());
-    }
-
-    return dates;
-  };
-  const gateCode = import.meta.env.VITE_GATE_CODE;
-
+  const dbs = ["pyg_tolls", "yt_tolls", "ttt_tolls", "kp_tolls", "kk_tolls", "tpk_tolls"]
+  const [gateSummaries, setGateSummaries] = useState([]);
+  const navigate = useNavigate()
   const getTollRecords = async () => {
     let starttime = new Date();
-    starttime.setHours(6, 30, 0, 0);
-    let etime = new Date();
-    let endtime = new Date(etime.getTime() + (6 * 60 + 30) * 60000);
-    console.log("Before get tollrecord");
-    const tollrecords = await GetTollRecordByDate(gateCode, starttime, endtime, laneId);
-    console.log("After get tollrecord");
+    starttime.setHours(0, 0, 0, 0);
+    let endtime = new Date();
+    endtime.setHours(23, 59, 59, 999);
 
-    if (tollrecords?.length > 0) {
-      const vehicleClassMap = {};
-      tollrecords.forEach((d) => {
-        const vehicleclass = d.vehicleClassCode;
-        if (!vehicleClassMap[vehicleclass]) {
-          vehicleClassMap[vehicleclass] = {
-            vclass: vehicleclass,
-            count: 0,
-            freecount: 0,
-            qrcount: 0,
-            amount: 0,
-          };
-        }
-        vehicleClassMap[vehicleclass].count += d.totalFare > 0 ? 1 : 0;
-        vehicleClassMap[vehicleclass].freecount += d.isFreePass ? 1 : 0;
-        vehicleClassMap[vehicleclass].qrcount += d.isQR ? 1 : 0;
-        vehicleClassMap[vehicleclass].amount += d.totalFare > 0 ? d.totalFare : 0;
+    try {
+      const tollRecords = await Promise.all(
+        dbs.map(async db => ({
+          dbName: db,
+          records: await GetTollRecordByGate(db, starttime, endtime)
+        }))
+      );
+      console.log(tollRecords)
+
+      const transformedData = tollRecords.map(({ dbName, records }) => {
+
+        let totalCount = 0;
+        let totalAmount = 0;
+        let freePassCount = 0;
+
+        records.forEach(record => {
+          totalCount += 1;
+
+          if (record.IsFreePass) {
+            freePassCount += 1;
+          } else {
+            totalAmount += record.TollFare;
+          }
+        });
+
+        return {
+          dbName,
+          totalCount,
+          totalAmount,
+          freePassCount,
+        };
       });
+      setGateSummaries(transformedData)
 
-      const result = Object.values(vehicleClassMap);
-      const classes = AllClassId;
-
-      let amounts = new Array(classes.length).fill(0);
-      let counts = new Array(classes.length).fill(0);
-      let freecounts = new Array(classes.length).fill(0);
-      let qrcounts = new Array(classes.length).fill(0);
-
-      result.forEach((record) => {
-        const index = classes.indexOf(record.vclass);
-        if (index !== -1) {
-          amounts[index] = record.amount;
-          counts[index] = record.count;
-          freecounts[index] = record.freecount;
-          qrcounts[index] = record.qrcount;
-        }
-      });
-
-      const totalCarCount = tollrecords.length;
-      const totalAmount = tollrecords.reduce((a, b) => a + (b.tollFare > 0 ? parseInt(b.tollFare) : 0), 0);
-      const freeCount = tollrecords.filter((t) => t.isFreePass).length;
-      const qrCount = tollrecords.filter((t) => t.isQR).length;
-
-      setFreeCount(freeCount);
-      setQRCount(qrCount);
-      setClassDataCount(counts);
-      setDateDataCount(freecounts);
-      setQRDataCount(qrcounts);
-      setClassDataAmount(amounts);
-      setTotalCount(totalCarCount - freeCount);
-      setTotalAmount(totalAmount);
+    } catch (error) {
+      console.error("Error fetching toll records:", error);
     }
   };
-
-  const getTodayTotal = async () => {
-    if (tollrecord.length > 0) {
-      const tollrecords = tollrecord;
-      let totalCarCount = tollrecord.length();
-      let totalAmount = tollrecord.reduce((a, b) => a + parseInt(b.tollFare), 0);
-    }
-  };
-
-  const getCarCountByClasses = async () => {
-    const dates = [];
-  };
-
-  const options = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(Free)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-        grid: {
-          drawOnChartArea: false,
-        },
-      },
-    },
-  };
-  const option1 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(QR)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-        grid: {
-          drawOnChartArea: false,
-        },
-      },
-    },
-  };
-  const options3 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(Cash)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-        grid: {
-          drawOnChartArea: false,
-        },
-      },
-    },
-  };
-  const data = {
-    // labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
-    labels: AllClasses,
-    datasets: [
-      {
-        label: "Total Car Count",
-        data: datedatacount, //[500, 1000, 1500, 2000, 2500, 3000, 3500],
-        fill: false,
-        borderColor: "rgb(53, 162, 235)",
-        backgroundColor: "rgba(53, 162, 235, 0.5)",
-        yAxisID: "y1",
-      },
-    ],
-  };
-
-  const options2 = {
-    responsive: true,
-    interaction: {
-      mode: "index",
-      intersect: false,
-    },
-    stacked: false,
-    plugins: {
-      title: {
-        display: true,
-        text: "Today Class Report(Free)",
-      },
-    },
-    scales: {
-      y: {
-        type: "linear",
-        display: true,
-        position: "left",
-      },
-      y1: {
-        type: "linear",
-        display: true,
-        position: "right",
-
-        // grid line settings
-        grid: {
-          drawOnChartArea: false, // only want the grid lines for one axis to show up
-        },
-      },
-    },
-  };
-
-  const data2 = {
-    // labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
-    labels: AllClasses,
-    datasets: [
-      {
-        label: "Total Fare",
-        data: classdataamount,
-        //data: [3700, 62200, 28200, 0, 9600, 61200, 56000, 2100, 154500, 18000, 0, 12800, 123000, 7200, 8000, 45500, 8000, 0, 6000, 0, 275000, 28500, 0],
-        fill: false,
-        borderColor: "rgb(34,139,34)",
-        backgroundColor: "rgb(34,139,34)",
-        yAxisID: "y",
-      },
-      {
-        label: "Total Car Count",
-        data: classdatacount,
-        // data: [37, 311, 95, 0, 24, 102, 56, 3, 103, 12, 0, 16, 83, 4, 4, 13, 4, 0, 1, 0, 25, 19, 0],
-        fill: false,
-        borderColor: "rgb(228, 208, 10)",
-        backgroundColor: "rgb(228, 208, 10)",
-        yAxisID: "y1",
-      },
-    ],
-  };
-
-  const data3 = {
-    // labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"],
-    labels: AllClasses,
-    datasets: [
-      {
-        label: "Total Car Count",
-        data: qrdatacount,
-        // data: [37, 311, 95, 0, 24, 102, 56, 3, 103, 12, 0, 16, 83, 4, 4, 13, 4, 0, 1, 0, 25, 19, 0],
-        fill: false,
-        borderColor: "#741ee6",
-        backgroundColor: "#741ee6",
-        yAxisID: "y1",
-      },
-    ],
-  };
-
-  const today_kyats = 16000;
-  const today_usd = 6153.84;
-
-  // useEffect(() => {
-  //   setLast7Days(getLast7Days());
-  //   getTollRecords();
-  // }, []);
-
   const Refetch = async () => {
-    setLast7Days(getLast7Days());
     getTollRecords();
   };
 
@@ -300,92 +81,64 @@ const HomePage = () => {
     RefetchForTimer();
     const intervalId = setInterval(RefetchForTimer, 100000);
 
-    // cleanup function to clear interval
     return () => clearInterval(intervalId);
   }, []);
   const RefetchForTimer = () => {
     Refetch();
+  }
+
+
+  const gateNames = {
+    yt_tolls: "ရွာသစ် တိုးဂိတ်",
+    pyg_tolls: "ဘုရားကြီး တိုးဂိတ်",
+    tpk_tolls: "သပြေကန် တိုးဂိတ်",
+    ttt_tolls: "သံတံတား တိုးဂိတ်",
+    kp_tolls: "ကြာပန်း တိုးဂိတ်",
+    kk_tolls: "ကွင်းကူး တိုးဂိတ်",
   };
 
-  // useEffect(() => {
-  //   getCarCountByClasses();
-  // }, []);
+  function codetoName(gateCode) {
+    return gateNames[gateCode];
+  }
+
+
   return (
-    <div className="flex flex-col">
-      <div className="flex flex-col justify-center items-center">
-        <div className="flex flex-wrap items-center ">
-          <div className="card w-56 h-40 bg-[#0ea5e9] shadow-xl mx-8">
+    <div className="p-2  flex-col h-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 overflow-y-scroll">
+      {gateSummaries?.map((gate) => (
+        <div
+          className="flex flex-col justify-center items-center"
+          key={gate.dbName}
+          onClick={() => navigate(`gate_detail?gatecode=${gate?.dbName}`)}
+        >
+          <div className="card w-80 sm:w-72 xl:w-72 h-54 bg-[#6d9fa8] shadow-xl">
             <div className="card-body">
-              <h2 className="card-title text-white">Today Cash</h2>
+              <h2 className="card-title text-white mb-4">
+                {codetoName(gate?.dbName)}
+              </h2>
               <div className="flex flex-row">
-                <label className="pl-5 text-white">Total Count: {totalCount}</label>
+                <CarIcon />
+                <label className="pl-5 text-white">
+                  Total Count: {gate.totalCount}
+                </label>
               </div>
               <div className="flex flex-row">
-                <label className="pl-5 text-white">Total Fare: {totalAmount.toLocaleString("en-US")}</label>
+                <MoneyIcon />
+                <label className="pl-5 text-white">
+                  Amount: {formatMoney(gate.totalAmount)} K
+                </label>
+              </div>
+              <div className="flex flex-row">
+                <CarIcon />
+                <label className="pl-5 text-white">
+                  Free Pass: {gate.freePassCount}
+                </label>
               </div>
             </div>
           </div>
-          <div className="w-30"></div>
-          <div>
-            <Bar options={options3} data={data2} width={700} height={300} />
-          </div>
         </div>
-      </div>
-
-      <div className="flex flex-col justify-center items-center">
-        <div className="flex flex-wrap items-center justify-between">
-          <div className="card w-56 h-40 bg-blue-900 shadow-xl mx-8">
-            <div className="card-body">
-              <h2 className="card-title text-white">Today QR</h2>
-              <div className="flex flex-wrap">
-                <label className="text-white font-semibold">Total Car Count:</label>
-                <label className="pl-5 text-white text-right">{qrcount}</label>
-              </div>
-            </div>
-          </div>
-          <div>{classdataamount.length > 0 && <Bar options={option1} data={data3} width={700} height={300} />}</div>
-        </div>
-      </div>
-
-      <div className="flex flex-col justify-center items-center">
-        <div className="flex flex-wrap items-center justify-between">
-          <div className="card w-56 h-40 bg-[#4f46e5] shadow-xl mx-8">
-            <div className="card-body">
-              <h2 className="card-title text-white">Today Free</h2>
-              <div className="flex flex-wrap">
-                <label className="text-white font-semibold">Total Car Count:</label>
-                <label className="pl-5 text-white text-right">{freecount}</label>
-              </div>
-            </div>
-          </div>
-          <div>{classdataamount.length > 0 && <Bar options={options} data={data} width={700} height={300} />}</div>
-        </div>
-        {gateCode === "PORTAL" ? (
-          <div className="flex justify-between mt-20 gap-5">
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=3Jun")}>
-              3Jun
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=PHYU")}>
-              PHYU
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=CJun")}>
-              CJun
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=MTL")}>
-              MTL
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=SKI")}>
-              SKI
-            </button>
-            <button className="btn btn-primary btn-md w-24" type="submit" onClick={() => navigate("gate_detail?gatecode=TGT")}>
-              TGT
-            </button>
-          </div>
-        ) : (
-          ""
-        )}
-      </div>
+      ))}
     </div>
+
   );
 };
 
