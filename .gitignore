@@ -130,3 +130,12 @@ dist
 .pnp.*
 
  .DS_Store
+/apps/CouchDbReplicationMonitor/CouchDbReplicationMonitor/CouchDbReplicationMonitor.csproj
+/apps/SqlServer2CouchDbSync/.DS_Store
+/apps/.DS_Store
+/.DS_Store
+/.gitignore
+/.gitignore
+/apps/CouchDbReplicationMonitor/IV.CouchDbReplicationMonitor.sln
+/apps/CouchDbReplicationMonitor/.DS_Store
+/apps/CouchDbReplicationMonitor/IV.CouchDbReplicationMonitor/Worker.cs

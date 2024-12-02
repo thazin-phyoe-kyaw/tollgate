@@ -5,6 +5,8 @@ VisualStudioVersion = 17.11.35303.130
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IV.CouchDbReplicationMonitor", "IV.CouchDbReplicationMonitor\IV.CouchDbReplicationMonitor.csproj", "{63163BD2-ED97-4006-9451-0F677FC20FEC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CheckRepliStatus", "CheckRepliStatus\CheckRepliStatus.csproj", "{680F9C05-1F78-49D0-B64B-2A17A887A440}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{63163BD2-ED97-4006-9451-0F677FC20FEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{63163BD2-ED97-4006-9451-0F677FC20FEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{63163BD2-ED97-4006-9451-0F677FC20FEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{680F9C05-1F78-49D0-B64B-2A17A887A440}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{680F9C05-1F78-49D0-B64B-2A17A887A440}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{680F9C05-1F78-49D0-B64B-2A17A887A440}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{680F9C05-1F78-49D0-B64B-2A17A887A440}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
