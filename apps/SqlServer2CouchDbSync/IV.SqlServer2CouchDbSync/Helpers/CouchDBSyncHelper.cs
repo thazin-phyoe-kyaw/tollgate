@@ -10,11 +10,6 @@ namespace IV.SqlServer2CouchDbSync {
         private readonly string _databaseNamePrefix;
 
         public CouchDBSyncHelper(string couchDbUri, string username, string password, string databaseNamePrefix) {
-            var customSettings = new JsonSerializerSettings {
-                Converters = { new DynamicCouchDocumentJsonConverter() },
-                Formatting = Formatting.Indented // Optional for pretty printing
-            };
-
             _couchClient = new CouchClient(new Uri(couchDbUri), c => {
                 c.UseBasicAuthentication(username, password);
             }

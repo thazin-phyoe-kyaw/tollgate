@@ -201,8 +201,14 @@ export const GetTollRecordByGate = async (
 ) => {
   let arr = [];
   console.log(dbName);
+  console.log(sdate);
+  // const formatDate = (date) => format(new Date(date), 'yyyy-MM-dd HH:mm:ss.SSS');
+  const formatDate = (date) => {
+    const fullDate = new Date(date);
+    const formatted = format(fullDate, "yyyy-MM-dd'T'HH:mm:ss.SSS");
+    return formatted.slice(0, -1);
+  };
 
-  const formatDate = (date) => format(new Date(date), "yyyy-MM-dd HH:mm:ss.SSS");
   if (sdate && edate) {
     const formattedSDate = formatDate(sdate);
     const formattedEDate = formatDate(edate);
@@ -211,7 +217,7 @@ export const GetTollRecordByGate = async (
   }
 
   if (lane) {
-    arr.push({ TollLaneName: { $eq: lane } });
+    arr.push({ TollLaneId: { $eq: +lane } });
   }
   if (cashier) {
     arr.push({ cashier: { $eq: cashier } });
@@ -230,7 +236,7 @@ export const GetTollRecordByGate = async (
   }
 
   if (vehicleType === 1) {
-    arr.push({ totalFare: { $gt: 0 } });
+    arr.push({ TollFare: { $gt: 0 } });
   }
   if (vehicleType === 0) {
     arr.push({ IsFreePass: { $eq: true } });
