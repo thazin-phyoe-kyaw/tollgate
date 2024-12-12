@@ -1,9 +1,6 @@
 import { getjSON, postJSON, putJSON } from "../../helpers/http_util";
 
 const couchdb_server = window._env_.DATA_API || "http://localhost:5984";
-console.log("Username:", window._env_.USERNAME);
-console.log("Password:", window._env_.USERNAME);
-console.log("Password:", window._env_.DATA_API);
 
 // const couchdb_server = window._env_.DATA_API || "http://192.168.100.200";
 const couchdb_session = "tgms.session";
@@ -214,11 +211,10 @@ export const updateDocument = async (database, doc) => {
   }
 };
 
-
 export const removeDocument = async (id, rev, database) => {
-  const username = import.meta.env. VITE_DB_USERNAME;
+  const username = import.meta.env.VITE_DB_USERNAME;
   const password = import.meta.env.VITE_DB_PASSWORD;
-  const base64Credentials = btoa(`${username}:${password}`);  
+  const base64Credentials = btoa(`${username}:${password}`);
 
   console.log(rev);
   console.log(database);
@@ -233,9 +229,9 @@ export const removeDocument = async (id, rev, database) => {
       method: "DELETE",
       headers: {
         Accept: "application/json",
-        Authorization: `Basic ${base64Credentials}`, 
+        Authorization: `Basic ${base64Credentials}`,
       },
-      credentials: "include",  
+      credentials: "include",
     });
     if (!response.ok) throw new Error("Failed to delete document");
     const data = await response.json();

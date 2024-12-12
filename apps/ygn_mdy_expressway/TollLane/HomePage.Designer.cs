@@ -23,42 +23,44 @@
         ///  the contents of this method with the code editor.
         /// </summary>
         private void InitializeComponent() {
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges35 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges1 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges2 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges3 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges4 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges5 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomePage));
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges36 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges37 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges38 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges39 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges40 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges41 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges42 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges43 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges44 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges45 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges46 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges47 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges48 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges49 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges50 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges51 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges52 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges53 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges54 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges55 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges56 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges57 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges58 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges59 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges60 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges61 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges62 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges63 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges64 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges65 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges66 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges67 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges68 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges6 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges7 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges8 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges9 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges10 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges11 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges19 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges20 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges21 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges22 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges23 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges24 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges25 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges26 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges27 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges28 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges29 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges30 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges31 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges32 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges33 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges34 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             panelHeader = new Panel();
+            tfiButton = new Guna.UI2.WinForms.Guna2Button();
+            barrierStatusButton = new Guna.UI2.WinForms.Guna2Button();
             labelAppName = new Label();
             labelCashier = new Label();
             labelGateName = new Label();
@@ -131,8 +133,6 @@
             textBox2 = new TextBox();
             label2 = new Label();
             voucherButton = new Guna.UI2.WinForms.Guna2Button();
-            barrierStatusButton = new Guna.UI2.WinForms.Guna2Button();
-            tfiButton = new Guna.UI2.WinForms.Guna2Button();
             panelHeader.SuspendLayout();
             panelFooter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxBarrierStatus).BeginInit();
@@ -153,8 +153,42 @@
             panelHeader.Controls.Add(labelTollLaneName);
             panelHeader.Location = new Point(0, 0);
             panelHeader.Name = "panelHeader";
-            panelHeader.Size = new Size(1701, 92);
+            panelHeader.Size = new Size(1716, 92);
             panelHeader.TabIndex = 0;
+            // 
+            // tfiButton
+            // 
+            tfiButton.BorderRadius = 30;
+            tfiButton.CustomizableEdges = customizableEdges1;
+            tfiButton.DisabledState.BorderColor = Color.DarkGray;
+            tfiButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            tfiButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            tfiButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            tfiButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            tfiButton.ForeColor = Color.White;
+            tfiButton.Location = new Point(1601, 14);
+            tfiButton.Name = "tfiButton";
+            tfiButton.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            tfiButton.Size = new Size(60, 60);
+            tfiButton.TabIndex = 19;
+            tfiButton.Text = "T";
+            // 
+            // barrierStatusButton
+            // 
+            barrierStatusButton.BorderRadius = 30;
+            barrierStatusButton.CustomizableEdges = customizableEdges3;
+            barrierStatusButton.DisabledState.BorderColor = Color.DarkGray;
+            barrierStatusButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            barrierStatusButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            barrierStatusButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            barrierStatusButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            barrierStatusButton.ForeColor = Color.White;
+            barrierStatusButton.Location = new Point(1513, 14);
+            barrierStatusButton.Name = "barrierStatusButton";
+            barrierStatusButton.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            barrierStatusButton.Size = new Size(60, 60);
+            barrierStatusButton.TabIndex = 18;
+            barrierStatusButton.Text = "B";
             // 
             // labelAppName
             // 
@@ -162,7 +196,7 @@
             labelAppName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             labelAppName.Location = new Point(412, 19);
             labelAppName.Name = "labelAppName";
-            labelAppName.Size = new Size(965, 45);
+            labelAppName.Size = new Size(980, 45);
             labelAppName.TabIndex = 17;
             labelAppName.TextAlign = ContentAlignment.TopCenter;
             // 
@@ -171,7 +205,7 @@
             labelCashier.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             labelCashier.AutoSize = true;
             labelCashier.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            labelCashier.Location = new Point(195, 25);
+            labelCashier.Location = new Point(210, 25);
             labelCashier.Margin = new Padding(5, 0, 5, 0);
             labelCashier.Name = "labelCashier";
             labelCashier.Size = new Size(86, 28);
@@ -185,7 +219,7 @@
             labelGateName.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             labelGateName.Location = new Point(410, 9);
             labelGateName.Name = "labelGateName";
-            labelGateName.Size = new Size(905, 45);
+            labelGateName.Size = new Size(920, 45);
             labelGateName.TabIndex = 14;
             labelGateName.Tag = " ";
             labelGateName.Text = "Toll Gate Management System v5.3";
@@ -219,15 +253,15 @@
             panelFooter.Controls.Add(barrierCloseButton);
             panelFooter.Controls.Add(barrierOpenButton);
             panelFooter.Controls.Add(vipButton);
-            panelFooter.Location = new Point(0, 1048);
+            panelFooter.Location = new Point(0, 943);
             panelFooter.Name = "panelFooter";
-            panelFooter.Size = new Size(1701, 124);
+            panelFooter.Size = new Size(1716, 124);
             panelFooter.TabIndex = 1;
             // 
             // testPrintButton
             // 
             testPrintButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            testPrintButton.CustomizableEdges = customizableEdges35;
+            testPrintButton.CustomizableEdges = customizableEdges5;
             testPrintButton.DisabledState.BorderColor = Color.DarkGray;
             testPrintButton.DisabledState.CustomBorderColor = Color.DarkGray;
             testPrintButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
@@ -236,9 +270,9 @@
             testPrintButton.ForeColor = Color.White;
             testPrintButton.Image = (Image)resources.GetObject("testPrintButton.Image");
             testPrintButton.ImageSize = new Size(60, 60);
-            testPrintButton.Location = new Point(513, 16);
+            testPrintButton.Location = new Point(528, 16);
             testPrintButton.Name = "testPrintButton";
-            testPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges36;
+            testPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges6;
             testPrintButton.Size = new Size(114, 91);
             testPrintButton.TabIndex = 78;
             testPrintButton.Click += testPrintButton_Click;
@@ -247,7 +281,7 @@
             // 
             pictureBoxBarrierStatus.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             pictureBoxBarrierStatus.BackColor = Color.Transparent;
-            pictureBoxBarrierStatus.Location = new Point(259, 18);
+            pictureBoxBarrierStatus.Location = new Point(274, 18);
             pictureBoxBarrierStatus.Margin = new Padding(3, 4, 3, 4);
             pictureBoxBarrierStatus.Name = "pictureBoxBarrierStatus";
             pictureBoxBarrierStatus.Size = new Size(75, 90);
@@ -274,16 +308,16 @@
             iconButtonClearData.BorderColor = Color.LightGray;
             iconButtonClearData.BorderThickness = 1;
             iconButtonClearData.CustomBorderColor = Color.White;
-            iconButtonClearData.CustomizableEdges = customizableEdges37;
+            iconButtonClearData.CustomizableEdges = customizableEdges7;
             iconButtonClearData.FillColor = Color.White;
             iconButtonClearData.Font = new Font("Microsoft Sans Serif", 12F);
             iconButtonClearData.ForeColor = Color.Black;
             iconButtonClearData.Image = (Image)resources.GetObject("iconButtonClearData.Image");
             iconButtonClearData.ImageSize = new Size(40, 40);
-            iconButtonClearData.Location = new Point(1296, 17);
+            iconButtonClearData.Location = new Point(1311, 17);
             iconButtonClearData.Margin = new Padding(5, 4, 5, 4);
             iconButtonClearData.Name = "iconButtonClearData";
-            iconButtonClearData.ShadowDecoration.CustomizableEdges = customizableEdges38;
+            iconButtonClearData.ShadowDecoration.CustomizableEdges = customizableEdges8;
             iconButtonClearData.Size = new Size(170, 91);
             iconButtonClearData.TabIndex = 20;
             iconButtonClearData.Text = "Clear Data";
@@ -295,16 +329,16 @@
             logoutButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             logoutButton.BorderColor = Color.LightGray;
             logoutButton.BorderThickness = 1;
-            logoutButton.CustomizableEdges = customizableEdges39;
+            logoutButton.CustomizableEdges = customizableEdges9;
             logoutButton.FillColor = Color.White;
             logoutButton.Font = new Font("Microsoft Sans Serif", 12F);
             logoutButton.ForeColor = Color.Black;
             logoutButton.Image = (Image)resources.GetObject("logoutButton.Image");
             logoutButton.ImageSize = new Size(40, 40);
-            logoutButton.Location = new Point(1503, 16);
+            logoutButton.Location = new Point(1518, 16);
             logoutButton.Margin = new Padding(5, 4, 5, 4);
             logoutButton.Name = "logoutButton";
-            logoutButton.ShadowDecoration.CustomizableEdges = customizableEdges40;
+            logoutButton.ShadowDecoration.CustomizableEdges = customizableEdges10;
             logoutButton.Size = new Size(170, 91);
             logoutButton.TabIndex = 19;
             logoutButton.Text = "Log Out";
@@ -355,13 +389,13 @@
             // 
             barrierCloseButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             barrierCloseButton.BackColor = Color.Azure;
-            barrierCloseButton.CustomizableEdges = customizableEdges41;
+            barrierCloseButton.CustomizableEdges = customizableEdges11;
             barrierCloseButton.FillColor = Color.OrangeRed;
             barrierCloseButton.Font = new Font("Microsoft Sans Serif", 12F);
             barrierCloseButton.ForeColor = Color.White;
-            barrierCloseButton.Location = new Point(1090, 17);
+            barrierCloseButton.Location = new Point(1105, 17);
             barrierCloseButton.Name = "barrierCloseButton";
-            barrierCloseButton.ShadowDecoration.CustomizableEdges = customizableEdges42;
+            barrierCloseButton.ShadowDecoration.CustomizableEdges = customizableEdges12;
             barrierCloseButton.Size = new Size(170, 90);
             barrierCloseButton.TabIndex = 6;
             barrierCloseButton.Text = "Barrier Close";
@@ -373,13 +407,13 @@
             barrierOpenButton.BackColor = Color.Azure;
             barrierOpenButton.BorderColor = Color.GreenYellow;
             barrierOpenButton.BorderThickness = 1;
-            barrierOpenButton.CustomizableEdges = customizableEdges43;
+            barrierOpenButton.CustomizableEdges = customizableEdges13;
             barrierOpenButton.FillColor = Color.FromArgb(0, 192, 0);
             barrierOpenButton.Font = new Font("Microsoft Sans Serif", 12F);
             barrierOpenButton.ForeColor = Color.White;
-            barrierOpenButton.Location = new Point(879, 17);
+            barrierOpenButton.Location = new Point(894, 17);
             barrierOpenButton.Name = "barrierOpenButton";
-            barrierOpenButton.ShadowDecoration.CustomizableEdges = customizableEdges44;
+            barrierOpenButton.ShadowDecoration.CustomizableEdges = customizableEdges14;
             barrierOpenButton.Size = new Size(170, 90);
             barrierOpenButton.TabIndex = 7;
             barrierOpenButton.Text = "Barrier Open";
@@ -391,13 +425,13 @@
             vipButton.BorderColor = Color.SandyBrown;
             vipButton.BorderRadius = 1;
             vipButton.BorderThickness = 1;
-            vipButton.CustomizableEdges = customizableEdges45;
+            vipButton.CustomizableEdges = customizableEdges15;
             vipButton.FillColor = Color.Gold;
             vipButton.Font = new Font("Microsoft Sans Serif", 12F);
             vipButton.ForeColor = Color.Black;
-            vipButton.Location = new Point(669, 17);
+            vipButton.Location = new Point(684, 17);
             vipButton.Name = "vipButton";
-            vipButton.ShadowDecoration.CustomizableEdges = customizableEdges46;
+            vipButton.ShadowDecoration.CustomizableEdges = customizableEdges16;
             vipButton.Size = new Size(170, 91);
             vipButton.TabIndex = 4;
             vipButton.Text = "VIP";
@@ -422,7 +456,7 @@
             panel3.Controls.Add(PreviousGateLabel);
             panel3.Controls.Add(CurrentGateLabel);
             panel3.Controls.Add(NextGateOneLabel);
-            panel3.Location = new Point(962, 99);
+            panel3.Location = new Point(977, 99);
             panel3.Name = "panel3";
             panel3.Size = new Size(713, 387);
             panel3.TabIndex = 2;
@@ -431,13 +465,13 @@
             // 
             NextGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             NextGateLabel.BackColor = Color.ForestGreen;
-            NextGateLabel.CustomizableEdges = customizableEdges47;
+            NextGateLabel.CustomizableEdges = customizableEdges17;
             NextGateLabel.FillColor = Color.ForestGreen;
             NextGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             NextGateLabel.ForeColor = Color.White;
             NextGateLabel.Location = new Point(531, 11);
             NextGateLabel.Name = "NextGateLabel";
-            NextGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges48;
+            NextGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges18;
             NextGateLabel.Size = new Size(170, 85);
             NextGateLabel.TabIndex = 59;
             NextGateLabel.Tag = "02";
@@ -617,13 +651,13 @@
             // 
             PreviousGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PreviousGateLabel.BackColor = Color.ForestGreen;
-            PreviousGateLabel.CustomizableEdges = customizableEdges49;
+            PreviousGateLabel.CustomizableEdges = customizableEdges19;
             PreviousGateLabel.FillColor = Color.ForestGreen;
             PreviousGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             PreviousGateLabel.ForeColor = Color.White;
             PreviousGateLabel.Location = new Point(9, 11);
             PreviousGateLabel.Name = "PreviousGateLabel";
-            PreviousGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges50;
+            PreviousGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges20;
             PreviousGateLabel.Size = new Size(170, 85);
             PreviousGateLabel.TabIndex = 58;
             PreviousGateLabel.Tag = "01";
@@ -634,14 +668,14 @@
             // 
             CurrentGateLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             CurrentGateLabel.BackColor = Color.FromArgb(255, 128, 128);
-            CurrentGateLabel.CustomizableEdges = customizableEdges51;
+            CurrentGateLabel.CustomizableEdges = customizableEdges21;
             CurrentGateLabel.Enabled = false;
             CurrentGateLabel.FillColor = Color.FromArgb(255, 128, 128);
             CurrentGateLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             CurrentGateLabel.ForeColor = Color.FromArgb(0, 0, 192);
             CurrentGateLabel.Location = new Point(183, 11);
             CurrentGateLabel.Name = "CurrentGateLabel";
-            CurrentGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges52;
+            CurrentGateLabel.ShadowDecoration.CustomizableEdges = customizableEdges22;
             CurrentGateLabel.Size = new Size(170, 85);
             CurrentGateLabel.TabIndex = 55;
             CurrentGateLabel.Tag = "01";
@@ -651,13 +685,13 @@
             // 
             NextGateOneLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             NextGateOneLabel.BackColor = Color.ForestGreen;
-            NextGateOneLabel.CustomizableEdges = customizableEdges53;
+            NextGateOneLabel.CustomizableEdges = customizableEdges23;
             NextGateOneLabel.FillColor = Color.ForestGreen;
             NextGateOneLabel.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             NextGateOneLabel.ForeColor = Color.White;
             NextGateOneLabel.Location = new Point(357, 11);
             NextGateOneLabel.Name = "NextGateOneLabel";
-            NextGateOneLabel.ShadowDecoration.CustomizableEdges = customizableEdges54;
+            NextGateOneLabel.ShadowDecoration.CustomizableEdges = customizableEdges24;
             NextGateOneLabel.Size = new Size(170, 85);
             NextGateOneLabel.TabIndex = 56;
             NextGateOneLabel.Tag = "01";
@@ -671,7 +705,7 @@
             labelVideoContainer.BorderStyle = BorderStyle.FixedSingle;
             labelVideoContainer.Location = new Point(28, 110);
             labelVideoContainer.Name = "labelVideoContainer";
-            labelVideoContainer.Size = new Size(845, 531);
+            labelVideoContainer.Size = new Size(860, 426);
             labelVideoContainer.TabIndex = 28;
             labelVideoContainer.Text = "Camera Video";
             labelVideoContainer.TextAlign = ContentAlignment.MiddleCenter;
@@ -681,7 +715,7 @@
             label8.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 10.2F);
-            label8.Location = new Point(879, 618);
+            label8.Location = new Point(894, 513);
             label8.Name = "label8";
             label8.Size = new Size(97, 23);
             label8.TabIndex = 30;
@@ -692,7 +726,7 @@
             label10.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 10.2F);
-            label10.Location = new Point(879, 700);
+            label10.Location = new Point(894, 595);
             label10.Name = "label10";
             label10.Size = new Size(53, 23);
             label10.TabIndex = 34;
@@ -703,7 +737,7 @@
             label11.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI", 10.2F);
-            label11.Location = new Point(879, 780);
+            label11.Location = new Point(894, 675);
             label11.Name = "label11";
             label11.Size = new Size(31, 23);
             label11.TabIndex = 36;
@@ -715,7 +749,7 @@
             labelTotalAmount.AutoSize = true;
             labelTotalAmount.BackColor = SystemColors.ControlLight;
             labelTotalAmount.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelTotalAmount.Location = new Point(1272, 846);
+            labelTotalAmount.Location = new Point(1287, 741);
             labelTotalAmount.Name = "labelTotalAmount";
             labelTotalAmount.Size = new Size(71, 46);
             labelTotalAmount.TabIndex = 43;
@@ -726,13 +760,13 @@
             cashButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             cashButton.BackColor = SystemColors.Control;
             cashButton.BorderRadius = 10;
-            cashButton.CustomizableEdges = customizableEdges55;
+            cashButton.CustomizableEdges = customizableEdges25;
             cashButton.FillColor = Color.Gold;
             cashButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             cashButton.ForeColor = Color.FromArgb(0, 0, 192);
-            cashButton.Location = new Point(1158, 912);
+            cashButton.Location = new Point(1173, 807);
             cashButton.Name = "cashButton";
-            cashButton.ShadowDecoration.CustomizableEdges = customizableEdges56;
+            cashButton.ShadowDecoration.CustomizableEdges = customizableEdges26;
             cashButton.Size = new Size(152, 115);
             cashButton.TabIndex = 44;
             cashButton.Text = "CASH";
@@ -743,13 +777,13 @@
             freeButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             freeButton.BackColor = SystemColors.Control;
             freeButton.BorderRadius = 10;
-            freeButton.CustomizableEdges = customizableEdges57;
+            freeButton.CustomizableEdges = customizableEdges27;
             freeButton.FillColor = Color.FromArgb(0, 192, 0);
             freeButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             freeButton.ForeColor = Color.White;
-            freeButton.Location = new Point(1341, 912);
+            freeButton.Location = new Point(1356, 807);
             freeButton.Name = "freeButton";
-            freeButton.ShadowDecoration.CustomizableEdges = customizableEdges58;
+            freeButton.ShadowDecoration.CustomizableEdges = customizableEdges28;
             freeButton.Size = new Size(152, 115);
             freeButton.TabIndex = 46;
             freeButton.Text = "FREE";
@@ -761,7 +795,7 @@
             labelNumberPlate.BackColor = SystemColors.Window;
             labelNumberPlate.BorderStyle = BorderStyle.FixedSingle;
             labelNumberPlate.Font = new Font("Segoe UI", 22.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelNumberPlate.Location = new Point(1009, 598);
+            labelNumberPlate.Location = new Point(1024, 493);
             labelNumberPlate.Margin = new Padding(5, 0, 5, 0);
             labelNumberPlate.Name = "labelNumberPlate";
             labelNumberPlate.Size = new Size(216, 63);
@@ -774,7 +808,7 @@
             label14.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label14.AutoSize = true;
             label14.Font = new Font("Segoe UI", 10.2F);
-            label14.Location = new Point(1308, 780);
+            label14.Location = new Point(1323, 675);
             label14.Name = "label14";
             label14.Size = new Size(114, 23);
             label14.TabIndex = 54;
@@ -785,7 +819,7 @@
             label15.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label15.AutoSize = true;
             label15.Font = new Font("Segoe UI", 10.2F);
-            label15.Location = new Point(1308, 700);
+            label15.Location = new Point(1323, 595);
             label15.Name = "label15";
             label15.Size = new Size(68, 23);
             label15.TabIndex = 52;
@@ -797,7 +831,7 @@
             labelFromGate.BackColor = SystemColors.Window;
             labelFromGate.BorderStyle = BorderStyle.FixedSingle;
             labelFromGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelFromGate.Location = new Point(1009, 678);
+            labelFromGate.Location = new Point(1024, 573);
             labelFromGate.Margin = new Padding(5, 0, 5, 0);
             labelFromGate.Name = "labelFromGate";
             labelFromGate.Size = new Size(218, 63);
@@ -811,7 +845,7 @@
             labelAllowWeight.BackColor = SystemColors.Window;
             labelAllowWeight.BorderStyle = BorderStyle.FixedSingle;
             labelAllowWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelAllowWeight.Location = new Point(1441, 762);
+            labelAllowWeight.Location = new Point(1456, 657);
             labelAllowWeight.Margin = new Padding(5, 0, 5, 0);
             labelAllowWeight.Name = "labelAllowWeight";
             labelAllowWeight.Size = new Size(218, 63);
@@ -826,7 +860,7 @@
             labelWeight.BackColor = SystemColors.Window;
             labelWeight.BorderStyle = BorderStyle.FixedSingle;
             labelWeight.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelWeight.Location = new Point(1441, 680);
+            labelWeight.Location = new Point(1456, 575);
             labelWeight.Margin = new Padding(5, 0, 5, 0);
             labelWeight.Name = "labelWeight";
             labelWeight.Size = new Size(218, 63);
@@ -841,7 +875,7 @@
             labelToGate.BackColor = SystemColors.Window;
             labelToGate.BorderStyle = BorderStyle.FixedSingle;
             labelToGate.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelToGate.Location = new Point(1009, 760);
+            labelToGate.Location = new Point(1024, 655);
             labelToGate.Margin = new Padding(5, 0, 5, 0);
             labelToGate.Name = "labelToGate";
             labelToGate.Size = new Size(218, 63);
@@ -855,7 +889,7 @@
             labelClass.BackColor = SystemColors.Window;
             labelClass.BorderStyle = BorderStyle.FixedSingle;
             labelClass.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            labelClass.Location = new Point(1441, 598);
+            labelClass.Location = new Point(1456, 493);
             labelClass.Margin = new Padding(5, 0, 5, 0);
             labelClass.Name = "labelClass";
             labelClass.Size = new Size(218, 63);
@@ -868,7 +902,7 @@
             label9.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 10.2F);
-            label9.Location = new Point(1308, 618);
+            label9.Location = new Point(1323, 513);
             label9.Name = "label9";
             label9.Size = new Size(52, 23);
             label9.TabIndex = 64;
@@ -879,7 +913,7 @@
             NumberPateButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             NumberPateButton.BackgroundImageLayout = ImageLayout.Center;
             NumberPateButton.Image = (Image)resources.GetObject("NumberPateButton.Image");
-            NumberPateButton.Location = new Point(1232, 598);
+            NumberPateButton.Location = new Point(1247, 493);
             NumberPateButton.Name = "NumberPateButton";
             NumberPateButton.Size = new Size(59, 63);
             NumberPateButton.TabIndex = 66;
@@ -891,15 +925,15 @@
             qrButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             qrButton.BackColor = SystemColors.Control;
             qrButton.BorderRadius = 10;
-            qrButton.CustomizableEdges = customizableEdges59;
+            qrButton.CustomizableEdges = customizableEdges29;
             qrButton.FillColor = Color.White;
             qrButton.Font = new Font("Segoe UI", 9F);
             qrButton.ForeColor = Color.White;
             qrButton.Image = (Image)resources.GetObject("qrButton.Image");
             qrButton.ImageSize = new Size(60, 60);
-            qrButton.Location = new Point(984, 912);
+            qrButton.Location = new Point(999, 807);
             qrButton.Name = "qrButton";
-            qrButton.ShadowDecoration.CustomizableEdges = customizableEdges60;
+            qrButton.ShadowDecoration.CustomizableEdges = customizableEdges30;
             qrButton.Size = new Size(141, 115);
             qrButton.TabIndex = 67;
             qrButton.Click += qrButton_Click;
@@ -943,13 +977,13 @@
             button12.BackColor = SystemColors.Control;
             button12.BorderColor = Color.White;
             button12.BorderRadius = 10;
-            button12.CustomizableEdges = customizableEdges61;
+            button12.CustomizableEdges = customizableEdges31;
             button12.FillColor = Color.FromArgb(0, 192, 0);
             button12.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button12.ForeColor = Color.White;
             button12.Location = new Point(27, 253);
             button12.Name = "button12";
-            button12.ShadowDecoration.CustomizableEdges = customizableEdges62;
+            button12.ShadowDecoration.CustomizableEdges = customizableEdges32;
             button12.Size = new Size(190, 80);
             button12.TabIndex = 69;
             button12.Text = "SECTION";
@@ -1113,7 +1147,7 @@
             panel5.Controls.Add(sectionLabel);
             panel5.Controls.Add(label23);
             panel5.Font = new Font("Segoe UI", 12F);
-            panel5.Location = new Point(29, 652);
+            panel5.Location = new Point(29, 547);
             panel5.Name = "panel5";
             panel5.Size = new Size(513, 392);
             panel5.TabIndex = 75;
@@ -1158,58 +1192,24 @@
             voucherButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             voucherButton.BackColor = SystemColors.Control;
             voucherButton.BorderRadius = 10;
-            voucherButton.CustomizableEdges = customizableEdges63;
+            voucherButton.CustomizableEdges = customizableEdges33;
             voucherButton.FillColor = Color.DarkOrange;
             voucherButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold);
             voucherButton.ForeColor = Color.White;
-            voucherButton.Location = new Point(1523, 912);
+            voucherButton.Location = new Point(1538, 807);
             voucherButton.Name = "voucherButton";
-            voucherButton.ShadowDecoration.CustomizableEdges = customizableEdges64;
+            voucherButton.ShadowDecoration.CustomizableEdges = customizableEdges34;
             voucherButton.Size = new Size(152, 115);
             voucherButton.TabIndex = 76;
             voucherButton.Text = "VOUCHER";
             voucherButton.Click += voucherButton_Click_1;
-            // 
-            // barrierStatusButton
-            // 
-            barrierStatusButton.BorderRadius = 30;
-            barrierStatusButton.CustomizableEdges = customizableEdges65;
-            barrierStatusButton.DisabledState.BorderColor = Color.DarkGray;
-            barrierStatusButton.DisabledState.CustomBorderColor = Color.DarkGray;
-            barrierStatusButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            barrierStatusButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            barrierStatusButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            barrierStatusButton.ForeColor = Color.White;
-            barrierStatusButton.Location = new Point(1513, 14);
-            barrierStatusButton.Name = "barrierStatusButton";
-            barrierStatusButton.ShadowDecoration.CustomizableEdges = customizableEdges66;
-            barrierStatusButton.Size = new Size(60, 60);
-            barrierStatusButton.TabIndex = 18;
-            barrierStatusButton.Text = "B";
-            // 
-            // tfiButton
-            // 
-            tfiButton.BorderRadius = 30;
-            tfiButton.CustomizableEdges = customizableEdges67;
-            tfiButton.DisabledState.BorderColor = Color.DarkGray;
-            tfiButton.DisabledState.CustomBorderColor = Color.DarkGray;
-            tfiButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            tfiButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            tfiButton.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            tfiButton.ForeColor = Color.White;
-            tfiButton.Location = new Point(1601, 14);
-            tfiButton.Name = "tfiButton";
-            tfiButton.ShadowDecoration.CustomizableEdges = customizableEdges68;
-            tfiButton.Size = new Size(60, 60);
-            tfiButton.TabIndex = 19;
-            tfiButton.Text = "T";
             // 
             // HomePage
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            ClientSize = new Size(1701, 1175);
+            ClientSize = new Size(1716, 1070);
             Controls.Add(voucherButton);
             Controls.Add(labelVideoContainer);
             Controls.Add(qrButton);

@@ -22,7 +22,6 @@ export const loadEnvVariables = () => {
     const constants = allConsts[env];
     window._env_ = constants;
   }
-  console.log(window._env_);
 };
 
 loadEnvVariables();

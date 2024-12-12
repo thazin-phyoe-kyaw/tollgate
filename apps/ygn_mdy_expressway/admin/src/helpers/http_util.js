@@ -31,7 +31,7 @@ const postPutJSON = async (url, data, method) => {
 };
 
 export const getjSON = async (url) => {
-  console.log(url)
+  console.log(url);
   try {
     const response = await fetch(url, {
       method: "GET",

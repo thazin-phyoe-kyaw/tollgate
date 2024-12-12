@@ -110,8 +110,7 @@ export const GetTollRecordByDate = async (
     selector: {
       $and: arr,
     },
-    skip,
-    limit,
+    limit: 100000,
   });
   console.log("docs", docs);
   if (docs.length === 0) {
@@ -146,7 +145,7 @@ export const GetSectionRecordByDate = async (gateCode, sdate, edate, lane, secti
     selector: {
       $and: arr,
     },
-    limit: 1000000,
+    limit: 100000,
   });
   if (docs.length === 0) {
     return null;
@@ -199,7 +198,7 @@ export const GetBarrierActionRecordByDate = async (sdate, edate, lane, section) 
     selector: {
       $and: arr,
     },
-    limit: 1000000,
+    limit: 100000,
   });
 
   if (docs.length === 0) {
@@ -239,7 +238,7 @@ export const GetClassRecordByDate = async (sdate, edate, type, direction, sublan
       selector: {
         $and: arr,
       },
-      limit: 1000000,
+      limit: 100000,
     });
 
     if (docs.length === 0) {

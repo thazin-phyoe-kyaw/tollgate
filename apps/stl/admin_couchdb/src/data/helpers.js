@@ -23,29 +23,7 @@ export const AllClasses = [
   "Class 22",
 ];
 
-export const AllClassId = [
-  "1",
-  "2",
-  "3",
-  "4",
-  "5",
-  "7",
-  "8",
-  "9",
-  "10",
-  "11",
-  "12",
-  "13",
-  "14",
-  "15",
-  "16",
-  "17",
-  "18",
-  "19",
-  "20",
-  "21",
-  "22",
-];
+export const AllClassId = ["1", "2", "3", "4", "5", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22"];
 
 export const classes = [
   { Name: "Class 1", Id: "1" },
@@ -105,6 +83,33 @@ export function getIdFromGateCode(gate) {
 }
 
 export function getDBName(gate) {
+  let dbName;
+  switch (gate) {
+    case "YT":
+      dbName = "tolls_yt";
+      break;
+    case "PYG":
+      dbName = "tolls_pyg";
+      break;
+    case "TBK":
+      dbName = "tolls_tpk";
+      break;
+    case "TTT":
+      dbName = "tolls_ttt";
+      break;
+    case "KP":
+      dbName = "tolls_kp";
+      break;
+    case "KK":
+      dbName = "tolls_kk";
+      break;
+    default:
+      dbName = "";
+  }
+  return dbName;
+}
+
+export function getUserLogName(gate) {
   let dbName;
   switch (gate) {
     case "YT":
