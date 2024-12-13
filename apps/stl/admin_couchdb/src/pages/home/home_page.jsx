@@ -27,7 +27,16 @@ ChartJS.register(
 );
 const HomePage = () => {
   const dbs = ["pyg_tolls", "yt_tolls", "ttt_tolls", "kp_tolls", "kk_tolls", "tpk_tolls"]
-  const [gateSummaries, setGateSummaries] = useState([]);
+  const tollSummariesBase = dbs.map((db) => {
+    return {
+      dbName: db,
+      totalCount: 0,
+      totalAmount: 0,
+      freePassCount: 0,
+    }
+  })
+
+  const [gateSummaries, setGateSummaries] = useState(tollSummariesBase);
   const navigate = useNavigate()
   const getTollRecords = async () => {
     let starttime = new Date();
@@ -42,8 +51,7 @@ const HomePage = () => {
           records: await GetTollRecordByGate(db, starttime, endtime)
         }))
       );
-      console.log(tollRecords)
-
+  
       const transformedData = tollRecords.map(({ dbName, records }) => {
 
         let totalCount = 0;
@@ -137,9 +145,12 @@ const HomePage = () => {
           </div>
         </div>
       ))}
+
     </div>
 
   );
 };
 
 export default HomePage;
+// 2024-11-28T10:05:23.677
+// 2024-11-29T13:16:24.4

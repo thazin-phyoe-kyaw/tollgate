@@ -71,14 +71,7 @@ export const vehicleClassFormatter = (params) => {
 
   return "0";
 };
-export const laneNameFormatter = (params) => {
-  if (params.value) {
-    const d = `Lane ${params.value}`;
-    return d;
-  }
 
-  return "0";
-};
 
 export const tollGateNameFormatter = (params) => {
   if (params.value) {
