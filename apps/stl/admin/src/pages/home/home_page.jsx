@@ -107,6 +107,8 @@ const HomePage = () => {
     KYP: "ကြာပန်း တိုးဂိတ်",
     KK: "ကွင်းကူး တိုးဂိတ်",
   };
+  console.log(gateSummaries)
+  console.log(tollSummariesBase)
 
   function codetoName(gateCode) {
     return gateNames[gateCode];

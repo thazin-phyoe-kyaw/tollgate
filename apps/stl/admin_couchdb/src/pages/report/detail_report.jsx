@@ -3,7 +3,7 @@ import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
-import { dateFormatter, laneNameFormatter, stringChangeFormatter, tollGateNameFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
+import { dateFormatter, stringChangeFormatter, tollGateNameFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney, numberWithCommas } from "../../helpers/number_helper";
@@ -14,7 +14,7 @@ import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
-import { GetLanesByGateCode } from "../../data/lanes_couchdb";
+import { GetLaneNameByLaneId, GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
 import { GetGates } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
@@ -57,7 +57,15 @@ const TollLaneDetailReport = (props) => {
     }),
     []
   );
-
+  const [lanes,setLanes] = useState([])
+  const fetchLanes= async () => {
+    try {
+      const tollGates = await GetLanes();
+      setLanes(tollGates);
+    } catch (err) {
+      console.log(err);
+    }
+  };
   const fetchGates = async () => {
     try {
       const tollGates = await GetGates();
@@ -77,10 +85,11 @@ const TollLaneDetailReport = (props) => {
   const dbName = getDBName(gate);
 
   const fetchLanesByGate = useCallback(
-
     async (gate) => {
       try {
+        console.log(gate)
         const gateId = getIdFromGateCode(gate)
+        console.log(gateId)
         const data = await GetLanesByGateCode(+gateId);
         if (data) {
           const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
@@ -92,10 +101,12 @@ const TollLaneDetailReport = (props) => {
     },
     [gate]
   );
+  console.log(lanes)
 
   useEffect(() => {
     const gateId = getIdFromGateCode(gate);
     fetchGates().catch(console.error);
+    fetchLanes().catch(console.error);
     fetchLanesByGate(gate).catch(console.error);
     fetchSublanesByGateId(gateId).catch(console.error);
   }, [gate]);
@@ -221,6 +232,17 @@ const TollLaneDetailReport = (props) => {
     setIsImageViewerOpen(true);
   }, []);
 
+  const laneNameFormatter = (params) => {
+    if (params.value) {
+      const d = lanes.find(lane=>lane.Id==params.value)
+      console.log(d)
+      return d?.Name;
+    }
+  
+    return " ";
+  };
+
+
   const columnDefs = useMemo(
     () => [
       {
@@ -251,7 +273,13 @@ const TollLaneDetailReport = (props) => {
         valueFormatter: dateFormatter,
         width: 150,
       },
-      { headerName: "Lane", field: "TollLaneId",       valueFormatter: laneNameFormatter, width: 120 },
+      {
+        headerName: "Lane", 
+        field: "TollLaneId",
+        valueFormatter: laneNameFormatter,
+        width: 120
+      },
+ 
       {
         headerName: "TollGate Name",
         field: "TollgateId",
