@@ -150,7 +150,7 @@ export const GetTollRecordByDate = async (
   return docs;
 };
 
-export const GetClassChangeByGate = async (dbName, sdate, edate, lane, cashier, skip = 0, limit = 100000) => {
+export const GetClassChangeByGate = async (dbName, sdate, edate, activity, lane, cashier, skip = 0, limit = 100000) => {
   let arr = [];
   console.log(dbName);
 
@@ -163,10 +163,13 @@ export const GetClassChangeByGate = async (dbName, sdate, edate, lane, cashier, 
   }
 
   if (lane) {
-    arr.push({ TollLaneName: { $eq: lane } });
+    arr.push({ LaneId: { $eq: lane } });
   }
   if (cashier) {
-    arr.push({ cashier: { $eq: cashier } });
+    arr.push({ LaneOperatorId: { $eq: cashier } });
+  }
+  if (activity) {
+    arr.push({ Activity: { $eq: activity } });
   }
 
   const selector = arr.length > 0 ? { $and: arr } : {};

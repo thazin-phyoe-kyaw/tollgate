@@ -8,20 +8,20 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney, numberWithCommas } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
-import { GetSublanesByGateId, GetTollRecordByGate } from "../../data/toll_records_couchdb";
+import { GetClassChangeByGate, GetSublanesByGateId, GetTollRecordByGate } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
 import { GetLanesByGateCode } from "../../data/lanes_couchdb";
-import { GetGates } from "../../data";
+import { GetGates, GetLaneOperators } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
 import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
 import { ClimbingBoxLoader } from "react-spinners";
-import { classes, getDBName, getIdFromGateCode, VehicleType } from "../../data/helpers";
+import { classes, getDBName, getIdFromGateCode, getUserLog, VehicleType } from "../../data/helpers";
 
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
 const TollLaneDetailReport = (props) => {
@@ -48,6 +48,7 @@ const TollLaneDetailReport = (props) => {
   const [lanesByGate, setLanesByGate] = useState([]);
   const displayMode = useUIStateStore((state) => state.displayMode);
   const [gates, setGates] = useState([]);
+  const [laneOperators, setLaneOperators] = useState([]);
   const modules = useMemo(() => [ClientSideRowModelModule], []);
   const isButtonDisabled = !sdate || !edate || !gate || loading;
   const defaultColDef = useMemo(
@@ -74,7 +75,7 @@ const TollLaneDetailReport = (props) => {
     }
   }, []);
 
-  const dbName = getDBName(gate);
+  const dbName = getUserLog(gate);
 
   const fetchLanesByGate = useCallback(
     async (gate) => {
@@ -95,6 +96,7 @@ const TollLaneDetailReport = (props) => {
   useEffect(() => {
     const gateId = getIdFromGateCode(gate);
     fetchGates().catch(console.error);
+    fetchLaneOperator().catch(console.error);
     fetchLanesByGate(gate).catch(console.error);
     fetchSublanesByGateId(gateId).catch(console.error);
   }, [gate]);
@@ -104,6 +106,15 @@ const TollLaneDetailReport = (props) => {
       gridApi.updateGridOptions({ rowData: tollrecords });
     }
   }, [tollrecords, gridApi]);
+
+  const fetchLaneOperator = async () => {
+    try {
+      const Operators = await GetLaneOperators(gate);
+      setLaneOperators(Operators);
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const handleNumberPlate = (e) => {
     setNumberPlate(e.target.value);
@@ -141,25 +152,65 @@ const TollLaneDetailReport = (props) => {
     fetchAllDataInBackground(initialChunkSize);
   };
 
+  const GetNumberPlateForClassChange = (note) => {
+    let Number = note.Split(",");
+    let NoPlate = Number[0].toString();
+    return NoPlate;
+  };
+
+  const GetFromClass = (note) => {
+    let FromClass = note.Split(",", ">");
+    let index = FromClass.length - 2;
+    let fromClass = FromClass[index].toString();
+    let lastindex = fromClass.length;
+    fromClass = fromClass.slice(0, lastindex - 1);
+    return fromClass;
+  };
+
+  const GetToClass = (note) => {
+    let ToClass = note.Split(",", ">");
+    let lastindex = ToClass.length - 1;
+    let toClass = ToClass[lastindex].toString();
+    return toClass;
+  };
+
+  const operatorNameDict = (operatorId) => {
+    if (laneOperators) {
+      let laneOperator = laneOperators.find((l) => l.Id === operatorId);
+      if (laneOperator) {
+        return laneOperator.Name;
+      } else {
+        return "";
+      }
+    } else {
+      return "";
+    }
+  };
+
   const fetchData = async (startRow, endRow) => {
     let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
     let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
     const limit = endRow - startRow;
     const skip = startRow;
-    const rows = await GetTollRecordByGate(dbName, sdate, edate, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
+    let activity = "3";
+    const rows = await GetClassChangeByGate(dbName, sdate, edate, activity, laneId, userId, skip, limit);
     if (rows && rows.length > 0) {
       for (let i = 0; i < rows.length; i++) {
-        rows[i].imagePath = `${window._env_.IMAGE_BASE}/${gate}/${rows[i].imagePath}`;
+        rows[i].NoPlate = GetNumberPlateForClassChange(rows[i].Note);
+        rows[i].FromClass = GetFromClass(rows[i].Note);
+        rows[i].ToClass = GetToClass(rows[i].Note);
+        rows[i].LaneId = rows[i].TollLaneId;
+        rows[i].LaneOperatorName = operatorNameDict(rows[i].LaneOperatorId);
       }
     }
-    const total = rows.reduce((sum, row) => sum + (row.TollFare || 0), 0);
-    console.log(total);
+    // const total = rows.reduce((sum, row) => sum + (row.TollFare || 0), 0);
+    // console.log(total);
     if (startRow === 0) {
       setRowCount(rows.length);
-      setTotalAmount(total);
+      // setTotalAmount(total);
     } else {
       setRowCount((prevCount) => prevCount + rows.length);
-      setTotalAmount((prevTotal) => prevTotal + total);
+      //setTotalAmount((prevTotal) => prevTotal + total);
     }
 
     return rows;
@@ -217,12 +268,8 @@ const TollLaneDetailReport = (props) => {
       },
       {
         headerName: "Plate",
-        field: "NumberPlate",
-        width: 150,
-        cellRenderer: VehicleNumberImageCellRenderer,
-        cellRendererParams: {
-          onButtonClick: onCellRendererViewImageClick,
-        },
+        field: "NoPlate",
+        width: 100,
       },
       {
         headerName: "Class",

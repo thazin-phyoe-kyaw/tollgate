@@ -100,9 +100,8 @@ export const tollGateNameFormatter = (params) => {
     }
   }
 
-  return " "; 
+  return " ";
 };
-
 
 export const durationGetter = (params) => {
   console.log("In duration");

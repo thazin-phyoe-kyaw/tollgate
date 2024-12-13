@@ -1,13 +1,5 @@
-import {
-  addDocument,
-  getDocsBySelector,
-  getDocumentById,
-  getDocuments,
-  login,
-  logout,
-  removeDocument,
-  updateDocument,
-} from "./couchdb/couchdb_helper";
+import { addDocument, getDocsBySelector, getDocumentById, getDocuments, login, logout, removeDocument, updateDocument } from "./couchdb/couchdb_helper";
+import { getOperators } from "./helpers";
 
 export const logIn = async (user) => {
   const response = await login(user.name, user.pwd);
@@ -51,7 +43,7 @@ export const GetDevicesByGateName = async (gate) => {
   if (docs.length === 0) {
     return null;
   }
-  console.log(docs,"DOC in get Devices")
+  console.log(docs, "DOC in get Devices");
   return docs;
 };
 
@@ -104,6 +96,16 @@ export const GetVehicleClasses = async () => {
 export const GetGates = async () => {
   try {
     const response = await getDocuments("gates");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
+
+export const GetLaneOperators = async (gate) => {
+  try {
+    let dbName = getOperators(gate);
+    const response = await getDocuments(dbName);
     return response;
   } catch (error) {
     console.error("Error fetching data", error);

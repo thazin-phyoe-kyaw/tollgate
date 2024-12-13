@@ -110,26 +110,53 @@ export function getDBName(gate) {
   return dbName;
 }
 
-export function getUserLogName(gate) {
+export function getUserLog(gate) {
   let dbName;
   switch (gate) {
     case "YT":
-      dbName = "tolls_yt";
+      dbName = "yt_userlogs";
       break;
     case "PYG":
-      dbName = "tolls_pyg";
+      dbName = "pyg_userlogs";
       break;
     case "TBK":
-      dbName = "tolls_tpk";
+      dbName = "tpk_userlogs";
       break;
     case "TTT":
-      dbName = "tolls_ttt";
+      dbName = "ttt_userlogs";
       break;
     case "KP":
-      dbName = "tolls_kp";
+      dbName = "kp_userlogs";
       break;
     case "KK":
-      dbName = "tolls_kk";
+      dbName = "kk_userlogs";
+      break;
+    default:
+      dbName = "";
+  }
+  return dbName;
+}
+
+export function getOperators(gate) {
+  let dbName;
+  switch (gate) {
+    case "YT":
+      dbName = "yt_laneoperators";
+      break;
+    case "PYG":
+      dbName = "pyg_laneoperators";
+      break;
+    case "TBK":
+      dbName = "tpk_laneoperators";
+      break;
+    case "TTT":
+      dbName = "ttt_laneoperators";
+      break;
+    case "KP":
+      dbName = "kp_laneoperators";
+      break;
+    case "KK":
+      dbName = "kk_laneoperators";
       break;
     default:
       dbName = "";
