@@ -7,10 +7,12 @@ import TollLaneDetailReport from "../../../pages/report/detail_report";
 import DailyTollLaneSummary from "../../../pages/report/class_report";
 import SectionReport from "../../../pages/report/section_report";
 import DailyLaneReport from "../../../pages/report/daily_lane_report";
+import VehicleClassChangeReport from "../../../pages/report/daily_vehicle_class_change_report";
 
 const ReportRoute = (
   <Route element={<Layout />}>
     <Route path={paths.detail_report} element={<ProtectedPage page={TollLaneDetailReport} />}></Route>
+    <Route path={paths.class_change} element={<ProtectedPage page={VehicleClassChangeReport} />}></Route>
     {/* <Route
       path={paths.daily_shift_summary}
       element={<ProtectedPage page={DailyShiftSummaryReport} />}

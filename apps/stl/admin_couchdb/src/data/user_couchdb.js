@@ -105,7 +105,7 @@ export const GetGates = async () => {
 export const GetLaneOperators = async (gate) => {
   try {
     let dbName = getOperators(gate);
-    const response = await getDocuments(dbName);
+    const response = await getDocuments("pyg_laneoperators");
     return response;
   } catch (error) {
     console.error("Error fetching data", error);

@@ -35,6 +35,13 @@ const menuData = [
             roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
             active: true,
           },
+          {
+            id: "tolllane.classchange",
+            name: "Class Change Report",
+            link: paths.class_change,
+            roles: [ROLES.superadmin, ROLES.admin, ROLES.manager],
+            active: true,
+          },
           // CLOSE TEMP
           // {
           //   id: "tolllane.section",
@@ -71,7 +78,7 @@ const menuData = [
   // {
   //   id: "separator1",
   // },
-    // CLOSE TEMP
+  // CLOSE TEMP
   // {
   //   id: "network_monitor",
   //   name: "System Status",
