@@ -118,3 +118,13 @@ export const GetTollFares = async () => {
     console.error("Error fetching data", error);
   }
 };
+
+
+export const GetTests = async () => {
+  try {
+    const response = await getDocuments("tztesting");
+    return response;
+  } catch (error) {
+    console.error("Error fetching data", error);
+  }
+};
