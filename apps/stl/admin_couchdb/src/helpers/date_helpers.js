@@ -89,3 +89,9 @@ export const getDifferenceInHourMinAndSec = (date1, date2) => {
   var sec = parseInt((totalSec % 3600) % 60);
   return { hour, min, sec, totalSec };
 };
+
+export const formatDate = (date) => {
+  const fullDate = new Date(date);
+  const formatted = format(fullDate, "yyyy-MM-dd'T'HH:mm:ss.SSS");
+  return formatted.slice(0, -1);
+};

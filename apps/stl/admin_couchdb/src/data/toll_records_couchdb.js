@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { getDocsBySelector, getDocuments } from "./couchdb/couchdb_helper";
+import { formatDate } from "../helpers/date_helpers";
 
 export const GetGates = async () => {
   try {
@@ -150,11 +151,11 @@ export const GetTollRecordByDate = async (
   return docs;
 };
 
-export const GetClassChangeByGate = async (dbName, sdate, edate, lane, cashier, skip = 0, limit = 100000) => {
+export const GetClassChangeByGate = async (dbName, sdate, edate, activity, lane, cashier, skipRow, limitRow) => {
   let arr = [];
-  console.log(dbName);
-
-  const formatDate = (date) => format(new Date(date), "yyyy-MM-dd HH:mm:ss.SSS");
+  console.log("dbName in couchdb", dbName);
+  let skip = 0;
+  let limit = 100000;
   if (sdate && edate) {
     const formattedSDate = formatDate(sdate);
     const formattedEDate = formatDate(edate);
@@ -163,28 +164,29 @@ export const GetClassChangeByGate = async (dbName, sdate, edate, lane, cashier, 
   }
 
   if (lane) {
-    arr.push({ TollLaneName: { $eq: lane } });
+    arr.push({ LaneId: { $eq: lane } });
   }
   if (cashier) {
-    arr.push({ cashier: { $eq: cashier } });
+    arr.push({ LaneOperatorId: { $eq: cashier } });
+  }
+  if (activity) {
+    arr.push({ Activity: { $eq: activity } });
   }
 
   const selector = arr.length > 0 ? { $and: arr } : {};
-  console.log("Selector:", selector);
-
+  console.log("selector", selector);
   const docs = await getDocsBySelector(dbName, {
     selector,
     skip,
     limit,
   });
-
-  console.log("Docs:", docs);
-
+  console.log("docs", docs);
   if (docs.length === 0) {
     return [];
   }
   return docs;
 };
+
 export const GetTollRecordByGate = async (
   dbName,
   sdate,
@@ -203,11 +205,6 @@ export const GetTollRecordByGate = async (
   console.log(dbName);
   console.log(sdate);
   // const formatDate = (date) => format(new Date(date), 'yyyy-MM-dd HH:mm:ss.SSS');
-  const formatDate = (date) => {
-    const fullDate = new Date(date);
-    const formatted = format(fullDate, "yyyy-MM-dd'T'HH:mm:ss.SSS");
-    return formatted.slice(0, -1);
-  };
 
   if (sdate && edate) {
     const formattedSDate = formatDate(sdate);

@@ -7,7 +7,7 @@ export const dateFormatter = (params) => {
   if (params && params.value) {
     const d = new Date(params.value);
     if (isNaN(d)) return "-";
-    return format(d, "dd/MM/yyyy HH:mm");
+    return format(d, "dd/MM/yyyy HH:mm a");
   }
   return "-";
 };
@@ -72,7 +72,6 @@ export const vehicleClassFormatter = (params) => {
   return "0";
 };
 
-
 export const tollGateNameFormatter = (params) => {
   if (params.value) {
     switch (params.value) {
@@ -93,9 +92,8 @@ export const tollGateNameFormatter = (params) => {
     }
   }
 
-  return " "; 
+  return " ";
 };
-
 
 export const durationGetter = (params) => {
   console.log("In duration");
