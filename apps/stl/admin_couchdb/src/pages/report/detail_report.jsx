@@ -57,8 +57,8 @@ const TollLaneDetailReport = (props) => {
     }),
     []
   );
-  const [lanes,setLanes] = useState([])
-  const fetchLanes= async () => {
+  const [lanes, setLanes] = useState([]);
+  const fetchLanes = async () => {
     try {
       const tollGates = await GetLanes();
       setLanes(tollGates);
@@ -87,9 +87,9 @@ const TollLaneDetailReport = (props) => {
   const fetchLanesByGate = useCallback(
     async (gate) => {
       try {
-        console.log(gate)
-        const gateId = getIdFromGateCode(gate)
-        console.log(gateId)
+        console.log(gate);
+        const gateId = getIdFromGateCode(gate);
+        console.log(gateId);
         const data = await GetLanesByGateCode(+gateId);
         if (data) {
           const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
@@ -101,7 +101,7 @@ const TollLaneDetailReport = (props) => {
     },
     [gate]
   );
-  console.log(lanes)
+  console.log(lanes);
 
   useEffect(() => {
     const gateId = getIdFromGateCode(gate);
@@ -120,7 +120,6 @@ const TollLaneDetailReport = (props) => {
   const handleNumberPlate = (e) => {
     setNumberPlate(e.target.value);
   };
-
 
   const parseDate = (date) => {
     if (date instanceof Date) {
@@ -159,27 +158,14 @@ const TollLaneDetailReport = (props) => {
     let endtime = new Date(edate?.getTime() + 6.5 * 60 * 60 * 1000);
     const limit = endRow - startRow;
     const skip = startRow;
-    const rows = await GetTollRecordByGate(
-      dbName,
-      sdate,
-      edate,
-      laneId,
-      userId,
-      numberplate,
-      vehicleType,
-      sublaneId,
-      classId,
-      sectionId,
-      skip,
-      limit
-    );
+    const rows = await GetTollRecordByGate(dbName, sdate, edate, laneId, userId, numberplate, vehicleType, sublaneId, classId, sectionId, skip, limit);
     if (rows && rows.length > 0) {
       for (let i = 0; i < rows.length; i++) {
         rows[i].imagePath = `${window._env_.IMAGE_BASE}/${gate}/${rows[i].imagePath}`;
       }
     }
     const total = rows.reduce((sum, row) => sum + (row.TollFare || 0), 0);
-    console.log(total)
+    console.log(total);
     if (startRow === 0) {
       setRowCount(rows.length);
       setTotalAmount(total);
@@ -234,14 +220,13 @@ const TollLaneDetailReport = (props) => {
 
   const laneNameFormatter = (params) => {
     if (params.value) {
-      const d = lanes.find(lane=>lane.Id==params.value)
-      console.log(d)
+      const d = lanes.find((lane) => lane.Id == params.value);
+      console.log(d);
       return d?.Name;
     }
-  
+
     return " ";
   };
-
 
   const columnDefs = useMemo(
     () => [
@@ -274,12 +259,11 @@ const TollLaneDetailReport = (props) => {
         width: 150,
       },
       {
-        headerName: "Lane", 
+        headerName: "Lane",
         field: "TollLaneId",
         valueFormatter: laneNameFormatter,
-        width: 120
+        width: 120,
       },
- 
       {
         headerName: "TollGate Name",
         field: "TollgateId",
@@ -433,38 +417,24 @@ const TollLaneDetailReport = (props) => {
               disabled={isButtonDisabled}
               className="p-2 w-20 h-10 btn btn-accent btn-sm"
             >
-              Get{" "}
-              <span
-                className="loading loading-spinner text-info"
-                style={{ display: loading ? "flex" : "none" }}
-              ></span>
+              Get <span className="loading loading-spinner text-info" style={{ display: loading ? "flex" : "none" }}></span>
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <button
-              onClick={handleExport}
-              className="p-2 w-20 h-10 btn btn-accent btn-sm"
-            >
+            <button onClick={handleExport} className="p-2 w-20 h-10 btn btn-accent btn-sm">
               Export
             </button>
           </div>
           <div className="flex flex-nowrap mx-2 mt-2">
-            <span className="pt-0 px-2 text-lg font-semibold w-38">
-              Count: {rowCount}
-            </span>
-            <span className="pt-0 px-2 text-lg font-semibold w-58">
-              Total Fare: {numberWithCommas(totalAmount)} K
-            </span>
+            <span className="pt-0 px-2 text-lg font-semibold w-38">Count: {rowCount}</span>
+            <span className="pt-0 px-2 text-lg font-semibold w-58">Total Fare: {numberWithCommas(totalAmount)} K</span>
           </div>
         </div>
       </div>
 
-
       <div className="p-2 w-full h-[calc(100vh-160px)] mx-2">
         <AgGridReact
-          className={
-            displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"
-          }
+          className={displayMode == "dark" ? "ag-theme-alpine-auto-dark" : "ag-theme-alpine"}
           animateRows="true"
           modules={modules}
           columnDefs={columnDefs}
@@ -480,12 +450,7 @@ const TollLaneDetailReport = (props) => {
       </div>
       <div id="custom-lightbox-container" className="relative">
         {isImageViewerOpen && currentViewingImage && (
-          <VehicleImageViewer
-            data={currentViewingImage}
-            gate={gate}
-            isOpen={isImageViewerOpen}
-            onClose={handleImageViewrClose}
-          />
+          <VehicleImageViewer data={currentViewingImage} gate={gate} isOpen={isImageViewerOpen} onClose={handleImageViewrClose} />
         )}
       </div>
     </div>
@@ -493,6 +458,3 @@ const TollLaneDetailReport = (props) => {
 };
 
 export default TollLaneDetailReport;
-
-
-

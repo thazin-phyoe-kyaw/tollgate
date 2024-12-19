@@ -3,7 +3,7 @@ import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
 import "@ag-grid-community/styles/ag-grid.css";
 import "@ag-grid-community/styles/ag-theme-alpine.css";
-import { dateFormatter, stringChangeFormatter, tollGateNameFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
+import { dateFormatter, stringChangeFormatter, tollGateName, tollGateNameFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney, numberWithCommas } from "../../helpers/number_helper";
@@ -16,7 +16,7 @@ import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
 import { GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
 import { GetGates, GetLaneOperators } from "../../data";
-import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
+import { ClassChangeExcelExport, TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
 import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
@@ -211,6 +211,8 @@ const TollLaneDetailReport = (props) => {
           rows[i].NoPlate = GetNumberPlateForClassChange(rows[i].Note);
           rows[i].FromClass = GetFromClass(rows[i].Note);
           rows[i].ToClass = GetToClass(rows[i].Note);
+          rows[i].LaneName = laneName(rows[i].LaneId);
+          rows[i].GateName = tollGateName(rows[i].TollgateId);
           rows[i].LaneOperatorName = operatorNameDict(rows[i].LaneOperatorId);
         }
       }
@@ -251,6 +253,8 @@ const TollLaneDetailReport = (props) => {
             rows[i].NoPlate = GetNumberPlateForClassChange(rows[i].Note);
             rows[i].FromClass = GetFromClass(rows[i].Note);
             rows[i].ToClass = GetToClass(rows[i].Note);
+            rows[i].LaneName = laneName(rows[i].LaneId);
+            rows[i].GateName = tollGateName(rows[i].TollgateId);
             rows[i].LaneOperatorName = operatorNameDict(rows[i].LaneOperatorId);
           }
           allRows = allRows.concat(rows);
@@ -291,19 +295,7 @@ const TollLaneDetailReport = (props) => {
 
   const handleExport = () => {
     if (tollrecords) {
-      TollRecordDetailExcelExport(
-        tollrecords,
-        sdate,
-        edate,
-        VehicleType[vehicleType]?.label,
-        laneId,
-        sublaneId,
-        classId,
-        numberplate,
-        sectionId,
-        rowCount,
-        totalAmount
-      );
+      ClassChangeExcelExport(tollrecords, sdate, edate, numberplate, laneId);
     }
   };
 
@@ -312,12 +304,11 @@ const TollLaneDetailReport = (props) => {
     setIsImageViewerOpen(true);
   }, []);
 
-  const laneNameFormatter = (params) => {
-    if (params.value) {
-      const d = lanes.find((lane) => lane.Id == params.value);
+  const laneName = (data) => {
+    if (data) {
+      const d = lanes.find((lane) => lane.Id == data);
       return d?.Name;
     }
-
     return " ";
   };
 
@@ -354,14 +345,12 @@ const TollLaneDetailReport = (props) => {
       },
       {
         headerName: "Lane",
-        field: "LaneId",
-        valueFormatter: laneNameFormatter,
+        field: "LaneName",
         width: 120,
       },
       {
         headerName: "TollGate Name",
-        field: "TollgateId",
-        valueFormatter: tollGateNameFormatter,
+        field: "GateName",
         width: 150,
       },
     ],

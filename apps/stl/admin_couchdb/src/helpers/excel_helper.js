@@ -4,7 +4,6 @@ import { durationCalculator, dateFormatterExcel, dateOnlyFormatterExcel } from "
 import { format } from "date-fns";
 
 export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleId, lane, sublane, classId, numberplate, sectionId, count, totalprice) => {
- 
   try {
     const data = tollrecord;
     const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
@@ -63,6 +62,65 @@ export const TollRecordDetailExcelExport = async (tollrecord, from, to, vehicleI
       // rowValues[10] = pr.fromGateName;
       // rowValues[11] = pr.toGateName;
       // rowValues[12] = pr.slipNumber;
+      sheet.addRow(rowValues);
+    });
+
+    sheet.getCell("A2").numFmt = "dd/mm/yyyy";
+    sheet.getCell("B2").numFmt = "dd/mm/yyyy";
+    console.log(workbook);
+    const buffer = await workbook.xlsx.writeBuffer();
+    console.log(buffer);
+    const fileType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const fileExtension = ".xlsx";
+
+    const blob = new Blob([buffer], { type: fileType });
+    saveAs(blob, filename + fileExtension);
+  } catch {
+    console.log("error export");
+  }
+};
+
+export const ClassChangeExcelExport = async (tollrecord, from, to, vehicleId, lane, count) => {
+  try {
+    const data = tollrecord;
+    const dateStr = format(new Date(), "yyyyMMdd_hhmmss");
+    const filename = `tollrecord_detail_${dateStr}`;
+    const workbook = new ExcelJS.Workbook();
+    workbook.creator = "IV";
+    workbook.created = new Date();
+    workbook.modified = new Date();
+    workbook.properties.date1904 = true;
+    const sheet = workbook.addWorksheet("Detail");
+    sheet.addRow(["From", "To", "Lane", "Number Plate", "Count"]);
+    sheet.addRow([dateFormatterExcel(from), dateFormatterExcel(to), vehicleId, lane, count]);
+    sheet.addRow();
+    console.log(data);
+    let i = 0;
+    const rowValues = [];
+    rowValues[1] = "Plate No";
+    rowValues[2] = "From Class";
+    // rowValues[3] = "Section";
+    rowValues[4] = "To Class";
+    // rowValues[5] = "Sublane";
+    rowValues[6] = "Date";
+    rowValues[7] = "Lane";
+    rowValues[8] = "TollGate Name";
+    // rowValues[10] = "From";
+    // rowValues[11] = "To";
+    // rowValues[12] = "Slip No";
+
+    sheet.addRow(rowValues);
+    console.log(rowValues);
+    data.forEach((pr) => {
+      const rowValues = [];
+      rowValues[1] = pr.NoPlate;
+      rowValues[2] = pr.FromClass;
+
+      rowValues[3] = pr.ToClass;
+      rowValues[4] = dateFormatterExcel(pr.Time);
+
+      rowValues[5] = pr.LaneName;
+      rowValues[6] = pr.GateName;
       sheet.addRow(rowValues);
     });
 

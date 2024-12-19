@@ -95,6 +95,29 @@ export const tollGateNameFormatter = (params) => {
   return " ";
 };
 
+export const tollGateName = (data) => {
+  if (data) {
+    switch (data) {
+      case 1:
+        return "ရွာသစ် တိုးဂိတ်";
+      case 2:
+        return "ဘုရားကြီး တိုးဂိတ်";
+      case 3:
+        return "သပြေကန်  တိုးဂိတ်";
+      case 4:
+        return "သံတံတား  တိုးဂိတ်";
+      case 5:
+        return "ကြာပန်း တိုးဂိတ်";
+      case 6:
+        return "ကွင်းကူး  တိုးဂိတ်";
+      default:
+        return "";
+    }
+  }
+
+  return " ";
+};
+
 export const durationGetter = (params) => {
   console.log("In duration");
   try {
