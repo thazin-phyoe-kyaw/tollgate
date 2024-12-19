@@ -15,7 +15,7 @@ import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
 import { GetLaneNameByLaneId, GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
-import { GetGates } from "../../data";
+import { GetGates, GetTests } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
@@ -74,6 +74,18 @@ const TollLaneDetailReport = (props) => {
       console.log(err);
     }
   };
+
+  const fetchTest = async () => {
+    try {
+      const tollGates = await GetTests();
+     console.log(tollGates,"TEST")
+    } catch (err) {
+      console.log(err);
+    }
+  };
+  useEffect(()=>{
+    fetchTest()
+  },[])
 
   const fetchSublanesByGateId = useCallback(async (gateId) => {
     const data = await GetSublanesByGateId(gateId);
