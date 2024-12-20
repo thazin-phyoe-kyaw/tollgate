@@ -61,9 +61,9 @@ export const classes = [
 ];
 
 export const VehicleType = [
-  { label: "Pay Car", value: 1 },
   { label: "Free Car", value: 0 },
+  { label: "Pay Car", value: 1 },
   { label: "QR", value: 2 },
-  { label: "Handwriting", value: 0 },
+  { label: "Handwriting", value: 3 },
 ];
 
