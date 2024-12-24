@@ -31,8 +31,9 @@ using System.Runtime;
 using Guna.UI2.WinForms;
 using GunaTest;
 using System.Timers;
+using System.Diagnostics.Eventing.Reader;
 
-namespace TollLane {
+namespace TollLane                                                                                                                                                                                                                                                               {
     public partial class HomePage : Form {
         private Timer timer;
         //private ICameraPlayer? _cameraPlayer;
@@ -98,11 +99,13 @@ namespace TollLane {
         private readonly AppSettings _settings;
         private System.Timers.Timer? _deviceMonitorTimer;
         private List<Device> _devices;
+        private Timer _pingTimer;
 
- 
+
 
         public HomePage() {
             InitializeComponent();
+            InitializePingTimer();
             this.AutoScaleMode = AutoScaleMode.None;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
 
@@ -114,11 +117,7 @@ namespace TollLane {
             };
             ButtonUtil.AttachButtonHandlers(buttonHandlers);
 
-            _deviceMonitorTimer = new System.Timers.Timer {
-                Interval = 10 * 1000 // Convert seconds to milliseconds
-            };
-            _deviceMonitorTimer.Elapsed += OnDevicesMonitorElapsed;
-            _deviceMonitorTimer.Start();
+          
             //buttonTimer = new Timer();
             //buttonTimer.Interval = 1000; // Set the interval to 2 seconds (2000 ms)
             //buttonTimer.Tick += ButtonTimer_Tick;
@@ -247,6 +246,9 @@ namespace TollLane {
 
             UpdateBarrierStatusBoxImage();
             EnableButtonsUI(false);
+            PingBarrier();
+            PingTFI();
+            PingServer();
 
             try {
                 InitializeANPRController();
@@ -1377,7 +1379,6 @@ namespace TollLane {
             }
             DataSave();
             //NumberPlateClear();
-
         }
 
         private void qrButton_Click(object sender, EventArgs e) {
@@ -1555,46 +1556,71 @@ namespace TollLane {
             slipPrinter.PrintAsync();
         }
 
-        private async void PingDevices() {
-            //_logger.Log(LogLevel.Information, "Ping Start");
-
-            //int aliveCount = 0;
-            //int deadCount = 0;
-            //var devices = new List<Device>();
-            //foreach (var device in _devices) {
-            //    bool isAlive = PingDevice(device.ip);
-            //    //if (isAlive) aliveCount++; else deadCount++;
-            //    (isAlive ? ref aliveCount : ref deadCount)++;
-            //    string newStatus = isAlive ? "Alive" : "Dead";
-
-            //    _logger.Log(LogLevel.Information, $"Ping {device.ip} : {newStatus}");
-            //    if (device.status != newStatus) {
-            //        device.status = newStatus;
-            //        device.statusStartTime = DateTime.Now;
-            //    }
-            //    device.lastChecked = DateTime.Now;
-            //    devices.Add(device);
-
-            //}
-
-            //if (devices.Count > 0) {S
-            //    await _tollLaneContext.Device.AddOrUpdateRangeAsync(devices);
-            //}
+        private void PingTimer_Tick(object sender, EventArgs e) {
+            PingBarrier();
+            PingTFI();
+            PingServer();
         }
 
-        private void OnDevicesMonitorElapsed(object? sender, ElapsedEventArgs e) {
-            PingDevices(); 
+
+        private void InitializePingTimer() {
+            _pingTimer = new Timer();
+            _pingTimer.Interval = 60000; // 2 minutes in milliseconds
+            _pingTimer.Tick += PingTimer_Tick;
+            _pingTimer.Start();
         }
 
-        private bool PingDevice(string ip) {
+
+        private void PingTFI() {
             try {
+                var TFIIP = AppState.Instance.TollLane?.LedIp;
                 Ping ping = new Ping();
-                PingReply reply = ping.Send(ip);
-                return reply.Status == IPStatus.Success;
+                PingReply reply = ping.Send(TFIIP);
+                if (reply.Status == IPStatus.Success) {
+                    tfiButton.FillColor = Color.Green;
+                }
+                else {
+                    tfiButton.FillColor = Color.Red;
+                }
             }
             catch {
-                return false;
+                Console.WriteLine("Error");
             }
         }
+
+        private void PingServer() {
+            try {
+                var ServerIP = AppState.Instance.TollLane?.FTPServerIP;
+                Ping ping = new Ping();
+                PingReply reply = ping.Send(ServerIP);
+                if (reply.Status == IPStatus.Success) {
+                    serverButton.FillColor = Color.Green;
+                }
+                else {
+                    serverButton.FillColor = Color.Red;
+                }
+            }
+            catch {
+                Console.WriteLine("Error");
+            }
+        }
+
+        private void PingBarrier() {
+            try {
+                var BarrierIP = AppState.Instance.TollLane?.BarrierIp;
+                Ping ping = new Ping();
+                PingReply reply = ping.Send(BarrierIP);
+                if (reply.Status == IPStatus.Success) {
+                    barrierStatusButton.FillColor = Color.Green;
+                }
+                else {
+                    barrierStatusButton.FillColor = Color.Red;
+                }
+            }
+            catch {
+                Console.WriteLine("Error");
+            }
+        }
+
     }
 }

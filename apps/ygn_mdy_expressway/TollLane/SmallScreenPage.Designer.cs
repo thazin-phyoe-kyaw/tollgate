@@ -38,6 +38,9 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges13 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges14 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
+            Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             panelHeader.SuspendLayout();
             panelFooter.SuspendLayout();
             panel3.SuspendLayout();
@@ -71,7 +74,7 @@
             // 
             // labelCashier
             // 
-            labelCashier.Location = new Point(1237, 21);
+            labelCashier.Location = new Point(356, 14);
             labelCashier.Margin = new Padding(6, 0, 6, 0);
             // 
             // linkLabelIntellivale
@@ -515,6 +518,42 @@
             testPrintButton.Location = new Point(357, 13);
             testPrintButton.ShadowDecoration.CustomizableEdges = customizableEdges15;
             testPrintButton.Size = new Size(100, 77);
+            // 
+            // barrierStatusButton
+            // 
+            barrierStatusButton.BorderRadius = 20;
+            barrierStatusButton.DialogResult = DialogResult.None;
+            barrierStatusButton.DisabledState.BorderColor = Color.DarkGray;
+            barrierStatusButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            barrierStatusButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            barrierStatusButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            barrierStatusButton.Location = new Point(1227, 11);
+            barrierStatusButton.ShadowDecoration.CustomizableEdges = customizableEdges16;
+            barrierStatusButton.Size = new Size(42, 42);
+            // 
+            // tfiButton
+            // 
+            tfiButton.BorderRadius = 20;
+            tfiButton.DialogResult = DialogResult.None;
+            tfiButton.DisabledState.BorderColor = Color.DarkGray;
+            tfiButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            tfiButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            tfiButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            tfiButton.Location = new Point(1305, 11);
+            tfiButton.ShadowDecoration.CustomizableEdges = customizableEdges17;
+            tfiButton.Size = new Size(42, 42);
+            // 
+            // serverButton
+            // 
+            serverButton.BorderRadius = 20;
+            serverButton.DialogResult = DialogResult.None;
+            serverButton.DisabledState.BorderColor = Color.DarkGray;
+            serverButton.DisabledState.CustomBorderColor = Color.DarkGray;
+            serverButton.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            serverButton.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            serverButton.Location = new Point(1148, 11);
+            serverButton.ShadowDecoration.CustomizableEdges = customizableEdges18;
+            serverButton.Size = new Size(42, 42);
             // 
             // SmallScreenPage
             // 
