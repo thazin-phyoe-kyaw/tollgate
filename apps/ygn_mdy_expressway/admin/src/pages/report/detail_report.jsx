@@ -1,46 +1,38 @@
 
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { AgGridReact } from "@ag-grid-community/react";
 import { ClientSideRowModelModule } from "@ag-grid-community/client-side-row-model";
-import "@ag-grid-community/styles/ag-grid.css";
-import "@ag-grid-community/styles/ag-theme-alpine.css";
-import { useAuth } from "../../auth/auth_provider";
-import { dateFormatter, dateOnlyFormatter, stringChangeFormatter, timeFormatterDetail, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
+import { dateFormatter, stringChangeFormatter, vehicleClassFormatter } from "../../helpers/ag_grid_helpers";
 import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 import { aggridformatMoney } from "../../helpers/number_helper";
 import { format, isValid } from "date-fns";
 import { GetSublanes, GetTollRecordByDate, GetTollUsers } from "../../data/toll_records_couchdb";
 import { ModuleRegistry } from "@ag-grid-community/core";
-import "@ag-grid-community/styles/ag-grid.css";
-import "@ag-grid-community/styles/ag-theme-quartz.css";
 import { CsvExportModule } from "@ag-grid-community/csv-export";
 import { useCallback } from "react";
 import { GetLanes, GetLanesByGateCode } from "../../data/lanes_couchdb";
-import { GetVehicleClasses } from "../../data";
 import { TollRecordDetailExcelExport } from "../../helpers/excel_helper";
-import { getDisplayMode } from "../../helpers/display_mode_helpers";
 import useUIStateStore from "../../store/ui_state_store";
 import VehicleNumberImageCellRenderer from "../../components/ag_grid/vehicle_number_cell_renderer";
 import VehicleImageViewer from "../../components/ag_grid/vehicle_image_viewer";
-import { ClimbingBoxLoader } from "react-spinners";
-import { VehicleType,classes,gates } from "../../data/helpers";
+import { VehicleType, classes, gates } from "../../data/helpers";
+import { handleError } from "../../utils/handleError";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-quartz.css";
+import "react-datepicker/dist/react-datepicker.css";
+import "@ag-grid-community/styles/ag-grid.css";
+import "@ag-grid-community/styles/ag-theme-alpine.css";
 ModuleRegistry.registerModules([ClientSideRowModelModule, CsvExportModule]);
-
 const TollLaneDetailReport = (props) => {
-  let auth = useAuth();
+
   const [tollrecords, setTollRecords] = useState([]);
   const [allTollRecordsFetched, setAllTollRecordsFetched] = useState(false);
   const [lanes, setLanes] = useState([]);
   const [numberplate, setNumberPlate] = useState();
-  const [tolllanes, setTollLanes] = useState();
   const [laneId, setLaneId] = useState();
   const [totalAmount, setTotalAmount] = useState(0);
   const [gridApi, setGridApi] = useState(null);
-  const [gridColumnApi, setGridColumnApi] = useState(null);
   const [rowCount, setRowCount] = useState(0);
-  const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const [sdate, setsDate] = useState();
   const [edate, seteDate] = useState();
@@ -57,28 +49,15 @@ const TollLaneDetailReport = (props) => {
   const [currentViewingImage, setCurrentViewingImage] = useState();
   const [lanesByGate, setLanesByGate] = useState([]);
   const displayMode = useUIStateStore((state) => state.displayMode);
+  console.log(tollrecords)
+
   const numberWithCommas = (x) => {
     if (x) return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
     return "0";
   };
 
-  const navigate = useNavigate();
-  const handleTextChange = (e) => {
-    //gridApi.setQuickFilter(e.target.value);
-    gridApi.updateGridOptions({ quickFilterText: e.target.value });
-    const rowCount = gridApi.getModel().getRowCount();
-    setRowCount(rowCount);
-  };
-
   const modules = useMemo(() => [ClientSideRowModelModule], []);
-  const placeNamesFormatter = (params) => {
-    if (params && params.value && params.value.length > 0) {
-      return params.value.map((p) => p.name).join(", ");
-    }
-    return "-";
-  };
-
   const defaultColDef = useMemo(
     () => ({
       resizable: true,
@@ -111,28 +90,27 @@ const TollLaneDetailReport = (props) => {
   const fetchLanesByGate = useCallback(async () => {
     try {
       const data = await GetLanesByGateCode(gate);
- 
+
       if (data) {
         const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
         setLanesByGate(sortedData);
       }
     } catch (error) {
-      console.error("Error fetching lanes by gate:", error);
+      handleError("Error fetching lanes by gate:", error);
     }
   }, [gate]);
 
   useEffect(() => {
-    fetchLanes().catch(console.error);
-    fetchSublanes().catch(console.error);
-    fetchUsers().catch(console.error);
-    // fetchClasses().catch(console.error);
-    fetchLanesByGate().catch(console.error);
+    fetchLanes().catch((err) => handleError('Error in detail report fetching lanes', err));
+    fetchSublanes().catch((err) => handleError('Error in detail report fetching sublanes', err));
+    fetchUsers().catch((err) => handleError('Error in detail report fetching users', err));
+    fetchLanesByGate().catch((err) => handleError('Error in detail report fetching lanes by gate', err));
   }, []);
 
+
   useEffect(() => {
-    fetchLanesByGate().catch(console.error);
+    fetchLanesByGate().catch((error)=>handleError("Error in detail report fetching lanes by Gate",error));
   }, [gate]);
-  console.log(lanesByGate);
   useEffect(() => {
     if (gridApi) {
 
@@ -209,8 +187,6 @@ const TollLaneDetailReport = (props) => {
     } catch {
       setLoading(false);
     }
-
-    console.log("handleGet");
   };
 
   const handleGet2 = async () => {
@@ -218,17 +194,11 @@ const TollLaneDetailReport = (props) => {
       setLoading(true);
       const initialChunkSize = 50; // Size of the first chunk
       const initialRows = await fetchData(0, initialChunkSize);
-      setTollRecords(initialRows);
-
+      setTollRecords(initialRows)
       // Start fetching the remaining data in the background
       fetchAllDataInBackground(initialChunkSize);
-      // if (gridApi) {
-      //   gridApi.setDatasource(dataSource);
-      // }
     }
   };
-
-
 
   const fetchData = async (startRow, endRow) => {
     let starttime = new Date(sdate?.getTime() + 6.5 * 60 * 60 * 1000);
@@ -291,25 +261,6 @@ const TollLaneDetailReport = (props) => {
     }
   };
 
-  const dataSource = {
-    rowCount: null, // Return null if the number of rows is unknown
-    getRows: async (params) => {
-      const startRow = params.startRow;
-      const endRow = params.endRow;
-
-      try {
-        const rows = await fetchData(startRow, endRow);
-        const lastRow = rows.length < endRow - startRow ? startRow + rows.length : -1;
-        params.successCallback(rows, lastRow);
-      } catch (error) {
-        params.failCallback();
-      }
-    },
-  };
-
-  const handleTollLane = (e) => {
-    setTollLanes(e.target.value);
-  };
   const handleExport = () => {
     if (tollrecords) {
       TollRecordDetailExcelExport(
@@ -395,11 +346,6 @@ const TollLaneDetailReport = (props) => {
 
   const getRowHeight = (params) => {
     return 100;
-    //return params.data.imagePath?.toUpperCase() === "MANUAL" ? 50 : 150; // Default height
-  };
-
-  const cellClicked = (params) => {
-    params.node.setSelected(true);
   };
 
   const handleImageViewrClose = () => {
@@ -408,10 +354,7 @@ const TollLaneDetailReport = (props) => {
 
   const onGridReady = (params) => {
     setGridApi(params.api);
-    setGridColumnApi(params.columnApi);
-    //params.api.setQuickFilter("");
     params.api.updateGridOptions({ quickFilterText: "" });
-    //params.api.setDatasource(dataSource);
   };
 
   return (
@@ -608,7 +551,7 @@ const TollLaneDetailReport = (props) => {
           //onCellClicked={cellClicked}
           rowModelType="clientSide"
           paginationPageSize={100}
-          //cacheBlockSize={100}
+        //cacheBlockSize={100}
         ></AgGridReact>
       </div>
       <div id="custom-lightbox-container" className="relative">

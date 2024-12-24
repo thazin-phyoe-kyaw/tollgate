@@ -97,13 +97,19 @@ export const GetTollRecordByDate = async (
     arr.push({ totalFare: { $gt: 0 } });
   }
   if (vehicleType == 0) {
-    arr.push({ isFreePass: { $eq: true } });
+    arr.push({
+      isFreePass:{$eq:true},
+      freePass :{$eq:"General"}
+      });
   }
   if (vehicleType == 2) {
     arr.push({ isQR: { $eq: true } });
   }
   if (vehicleType == 3) {
-    arr.push({ freePass: { $eq: "Handwriting" } });
+    arr.push({
+      isFreePass:{$eq:true},
+      freePass :{$eq:"Handwriting"}
+      });
   }
   console.log("arr", arr);
   const docs = await getDocsBySelector("tollrecords", {
