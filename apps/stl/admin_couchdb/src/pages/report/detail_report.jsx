@@ -81,7 +81,7 @@ const TollLaneDetailReport = (props) => {
      console.log(tollGates,"TEST")
     } catch (err) {
       console.log(err);
-    }
+    } 
   };
   useEffect(()=>{
     fetchTest()
