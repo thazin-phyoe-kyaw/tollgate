@@ -90,7 +90,7 @@ const TollLaneDetailReport = (props) => {
     async (gate) => {
       try {
         const gateId = getIdFromGateCode(gate);
-        const data = await GetLanesByGateCode(+gateId);
+        const data = await GetLanesByGateCode(gateId);
         if (data) {
           const sortedData = data.sort((a, b) => parseInt(a.Id, 10) - parseInt(b.Id, 10));
           setLanesByGate(sortedData);
